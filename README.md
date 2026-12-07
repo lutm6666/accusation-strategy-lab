@@ -9,6 +9,8 @@
 
 這是靜態網站。直接開啟 `index.html`，或在固定目錄執行 `python -m http.server 8000`。不需要帳號、後端或外部套件；卡面原文和裁定仍請使用原查卡工具。打法與範始牌組只代表戰術推論，還未經實戰驗證。
 
+規則研究統一入口：[完整紙本規則](rules/COMPLETE_RULEBOOK.md)｜[關鍵字](rules/KEYWORDS.md)｜[結算時序](rules/TIMING_AND_RESOLUTION.md)｜[個別裁定與待確認事項](rules/RULINGS.md)｜[機器可讀規則](rules/rules.json)｜[引擎驗收案例](rules/TEST_CASES.md)。
+
 詳細來源見 [RULES_AND_SOURCES.md](RULES_AND_SOURCES.md)。
 
 ## 研究資料與預組比較
