@@ -506,7 +506,7 @@
       },
       {
         "kind": "stardust",
-        "trigger": "at_spell_play_before_accusation",
+        "trigger": "spell_played_before_accusation",
         "operations": [
           {
             "op": "modify",

@@ -309,15 +309,12 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            2,
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -379,15 +376,12 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            2,
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -449,15 +443,12 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            2,
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -527,15 +518,12 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            2,
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -604,20 +592,9 @@
     ],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            2,
-            3,
-            6
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
-      {
         "category": "禁忌廚房",
         "questionIndexes": [
+          2,
           3,
           6
         ],
@@ -950,16 +927,6 @@
     ],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            5
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
-      {
         "category": "禁忌廚房",
         "questionIndexes": [
           5
@@ -1018,16 +985,6 @@
       "破壞供品若觸發新效果，先結算新效果，再回到屠宰場。"
     ],
     "rulings": [
-      {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "禁忌廚房",
         "questionIndexes": [
@@ -1144,17 +1101,6 @@
     ],
     "rulings": [
       {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            4,
-            5
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
-      {
         "category": "禁忌廚房",
         "questionIndexes": [
           4,
@@ -1201,16 +1147,6 @@
       "若臃腫肉團有牌可除外並先洗回牌庫，則不再進陰謀區。"
     ],
     "rulings": [
-      {
-        "category": {
-          "category": "禁忌廚房",
-          "questionIndexes": [
-            6
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "禁忌廚房",
         "questionIndexes": [
@@ -1429,7 +1365,8 @@
           "operator": "gte",
           "amount": 4,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],

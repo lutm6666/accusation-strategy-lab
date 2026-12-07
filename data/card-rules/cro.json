@@ -1131,7 +1131,7 @@
       },
       {
         "kind": "stardust",
-        "trigger": "at_spell_play_before_accusation",
+        "trigger": "spell_played_before_accusation",
         "operations": [
           {
             "op": "modify",
@@ -1158,7 +1158,8 @@
           "operator": "gte",
           "amount": 3,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],

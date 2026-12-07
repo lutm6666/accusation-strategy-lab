@@ -1,0 +1,3907 @@
+{
+  "schemaVersion": 1,
+  "scope": "213 cards, selected semantic consistency checks; not independent full card translation or executable simulation",
+  "sources": {
+    "upstream": {
+      "url": "https://accusation-card-tool.pages.dev/cards.json",
+      "sha256": "b7cdf05426abe88c9bb5eaa382b31be90324ae054ec833873bda1e5bd315fcd4",
+      "baseRules": "https://accusation-card-tool.pages.dev/rules.pdf",
+      "qa": "https://accusation-card-tool.pages.dev/#/qa"
+    },
+    "cardSha256": "b7cdf05426abe88c9bb5eaa382b31be90324ae054ec833873bda1e5bd315fcd4",
+    "qaSha256": "f5c6a63e97e6889b3ac5102d9f2bd8264604ddbb2fc197594f73e8a4f5ff4561",
+    "paperRevision": "2026-12-08",
+    "rules": [
+      "rules/COMPLETE_RULEBOOK.md",
+      "rules/rules.json",
+      "rules/KEYWORDS.md",
+      "rules/TIMING_AND_RESOLUTION.md",
+      "rules/RULINGS.md"
+    ]
+  },
+  "qaChecks": [
+    {
+      "category": "通用規則",
+      "questionIndex": 3,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87",
+      "fact": "resolve accuser trigger before entering/own symbols"
+    },
+    {
+      "category": "通用規則",
+      "questionIndex": 16,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87",
+      "fact": "suspend current effect for nested trigger, then resume"
+    },
+    {
+      "category": "通用規則",
+      "questionIndex": 19,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87",
+      "fact": "attachment controller does not follow host controller"
+    },
+    {
+      "category": "通用規則",
+      "questionIndex": 20,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87",
+      "fact": "incomplete base does not itself suppress Stardust"
+    },
+    {
+      "category": "瘋人院",
+      "questionIndex": 2,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2",
+      "fact": "Hypnotist returns a follower after applying the affected spell Calamity, before accusation"
+    },
+    {
+      "category": "瘋人院",
+      "questionIndex": 4,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2",
+      "fact": "The player who played the follower selects enemy targets"
+    },
+    {
+      "category": "逐光者",
+      "questionIndex": 1,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85",
+      "fact": "eligible Holy War attackers can combine Voice"
+    },
+    {
+      "category": "白狐神社",
+      "questionIndex": 1,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%99%BD%E7%8B%90%E7%A5%9E%E7%A4%BE",
+      "fact": "specific direct completion ignores original ritual condition"
+    },
+    {
+      "category": "禁忌廚房",
+      "questionIndex": 2,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF",
+      "fact": "sinful offering loses normal targeting eligibility"
+    },
+    {
+      "category": "禁忌廚房",
+      "questionIndex": 3,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF",
+      "fact": "offering destruction interrupts current effect"
+    },
+    {
+      "category": "禁忌廚房",
+      "questionIndex": 4,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF",
+      "fact": "Fridge triggers at ritual execution attempt"
+    },
+    {
+      "category": "放逐者",
+      "questionIndex": 1,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85",
+      "fact": "neutral ordinary card fits either side"
+    },
+    {
+      "category": "放逐者",
+      "questionIndex": 2,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85",
+      "fact": "lock Stardust before Blank returns to hand"
+    },
+    {
+      "category": "放逐者",
+      "questionIndex": 4,
+      "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85",
+      "fact": "negative Voice and Calamity possible; do not clamp to zero"
+    }
+  ],
+  "counts": {
+    "cards": 213,
+    "perStatus": {
+      "checked": 168,
+      "engine_boundary": 43,
+      "source_anomaly": 2
+    },
+    "findingsByLevel": {
+      "engine_boundary": 47,
+      "source_anomaly": 2
+    },
+    "flying": 4,
+    "holyWar": 5,
+    "offering": 6,
+    "ashCards": 13,
+    "ashIcons": 14
+  },
+  "policy": "checked = selected tests passed, not complete effect or engine verification. Boundaries cannot default to no-op.",
+  "cards": [
+    {
+      "id": "cro01",
+      "name": "第十三夜",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro02",
+      "name": "黑色葬禮",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro03",
+      "name": "群鴉風暴",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro04",
+      "name": "無聲奉獻",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro05",
+      "name": "鴉仕女",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro05/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro06",
+      "name": "鴉司祭",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro06/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro07",
+      "name": "信使",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro07/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro08",
+      "name": "烏血醫生",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro08/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro09",
+      "name": "失眠掘墓人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro09/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro10",
+      "name": "迷路的亡魂",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro11",
+      "name": "割舌的僧侶",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro12",
+      "name": "鐘塔守衛",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro12/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cro13",
+      "name": "灰眼童",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro13/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cro14",
+      "name": "鴉雛",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro15",
+      "name": "黑夫人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro15/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro16",
+      "name": "夜渡橋",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro17",
+      "name": "鐘塔",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro18",
+      "name": "巢修道院",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro18/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro19",
+      "name": "羽墓園",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro19/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro20",
+      "name": "湖畔墓園",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro20/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro21",
+      "name": "黯燭",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro21/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro22",
+      "name": "烏骨療法",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro22/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro23",
+      "name": "失聲詛咒",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro23/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cro24",
+      "name": "鳴災",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro24/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox01",
+      "name": "雪白尾",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox02",
+      "name": "狐嫁夜",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox03",
+      "name": "稻魂祭",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox04",
+      "name": "返靈舞",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox05",
+      "name": "神巫",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox05/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox06",
+      "name": "神隱修士",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox06/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox07",
+      "name": "焚香師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox07/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox08",
+      "name": "稻草人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox08/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox09",
+      "name": "白衣武士",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox09/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox10",
+      "name": "祈願之子",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox11",
+      "name": "燈籠巡遊",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox12",
+      "name": "面守",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox13",
+      "name": "狐渡",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox14",
+      "name": "櫻華",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox15",
+      "name": "神巫之間",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox15/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox16",
+      "name": "狐尾橋",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox17",
+      "name": "神隱之森",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": true,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox18",
+      "name": "稻原",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox18/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": true,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox19",
+      "name": "本殿",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox19/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox20",
+      "name": "遺忘神龕",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox20/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox21",
+      "name": "狐火",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox21/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox22",
+      "name": "魂燈",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox22/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox23",
+      "name": "時雨",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox23/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "fox24",
+      "name": "結靈",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox24/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor01",
+      "name": "鑰匙持有人",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor02",
+      "name": "無知對談",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor03",
+      "name": "開啟入口",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor04",
+      "name": "門之創造",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor05",
+      "name": "瘋狂數學家",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor05/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor06",
+      "name": "異象分析師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor06/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor07",
+      "name": "門測量員",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor07/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor08",
+      "name": "失憶的研究員",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor08/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor09",
+      "name": "概念術士",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor09/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor10",
+      "name": "資料庫管理員",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor11",
+      "name": "Δ議會博士",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor12",
+      "name": "知罪者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor13",
+      "name": "實驗體",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor14",
+      "name": "未知語言學家",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor15",
+      "name": "上鎖的檔案庫",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor15/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor16",
+      "name": "門物質研究間",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor17",
+      "name": "研究室中庭",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor18",
+      "name": "增幅管道",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor18/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor19",
+      "name": "物質瓦解",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor19/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor20",
+      "name": "現實扭曲",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor20/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor21",
+      "name": "逆向儀式",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor21/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor22",
+      "name": "意識轉移",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor22/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor23",
+      "name": "整理資料",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor23/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "dor24",
+      "name": "重要的數據",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor24/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy01",
+      "name": "院長",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy02",
+      "name": "切開頭顱",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy03",
+      "name": "辦理出院",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy04",
+      "name": "控訴之夜",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy05",
+      "name": "排隊的瘋子",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy05/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asy06",
+      "name": "艾德與比利",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy06/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asy07",
+      "name": "小丑",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy07/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asy08",
+      "name": "孤單藝術家",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy08/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asy09",
+      "name": "誠實的病患",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy09/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asy10",
+      "name": "夢遊人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy11",
+      "name": "數列女士",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy12",
+      "name": "催眠師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy13",
+      "name": "實習護士",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy14",
+      "name": "主治醫師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy15",
+      "name": "藥劑師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy15/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy16",
+      "name": "手術室",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy17",
+      "name": "廢棄電話亭",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy18",
+      "name": "瘋人院花園",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy18/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy19",
+      "name": "諮商室",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy19/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy20",
+      "name": "狂亂質詢",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy20/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy21",
+      "name": "安眠藥",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy21/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy22",
+      "name": "強制拘束",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy22/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy23",
+      "name": "深度催眠",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy23/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "asy24",
+      "name": "特殊療法",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy24/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot01",
+      "name": "灰燼皇后",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot02",
+      "name": "燃燒飛蛾",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot03",
+      "name": "回歸原始",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot03/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "game_start_order",
+          "description": "Printed start-of-game discard encoded; exact window relative to mulligan not independently confirmed",
+          "evidence": {
+            "type": "upstream_card_snapshot",
+            "url": "https://accusation-card-tool.pages.dev/card/mot03/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mot04",
+      "name": "最後的燈火",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot05",
+      "name": "縱火犯",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot05/",
+      "ownKeywords": [
+        "holy_war"
+      ],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot06",
+      "name": "夜鹿",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot06/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot07",
+      "name": "發光蘑菇",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot07/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot08",
+      "name": "貓修女",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot08/",
+      "ownKeywords": [
+        "holy_war"
+      ],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot09",
+      "name": "鶚面祭司",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot09/",
+      "ownKeywords": [
+        "holy_war"
+      ],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot10",
+      "name": "蠟人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot11",
+      "name": "逐星霧蹄",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot11/",
+      "ownKeywords": [
+        "holy_war"
+      ],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot12",
+      "name": "螢火蟲男孩",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot13",
+      "name": "寄生的信者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot14",
+      "name": "鳥語者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot15",
+      "name": "搬運者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot15/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot16",
+      "name": "漆黑樹洞",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot17",
+      "name": "蠅橋",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot18",
+      "name": "誘蛾林道",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot18/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot19",
+      "name": "燒毀的林地",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot19/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": true,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot20",
+      "name": "黃金平原",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot20/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": true,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot21",
+      "name": "森林大火",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot21/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot22",
+      "name": "蛾之夢",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot22/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot23",
+      "name": "動物語言",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot23/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "mot24",
+      "name": "點亮燈火",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot24/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit01",
+      "name": "主廚",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit02",
+      "name": "秘密菜單",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit03",
+      "name": "廚餘回收",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit04",
+      "name": "飯後甜點",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit05",
+      "name": "迷路的露蹄",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit05/",
+      "ownKeywords": [
+        "offering"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "offering_sinful_target",
+          "description": "Sinful offering loses the keyword; ordinary attack no longer valid",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit06",
+      "name": "斷腿兔子",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit06/",
+      "ownKeywords": [
+        "offering"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "offering_sinful_target",
+          "description": "Sinful offering loses the keyword; ordinary attack no longer valid",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit07",
+      "name": "不可觸岩鹽",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit07/",
+      "ownKeywords": [
+        "offering"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "offering_sinful_target",
+          "description": "Sinful offering loses the keyword; ordinary attack no longer valid",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit08",
+      "name": "流淚的罪人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit08/",
+      "ownKeywords": [
+        "offering"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "offering_sinful_target",
+          "description": "Sinful offering loses the keyword; ordinary attack no longer valid",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit09",
+      "name": "臃腫肉團",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit09/",
+      "ownKeywords": [
+        "offering"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "offering_sinful_target",
+          "description": "Sinful offering loses the keyword; ordinary attack no longer valid",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit10",
+      "name": "餐廚學徒",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit11",
+      "name": "甜點師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit12",
+      "name": "洗碗工",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit13",
+      "name": "燒烤魔",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit14",
+      "name": "調酒師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit15",
+      "name": "櫃檯接待員",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit15/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit16",
+      "name": "餐廳經理",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit17",
+      "name": "屠宰場",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit18",
+      "name": "惡魔烤箱",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit18/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit19",
+      "name": "冷藏櫃",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit19/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ritual_attempt_not_success",
+          "description": "Triggers when an execution is attempted, even if accused; ritual completion is a separate event",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 4,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit20",
+      "name": "食材輸送帶",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit20/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit21",
+      "name": "痛苦調味",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit21/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit22",
+      "name": "開胃菜",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit22/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit23",
+      "name": "精心燉煮",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit23/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "kit24",
+      "name": "餘興節目",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit24/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir01",
+      "name": "零號病患",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir02",
+      "name": "毀滅計畫",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir03",
+      "name": "擴大感染",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir04",
+      "name": "疫苗研製",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir05",
+      "name": "垂死引路人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir05/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir06",
+      "name": "慈懷",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir06/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir07",
+      "name": "感染的聖女",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir07/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir08",
+      "name": "解剖師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir08/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir09",
+      "name": "危險物運送員",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir09/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir10",
+      "name": "Δ議會花藝師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir11",
+      "name": "Δ議會預言者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir12",
+      "name": "黑蓮",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir13",
+      "name": "扭曲書庫",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir14",
+      "name": "隱密製藥廠",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir15",
+      "name": "隔離堡",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir15/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir16",
+      "name": "遠古荒原",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir16/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": true,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir17",
+      "name": "淨化之丘",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": true,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "vir18",
+      "name": "起源地探索",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir18/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir19",
+      "name": "原始樣本-衰弱",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir19/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir20",
+      "name": "原始樣本-遺忘",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir20/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir21",
+      "name": "原始樣本-寄生",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir21/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir22",
+      "name": "進化樣本-啟示",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir22/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir23",
+      "name": "進化樣本-救贖",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir23/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vir24",
+      "name": "進化樣本-鼠王",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir24/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        },
+        {
+          "level": "engine_boundary",
+          "code": "alternate_win_stardust_eval",
+          "description": "Use locked Stardust, live zone counts and no leaders in follower counts; end-to-end result untested",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 20,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        },
+        {
+          "level": "engine_boundary",
+          "code": "reference_voice_after_exile",
+          "description": "No separate ruling for retaining the selected follower’s dynamic Voice after exile",
+          "evidence": {
+            "type": "upstream_card_snapshot",
+            "url": "https://accusation-card-tool.pages.dev/card/vir24/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen01",
+      "name": "黑蟾法師",
+      "type": "教主",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen01/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen02",
+      "name": "終成蟲體",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen02/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen03",
+      "name": "渡生法會",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen03/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen04",
+      "name": "永生靈藥",
+      "type": "儀式",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen05",
+      "name": "千雪",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen05/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen06",
+      "name": "黃石",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen06/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen07",
+      "name": "銀河",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen07/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen08",
+      "name": "養殖者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen08/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen09",
+      "name": "掌中符",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen09/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen10",
+      "name": "霜蟾",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen11",
+      "name": "著魔煉丹師",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen12",
+      "name": "修行失敗者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen13",
+      "name": "蝶夫人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen13/",
+      "ownKeywords": [
+        "ascension"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_reduction_edges",
+          "description": "Do not infer reduction floor/order, payment-trigger interleaving or replacement-symbol edge cases",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen14",
+      "name": "蜘蛛僧",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen14/",
+      "ownKeywords": [
+        "ascension"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_reduction_edges",
+          "description": "Do not infer reduction floor/order, payment-trigger interleaving or replacement-symbol edge cases",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen15",
+      "name": "蜈蚣智者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen15/",
+      "ownKeywords": [
+        "ascension"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_reduction_edges",
+          "description": "Do not infer reduction floor/order, payment-trigger interleaving or replacement-symbol edge cases",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen16",
+      "name": "蛇娘子",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen16/",
+      "ownKeywords": [
+        "ascension"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_reduction_edges",
+          "description": "Do not infer reduction floor/order, payment-trigger interleaving or replacement-symbol edge cases",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen17",
+      "name": "還魂橋",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen17/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen18",
+      "name": "百蠱堂",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen18/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_modifier_interaction",
+          "description": "Do not assume a floor or discount allocation order from this modifier",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen19",
+      "name": "空蟲院",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen19/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "cen20",
+      "name": "汞月湖",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen20/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_modifier_interaction",
+          "description": "Do not assume a floor or discount allocation order from this modifier",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen21",
+      "name": "蠱丹法",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen21/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "ascension_modifier_interaction",
+          "description": "Do not assume a floor or discount allocation order from this modifier",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P13"
+          }
+        },
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen22",
+      "name": "轉生術",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen22/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen23",
+      "name": "嚙災",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen23/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cen24",
+      "name": "蠱祖降臨",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen24/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        },
+        {
+          "level": "engine_boundary",
+          "code": "alternate_win_stardust_eval",
+          "description": "Use locked Stardust, live zone counts and no leaders in follower counts; end-to-end result untested",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 20,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi01",
+      "name": "斷翅的鴉",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi01/",
+      "ownKeywords": [],
+      "status": "source_anomaly",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "source_anomaly",
+          "code": "follower_stardust_without_branch",
+          "description": "Source numeric field exists but snapshot has no stardust branch; do not invent one",
+          "evidence": {
+            "type": "upstream_card_snapshot",
+            "url": "https://accusation-card-tool.pages.dev/card/exi01/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi02",
+      "name": "酒鬼傑克",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi02/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi03",
+      "name": "黑尾",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi03/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "negative_stats",
+          "description": "Calamity/Voice may be negative; no arbitrary clamp in any engine",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "放逐者",
+            "questionIndex": 4,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi04",
+      "name": "沼澤女巫",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi04/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi05",
+      "name": "竊密者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi05/",
+      "ownKeywords": [],
+      "status": "source_anomaly",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "source_anomaly",
+          "code": "follower_stardust_without_branch",
+          "description": "Source numeric field exists but snapshot has no stardust branch; do not invent one",
+          "evidence": {
+            "type": "upstream_card_snapshot",
+            "url": "https://accusation-card-tool.pages.dev/card/exi05/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi06",
+      "name": "說謊的病患",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi06/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi07",
+      "name": "空白",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi07/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "stardust_before_return",
+          "description": "Lock Stardust before returning Blank to hand; generic spell-play event is not a complete contract",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "放逐者",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi08",
+      "name": "邪祟獵人",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi08/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi09",
+      "name": "盜火賊",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi09/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": true,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi10",
+      "name": "追書者地窖",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi10/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi11",
+      "name": "惱人廣播器",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi11/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi12",
+      "name": "Δ議會紀念碑",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi12/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi13",
+      "name": "亡途鐵道",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi13/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi14",
+      "name": "荊棘墓園",
+      "type": "地點",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi14/",
+      "ownKeywords": [],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    },
+    {
+      "id": "exi15",
+      "name": "劣質藥劑",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi15/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi16",
+      "name": "影子地圖",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi16/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi17",
+      "name": "不穩定召喚",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi17/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi18",
+      "name": "推倒聖像",
+      "type": "魔法",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi18/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": true,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "no_second_stardust_guard",
+          "description": "Use locked activation instead of rechecking redundant threshold at resolution",
+          "evidence": {
+            "type": "paper_verified",
+            "path": "rules/COMPLETE_RULEBOOK.md",
+            "photo": "P11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi31",
+      "name": "小麵團狗",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi31/",
+      "ownKeywords": [
+        "offering"
+      ],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "offering_sinful_target",
+          "description": "Sinful offering loses the keyword; ordinary attack no longer valid",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "禁忌廚房",
+            "questionIndex": 2,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi32",
+      "name": "小報記者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi32/",
+      "ownKeywords": [],
+      "status": "engine_boundary",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": [
+        {
+          "level": "engine_boundary",
+          "code": "accusation_entry_order",
+          "description": "Resolve before entry or own symbol contribution; self-exile/replacements need dedicated execution cases",
+          "evidence": {
+            "type": "qa_snapshot_rechecked",
+            "category": "通用規則",
+            "questionIndex": 3,
+            "url": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exi33",
+      "name": "殉道者",
+      "type": "信徒",
+      "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi33/",
+      "ownKeywords": [
+        "holy_war"
+      ],
+      "status": "checked",
+      "checks": {
+        "explicitNoEffect": false,
+        "chant": false,
+        "stardust": false,
+        "engineExecutionVerified": false
+      },
+      "findings": []
+    }
+  ]
+}

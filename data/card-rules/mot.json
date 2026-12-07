@@ -317,14 +317,11 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "逐光者",
-          "questionIndexes": [
-            1
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -382,17 +379,6 @@
       "最小聲量有並列時由該敵方選；若不能變罪惡，仍先入場。"
     ],
     "rulings": [
-      {
-        "category": {
-          "category": "逐光者",
-          "questionIndexes": [
-            2,
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "逐光者",
         "questionIndexes": [
@@ -508,14 +494,11 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "逐光者",
-          "questionIndexes": [
-            1
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -602,14 +585,11 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "逐光者",
-          "questionIndexes": [
-            1
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -722,14 +702,11 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "逐光者",
-          "questionIndexes": [
-            1
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85"
       }
     ],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -1162,7 +1139,8 @@
           "operator": "gte",
           "amount": 3,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],
@@ -1233,7 +1211,8 @@
           "operator": "gte",
           "amount": 3,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],
@@ -1389,7 +1368,8 @@
           "operator": "gte",
           "amount": 3,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],

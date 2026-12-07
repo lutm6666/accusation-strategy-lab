@@ -631,7 +631,7 @@
       }
     ],
     "notes": [
-      "卡面只核實替代符號；飛升通用程序待核。"
+      "作為飛升素材時可供任意一個符號；P13 已核實一般支付流程，減免、替代與支付觸發的交互作用仍待裁定。"
     ],
     "rulings": [],
     "reviewStatus": "source_compared_not_engine_verified"
@@ -731,7 +731,8 @@
           }
         ],
         "limits": {
-          "procedure": "unverified"
+          "procedure": "paper_verified",
+          "reference": "rules/rules.json#/keywords/ascension"
         },
         "id": "cen13-1",
         "conditions": null,
@@ -802,7 +803,8 @@
           }
         ],
         "limits": {
-          "procedure": "unverified"
+          "procedure": "paper_verified",
+          "reference": "rules/rules.json#/keywords/ascension"
         },
         "id": "cen14-1",
         "conditions": null,
@@ -865,7 +867,8 @@
           }
         ],
         "limits": {
-          "procedure": "unverified"
+          "procedure": "paper_verified",
+          "reference": "rules/rules.json#/keywords/ascension"
         },
         "id": "cen15-1",
         "conditions": null,
@@ -939,7 +942,8 @@
           }
         ],
         "limits": {
-          "procedure": "unverified"
+          "procedure": "paper_verified",
+          "reference": "rules/rules.json#/keywords/ascension"
         },
         "id": "cen16-1",
         "conditions": null,
@@ -1382,7 +1386,7 @@
       },
       {
         "kind": "stardust",
-        "trigger": "spell_cast",
+        "trigger": "spell_played_before_accusation",
         "operations": [
           {
             "op": "modify",
@@ -1414,7 +1418,8 @@
           "operator": "gte",
           "amount": 6,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],

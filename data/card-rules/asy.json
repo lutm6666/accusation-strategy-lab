@@ -517,16 +517,6 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            7
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
-      {
         "category": "瘋人院",
         "questionIndexes": [
           7
@@ -613,6 +603,7 @@
       {
         "kind": "triggered",
         "trigger": "controller_plays_spell",
+        "timing": "after_calamity_modifier_before_accusation",
         "operations": [
           {
             "op": "move",
@@ -637,16 +628,6 @@
       "若打出安眠藥，先確定星塵增災是否令災厄達到 4；若是，催眠師回手效果早於控訴。"
     ],
     "rulings": [
-      {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            2
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "瘋人院",
         "questionIndexes": [
@@ -686,7 +667,7 @@
             "count": {
               "equal_to": "own_sinful_followers_destroyed"
             },
-            "chooser": "spell_controller"
+            "chooser": "source_playing_player"
           }
         ],
         "limits": [
@@ -705,16 +686,6 @@
     ],
     "notes": [],
     "rulings": [
-      {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            4
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "瘋人院",
         "questionIndexes": [
@@ -904,16 +875,6 @@
     "notes": [],
     "rulings": [
       {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            8
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
-      {
         "category": "瘋人院",
         "questionIndexes": [
           8
@@ -1084,17 +1045,6 @@
     ],
     "rulings": [
       {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            5,
-            6
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
-      {
         "category": "瘋人院",
         "questionIndexes": [
           5,
@@ -1167,22 +1117,13 @@
           "operator": "gte",
           "amount": 3,
           "snapshot": "at_spell_play",
-          "canceled_if_spell_accused": true
+          "canceled_if_spell_accused": true,
+          "stage": "pre_accusation_calamity"
         }
       }
     ],
     "notes": [],
     "rulings": [
-      {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            2
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "瘋人院",
         "questionIndexes": [
@@ -1332,16 +1273,6 @@
       "成功接管後，信徒離場時移到我方相應區域；附著魔法進打出者的棄牌區。"
     ],
     "rulings": [
-      {
-        "category": {
-          "category": "瘋人院",
-          "questionIndexes": [
-            3
-          ]
-        },
-        "questionIndexes": [],
-        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
-      },
       {
         "category": "瘋人院",
         "questionIndexes": [

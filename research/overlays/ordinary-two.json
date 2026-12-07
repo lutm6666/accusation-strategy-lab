@@ -214,6 +214,7 @@
       {
         "kind": "triggered",
         "trigger": "controller_plays_spell",
+        "timing": "after_calamity_modifier_before_accusation",
         "operations": [
           {
             "op": "move",
@@ -259,7 +260,7 @@
             "count": {
               "equal_to": "own_sinful_followers_destroyed"
             },
-            "chooser": "spell_controller"
+            "chooser": "source_playing_player"
           }
         ],
         "limits": [

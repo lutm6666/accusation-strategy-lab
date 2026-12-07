@@ -42,19 +42,29 @@ for(const c of upstream){
  assert(Array.isArray(overlay.effects)&&overlay.effects.length===0===c.effect.includes('沒有任何效果'),'no-effect classification '+c.id);
  const notes=overlay.notes??[];
  const rulings=new Map();
- for(const q of overlay.qa??[]){if(q.category)rulings.set(q.category,{category:q.category,questionIndexes:q.questionIndexes??[],source:pub+'#/qa/'+encodeURIComponent(q.category)});}
- for(const category of overlay.qaCategories??[]){if(!rulings.has(category))rulings.set(category,{category,questionIndexes:[],source:pub+'#/qa/'+encodeURIComponent(category)});}
+ const addRuling=(raw)=>{
+  const q=typeof raw==='string'?{category:raw}:raw;
+  assert(typeof q?.category==='string'&&q.category.trim(),c.id+' invalid QA category');
+  if(q.questionIndexes!==undefined) assert(Array.isArray(q.questionIndexes)&&q.questionIndexes.every(n=>Number.isInteger(n)&&n>0),c.id+' invalid QA question index');
+  const group=qa.find(g=>g.category===q.category);
+  if(qa.length) assert(group&&(q.questionIndexes??[]).every(n=>n<=group.questions.length),c.id+' unknown source QA question');
+  const prev=rulings.get(q.category);
+  rulings.set(q.category,{category:q.category,questionIndexes:[...new Set([...(prev?.questionIndexes??[]),...(q.questionIndexes??[])])].sort((a,b)=>a-b),source:pub+'#/qa/'+encodeURIComponent(q.category)});
+ };
+ for(const q of [...(overlay.qa??[]),...(overlay.qaCategories??[])])addRuling(q);
  for(const g of qa){
   const ids=g.questions.flatMap((q,i)=>(q.q+' '+q.a).includes('《'+c.name+'》')?[i+1]:[]);
   if(!ids.length)continue;
-  const prev=rulings.get(g.category);
-  rulings.set(g.category,{category:g.category,questionIndexes:[...new Set([...(prev?.questionIndexes??[]),...ids])].sort((a,b)=>a-b),source:pub+'#/qa/'+encodeURIComponent(g.category)});
+  addRuling({category:g.category,questionIndexes:ids});
  }
  const keywords=Object.keys(manualKeywordRules).filter(k=>c.effect.includes(k)).map(k=>({name:k,rule:manualKeywordRules[k],referenceOnly:!c.effect.startsWith(k)}));
  const effects=overlay.effects.map((e,i)=>{
   assert(e.kind&&e.trigger&&Array.isArray(e.operations),c.id+' malformed effect '+i);
   const metadata={id:c.id+'-'+(i+1),kind:e.kind,trigger:e.trigger,conditions:e.conditions??null,targets:e.targets??null,duration:e.duration??null,limits:e.limits??null,operations:e.operations};
-  if(e.kind==='stardust')Object.assign(metadata,{activation:{metric:'stardust',operator:'gte',amount:c.stardust,snapshot:'at_spell_play',canceled_if_spell_accused:true}});
+  if(e.kind==='stardust')Object.assign(metadata,{activation:{metric:'stardust',operator:'gte',amount:c.stardust,snapshot:'at_spell_play',canceled_if_spell_accused:true,
+   // A pre-window Calamity modifier is counted for eligibility before any later cancellation.
+   ...(e.trigger==='spell_played_before_accusation'?{stage:'pre_accusation_calamity'}:{})
+  }});
   return {...e,...metadata};
  });
  assert((effects.some(e=>e.kind==='stardust'))===c.effect.includes('星塵效果：'),c.id+' stardust syntax coverage');
