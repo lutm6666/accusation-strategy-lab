@@ -1,5 +1,5 @@
 'use strict';
-const cards=ACC_CARDS, guides=ACC_GUIDES, names=guides.map(g=>g[0]), byId=new Map(cards.map(c=>[c.id,c]));
+const cards=ACC_CARDS, effects=ACC_EFFECTS, guides=ACC_GUIDES, names=guides.map(g=>g[0]), byId=new Map(cards.map(c=>[c.id,c]));
 const $=s=>document.querySelector(s), element=(t,s,c)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;if(c)n.className=c;return n;};
 const append=(p,...ch)=>{p.append(...ch);return p;};
 const opts=(s,list,all)=>{if(all)s.add(new Option('不限',''));list.forEach(x=>s.add(new Option(x,x)));};
@@ -8,12 +8,17 @@ const f=$('#faction-filter'), type=$('#type-filter'), search=$('#search'), list=
 opts(f,[...names,'放逐者'],true);
 const norm=v=>v.normalize('NFKC').toLowerCase().trim();
 function renderCards(){
- const q=norm(search.value), out=cards.filter(c=>(!f.value||c.faction===f.value)&&(!type.value||c.type===type.value)&&(!q||norm([c.name,c.id,c.faction,c.type,...c.symbols].join(' ')).includes(q)));
+ const q=norm(search.value), out=cards.filter(c=>(!f.value||c.faction===f.value)&&(!type.value||c.type===type.value)&&(!q||norm([c.name,c.id,c.faction,c.type,...c.symbols,effects[c.id] ?? ''].join(' ')).includes(q)));
  $('#card-count').textContent=out.length ? '找到 '+out.length+' 張' : '找不到符合條件的卡。';
  list.replaceChildren(...out.map(c=>{
   const bits=[c.type,...c.symbols];
   [['聲量','volume'],['守護','guard'],['災厄','calamity'],['星塵','stardust']].forEach(([label,key])=>{if(c[key]!=null)bits.push(label+' '+c[key]);});
-  return append(element('article',undefined,'mini'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · ')));
+  const source=element('a','到查卡工具搜尋原文','card-source');
+  source.href='https://accusation-card-tool.pages.dev/';
+  source.target='_blank';source.rel='noopener noreferrer';
+  source.setAttribute('aria-label','在原查卡工具搜尋「'+c.name+'」的完整卡文（另開視窗）');
+  const summary=append(element('p',undefined,'effect-summary'),element('strong','效果摘要'),document.createTextNode(effects[c.id] ?? '此卡暫無效果摘要。'));
+  return append(element('article',undefined,'mini'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source);
  }));
 }
 [f,type].forEach(n=>n.addEventListener('change',renderCards));search.addEventListener('input',renderCards);renderCards();
@@ -21,7 +26,7 @@ function filterCards(faction,searchTerm=''){f.value=faction;type.value='';search
 guides.forEach(([name,box,role,opening,mid,pit,key,pace],i)=>{
  const a=element('article',undefined,'faction');
  const linkList=element('div',undefined,'actions key-links');
- for(const id of key){const b=element('button',byId.get(id).name,'chip');b.addEventListener('click',()=>filterCards(name,byId.get(id).name));linkList.append(b);}
+ for(const id of key){const b=element('button',byId.get(id).name,'chip');b.addEventListener('click',()=>filterCards(name,id));linkList.append(b);}
  const all=element('button','看教團 24 張 →','ghost');all.addEventListener('click',()=>filterCards(name));
  const desc=(label,str)=>append(element('p'),element('strong',label+'｜'),document.createTextNode(str));
  append(a,element('small',String(i+1).padStart(2,'0')+' / '+box),element('h3',name),element('span',pace+' · '+role,'badge'),desc('開局',opening),desc('轉線',mid),desc('陷阱',pit),linkList,all);
