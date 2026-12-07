@@ -1,0 +1,429 @@
+[
+  {
+    "id": "cro05",
+    "name": "鴉仕女",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro05/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "cro06",
+    "name": "鴉司祭",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro06/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "cro08",
+    "name": "烏血醫生",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro08/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "cro09",
+    "name": "失眠掘墓人",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro09/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "cro10",
+    "name": "迷路的亡魂",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro10/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "cro12",
+    "name": "鐘塔守衛",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro12/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "accused"
+    ]
+  },
+  {
+    "id": "cro22",
+    "name": "烏骨療法",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/cro22/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "spell",
+      "starExtra"
+    ]
+  },
+  {
+    "id": "cro23",
+    "name": "失聲詛咒",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/cro23/",
+    "original": false,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-crow.test.cjs",
+    "hooks": [
+      "spell",
+      "starReplace"
+    ]
+  },
+  {
+    "id": "fox01",
+    "name": "雪白尾",
+    "type": "教主",
+    "source": "https://accusation-card-tool.pages.dev/card/fox01/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-fixed.test.cjs",
+    "hooks": [
+      "passive",
+      "quick"
+    ]
+  },
+  {
+    "id": "fox02",
+    "name": "狐嫁夜",
+    "type": "儀式",
+    "source": "https://accusation-card-tool.pages.dev/card/fox02/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-fixed.test.cjs",
+    "hooks": [
+      "ritualReady",
+      "symbolNeeds"
+    ]
+  },
+  {
+    "id": "fox03",
+    "name": "稻魂祭",
+    "type": "儀式",
+    "source": "https://accusation-card-tool.pages.dev/card/fox03/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-fixed.test.cjs",
+    "hooks": [
+      "ritualReady",
+      "symbolNeeds"
+    ]
+  },
+  {
+    "id": "fox04",
+    "name": "返靈舞",
+    "type": "儀式",
+    "source": "https://accusation-card-tool.pages.dev/card/fox04/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-fixed.test.cjs",
+    "hooks": [
+      "ritualReady"
+    ]
+  },
+  {
+    "id": "fox05",
+    "name": "神巫",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox05/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "fox06",
+    "name": "神隱修士",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox06/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "fox07",
+    "name": "焚香師",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox07/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "chant"
+    ]
+  },
+  {
+    "id": "fox08",
+    "name": "稻草人",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox08/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "guardValue",
+      "passive"
+    ]
+  },
+  {
+    "id": "fox09",
+    "name": "白衣武士",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox09/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "guardValue",
+      "passive"
+    ]
+  },
+  {
+    "id": "fox10",
+    "name": "祈願之子",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox10/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "guardValue",
+      "passive"
+    ]
+  },
+  {
+    "id": "fox11",
+    "name": "燈籠巡遊",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox11/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "chant",
+      "guardValue"
+    ]
+  },
+  {
+    "id": "fox12",
+    "name": "面守",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox12/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "guardValue",
+      "passive"
+    ]
+  },
+  {
+    "id": "fox13",
+    "name": "狐渡",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox13/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "passive"
+    ]
+  },
+  {
+    "id": "fox14",
+    "name": "櫻華",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/fox14/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-followers.test.cjs",
+    "hooks": [
+      "guardValue",
+      "immuneSin"
+    ]
+  },
+  {
+    "id": "fox15",
+    "name": "神巫之間",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/fox15/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "location"
+    ]
+  },
+  {
+    "id": "fox16",
+    "name": "狐尾橋",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/fox16/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "passive"
+    ]
+  },
+  {
+    "id": "fox17",
+    "name": "神隱之森",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/fox17/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": []
+  },
+  {
+    "id": "fox18",
+    "name": "稻原",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/fox18/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": []
+  },
+  {
+    "id": "fox19",
+    "name": "本殿",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/fox19/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "location"
+    ]
+  },
+  {
+    "id": "fox20",
+    "name": "遺忘神龕",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/fox20/",
+    "original": true,
+    "custom": true,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "location"
+    ]
+  },
+  {
+    "id": "fox21",
+    "name": "狐火",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/fox21/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "spell",
+      "starExtra"
+    ]
+  },
+  {
+    "id": "fox22",
+    "name": "魂燈",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/fox22/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "spell",
+      "starExtra"
+    ]
+  },
+  {
+    "id": "fox23",
+    "name": "時雨",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/fox23/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "spell",
+      "starExtra"
+    ]
+  },
+  {
+    "id": "fox24",
+    "name": "結靈",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/fox24/",
+    "original": true,
+    "custom": false,
+    "registered": true,
+    "test": "tests/duel-fox-sites-spells.test.cjs",
+    "hooks": [
+      "spell",
+      "starExtra"
+    ]
+  }
+]

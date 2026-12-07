@@ -1,0 +1,29 @@
+{
+  "policy": "public-board-heuristic-v1",
+  "reasons": [
+    "ritual-count",
+    "Partial multi-draw requires a case-specific ruling",
+    "empty-deck-ritual-not-executed"
+  ],
+  "columns": [
+    "seed",
+    "customFirst",
+    "outcome",
+    "reasonIndex",
+    "turn",
+    "traceSha256",
+    "stopCardId"
+  ],
+  "rows": [
+    [1,false,"original_win",0,17,"eab3503973f64f92cba5f1425bb0e793092f24384df2319987b10fe6c3a7e41d",null],
+    [1,true,"original_win",0,18,"e562fac2f105b6e3842f24469f1235f0ec63c7d5666ad977b1a735161eb7554f",null],
+    [2,false,"original_win",0,15,"77bb1c19349ebd555c4d168673482559f1b91d5eb12eeea8e22e301166f89764",null],
+    [2,true,"unresolved",1,17,"6319e92f20604c0d52929b18f744e9241dbd85f301912c4347770330e2def7ae",null],
+    [3,false,"unresolved",1,18,"216fd6308d14d03b42c5d636ca7f7cbcd0715f133063b6e700c473d3cf5c7a53",null],
+    [3,true,"original_win",0,16,"f1e53582356f55370ed167fd4c377623e5a9ba0d694181631e54985f2117ce57",null],
+    [4,false,"custom_win",0,12,"b0ae65f0d48426bcf13b68abbcc7969e5fea6e46461be99177848fe9fecc6d74",null],
+    [4,true,"original_win",2,17,"cbae3ab383b79d509bfe25bb68b2b71a5a219c364d4b920c26fa1cb3b29860d5",null],
+    [5,false,"unresolved",1,17,"a9a3b93a519a0c34fbd321adfb7b20b9ecdc74d6a4d4471a220cbf6641603355",null],
+    [5,true,"unresolved",1,16,"c973383dc38d2869c0898be6bb32f6b02331774d33d1a52f4c0d0edec41cc3d7",null]
+  ]
+}

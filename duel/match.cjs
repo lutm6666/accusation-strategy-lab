@@ -1,0 +1,163 @@
+'use strict';
+const crypto=require('node:crypto');
+const assert=require('node:assert/strict');
+const {Game,UnsupportedRule}=require('./state.cjs');
+const policy=require('./policy.cjs');
+const datasets=[require('../data/card-rules/fox.json'),require('../data/card-rules/cro.json')];
+const {decks}=require('../data/pairings.json');
+const custom=decks.find(d=>d.key==='fox:cro');
+assert.ok(custom);
+const original=datasets[0];
+const lookup=new Map(datasets.flat().map(c=>[c.id,c]));
+const allSymbols=[...new Set(datasets.flat().flatMap(c=>c.symbols))];
+const mixed=[...custom.fixedIds,...custom.mainIds,...custom.subIds].map(id=>lookup.get(id));
+const cardSets={original,custom:mixed};
+const selected=[...new Set([...original,...mixed].map(c=>c.id))].sort();
+assert.equal(lookup.size,48);
+assert.equal(selected.length,32);
+for(const deck of Object.values(cardSets)){
+ assert.equal(deck.length,24);assert.equal(new Set(deck.map(c=>c.id)).size,24);assert.ok(deck.every(Boolean));
+ assert.equal(deck.filter(c=>c.type==='教主').length,1);
+ assert.equal(deck.filter(c=>c.type==='儀式').length,3);
+}
+const handlers={
+ ...require('./fox-fixed.cjs'),
+ ...require('./fox-followers.cjs'),
+ ...require('./fox-sites-spells.cjs'),
+ ...require('./crow.cjs')
+};
+const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
+  +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
+function coverage(){
+ return selected.map(id=>({
+  id,name:lookup.get(id).name,type:lookup.get(id).type,source:lookup.get(id).sourceUrl,
+  original:original.some(c=>c.id===id),custom:mixed.some(c=>c.id===id),
+  registered:Object.hasOwn(handlers,id),test:'tests/'+testFor(id),hooks:Object.keys(handlers[id]??{}).sort()
+ }));
+}
+function seeded(seed,salt){
+ let x=(seed^salt)>>>0;
+ return ()=>{x=(x+0x6D2B79F5)>>>0;let v=x;v=Math.imul(v^(v>>>15),v|1);v^=v+Math.imul(v^(v>>>7),v|61);return ((v^(v>>>14))>>>0)/4294967296;};
+}
+function symbolSnapshot(g){
+ return [0,1].map(seat=>{
+   const totals={};
+   for(const c of g.cardsIn(seat,'field')){
+     assert.deepEqual(c.symbols,lookup.get(c.printedId).symbols);
+     for(const symbol of c.symbols)totals[symbol]=(totals[symbol]??0)+1;
+   }
+   for(const symbol of allSymbols)
+     assert.equal(g.symbols(seat,symbol),totals[symbol]??0);
+   return Object.fromEntries(Object.entries(totals).sort(([a],[b])=>a.localeCompare(b,'zh-Hant')));
+ });
+}
+function auditTrace(trace,seats,outcome){
+ if(!trace.length){assert.equal(outcome,'unresolved');return;}
+ const zone=new Map();
+ seats.forEach((side,seat)=>cardSets[side].forEach(c=>zone.set(seat+':'+c.id,{zone:c.type==='教主'?'plot':c.type==='儀式'?'hand':'deck',seat})));
+ assert.equal(zone.size,48);
+ let budget=null,active=null,winner=null;
+ for(const [index,e] of trace.entries()){
+   assert.equal(e.seq,index);
+   if(e.name==='zone'){
+     const before=zone.get(e.id);
+     assert.deepEqual(before,{zone:e.from,seat:e.fromOwner});
+     zone.set(e.id,{zone:e.to,seat:e.owner});
+   }
+   if(e.name==='turn-start'){
+     assert.equal(e.actions,e.turn===1?1:2);
+     if(active!==null)assert.equal(e.seat,1-active);
+     budget=e.actions;active=e.seat;
+   }else if(e.name==='spend'){
+     assert.equal(e.seat,active);assert.ok(e.n>0&&e.n<=budget);
+     budget-=e.n;assert.equal(e.remaining,budget);
+   }else if(e.name==='turn-end'){
+     assert.equal(e.remainingActions,budget);
+   }else if(e.name==='ritual-complete'){
+     assert.deepEqual(zone.get(e.id),{zone:'score',seat:e.owner});
+   }else if(e.name==='win'){
+     assert.equal(winner,null);assert.ok([0,1].includes(e.winner));
+     winner=e.winner;
+     if(e.reason==='ritual-count')assert.equal([...zone.values()].filter(z=>z.seat===winner&&z.zone==='score').length,2);
+     else if(e.reason==='empty-deck-ritual-not-executed'){
+       assert.equal(winner,1-active);
+       assert.ok(![...zone.values()].some(z=>z.seat===active&&z.zone==='deck'));
+     }else assert.fail('Unknown terminal reason '+e.reason);
+   }
+ }
+ assert.equal(winner===null?'unresolved':seats[winner]+'_win',outcome);
+}
+function replay(seed,customFirst,{withTrace=false,moveLimit=340}={}){
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid uint32 seed');
+ const seats=customFirst?['custom','original']:['original','custom'];
+ const randomFor=Object.fromEntries(Object.entries({original:0x429b21,custom:0xe04a91}).map(([k,s])=>[k,seeded(seed,s)]));
+ const random=seat=>randomFor[seats[seat]]();
+ const shuffle=(ids,seat)=>{
+   const out=[...ids];
+   for(let i=out.length-1;i>0;i--){const j=Math.floor(random(seat)*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+   return out;
+ };
+ const decisions=[],hooksUsed={};let g,stop=null;
+ const tracked=Object.fromEntries(Object.entries(handlers).map(([id,h])=>[id,Object.fromEntries(Object.entries(h).map(([hook,fn])=>{
+   if(typeof fn!=='function'||hook==='passive'||hook==='ritualReady')return [hook,fn];
+   return [hook,(...args)=>{const result=fn(...args);const row=(hooksUsed[id]??={});row[hook]=(row[hook]??0)+1;return result;}];
+ }))]));
+ try{
+   for(const c of coverage())if(!c.registered)throw new UnsupportedRule('Unregistered card: '+c.id);
+   g=new Game({decks:seats.map(s=>cardSets[s]),handlers:tracked,first:0,shuffle,random,choose:policy.pick});
+   for(const seat of [0,1])g.mulligan(seat,policy.openingMulligan(g,seat));
+   let halfTurn=0,played=new Map();
+   for(let i=0;i<moveLimit&&!g.result;i++){
+     if(halfTurn!==g.turnNumber){halfTurn=g.turnNumber;played=new Map();}
+     const action=policy.selectAction(g,g.turn,g.legalActions(g.turn),played);
+     const decision={seat:g.turn,turn:g.turnNumber,action,symbolsBefore:symbolSnapshot(g)};
+     decisions.push(decision);
+     if(action.id)played.set(action.id,(played.get(action.id)??0)+1);
+     g.act(action);
+     g.invariant();
+     decision.symbolsAfter=symbolSnapshot(g);
+   }
+   if(!g.result)stop={code:'move_limit',message:'Reached the explicit action limit without a terminal result.'};
+ }catch(e){
+   if(!(e instanceof UnsupportedRule))throw e;
+   stop={code:e.code??'unsupported_rule',message:e.message,context:e.context??null};
+ }
+ if(!stop&&g.result){g.invariant();assert.ok([0,1].includes(g.result.winner));}
+ const outcome=stop?'unresolved':seats[g.result.winner]+'_win';
+ const trace=g?.trace??[];
+ auditTrace(trace,seats,outcome);
+ const result={seed,customFirst,outcome,reason:stop??g.result.reason,turn:g?.turnNumber??null,actions:decisions.length,
+  score:[0,1].map(seat=>g?.cardsIn(seat,'score').map(c=>c.printedId)??[]),
+  events:trace.length,hooksUsed,
+  traceSha256:crypto.createHash('sha256').update(JSON.stringify({decisions,trace})).digest('hex')};
+ return withTrace?{...result,seats,decisions,trace}:result;
+}
+function batch(count,start=1){
+ if(![10,100,1000].includes(count))throw Error('Allowed paired batches: 10,100,1000');
+ const games=[];
+ for(let i=0;i<count/2;i++)for(const customFirst of [false,true])games.push(replay(start+i,customFirst));
+ const tally=Object.fromEntries(['custom_win','original_win','unresolved'].map(k=>[k,games.filter(g=>g.outcome===k).length]));
+ const byReason={};for(const g of games)if(g.outcome==='unresolved')byReason[g.reason.message]=(byReason[g.reason.message]??0)+1;
+ return {policy:policy.policyId,count,seedFirst:start,seedLast:start+count/2-1,valid:count-tally.unresolved,
+  ...tally,customWinRate:tally.unresolved?null:tally.custom_win/count,
+  unresolvedOutcomeBounds:[tally.custom_win/count,(tally.custom_win+tally.unresolved)/count],unresolvedReasons:byReason,games};
+}
+if(require.main===module){
+ const [cmd,...args]=process.argv.slice(2);
+ let out;
+ if(cmd==='coverage')out=coverage();
+ else if(cmd==='one')out=replay(Number(args[0]??1),args[1]==='custom',{withTrace:true});
+ else if(cmd==='batch')out=batch(Number(args[0]),Number(args[1]??1));
+ else if(cmd==='find'){
+   const start=Number(args[0]??1),limit=Number(args[1]??50);
+   assert.ok(Number.isInteger(start)&&start>=0&&Number.isInteger(limit)&&limit>=1&&limit<=500);
+   const probes=[];let firstCompleted=null;
+   search:for(let i=0;i<limit;i++)for(const side of [false,true]){
+     const g=replay(start+i,side);probes.push(g);
+     if(g.outcome!=='unresolved'){firstCompleted=replay(start+i,side,{withTrace:true});break search;}
+   }
+   out={probes,firstCompleted};
+ }else throw Error('Usage: node duel/match.cjs coverage | one SEED original|custom | batch 10|100|1000 [FIRST_SEED] | find [FIRST_SEED] [LIMIT]');
+ process.stdout.write(JSON.stringify(out,null,2)+'\n');
+}
+module.exports={coverage,replay,batch,seeded};

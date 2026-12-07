@@ -1,0 +1,68 @@
+{
+  "fox05": {
+    "chant": 2813
+  },
+  "fox23": {
+    "spell": 1431,
+    "starExtra": 480
+  },
+  "fox01": {
+    "quick": 4956
+  },
+  "cro08": {
+    "chant": 1031
+  },
+  "fox07": {
+    "chant": 1017
+  },
+  "cro22": {
+    "spell": 1147,
+    "starExtra": 991
+  },
+  "fox06": {
+    "chant": 883
+  },
+  "cro06": {
+    "chant": 1157
+  },
+  "cro05": {
+    "chant": 732
+  },
+  "fox22": {
+    "spell": 743,
+    "starExtra": 373
+  },
+  "cro12": {
+    "accused": 860
+  },
+  "fox20": {
+    "location": 599
+  },
+  "fox19": {
+    "location": 405
+  },
+  "cro10": {
+    "chant": 458
+  },
+  "cro23": {
+    "starReplace": 437,
+    "spell": 188
+  },
+  "fox24": {
+    "spell": 165,
+    "starExtra": 135
+  },
+  "fox21": {
+    "spell": 62,
+    "starExtra": 23
+  },
+  "cro09": {
+    "chant": 533
+  },
+  "fox11": {
+    "chant": 532
+  },
+  "fox15": {
+    "location": 15
+  }
+}

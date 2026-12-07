@@ -226,6 +226,12 @@
       "spell": "discard"
     },
     "triggersChantOnEntry": false,
+    "separateEntrySupportAfterSuccessfulAccusation": {
+      "appliesTo": "normally_played_follower_whose_chant_is_accused",
+      "canStillActivate": ["guard", "deconstruct"],
+      "evidence": "project_user_confirmed",
+      "reference": "RULINGS.md"
+    },
     "cardSpecificExceptions": true,
     "source": "P07"
   },

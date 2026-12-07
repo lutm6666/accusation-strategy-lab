@@ -1,0 +1,28 @@
+# 《控訴》白狐預組／白狐＋鴉對戰試驗
+
+**範圍是這兩副牌，不是 213 張卡或 2v2 的通用模擬器。** 正常牌組各 24 張，聯集是白狐全 24 張，加自訂牌表選用的鴉教團 8 張。牌表直接讀取現行卡牌索引與「穩穩蓋場」牌表。兩邊採完全相同的公開資訊啟發式玩家，不是實戰紀錄，也不代表最優打法。
+
+- 規則以 [rules.json](../rules/rules.json) 與 [紙本整理](../rules/COMPLETE_RULEBOOK.md) 為基準；時機與個別例外另參照 [結算](../rules/TIMING_AND_RESOLUTION.md)、[裁定](../rules/RULINGS.md) 及各卡來源。
+- `state.cjs` 執行共用牌區、行動、控訴窗、動態數值、守護關係與儀式程序；各組卡牌在獨立模組註冊經查核的執行器。空的處理器只用於兩張明載無效果的地點。
+- `policy.cjs` 依自身手牌、公開場面及規則合法的候選選牌。兩副牌採相同策略；抽牌與隨機棄牌各使用所屬牌組的種子串流。每個種子交換先後手各跑一次。全知的事件檔供事後核對，不提供對手隱藏手牌給決策條件。
+- `match.cjs` 建立可重現的對局。對決策及事件序列計 SHA-256；各局可用種子與先手重播並取得完整紀錄。規則不明、效果未註冊或達到動作上限時，記為未完成，沒有勝方。內部斷言失敗會中止測試；不算作遊戲敗北。配對批次有未決局時，不輸出單一勝率。
+- 未確定事項包括：牌庫剩一張時要求抽二、不能變罪惡的信徒參與襲擊、焚香師對已駐守荒野的破壞之後使用何種守護值。局部歧義只有在實際會改變結算時停止；原站已明示的特例不視為未知。正常打出的燈籠巡遊即使詠頌被控訴，仍可啟動駐守（玩家確認）。
+
+## 重跑
+
+從儲存庫根目錄執行，無須外部套件：
+
+```sh
+node --test tests/*.test.cjs
+node tools/verify-research.mjs
+node duel/match.cjs coverage
+node duel/match.cjs one 1 original        # 另一方向用 custom
+node duel/match.cjs batch 10 1
+node duel/match.cjs batch 100 6
+node duel/match.cjs batch 1000 56
+node duel/match.cjs batch 1000 556
+node duel/match.cjs batch 1000 1056
+node duel/report.cjs /tmp/white-fox-report
+```
+
+本次已發佈 [實際執行結果與逐局紀錄](../review/white-fox-pilot/RESULTS.md)。沒有用未決場次或單場結果估算勝率。

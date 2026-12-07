@@ -1,0 +1,133 @@
+{
+  "scope": "白狐神社官方預組 vs 白狐神社＋鴉教團（穩穩蓋場）",
+  "node": "v24.22.3",
+  "policy": "public-board-heuristic-v1",
+  "probes": [
+    {
+      "seed": 1,
+      "customFirst": false,
+      "outcome": "original_win",
+      "reason": "ritual-count",
+      "turn": 17,
+      "actions": 52,
+      "score": [
+        [
+          "fox02",
+          "fox03"
+        ],
+        [
+          "fox02"
+        ]
+      ],
+      "events": 405,
+      "traceSha256": "eab3503973f64f92cba5f1425bb0e793092f24384df2319987b10fe6c3a7e41d"
+    }
+  ],
+  "firstComplete": {
+    "seed": 1,
+    "customFirst": false,
+    "outcome": "original_win",
+    "turn": 17,
+    "actions": 52,
+    "events": 405
+  },
+  "stages": [
+    {
+      "policy": "public-board-heuristic-v1",
+      "count": 10,
+      "seedFirst": 1,
+      "seedLast": 5,
+      "valid": 6,
+      "custom_win": 1,
+      "original_win": 5,
+      "unresolved": 4,
+      "customWinRate": null,
+      "unresolvedOutcomeBounds": [
+        0.1,
+        0.5
+      ],
+      "unresolvedReasons": {
+        "Partial multi-draw requires a case-specific ruling": 4
+      }
+    },
+    {
+      "policy": "public-board-heuristic-v1",
+      "count": 100,
+      "seedFirst": 6,
+      "seedLast": 55,
+      "valid": 74,
+      "custom_win": 31,
+      "original_win": 43,
+      "unresolved": 26,
+      "customWinRate": null,
+      "unresolvedOutcomeBounds": [
+        0.31,
+        0.57
+      ],
+      "unresolvedReasons": {
+        "Partial multi-draw requires a case-specific ruling": 23,
+        "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 3
+      }
+    },
+    {
+      "policy": "public-board-heuristic-v1",
+      "count": 1000,
+      "seedFirst": 56,
+      "seedLast": 555,
+      "valid": 718,
+      "custom_win": 294,
+      "original_win": 424,
+      "unresolved": 282,
+      "customWinRate": null,
+      "unresolvedOutcomeBounds": [
+        0.294,
+        0.576
+      ],
+      "unresolvedReasons": {
+        "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 51,
+        "Partial multi-draw requires a case-specific ruling": 227,
+        "fox24: selected Stardust raid has an unresolved ruling": 3,
+        "Raid with a follower that cannot become sinful needs a specific ruling": 1
+      }
+    },
+    {
+      "policy": "public-board-heuristic-v1",
+      "count": 1000,
+      "seedFirst": 556,
+      "seedLast": 1055,
+      "valid": 726,
+      "custom_win": 323,
+      "original_win": 403,
+      "unresolved": 274,
+      "customWinRate": null,
+      "unresolvedOutcomeBounds": [
+        0.323,
+        0.597
+      ],
+      "unresolvedReasons": {
+        "Partial multi-draw requires a case-specific ruling": 231,
+        "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 43
+      }
+    },
+    {
+      "policy": "public-board-heuristic-v1",
+      "count": 1000,
+      "seedFirst": 1056,
+      "seedLast": 1555,
+      "valid": 732,
+      "custom_win": 301,
+      "original_win": 431,
+      "unresolved": 268,
+      "customWinRate": null,
+      "unresolvedOutcomeBounds": [
+        0.301,
+        0.569
+      ],
+      "unresolvedReasons": {
+        "Partial multi-draw requires a case-specific ruling": 223,
+        "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 43,
+        "fox24: selected Stardust raid has an unresolved ruling": 2
+      }
+    }
+  ]
+}
