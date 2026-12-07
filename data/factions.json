@@ -1,0 +1,19 @@
+{
+  "project": "控訴研究所",
+  "schema_version": 1,
+  "factions": [
+    {"slot": 1, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 2, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 3, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 4, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 5, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 6, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 7, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
+    {"slot": 8, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []}
+  ],
+  "evidence_status": {
+    "verified": "卡牌原文、規則書或官方資料可直接支持",
+    "inferred": "根據已驗證效果作出的戰術推論",
+    "pending": "來源不足、版本未明或尚待交叉核對"
+  }
+}
