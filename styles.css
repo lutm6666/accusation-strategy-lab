@@ -7,3 +7,4 @@
 .effect-summary strong{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.15rem}
 .card-source{display:inline-block;font-size:.8rem}
 @media(max-width:480px){.card-grid{grid-template-columns:1fr;max-height:680px}.mini h3{font-size:1.15rem}}
+.neutral-pool{border-top:1px solid var(--line);margin-top:.6rem}.neutral-pool summary{padding:.22rem .05rem;color:var(--gold)}.neutral-pool .pool-grid{margin-top:.45rem}.pool-grid label:has(input:disabled){opacity:.56}

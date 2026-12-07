@@ -8,15 +8,17 @@ const f=$('#faction-filter'), type=$('#type-filter'), search=$('#search'), list=
 opts(f,[...names,'放逐者'],true);
 const norm=v=>v.normalize('NFKC').toLowerCase().trim();
 function renderCards(){
- const q=norm(search.value), out=cards.filter(c=>(!f.value||c.faction===f.value)&&(!type.value||c.type===type.value)&&(!q||norm([c.name,c.id,c.faction,c.type,...c.symbols,effects[c.id] ?? ''].join(' ')).includes(q)));
+ const q=norm(search.value), out=cards.filter(c=>(!f.value||c.faction===f.value)&&(!type.value||c.type===type.value)&&(!q||norm([c.name,c.id,c.faction,c.type,...c.symbols,c.locationType ?? '',effects[c.id] ?? ''].join(' ')).includes(q)));
  $('#card-count').textContent=out.length ? '找到 '+out.length+' 張' : '找不到符合條件的卡。';
  list.replaceChildren(...out.map(c=>{
-  const bits=[c.type,...c.symbols];
+  const bits=[c.type];
+  if(c.locationType)bits.push('地點類型：'+c.locationType);
+  bits.push(...c.symbols);
   [['聲量','volume'],['守護','guard'],['災厄','calamity'],['星塵','stardust']].forEach(([label,key])=>{if(c[key]!=null)bits.push(label+' '+c[key]);});
-  const source=element('a','到查卡工具搜尋原文','card-source');
-  source.href='https://accusation-card-tool.pages.dev/';
+  const source=element('a','開啟原卡全文','card-source');
+  source.href='https://accusation-card-tool.pages.dev/card/'+encodeURIComponent(c.id)+'/';
   source.target='_blank';source.rel='noopener noreferrer';
-  source.setAttribute('aria-label','在原查卡工具搜尋「'+c.name+'」的完整卡文（另開視窗）');
+  source.setAttribute('aria-label','在原查卡工具開啟「'+c.name+'」的完整卡文（另開視窗）');
   const summary=append(element('p',undefined,'effect-summary'),element('strong','效果摘要'),document.createTextNode(effects[c.id] ?? '此卡暫無效果摘要。'));
   return append(element('article',undefined,'mini'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source);
  }));
@@ -35,44 +37,63 @@ guides.forEach(([name,box,role,opening,mid,pit,key,pace],i)=>{
 
 const main=$('#main-faction'), sub=$('#sub-faction'), status=$('#deck-status'), pool=$('#deck-pool'), output=$('#deck-output');
 opts(main,names);opts(sub,names);main.value='白狐神社';sub.value='鴉教團';
-let picked=new Set();
+let picked=new Map();
 const fixed=c=>c.type==='儀式'||c.type==='教主';
+const neutral=c=>c.faction==='放逐者';
+const limits={main:12,sub:8};
 const available=(name,keep)=>cards.filter(c=>c.faction===name&&(keep||!fixed(c)));
+const neutrals=available('放逐者',false);
 function state(){
  const must=available(main.value,true).filter(fixed);
- const m=available(main.value,false).filter(c=>picked.has(c.id));
- const s=available(sub.value,false).filter(c=>picked.has(c.id));
- const valid=main.value!==sub.value&&must.filter(c=>c.type==='教主').length===1&&must.filter(c=>c.type==='儀式').length===3&&m.length===12&&s.length===8;
+ const eligible=(c,side)=>c&&!fixed(c)&&(neutral(c)||c.faction===(side==='main'?main.value:sub.value));
+ const m=cards.filter(c=>picked.get(c.id)==='main'&&eligible(c,'main'));
+ const s=cards.filter(c=>picked.get(c.id)==='sub'&&eligible(c,'sub'));
+ const valid=main.value!==sub.value&&must.filter(c=>c.type==='教主').length===1&&must.filter(c=>c.type==='儀式').length===3&&m.length===12&&s.length===8&&picked.size===m.length+s.length;
  return {must,m,s,valid};
 }
 function update(){
  const {must,m,s,valid}=state();
- status.textContent=(valid?'✓ 基本構築條件通過。':'尚未完成。')+' 固定 '+must.length+'｜主要 '+m.length+'/12｜附屬 '+s.length+'/8｜共 '+(must.length+m.length+s.length)+'/24';
+ const nm=m.filter(neutral).length,ns=s.filter(neutral).length;
+ status.textContent=(valid?'✓ 構築條件通過。':'尚未完成。')+' 固定 '+must.length+'｜主要 '+m.length+'/12（放逐者 '+nm+'）｜附屬 '+s.length+'/8（放逐者 '+ns+'）｜共 '+(must.length+m.length+s.length)+'/24';
  status.classList.toggle('good',valid);$('#deck-copy').disabled=!valid;output.value='';
- pool.querySelectorAll('input').forEach(x=>{const isMain=byId.get(x.value).faction===main.value;x.disabled=!x.checked&&(isMain?m.length>=12:s.length>=8);});
+ pool.querySelectorAll('input').forEach(x=>{
+   const selected=picked.get(x.value),side=x.dataset.deckSide;
+   x.checked=selected===side;
+   x.disabled=!x.checked&&(Boolean(selected)||(side==='main'?m.length:s.length)>=limits[side]);
+ });
+}
+function cardChoices(entries,side){
+ const wrap=element('div',undefined,'pool-grid');
+ for(const c of entries){
+   const box=element('input');box.type='checkbox';box.value=c.id;box.dataset.deckSide=side;
+   box.addEventListener('change',()=>{
+     const selected=picked.get(c.id);
+     const st=state(),used=side==='main'?st.m.length:st.s.length;
+     if(box.checked){if(!selected&&used<limits[side])picked.set(c.id,side);}
+     else if(selected===side)picked.delete(c.id);
+     update();
+   });
+   wrap.append(append(element('label'),box,element('span',c.name),element('small',c.type)));
+ }
+ return wrap;
 }
 function drawPool(){
  const {must}=state();
  const parts=[element('p','固定：'+must.map(c=>c.name).join('、'),'muted')];
- [[main.value,'主教團一般牌'],[sub.value,'附屬教團一般牌']].forEach(([name,label])=>{
+ [[main.value,'主教團一般牌','main'],[sub.value,'附屬教團一般牌','sub']].forEach(([name,label,side])=>{
   const field=element('fieldset');field.append(element('legend',label+' · '+name));
-  const wrap=element('div',undefined,'pool-grid');
-  for(const c of available(name,false)){
-   const box=element('input');box.type='checkbox';box.value=c.id;box.checked=picked.has(c.id);
-   box.addEventListener('change',()=>{if(box.checked)picked.add(c.id);else picked.delete(c.id);update();});
-   wrap.append(append(element('label'),box,element('span',c.name),element('small',c.type)));
-  }
-  field.append(wrap);parts.push(field);
+  const detail=append(element('details',undefined,'neutral-pool'),element('summary','放逐者（計入'+(side==='main'?'主教團':'附屬教團')+'）'),cardChoices(neutrals,side));
+  field.append(cardChoices(available(name,false),side),detail);parts.push(field);
  });
  pool.replaceChildren(...parts);update();
 }
-for(const el of [main,sub])el.addEventListener('change',()=>{if(sub.value===main.value){const other=el===main?sub:main;other.value=names.find(x=>x!==el.value);}picked=new Set();drawPool();});
+for(const el of [main,sub])el.addEventListener('change',()=>{if(sub.value===main.value){const other=el===main?sub:main;other.value=names.find(x=>x!==el.value);}picked=new Map();drawPool();});
 for(const p of ACC_PRESETS){
- const btn=element('button','載入這副牌','ghost');btn.addEventListener('click',()=>{main.value=p.main;sub.value=p.sub;picked=new Set(p.ids);drawPool();go('main-faction');status.focus({preventScroll:true});});
+ const btn=element('button','載入這副牌','ghost');btn.addEventListener('click',()=>{main.value=p.main;sub.value=p.sub;picked=new Map(p.ids.map(id=>[id,byId.get(id).faction===p.main?'main':'sub']));drawPool();go('main-faction');status.focus({preventScroll:true});});
  $('#presets').append(append(element('article'),element('span',p.main+' × '+p.sub,'badge'),element('h3',p.title),element('p',p.hint),btn));
 }
 status.tabIndex=-1;drawPool();
-$('#deck-copy').addEventListener('click',()=>{const {must,m,s,valid}=state();if(!valid)return;output.value=[main.value+' × '+sub.value+'｜24 張','【教主與儀式】',...must.map(c=>c.name),'【主要教團】',...m.map(c=>c.name),'【附屬教團】',...s.map(c=>c.name)].join('\n');output.focus();output.select();});
+$('#deck-copy').addEventListener('click',()=>{const {must,m,s,valid}=state();if(!valid)return;output.value=[main.value+' × '+sub.value+'｜24 張','【教主與儀式】',...must.map(c=>c.name),'【主要教團】',...m.map(c=>c.name+(neutral(c)?'（放逐者）':'')),'【附屬教團】',...s.map(c=>c.name+(neutral(c)?'（放逐者）':''))].join('\n');output.focus();output.select();});
 
 function choose(n,k){if(k<0||k>n)return 0;let r=1;k=Math.min(k,n-k);for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
 function probability(N,K,n,k){
