@@ -17,7 +17,11 @@
 
 ## 研究資料來源
 
+- 官方集資專案：[《控訴》台灣原創](https://www.zeczec.com/projects/accusation-a-cardgame)
+- 正式規則書：[Google Drive PDF](https://drive.google.com/file/d/1Vo7ERGjSNMGaps1KFqurx3-h1jx4dtmE/view?usp=sharing)
 - 查卡工具：[控訴 - 查卡、組牌與常見問題](https://accusation-card-tool.pages.dev/)
+- 已確認四個基本教團：鴉教團、白狐神社、門教團、瘋人院。其餘四個名稱待核實。
+- 詳細來源與目前可確認範圍見 [RULES_AND_SOURCES.md](RULES_AND_SOURCES.md)。
 
 ## 資料可信度政策
 
