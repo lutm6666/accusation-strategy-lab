@@ -1,12 +1,14 @@
 # 卡牌規則研究資料
 
+> 通用規則研究基準：[完整紙本規則](../rules/COMPLETE_RULEBOOK.md)；[機器可讀規則](../rules/rules.json)；[驗收案例](../rules/TEST_CASES.md)；[個別裁定與待確認事項](../rules/RULINGS.md)。
+
 ## 卡片層與裁定層
 
 - `data/card-rules/index.json`：快照 SHA-256、分組、總筆數。九個分組檔依卡號實際前綴切分。
 - 每張有來源頁、紙面數值、重複符號、結構化效果、補充註記及可定位的 QA。24 儀式和 8 教主另在 `research/priority.mjs` 可讀取完整條件。原卡全文留在原站，程式資料是逐張轉成機械事實，不是全文鏡像。
 - `effects` 依原卡順序。每段有 `kind`、`trigger`、`conditions`、`targets`、`duration`、`limits`、`operations`。沒有單獨的頂層值時為 `null`；目標與條件仍可能在 operation 內。空陣列只代表來源明示無該卡效果，未知不能視作無效果。
 - 一個效果可能有多個依序 operation、巢狀判斷、可選替代或依符號倍數重複。原始資料的星塵數值與強化分支分開；斷翅的鴉、竊密者的異常星塵欄原樣記錄，不推成未見的強化。
-- 成套術語允許增補 token；目前資料可統計、查詢及人工核對，但不是完整執行 DSL，尚不能直接用來結算所有對局。每個不明欄在 notes 或 `research/mechanics.json` 列出。飛升卡面需求有結構化，通用支付、時機與下限未驗證。
+- 成套術語允許增補 token；目前資料可統計、查詢及人工核對，但不是完整執行 DSL，尚不能直接用來結算所有對局。每個不明欄在 notes 或 `research/mechanics.json` 列出。飛升卡面需求已有結構化；13張紙本照片已補足通用支付與時機，減免下限及選擇順序仍待驗證。
 - `qa.questionIndexes` 是該**分類**公開問答的 1-based 題號，帶網址。不寫數字時只定位分類；有些編號由具名卡牌提及自動建立，不等於每個字都可套到任何其他卡。
 - 正常雙人勝利是完成兩個儀式；兩個星塵特殊勝利另存機制檔。教主從陰謀區開始，任一方先完成一個儀式後才可打出，並非信徒；各教主的快速效果各自一次／自己的回合，且不需一般行動。以 [原站規則 PDF](https://accusation-card-tool.pages.dev/rules.pdf) 和 [QA](https://accusation-card-tool.pages.dev/#/qa) 為準。
 
