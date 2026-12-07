@@ -3,7 +3,7 @@
 ## 規則來源
 
 - [發行方集資專案](https://www.zeczec.com/projects/accusation-a-cardgame)：遊戲定位、基本盒組，與公版規則書連結。
-- 另以玩家提供的紙本規則整理為依據，建立新手速查。網站沒有公開紙本照片，也沒有把規則摘要當成完整裁定；擴充關鍵字及賽事裁定不自行補寫。更完整的摘要見 [紙本規則筆記](PAPER_RULES_NOTES.md)。
+- 另以玩家提供的紙本規則整理為依據，建立新手速查。網站沒有公開紙本照片，也沒有把規則摘要當成完整裁定；擴充關鍵字及賽事裁定不自行補寫。13張照片的整合摘要以 [完整紙本規則](rules/COMPLETE_RULEBOOK.md) 為研究基準，舊 [紙本規則筆記](PAPER_RULES_NOTES.md) 保留供歷史參考。
 - 官方集資頁原連結的 Google Drive PDF 在本次核對時無法開啟；非紙本細節不以該連結作為已核實證據。
 
 ## 卡牌來源與範圍
@@ -23,5 +23,5 @@
 
 - [原站規則書](https://accusation-card-tool.pages.dev/rules.pdf) 已實際讀取，快速行動按各個效果的次數限制，不是所有卡共用一次。
 - [放逐者 QA](https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85)：放逐者可計入主教團 12 張或附屬教團 8 張任一區。組牌工具防止同一卡號跨區重複；教主、儀式仍固定取自主教團。未涵蓋個別賽事規章。
-- [白狐神社 QA](https://accusation-card-tool.pages.dev/#/qa/%E7%99%BD%E7%8B%90%E7%A5%9E%E7%A4%BE)、[逐光者 QA](https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85)、[禁忌廚房 QA](https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF)：補充直接完成儀式、聖戰、供品及變罪惡後的判定。飛升通用程序仍待可核對的來源。
+- [白狐神社 QA](https://accusation-card-tool.pages.dev/#/qa/%E7%99%BD%E7%8B%90%E7%A5%9E%E7%A4%BE)、[逐光者 QA](https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85)、[禁忌廚房 QA](https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF)：補充直接完成儀式、聖戰、供品及變罪惡後的判定。新增第13張紙本規則照片已確認飛升通用支付、打出時機及進場限制；減免下限、分配順序和個別交互作用仍待裁定。見 [飛升與關鍵字](rules/KEYWORDS.md)。
 - 地點類型已顯示並可搜尋；索引各筆以原站單卡路由連結原文。
