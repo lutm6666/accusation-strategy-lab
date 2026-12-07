@@ -1,10 +1,18 @@
 const factionGrid = document.querySelector("#faction-grid");
-for (let i = 1; i <= 8; i++) {
+const factionEntries = [
+  {name:"鴉教團",theme:"追求毀滅與重生",status:"名稱與主題已確認"},
+  {name:"白狐神社",theme:"崇尚荒野",status:"名稱與主題已確認"},
+  {name:"門教團",theme:"研究異空間的研究員組成",status:"名稱與主題已確認"},
+  {name:"瘋人院",theme:"追逐極致瘋狂世界",status:"名稱與主題已確認"},
+  ...Array.from({length:4},(_,i)=>({name:"陣營資料待確認",theme:"等待卡牌或官方資料",status:"待確認"}))
+];
+factionEntries.forEach((faction,i) => {
   const card = document.createElement("article");
   card.className = "faction-card";
-  card.innerHTML = `<div class="faction-number">FACTION FILE / 0${i}</div><h3>陣營資料待核實</h3><p>名稱、卡池與核心機制尚未完成核對。</p><span class="tag pending">待建立檔案</span>`;
+  const confirmed = i < 4;
+  card.innerHTML = `<div class="faction-number">FACTION FILE / 0${i+1}</div><h3>${faction.name}</h3><p>${faction.theme}</p><span class="tag ${confirmed ? "inferred" : "pending"}">${faction.status}</span>`;
   factionGrid.appendChild(card);
-}
+});
 
 const labels = {home:"研究總覽",factions:"八大陣營",cards:"卡牌資料庫",deck:"牌組研究室",strategy:"對戰策略"};
 function showView(name) {
