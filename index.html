@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="控訴研究所：陣營百科、卡牌資料庫、牌組構築與機率分析。">
+  <title>控訴研究所 | Accusation Strategy Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="控訴研究所首頁">
+        <span class="brand-mark">控</span>
+        <span><strong>控訴研究所</strong><small>ACCUSATION STRATEGY LAB</small></span>
+      </a>
+      <div class="side-label">研究目錄</div>
+      <nav class="main-nav" aria-label="主要導覽">
+        <button class="nav-item active" data-view="home"><span>◈</span> 研究總覽</button>
+        <button class="nav-item" data-view="factions"><span>✣</span> 八大陣營</button>
+        <button class="nav-item" data-view="cards"><span>▤</span> 卡牌資料庫</button>
+        <button class="nav-item" data-view="deck"><span>⌘</span> 牌組研究室</button>
+        <button class="nav-item" data-view="strategy"><span>⚔</span> 對戰策略</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-note"><span class="status-dot"></span><span>資料建置中<br><small>未核實資料不會當作規則</small></span></div>
+        <a class="source-link" href="https://accusation-card-tool.pages.dev/" target="_blank" rel="noreferrer">開啟官方查卡工具 ↗</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="crumb">控訴研究所 <span>/</span> <b id="crumb-current">研究總覽</b></div>
+        <div class="topbar-right"><span class="live-dot"></span> 專案初版 · v0.1</div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">THE STRATEGY ARCHIVE · 研究計畫 001</div>
+            <h1>看懂每張牌，<br><em>掌握整場局。</em></h1>
+            <p>從陣營理解、單卡評估到牌組構築，建立一套能查證、能推演、能持續更新的《控訴》策略資料庫。</p>
+            <button class="primary-btn" data-go="factions">探索八大陣營 <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="sigil">控<span>訴</span></div><div class="art-caption">READ THE TABLE<br>CONTROL THE GAME</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>研究工作台</h2></div><span class="muted">目前版本：基礎架構</span></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-go="factions"><span class="feature-icon violet">✣</span><span class="feature-title">八大陣營百科</span><span class="feature-desc">整理各陣營的核心機制、戰術定位與相性。</span><span class="feature-foot">8 個資料欄位待建立 <b>→</b></span></button>
+          <button class="feature-card" data-go="cards"><span class="feature-icon gold">▤</span><span class="feature-title">卡牌資料庫</span><span class="feature-desc">逐張記錄卡牌文字、費用、類型與來源。</span><span class="feature-foot">等待匯入卡牌資料 <b>→</b></span></button>
+          <button class="feature-card" data-go="deck"><span class="feature-icon blue">⌘</span><span class="feature-title">牌組研究室</span><span class="feature-desc">檢視牌組張數、關鍵卡密度與起手機率。</span><span class="feature-foot">機率計算器已可使用 <b>→</b></span></button>
+        </div>
+
+        <div class="section-heading lower"><div><div class="eyebrow">RESEARCH STANDARD</div><h2>資料可信度標記</h2></div></div>
+        <div class="trust-grid">
+          <div class="trust-card"><span class="tag verified">已驗證</span><h3>卡牌文字或正式規則支持</h3><p>有可追溯的卡牌圖文、規則書或官方資料。</p></div>
+          <div class="trust-card"><span class="tag inferred">戰術推論</span><h3>根據已驗證效果推演</h3><p>屬於策略分析，不冒充官方規則或必然結果。</p></div>
+          <div class="trust-card"><span class="tag pending">待確認</span><h3>資料不足或版本未明</h3><p>先保留空位，不自行補寫卡牌效果。</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-factions">
+        <div class="page-heading"><div class="eyebrow">FACTION INDEX</div><h1>八大陣營</h1><p>每個陣營都會建立獨立檔案。目前先建立八個研究位置，待卡牌與規則資料核實後再填入名稱及戰術。</p></div>
+        <div class="faction-grid" id="faction-grid"></div>
+      </section>
+
+      <section class="view" id="view-cards">
+        <div class="page-heading"><div class="eyebrow">CARD CATALOGUE</div><h1>卡牌資料庫</h1><p>集中檢索卡牌資料。現階段尚未匯入卡牌清單，因此不顯示未經確認的卡牌效果。</p></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="card-search" type="search" placeholder="搜尋卡名、效果文字或關鍵字…" disabled></label><span class="tag pending">尚未匯入卡牌</span></div>
+        <div class="empty-state"><div class="empty-symbol">▤</div><h3>資料庫等待第一批卡牌</h3><p>下一階段會依照查卡工具逐張建立資料，保留卡牌文字與來源，並標記版本。</p><a href="https://accusation-card-tool.pages.dev/" target="_blank" rel="noreferrer">前往查卡工具 ↗</a></div>
+        <div class="schema-note"><strong>每張卡的建檔欄位</strong><span>卡名 · 陣營 · 卡牌類型 · 費用／數值 · 完整效果 · 關鍵字 · 版本 · 來源 · 核實狀態</span></div>
+      </section>
+
+      <section class="view" id="view-deck">
+        <div class="page-heading"><div class="eyebrow">DECK LAB</div><h1>牌組研究室</h1><p>先用數學檢查關鍵卡密度。這個計算器使用不放回抽樣的超幾何分配，不假設每次抽牌後會把牌放回牌庫。</p></div>
+        <div class="deck-layout">
+          <div class="panel calculator">
+            <div class="panel-title"><div><span class="eyebrow">DRAW PROBABILITY</span><h2>關鍵卡抽取機率</h2></div><span class="panel-icon">⌘</span></div>
+            <div class="field-grid">
+              <label>牌組總張數<input type="number" id="deck-size" min="1" max="200" value="40"></label>
+              <label>關鍵卡投入張數<input type="number" id="copies" min="0" max="200" value="4"></label>
+              <label>查看前幾張牌<input type="number" id="draw-count" min="0" max="200" value="5"></label>
+              <label>至少抽到幾張<input type="number" id="need-count" min="1" max="200" value="1"></label>
+            </div>
+            <div class="calc-error" id="calc-error" role="alert"></div>
+            <div class="result-block"><div class="result-label">至少抽到指定張數的機率</div><div class="result-value" id="probability">41.7<span>%</span></div><div class="result-sub" id="probability-detail">40 張牌組，4 張關鍵卡，抽 5 張時至少取得 1 張</div></div>
+            <div class="prob-track"><div id="prob-bar"></div></div>
+            <div class="result-mini"><div><span>平均抽到關鍵卡</span><strong id="expected">0.50 張</strong></div><div><span>完全沒抽到</span><strong id="miss">58.3%</strong></div></div>
+          </div>
+          <div class="panel guide-panel"><span class="eyebrow">HOW TO READ</span><h2>這個數字代表什麼？</h2><p>「至少抽到 1 張」不是保證，而是大量相同牌局中，符合條件的比例。</p><div class="guide-rule"></div><h3>構築時可以這樣用</h3><ul><li>比較投入 2、3、4 張時的穩定度。</li><li>測試起手張數或特定回合前的抽牌數。</li><li>評估關鍵卡是否過度依賴單一卡名。</li></ul><p class="fine-print">此工具只計算抽牌機率，不包含洗牌、檢索、額外抽牌、換牌或卡牌效果。</p></div>
+        </div>
+        <div class="panel formula-panel"><strong>計算模型</strong><code>P(X ≥ k) = 1 − Σ C(K,i) · C(N−K,n−i) / C(N,n)</code><span>N：牌組張數　K：關鍵卡張數　n：抽牌數　k：最低需求張數</span></div>
+      </section>
+
+      <section class="view" id="view-strategy">
+        <div class="page-heading"><div class="eyebrow">MATCHUP NOTES</div><h1>對戰策略</h1><p>策略分析必須建立在已確認的規則與卡牌效果上。現在先建立分析框架，避免用空泛印象替陣營貼標籤。</p></div>
+        <div class="strategy-list">
+          <article class="strategy-row"><span>01</span><div><h3>勝利條件與節奏</h3><p>確認各陣營如何取得勝利，以及需要累積的資源或場面條件。</p></div><span class="tag pending">待規則核實</span></article>
+          <article class="strategy-row"><span>02</span><div><h3>資源交換與牌差</h3><p>分析一張牌能換取多少資源、場面或行動機會。</p></div><span class="tag pending">待卡牌建檔</span></article>
+          <article class="strategy-row"><span>03</span><div><h3>對局相性矩陣</h3><p>以實際卡池、機制與測試紀錄推導優劣，不先預設誰剋誰。</p></div><span class="tag pending">待資料累積</span></article>
+          <article class="strategy-row"><span>04</span><div><h3>控訴時機與風險</h3><p>整理發動條件、成功收益、失敗代價與可反制窗口。</p></div><span class="tag pending">待規則核實</span></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>控訴研究所 · ACCUSATION STRATEGY LAB</span><span>以資料為底，以推論為刃。</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
