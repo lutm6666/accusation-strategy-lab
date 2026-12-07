@@ -1,110 +1,166 @@
 {
   "project": "控訴研究所",
-  "schema_version": 1,
+  "schema_version": 2,
   "factions": [
     {
       "slot": 1,
       "name": "鴉教團",
-      "status": "已確認名稱",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": [
-        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      "box": "夜與序幕",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "詠頌與棄牌回收",
+      "pace": "詠頌循環",
+      "opening": "先靠鴉司祭擴場，讓鴉仕女或其他詠頌牌順便補資源。桌上夜幕信徒夠多就走「無聲奉獻」；若先下了三個地點，「群鴉風暴」是另一條路。",
+      "mid": "第十三夜解鎖後，優先讓同一個行動換來進場、詠頌與抽牌；黑色葬禮留給凋零與棄牌區信徒都已累積的局。",
+      "pit": "別把手牌全拿去做詠頌。留能回應對手災厄的聲量；失聲詛咒也要分清基本效果和星塵強化。",
+      "key_cards": [
+        "cro06",
+        "cro05",
+        "cro01",
+        "cro23"
       ],
-      "theme": "追求毀滅與重生",
-      "theme_source": "G-EIGHT 官方社群貼文之公開轉載紀錄；仍待以實體卡牌與正式規則補充戰術分析"
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 2,
       "name": "白狐神社",
-      "status": "已確認名稱",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": [
-        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      "box": "夜與序幕",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "駐守、地點與儀式",
+      "pace": "防守成形",
+      "opening": "新手先練「稻魂祭」：稻原與神隱之森能補自然，再用祈願之子或稻草人保住場面。手上地點多時，再轉「返靈舞」的守護總和路線。",
+      "mid": "本殿能找儀式；遺忘神龕則是看守護值的另一條完成路線。雪白尾進場後，再考慮狐嫁夜或進一步強化儀式。",
+      "pit": "守護高不代表不會被卡牌效果移除。別為了湊返靈舞，把所有符號和駐守都押在同一個地點。",
+      "key_cards": [
+        "fox18",
+        "fox10",
+        "fox19",
+        "fox20"
       ],
-      "theme": "崇尚荒野",
-      "theme_source": "G-EIGHT 官方社群貼文之公開轉載紀錄；仍待以實體卡牌與正式規則補充戰術分析"
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 3,
       "name": "門教團",
-      "status": "已確認名稱",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": [
-        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      "box": "知與癲狂",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "解構、獻祭與魔法",
+      "pace": "資源轉換",
+      "opening": "先選「無知對談」或「開啟入口」，集中堆知識或煉金。用異象分析師、概念術士降低儀式需求；等真的有圖書館與兩系符號，再轉門之創造。",
+      "mid": "上鎖的檔案庫過門檻後能再壓需求；Δ議會博士能救回棄牌區的儀式。鑰匙持有人解鎖後，讓用掉的魔法還能為儀式出力。",
+      "pit": "獻祭牌庫頂牌會縮短倒數；不要在還沒有第二個儀式方案時，把牌庫當成無限資源。",
+      "key_cards": [
+        "dor06",
+        "dor09",
+        "dor11",
+        "dor15"
       ],
-      "theme": "研究異空間的研究員組成",
-      "theme_source": "G-EIGHT 官方社群貼文之公開轉載紀錄；仍待以實體卡牌與正式規則補充戰術分析"
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 4,
       "name": "瘋人院",
-      "status": "已確認名稱",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": [
-        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      "box": "知與癲狂",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "控訴與罪惡管理",
+      "pace": "反應型",
+      "opening": "開局先看醫藥能否支撐「切開頭顱」，或場上非罪惡信徒能否走「辦理出院」。對局若因控訴、襲擊累積罪惡，再把「控訴之夜」當主線。",
+      "mid": "數列女士的控訴聲量取決於罪惡信徒數；院長能補控訴聲量並找回小信徒。小丑用在真正值得處理的非儀式牌，不只拿來換普通效果。",
+      "pit": "別無腦讓信徒全橫，也別習慣性全部解除罪惡：兩條儀式路線會被相反的操作影響。",
+      "key_cards": [
+        "asy07",
+        "asy11",
+        "asy14",
+        "asy16"
       ],
-      "theme": "追逐極致瘋狂世界",
-      "theme_source": "G-EIGHT 官方社群貼文之公開轉載紀錄；仍待以實體卡牌與正式規則補充戰術分析"
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 5,
-      "name": null,
-      "status": "待確認",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": []
+      "name": "逐光者",
+      "box": "光與盛宴",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "襲擊、清場與重建",
+      "pace": "主動施壓",
+      "opening": "用縱火犯或鶚面祭司向支撐儀式的敵方地點施壓。看見敵方信徒偏少就規劃「回歸原始」；己方持有多個地點與橋時，則考慮「最後的燈火」。",
+      "mid": "森林大火會清掉雙方地點，不是單向拆牌。先算你能否用搬運者或點亮燈火比對手更快重建，再決定要不要重置。",
+      "pit": "回歸原始在起手有特殊代價，不能照其他儀式評價。用蛾之夢把信徒移走前，也要先看自己因此失去多少星塵與符號。",
+      "key_cards": [
+        "mot05",
+        "mot09",
+        "mot15",
+        "mot24"
+      ],
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 6,
-      "name": null,
-      "status": "待確認",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": []
+      "name": "禁忌廚房",
+      "box": "光與盛宴",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "供品、棄牌與牌庫壓力",
+      "pace": "多線資源",
+      "opening": "初學先走「秘密菜單」與「廚餘回收」，用多符號供品撐場，再決定哪些牌值得送進棄牌區。飯後甜點仰賴對方牌庫見底，不宜每局都先追。",
+      "mid": "餐廚學徒補場，屠宰場把場上的信徒換成棄牌區資源。惡魔烤箱前先算清素材、符號，以及被破壞信徒的副作用。",
+      "pit": "食材輸送帶可能把原本要入棄牌區的信徒移進陰謀區。精心燉煮也不是無條件完成儀式；打出前先確認滿足條件。",
+      "key_cards": [
+        "kit10",
+        "kit17",
+        "kit18",
+        "kit23"
+      ],
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 7,
-      "name": null,
-      "status": "待確認",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": []
+      "name": "疫病中心",
+      "box": "疫與飛升",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "附著、聲量削弱與控制權",
+      "pace": "場面控制",
+      "opening": "先用原始樣本降低對手場上關鍵信徒聲量，讓附著同時支撐「擴大感染」。缺自然或附著被拆時，改查「疫苗研製」需要的六種不同符號。",
+      "mid": "把除外當獨立資源：感染的聖女可用己方信徒交換荒野，並推進毀滅計畫。零號病患解鎖後，再把聲量削弱轉成控制權。",
+      "pit": "進化樣本-鼠王有特殊勝利行，但先驗星塵、等聲量移除和結算後的信徒數；不要為了它放棄已能推進的儀式。",
+      "key_cards": [
+        "vir09",
+        "vir14",
+        "vir19",
+        "vir24"
+      ],
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     },
     {
       "slot": 8,
-      "name": null,
-      "status": "待確認",
-      "core_mechanics": [],
-      "strengths": [],
-      "weaknesses": [],
-      "key_cards": [],
-      "matchups": [],
-      "sources": []
+      "name": "紫靈山",
+      "box": "疫與飛升",
+      "status": "名稱及產品已確認；玩法為戰術推論",
+      "theme": "飛升、大聲量與星塵減免",
+      "pace": "準備後爆發",
+      "opening": "先疊符號，再看該走知識／醫藥的「永生靈藥」，還是累積除外區的「渡生法會」。終成蟲體另外需要高聲量信徒，不是野性夠就能完成。",
+      "mid": "百蠱堂同時幫你累積除外、降低需求並提高魔法災厄。銀河、蜈蚣智者與黑蟾法師能降低星塵門檻，別只盯著場上信徒數。",
+      "pit": "修行失敗者有代價且不能控訴；蠱祖降臨雖有特殊勝利條文，星塵與野性門檻都要真的達標。",
+      "key_cards": [
+        "cen07",
+        "cen15",
+        "cen18",
+        "cen24"
+      ],
+      "sources": [
+        "https://accusation-card-tool.pages.dev/"
+      ]
     }
   ],
   "evidence_status": {

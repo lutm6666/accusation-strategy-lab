@@ -1,118 +1,27 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="控訴研究所：陣營百科、卡牌資料庫、牌組構築與機率分析。">
-  <title>控訴研究所 | Accusation Strategy Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="控訴研究所首頁">
-        <span class="brand-mark">控</span>
-        <span><strong>控訴研究所</strong><small>ACCUSATION STRATEGY LAB</small></span>
-      </a>
-      <div class="side-label">研究目錄</div>
-      <nav class="main-nav" aria-label="主要導覽">
-        <button class="nav-item active" data-view="home"><span>◈</span> 研究總覽</button>
-        <button class="nav-item" data-view="factions"><span>✣</span> 八大陣營</button>
-        <button class="nav-item" data-view="cards"><span>▤</span> 卡牌資料庫</button>
-        <button class="nav-item" data-view="deck"><span>⌘</span> 牌組研究室</button>
-        <button class="nav-item" data-view="strategy"><span>⚔</span> 對戰策略</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="source-note"><span class="status-dot"></span><span>資料建置中<br><small>未核實資料不會當作規則</small></span></div>
-        <a class="source-link" href="https://accusation-card-tool.pages.dev/" target="_blank" rel="noreferrer">開啟官方查卡工具 ↗</a>
-      </div>
-    </aside>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><meta name="description" content="台灣卡牌遊戲《控訴》的非官方繁中攻略：新手教學、八教團打法、查卡與組牌。"><title>控訴研究所｜繁中策略攻略</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="top"><div class="wrap bar"><a href="#home" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="#learn">新手教學</a><a href="#factions">八教團</a><a href="#cards">查卡</a><a href="#deck">組牌</a></nav></div></header>
+<main class="wrap">
+<section id="home" class="hero"><div><p class="eyebrow">非官方攻略 · 四盒全陣營</p><h1>第一個儀式，<br><em>只是開始。</em></h1><p class="lede">第一次開盒就能照著打。熟悉基本流程後，再從八個教團挑出適合你的勝利路線。</p><div class="actions"><a class="primary" href="#learn">開始第一局 →</a><a class="ghost" href="#factions">比較八教團</a></div></div><div class="sigil" aria-hidden="true"><span>控</span><i>Ⅷ</i></div></section>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div class="crumb">控訴研究所 <span>/</span> <b id="crumb-current">研究總覽</b></div>
-        <div class="topbar-right"><span class="live-dot"></span> 專案初版 · v0.1</div>
-      </header>
+<section id="learn"><p class="eyebrow">01 / FIRST GAME</p><h2>第一局怎麼打</h2><p class="intro">先用一盒內的兩副原裝教團對打，不必改牌。若手邊四盒都齊，我推薦白狐神社先上場：場面、符號和地點守護都容易直接看懂。</p>
+<div class="trio"><article><span class="badge">01 · 目標</span><h3>完成兩個儀式</h3><p>標準對局各用一個 24 張教團。教主放陰謀區，起手拿 3 張儀式，再抽 3 張成為 6 張。照先後手順序調度：公開想換的牌、抽回到 6 張，再將公開牌洗回牌庫。</p></article><article><span class="badge">02 · 回合</span><h3>把兩個行動花在同一目標</h3><p>先手第一回合只有 1 個行動，其餘通常 2 個。可以打牌、用信徒襲擊地點，或執行地點行動；同一地點行動可重複。儀式重構耗 2 行動；快速行動每回合至多一次且不耗一般行動。</p></article><article><span class="badge">03 · 結束</span><h3>檢查你能不能執行儀式</h3><p>回合結束可執行一個符合條件的儀式，對手可能控訴。接著棄到最多 6 張手牌，再抽 2 張。完成的儀式移到計分區，不再供應符號。任一方完成首個儀式後，雙方都解鎖教主。</p></article></div>
+<div class="lab-columns"><article class="panel"><h3>當桌速查</h3>
+<details open><summary>控訴：能把兩張信徒聲量加起來嗎？</summary><p>不行。針對一個災厄效果，用手中一名聲量達到門檻的信徒。通常取消該效果，並讓用來控訴的信徒進場成為罪惡。對手的永久牌通常仍留場，魔法則依規則結算後去棄牌區；卡面例外另看。</p></details>
+<details><summary>直放、橫放和星塵有什麼差別？</summary><p>一般直放是非罪惡，橫放是罪惡。罪惡信徒仍提供符號，但通常沒有原有效果，也不提供星塵。每名在場非罪惡信徒提供 1 星塵；打出魔法時判定是否達標。</p></details>
+<details><summary>襲擊、駐守與解構</summary><p>襲擊是用場上非罪惡且聲量至少 1 的信徒，比較合計聲量與地點守護，不是直接打玩家。達到守護門檻即可破壞地點；參與的非罪惡信徒一般會轉為罪惡。駐守提高地點守護，解構和獻祭可以降低儀式的符號需求，詳細限制看卡面及紙本規則。</p></details>
+<details><summary>牌庫見底、2v2 與擴充例外</summary><p>回合結束時若牌庫已空，必須執行儀式；無法執行或選擇不執行才敗北，執行後遭控訴則繼續遊戲。2v2 同隊主要教團不得相同，敵我交錯進行；同隊完成 4 張儀式獲勝。某些擴充卡另有勝利條文，不能把兩儀式視為唯一可能方式。</p></details>
+</article><article class="panel quiz"><span class="badge">情境練習</span><h3>要不要在這裡控訴？</h3><p>對手正要靠災厄 5 的儀式取得第二分。你手上只有聲量 2、3、5 的三名信徒，沒有其他修正。</p><div class="quiz-options"><button data-answer="wrong">用聲量 2 ＋ 3</button><button data-answer="right">用一張聲量 5</button><button data-answer="pass">先不控訴</button></div><p id="quiz-result" class="feedback" aria-live="polite">選一個作法，看看會發生什麼。</p></article></div></section>
 
-      <section class="view active" id="view-home">
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow">THE STRATEGY ARCHIVE · 研究計畫 001</div>
-            <h1>看懂每張牌，<br><em>掌握整場局。</em></h1>
-            <p>從陣營理解、單卡評估到牌組構築，建立一套能查證、能推演、能持續更新的《控訴》策略資料庫。</p>
-            <button class="primary-btn" data-go="factions">探索八大陣營 <span>→</span></button>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="sigil">控<span>訴</span></div><div class="art-caption">READ THE TABLE<br>CONTROL THE GAME</div>
-          </div>
-        </div>
+<section id="factions"><p class="eyebrow">02 / FACTIONS</p><h2>八教團打法</h2><p class="intro">每個教團都有開局路線、轉線時機和常見陷阱。以下是依卡牌條件推導的策略，不是實測勝率或官方分級。</p><div id="faction-list" class="faction-grid"></div></section>
 
-        <div class="section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>研究工作台</h2></div><span class="muted">目前版本：基礎架構</span></div>
-        <div class="feature-grid">
-          <button class="feature-card" data-go="factions"><span class="feature-icon violet">✣</span><span class="feature-title">八大陣營百科</span><span class="feature-desc">整理各陣營的核心機制、戰術定位與相性。</span><span class="feature-foot">8 個資料欄位待建立 <b>→</b></span></button>
-          <button class="feature-card" data-go="cards"><span class="feature-icon gold">▤</span><span class="feature-title">卡牌資料庫</span><span class="feature-desc">逐張記錄卡牌文字、費用、類型與來源。</span><span class="feature-foot">等待匯入卡牌資料 <b>→</b></span></button>
-          <button class="feature-card" data-go="deck"><span class="feature-icon blue">⌘</span><span class="feature-title">牌組研究室</span><span class="feature-desc">檢視牌組張數、關鍵卡密度與起手機率。</span><span class="feature-foot">機率計算器已可使用 <b>→</b></span></button>
-        </div>
+<section id="cards"><p class="eyebrow">03 / CARD INDEX</p><h2>查卡索引</h2><p class="intro">八教團 192 張，另列 21 張「放逐者」積分兌換牌。本站索引保留名稱、類型和數值資料；完整效果、裁定與卡圖請查<a href="https://accusation-card-tool.pages.dev/">原查卡工具</a>。</p><div class="filters"><label>搜尋 <input id="search" type="search" placeholder="卡名、符號、卡號"></label><label>教團 <select id="faction-filter"></select></label><label>類型 <select id="type-filter"><option value="">不限</option><option>信徒</option><option>地點</option><option>魔法</option><option>儀式</option><option>教主</option></select></label></div><p id="card-count" aria-live="polite"></p><div id="card-list" class="card-grid"></div></section>
 
-        <div class="section-heading lower"><div><div class="eyebrow">RESEARCH STANDARD</div><h2>資料可信度標記</h2></div></div>
-        <div class="trust-grid">
-          <div class="trust-card"><span class="tag verified">已驗證</span><h3>卡牌文字或正式規則支持</h3><p>有可追溯的卡牌圖文、規則書或官方資料。</p></div>
-          <div class="trust-card"><span class="tag inferred">戰術推論</span><h3>根據已驗證效果推演</h3><p>屬於策略分析，不冒充官方規則或必然結果。</p></div>
-          <div class="trust-card"><span class="tag pending">待確認</span><h3>資料不足或版本未明</h3><p>先保留空位，不自行補寫卡牌效果。</p></div>
-        </div>
-      </section>
-
-      <section class="view" id="view-factions">
-        <div class="page-heading"><div class="eyebrow">FACTION INDEX</div><h1>八大陣營</h1><p>每個陣營都會建立獨立檔案。目前先建立八個研究位置，待卡牌與規則資料核實後再填入名稱及戰術。</p></div>
-        <div class="faction-grid" id="faction-grid"></div>
-      </section>
-
-      <section class="view" id="view-cards">
-        <div class="page-heading"><div class="eyebrow">CARD CATALOGUE</div><h1>卡牌資料庫</h1><p>集中檢索卡牌資料。現階段尚未匯入卡牌清單，因此不顯示未經確認的卡牌效果。</p></div>
-        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="card-search" type="search" placeholder="搜尋卡名、效果文字或關鍵字…" disabled></label><span class="tag pending">尚未匯入卡牌</span></div>
-        <div class="empty-state"><div class="empty-symbol">▤</div><h3>資料庫等待第一批卡牌</h3><p>下一階段會依照查卡工具逐張建立資料，保留卡牌文字與來源，並標記版本。</p><a href="https://accusation-card-tool.pages.dev/" target="_blank" rel="noreferrer">前往查卡工具 ↗</a></div>
-        <div class="schema-note"><strong>每張卡的建檔欄位</strong><span>卡名 · 陣營 · 卡牌類型 · 費用／數值 · 完整效果 · 關鍵字 · 版本 · 來源 · 核實狀態</span></div>
-      </section>
-
-      <section class="view" id="view-deck">
-        <div class="page-heading"><div class="eyebrow">DECK LAB</div><h1>牌組研究室</h1><p>先用數學檢查關鍵卡密度。這個計算器使用不放回抽樣的超幾何分配，不假設每次抽牌後會把牌放回牌庫。</p></div>
-        <div class="deck-layout">
-          <div class="panel calculator">
-            <div class="panel-title"><div><span class="eyebrow">DRAW PROBABILITY</span><h2>關鍵卡抽取機率</h2></div><span class="panel-icon">⌘</span></div>
-            <div class="field-grid">
-              <label>牌組總張數<input type="number" id="deck-size" min="1" max="200" value="40"></label>
-              <label>關鍵卡投入張數<input type="number" id="copies" min="0" max="200" value="4"></label>
-              <label>查看前幾張牌<input type="number" id="draw-count" min="0" max="200" value="5"></label>
-              <label>至少抽到幾張<input type="number" id="need-count" min="1" max="200" value="1"></label>
-            </div>
-            <div class="calc-error" id="calc-error" role="alert"></div>
-            <div class="result-block"><div class="result-label">至少抽到指定張數的機率</div><div class="result-value" id="probability">42.7<span>%</span></div><div class="result-sub" id="probability-detail">40 張牌組，4 張關鍵卡，抽 5 張時至少取得 1 張</div></div>
-            <div class="prob-track"><div id="prob-bar"></div></div>
-            <div class="result-mini"><div><span>平均抽到關鍵卡</span><strong id="expected">0.50 張</strong></div><div><span>完全沒抽到</span><strong id="miss">57.3%</strong></div></div>
-          </div>
-          <div class="panel guide-panel"><span class="eyebrow">HOW TO READ</span><h2>這個數字代表什麼？</h2><p>「至少抽到 1 張」不是保證，而是大量相同牌局中，符合條件的比例。</p><div class="guide-rule"></div><h3>構築時可以這樣用</h3><ul><li>比較投入 2、3、4 張時的穩定度。</li><li>測試起手張數或特定回合前的抽牌數。</li><li>評估關鍵卡是否過度依賴單一卡名。</li></ul><p class="fine-print">此工具只計算抽牌機率，不包含洗牌、檢索、額外抽牌、換牌或卡牌效果。</p></div>
-        </div>
-        <div class="panel formula-panel"><strong>計算模型</strong><code>P(X ≥ k) = 1 − Σ C(K,i) · C(N−K,n−i) / C(N,n)</code><span>N：牌組張數　K：關鍵卡張數　n：抽牌數　k：最低需求張數</span></div>
-      </section>
-
-      <section class="view" id="view-strategy">
-        <div class="page-heading"><div class="eyebrow">MATCHUP NOTES</div><h1>對戰策略</h1><p>策略分析必須建立在已確認的規則與卡牌效果上。現在先建立分析框架，避免用空泛印象替陣營貼標籤。</p></div>
-        <div class="strategy-list">
-          <article class="strategy-row"><span>01</span><div><h3>勝利條件與節奏</h3><p>確認各陣營如何取得勝利，以及需要累積的資源或場面條件。</p></div><span class="tag pending">待規則核實</span></article>
-          <article class="strategy-row"><span>02</span><div><h3>資源交換與牌差</h3><p>分析一張牌能換取多少資源、場面或行動機會。</p></div><span class="tag pending">待卡牌建檔</span></article>
-          <article class="strategy-row"><span>03</span><div><h3>對局相性矩陣</h3><p>以實際卡池、機制與測試紀錄推導優劣，不先預設誰剋誰。</p></div><span class="tag pending">待資料累積</span></article>
-          <article class="strategy-row"><span>04</span><div><h3>控訴時機與風險</h3><p>整理發動條件、成功收益、失敗代價與可反制窗口。</p></div><span class="tag pending">待規則核實</span></article>
-        </div>
-      </section>
-
-      <footer class="footer"><span>控訴研究所 · ACCUSATION STRATEGY LAB</span><span>以資料為底，以推論為刃。</span></footer>
-    </main>
-  </div>
-  <script src="app.js"></script>
-</body>
-</html>
+<section id="deck"><p class="eyebrow">04 / DECK LAB</p><h2>組一副能上桌的 24 張</h2><p class="intro">主教團固定 3 儀式、1 教主，再選 12 張一般牌；附屬教團另選 8 張一般牌。先決定自己的兩個儀式，再用副教團補符號或補弱點，而不是把兩盒強牌平均混在一起。</p>
+<div id="presets" class="trio"></div>
+<div class="lab-columns deck-layout"><article class="panel builder"><h3>自訂牌組</h3><p class="muted">本工具檢查基本雙教團格式，不納入積分牌或賽事特例。每個收錄卡號最多選一次。</p><div class="filters"><label>主要教團<select id="main-faction"></select></label><label>附屬教團<select id="sub-faction"></select></label></div><p id="deck-status" class="feedback" aria-live="polite"></p><div id="deck-pool"></div><button type="button" id="deck-copy">輸出文字牌表</button><label for="deck-output" class="out-label">文字牌表</label><textarea id="deck-output" rows="6" readonly placeholder="完成選牌後可產生牌表"></textarea></article>
+<article class="panel"><h3>關鍵牌抽取機率</h3><p>以基本開局為例：24 張先取出教主和 3 張儀式，剩 20 張隨機牌堆，開局抽 3 張。此處不計調度、檢索或額外抽牌。</p><div class="filters stats"><label>隨機牌堆張數<input id="p-size" type="number" min="1" max="200" value="20"></label><label>關鍵牌張數<input id="p-copies" type="number" min="0" value="4"></label><label>看過幾張牌<input id="p-draw" type="number" min="0" value="3"></label><label>至少抽到<input id="p-need" type="number" min="1" value="1"></label></div><p id="prob" class="prob" aria-live="polite"></p><p id="prob-miss" class="muted"></p><hr><h3>出門前檢查三件事</h3><ol><li>把兩個儀式的必要符號圈出來。</li><li>留幾張聲量夠高的控訴牌，不全拿去襲擊。</li><li>把只有順風時好用的牌換一張，補進開局就能用的牌。</li></ol></article></div>
+</section>
+<section id="sources"><p class="eyebrow">05 / SOURCES</p><h2>來源與版本</h2><p>規則摘要取自紙本規則整理，與正式版本有差異時以手上規則書、卡片及發行方裁定為準。卡牌索引以查卡工具 2026-12-07 的資料為底；原始卡圖與完整卡文未轉載。「八教團打法」及範例牌組均為策略推論，未宣稱經實戰證實。</p><div class="actions"><a class="ghost" href="https://www.zeczec.com/projects/accusation-a-cardgame">發行方專案 ↗</a><a class="ghost" href="https://accusation-card-tool.pages.dev/">查卡與裁定 ↗</a><a class="ghost" href="https://github.com/lutm6666/accusation-strategy-lab">GitHub ↗</a></div></section>
+</main><footer class="wrap">控訴研究所 · 獨立玩家攻略 · 非發行方網站</footer>
+<script src="data/catalog.js"></script><script src="strategy.js"></script><script src="app.js"></script></body></html>
