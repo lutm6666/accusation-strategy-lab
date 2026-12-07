@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "description": "每張卡牌一筆；卡牌效果必須逐字保留並記錄來源與版本。",
+  "fields": {
+    "id": "穩定識別碼",
+    "name": "卡牌名稱",
+    "faction": "所屬陣營",
+    "card_type": "卡牌類型",
+    "cost": "費用或使用條件，依正式卡面定義",
+    "printed_stats": "卡面數值",
+    "rules_text": "卡牌完整效果原文",
+    "keywords": [
+      "卡牌關鍵字"
+    ],
+    "version": "卡牌版本或印刷版本",
+    "source": "來源網址、照片或規則頁碼",
+    "evidence_status": "verified | inferred | pending",
+    "notes": "策略備註；不可混入規則原文"
+  },
+  "cards": []
+}
