@@ -2,14 +2,102 @@
   "project": "控訴研究所",
   "schema_version": 1,
   "factions": [
-    {"slot": 1, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 2, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 3, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 4, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 5, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 6, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 7, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []},
-    {"slot": 8, "name": null, "status": "待確認", "core_mechanics": [], "strengths": [], "weaknesses": [], "key_cards": [], "matchups": [], "sources": []}
+    {
+      "slot": 1,
+      "name": "鴉教團",
+      "status": "已確認名稱",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": [
+        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      ]
+    },
+    {
+      "slot": 2,
+      "name": "白狐神社",
+      "status": "已確認名稱",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": [
+        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      ]
+    },
+    {
+      "slot": 3,
+      "name": "門教團",
+      "status": "已確認名稱",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": [
+        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      ]
+    },
+    {
+      "slot": 4,
+      "name": "瘋人院",
+      "status": "已確認名稱",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": [
+        "https://www.zeczec.com/projects/accusation-a-cardgame"
+      ]
+    },
+    {
+      "slot": 5,
+      "name": null,
+      "status": "待確認",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": []
+    },
+    {
+      "slot": 6,
+      "name": null,
+      "status": "待確認",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": []
+    },
+    {
+      "slot": 7,
+      "name": null,
+      "status": "待確認",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": []
+    },
+    {
+      "slot": 8,
+      "name": null,
+      "status": "待確認",
+      "core_mechanics": [],
+      "strengths": [],
+      "weaknesses": [],
+      "key_cards": [],
+      "matchups": [],
+      "sources": []
+    }
   ],
   "evidence_status": {
     "verified": "卡牌原文、規則書或官方資料可直接支持",
