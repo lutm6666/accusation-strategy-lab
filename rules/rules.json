@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-08",
+  "status": "paper_based_research_spec_not_executable_engine",
+  "canonicalHumanReference": "rules/COMPLETE_RULEBOOK.md",
+  "evidence": {
+    "paper_verified": {
+      "photos": 13,
+      "printVersion": null,
+      "publicImages": false,
+      "reference": "COMPLETE_RULEBOOK.md"
+    },
+    "repository_recorded_external": {
+      "reference": "RULINGS.md",
+      "independentlyRechecked": false,
+      "baseline": "29add7697f2b587485b5b54a351dea66f745b2cf"
+    }
+  },
+  "setup": {
+    "players": 2,
+    "deckSize": 24,
+    "originalFactionCards": 24,
+    "leaders": 1,
+    "rituals": 3,
+    "ordinaryCards": 20,
+    "custom": {
+      "main": {
+        "leaders": 1,
+        "rituals": 3,
+        "ordinary": 12
+      },
+      "sub": {
+        "leaders": 0,
+        "rituals": 0,
+        "ordinary": 8
+      },
+      "neutralAllowance": {
+        "status": "repository_recorded_external",
+        "reference": "RULINGS.md"
+      }
+    },
+    "opening": {
+      "leaderZone": "conspiracy",
+      "guaranteedRituals": 3,
+      "randomOrdinary": 3,
+      "handSize": 6,
+      "deckAfterInitialDraw": 17,
+      "mulligan": {
+        "order": "first_player_then_other",
+        "anyHandCards": true,
+        "ritualsEligible": true,
+        "sequence": [
+          "reveal_selected_hand_cards",
+          "draw_until_hand_size_6",
+          "shuffle_revealed_cards_into_deck"
+        ]
+      }
+    },
+    "source": "P05"
+  },
+  "turn": {
+    "regularActions": 2,
+    "startingPlayerFirstTurnActions": 1,
+    "optionalUnusedActions": true,
+    "repeatActionAllowed": true,
+    "actions": [
+      {
+        "id": "play",
+        "cost": 1,
+        "from": [
+          "hand",
+          "conspiracy"
+        ]
+      },
+      {
+        "id": "attack",
+        "cost": 1
+      },
+      {
+        "id": "location_action",
+        "cost": 1,
+        "owner": "self",
+        "repeatable": true
+      },
+      {
+        "id": "ritual_rebuild",
+        "cost": 2,
+        "from": "discard",
+        "to": "field",
+        "cardType": "ritual"
+      }
+    ],
+    "quick": {
+      "cost": 0,
+      "ownTurnOnly": true,
+      "limitPerPrintedEffect": 1,
+      "notShared": true
+    },
+    "source": "P06"
+  },
+  "endTurn": {
+    "sequence": [
+      "ritual_opportunity",
+      "discard_hand_excess",
+      "draw"
+    ],
+    "normalRitualMax": 1,
+    "normalRitualOptional": true,
+    "requiresEligibleFieldRitual": true,
+    "emptyDeckAtRitualStep": {
+      "mustExecute": true,
+      "noExecution": "lose",
+      "executionAccused": "continue"
+    },
+    "handLimitAtDiscardStep": 6,
+    "drawAfterDiscard": 2,
+    "continuousHandLimit": false,
+    "source": "P07"
+  },
+  "victory": {
+    "normalCompletedRituals": 2,
+    "immediate": true,
+    "completedRitual": {
+      "destination": "score",
+      "rotate90": true,
+      "providesSymbols": false,
+      "mayExecuteAgain": false
+    },
+    "leaderUnlock": {
+      "anyPlayerCompletesAtLeastOneRitual": true,
+      "appliesToBoth": true
+    },
+    "source": [
+      "P08",
+      "P10",
+      "P12"
+    ]
+  },
+  "zones": {
+    "deck": {
+      "public": false,
+      "countPublic": true
+    },
+    "hand": {
+      "public": false,
+      "countPublic": true
+    },
+    "field": {
+      "public": true,
+      "limit": null
+    },
+    "discard": {
+      "public": true
+    },
+    "conspiracy": {
+      "public": true,
+      "playOnOwnTurn": true
+    },
+    "exile": {
+      "public": true,
+      "rotate90": true,
+      "returnable": false,
+      "affectedByEffects": false
+    },
+    "score": {
+      "public": true,
+      "rotate90": true
+    },
+    "sacrificed": {
+      "public": false,
+      "ownPlayerMayInspect": true,
+      "underRitual": true
+    }
+  },
+  "cardTypes": {
+    "follower": {
+      "color": "green",
+      "hasVoice": true,
+      "providesSymbolsWhenSinful": true
+    },
+    "location": {
+      "color": "orange",
+      "hasGuard": true,
+      "mayHaveType": true
+    },
+    "ritual": {
+      "color": "pink",
+      "hasExecutionConditions": true
+    },
+    "spell": {
+      "color": "blue",
+      "normallyDiscardAfterExecution": true,
+      "attachmentException": true
+    },
+    "leader": {
+      "color": "purple",
+      "initialZone": "conspiracy",
+      "requiresFirstCompletedRitual": true,
+      "hasVoice": false,
+      "mayAttack": false,
+      "mayAccuse": false,
+      "mayLeaveField": false,
+      "mayBecomeSinful": false
+    }
+  },
+  "accusation": {
+    "window": "enemy_executes_effect_with_calamity",
+    "optional": true,
+    "sourceZone": "hand",
+    "cardType": "follower",
+    "maxCards": 1,
+    "combinedVoiceAllowed": false,
+    "voiceComparator": "gte",
+    "sequence": [
+      "reveal_eligible_follower",
+      "negate_enemy_effect",
+      "resolve_accuser_accusation_trigger",
+      "place_accuser_on_own_field",
+      "make_accuser_sinful"
+    ],
+    "defaultAccusedDestination": {
+      "follower": "field",
+      "location": "field",
+      "ritual": "field",
+      "leader": "field",
+      "spell": "discard"
+    },
+    "triggersChantOnEntry": false,
+    "cardSpecificExceptions": true,
+    "source": "P07"
+  },
+  "attack": {
+    "actionCost": 1,
+    "attackerOwner": "self",
+    "attackerZone": "field",
+    "attackerType": "follower",
+    "attackerState": "non_sinful",
+    "minAttackers": 1,
+    "defaultTarget": "one_enemy_location",
+    "generalLocationAttackMinVoicePerAttacker": 1,
+    "aggregateVoiceComparator": "gte",
+    "defaultSequence": [
+      "make_attackers_sinful",
+      "destroy_target"
+    ],
+    "source": "P06"
+  },
+  "sinful": {
+    "rotate90": true,
+    "losesEffectBoxAbilities": true,
+    "retainsSymbols": true,
+    "stardustContribution": 0,
+    "mayParticipateInGeneralAttack": false,
+    "source": [
+      "P02",
+      "P09",
+      "P11"
+    ]
+  },
+  "stardust": {
+    "perOwnNonSinfulFieldFollower": 1,
+    "snapshot": "at_spell_play",
+    "recalculateAfterEffects": false,
+    "types": [
+      {
+        "id": "increase_calamity",
+        "timing": "before_accusation"
+      },
+      {
+        "id": "replace_base",
+        "timing": "replace_base_effect"
+      },
+      {
+        "id": "additional",
+        "timing": "after_base_effect"
+      }
+    ],
+    "cancelAllIfAccused": true,
+    "baseFailureAdditionalBranch": "requires_card_or_qa_ruling",
+    "source": "P11"
+  },
+  "timing": {
+    "playSequence": [
+      "play",
+      "execute_with_accusation_if_applicable",
+      "confirm_trigger",
+      "choose_targets",
+      "resolve"
+    ],
+    "directEffectTriggeredByAnotherEffectMayBeAccused": false,
+    "optionalWords": [
+      "可",
+      "可以"
+    ],
+    "defaultMandatory": true,
+    "stopSequenceOnIncompleteEffect": true,
+    "simultaneousBothSidesException": true,
+    "simultaneousOrder": "active_player_first_then_other",
+    "withinPlayerOrder": "player_choice",
+    "whenBeforeAfter": true,
+    "ifYouHave": {
+      "triggerCount": 1
+    },
+    "forEachYouHave": {
+      "countSnapshot": "at_confirmed_trigger_after_accusation",
+      "recompute": false,
+      "independentResolution": true
+    },
+    "multipleTargets": {
+      "independent": true,
+      "treatedAsSimultaneous": true,
+      "order": "player_choice"
+    },
+    "source": [
+      "P01",
+      "P02"
+    ]
+  },
+  "keywords": {
+    "chant": {
+      "normalPlayFrom": [
+        "hand",
+        "conspiracy"
+      ],
+      "requiresTurnAction": true,
+      "placeBeforeExecute": true,
+      "otherEntryTriggers": false,
+      "canBeAccused": true,
+      "source": "P04"
+    },
+    "guard": {
+      "activation": "normal_play_or_explicit_activation",
+      "target": "own_field_location",
+      "increaseGuardByX": true,
+      "followerRemainsField": true,
+      "stackable": true,
+      "autoActivateOnOtherEntry": false,
+      "detachOnSinful": true,
+      "detachOnTargetLeave": true,
+      "autoRestoreAfterSinCleared": false,
+      "source": "P04"
+    },
+    "deconstruct": {
+      "activation": "normal_play_or_explicit_activation",
+      "target": "own_field_ritual",
+      "reduceSymbolRequirementsByX": true,
+      "followerRemainsField": true,
+      "stackable": true,
+      "autoActivateOnOtherEntry": false,
+      "detachOnSinful": true,
+      "detachOnTargetLeave": true,
+      "autoRestoreAfterSinCleared": false,
+      "source": "P04"
+    },
+    "sacrifice": {
+      "requiresOwnFieldRitual": true,
+      "faceDown": true,
+      "reduceAnySymbolRequirementsPerCard": 1,
+      "discardWhenRitualLeaves": true,
+      "allowedOnRitualWithoutSymbolRequirement": true,
+      "reductionWithoutSymbolRequirement": 0,
+      "source": "P04"
+    },
+    "holy_war": {
+      "actionCost": 1,
+      "target": "one_enemy_sinful_follower",
+      "allAttackersMustHaveKeyword": true,
+      "allAttackersNonSinful": true,
+      "minAttackers": 1,
+      "combinedVoiceComparator": "gte",
+      "sequence": [
+        "make_attackers_sinful",
+        "destroy_target"
+      ],
+      "countsAsAttack": true,
+      "source": "P13"
+    },
+    "offering": {
+      "canAccuse": false,
+      "canAttack": false,
+      "attackableByEnemyNonSinfulFollowers": true,
+      "combinedVoiceComparator": "gte",
+      "minAttackers": 1,
+      "sequence": [
+        "make_attackers_sinful",
+        "destroy_target"
+      ],
+      "source": "P13"
+    },
+    "ascension": {
+      "entry": "turn_action_play_only",
+      "actionCost": 1,
+      "canAccuse": false,
+      "otherEffectEntryAllowed": false,
+      "paymentTiming": "before_play",
+      "materialOwner": "self",
+      "materialZone": "field",
+      "excludedMaterialTypes": [
+        "leader"
+      ],
+      "paymentDestination": "exile",
+      "maxSymbolsPerMaterial": 1,
+      "symbolMustBeOnMaterial": true,
+      "example": {
+        "card": "cen15",
+        "requirements": {
+          "知識": 1,
+          "醫藥": 1
+        },
+        "legalMaterials": [
+          "黃石",
+          "千雪"
+        ]
+      },
+      "unknown": [
+        "reduction_floor",
+        "reduction_allocation_order",
+        "replacement_symbol_interactions",
+        "payment_trigger_interleaving"
+      ],
+      "source": "P13"
+    }
+  },
+  "terms": {
+    "draw": "deck_top_to_own_hand",
+    "discard": "specified_card_to_discard_default_own_hand",
+    "destroy": "field_to_discard",
+    "exile": "move_to_exile_no_recovery",
+    "replace": "new_effect_fully_replaces_old",
+    "searchDeck": [
+      "find_specified_card",
+      "reveal",
+      "move_to_specified_zone",
+      "shuffle_deck"
+    ],
+    "fieldWithoutOwner": "both_players",
+    "leaveField": "card_leaves_field",
+    "activate": "activate_persistent_ability_may_reselect_target",
+    "controlTransfer": {
+      "treatAsNewControllersCardForGame": true,
+      "subsequentDiscard": "new_controller",
+      "mayReturnToNewControllerHandOrDeck": true
+    },
+    "attachment": {
+      "countsAsField": true,
+      "whenLeaves": "discard_of_player_who_played_spell"
+    },
+    "source": [
+      "P02",
+      "P03"
+    ]
+  },
+  "symbols": {
+    "paper": [
+      "夜幕",
+      "凋零",
+      "野性",
+      "自然",
+      "知識",
+      "鍊金",
+      "醫藥",
+      "禁忌"
+    ],
+    "aliases": {
+      "鍊金": "煉金"
+    },
+    "additionalRepositoryRecorded": [
+      "灰燼"
+    ]
+  },
+  "team2v2": {
+    "players": 4,
+    "teamSize": 2,
+    "teammatesMainFactionsDistinct": true,
+    "turnOrder": "alternating_teams_clockwise",
+    "mulliganOrder": "clockwise_from_starting_player",
+    "startingPlayerFirstTurnActions": 1,
+    "regularActions": 2,
+    "teamCompletedRitualsToWin": 4,
+    "immediateWin": true,
+    "onePlayerLosesFromRitualFailureTeamLoses": true,
+    "exemptRitualFailureLossAfterPersonalCompletedRituals": 3,
+    "accusationInquiry": "clockwise_each_player",
+    "simultaneousResolution": "clockwise_from_active_player",
+    "terms": {
+      "你的": "self_only",
+      "雙方": "all_players",
+      "敵方": "all_enemies",
+      "目標敵方": "one_selected_enemy"
+    },
+    "source": [
+      "P03",
+      "P12"
+    ]
+  },
+  "externalRulings": {
+    "status": "repository_recorded_external",
+    "reference": "RULINGS.md",
+    "data": "../research/mechanics.json",
+    "doNotTreatAsPaperVerified": true
+  },
+  "unknown": [
+    "printed_rulebook_version",
+    "draw_two_when_only_one_remains",
+    "team_accusation_eligibility_details",
+    "team_alternate_win",
+    "ascension_reduction_floor_and_order",
+    "card_specific_replacements_and_trigger_interleaving",
+    "full_independent_card_qa_verification"
+  ],
+  "enginePolicy": {
+    "unknownOperation": "unsupported_rule",
+    "unknownInteraction": "unsupported_rule",
+    "winRateAvailable": false,
+    "testCases": "TEST_CASES.md",
+    "testsExecuted": false
+  }
+}
