@@ -20,7 +20,7 @@ function renderCards(){
   source.target='_blank';source.rel='noopener noreferrer';
   source.setAttribute('aria-label','在原查卡工具開啟「'+c.name+'」的完整卡文（另開視窗）');
   const summary=append(element('p',undefined,'effect-summary'),element('strong','效果摘要'),document.createTextNode(effects[c.id] ?? '此卡暫無效果摘要。'));
-  return append(element('article',undefined,'mini'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source);
+  return append(element('article',undefined,'mini'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source,append(element('span',' · ','muted'),Object.assign(element('a','規則資料','card-source'),{href:'research.html?card='+encodeURIComponent(c.id)})));
  }));
 }
 [f,type].forEach(n=>n.addEventListener('change',renderCards));search.addEventListener('input',renderCards);renderCards();
@@ -88,11 +88,19 @@ function drawPool(){
  pool.replaceChildren(...parts);update();
 }
 for(const el of [main,sub])el.addEventListener('change',()=>{if(sub.value===main.value){const other=el===main?sub:main;other.value=names.find(x=>x!==el.value);}picked=new Map();drawPool();});
-for(const p of ACC_PRESETS){
- const btn=element('button','載入這副牌','ghost');btn.addEventListener('click',()=>{main.value=p.main;sub.value=p.sub;picked=new Map(p.ids.map(id=>[id,byId.get(id).faction===p.main?'main':'sub']));drawPool();go('main-faction');status.focus({preventScroll:true});});
+const allPresets=[...ACC_PRESETS,...(globalThis.ACC_RESEARCH_PRESETS??[])];
+function loadPreset(p){
+ main.value=p.main;sub.value=p.sub;
+ picked=new Map(p.ids.map(id=>[id,byId.get(id).faction===p.main?'main':'sub']));
+ drawPool();
+}
+for(const p of allPresets){
+ const btn=element('button','載入這副牌','ghost');btn.addEventListener('click',()=>{loadPreset(p);go('main-faction');status.focus({preventScroll:true});});
  $('#presets').append(append(element('article'),element('span',p.main+' × '+p.sub,'badge'),element('h3',p.title),element('p',p.hint),btn));
 }
-status.tabIndex=-1;drawPool();
+status.tabIndex=-1;
+const requestedPreset=allPresets.find(p=>p.title===new URLSearchParams(location.search).get('deck'));
+if(requestedPreset)loadPreset(requestedPreset);else drawPool();
 $('#deck-copy').addEventListener('click',()=>{const {must,m,s,valid}=state();if(!valid)return;output.value=[main.value+' × '+sub.value+'｜24 張','【教主與儀式】',...must.map(c=>c.name),'【主要教團】',...m.map(c=>c.name+(neutral(c)?'（放逐者）':'')),'【附屬教團】',...s.map(c=>c.name+(neutral(c)?'（放逐者）':''))].join('\n');output.focus();output.select();});
 
 function choose(n,k){if(k<0||k>n)return 0;let r=1;k=Math.min(k,n-k);for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}

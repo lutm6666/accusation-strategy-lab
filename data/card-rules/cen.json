@@ -1,0 +1,1506 @@
+[
+  {
+    "id": "cen01",
+    "name": "黑蟾法師",
+    "faction": "紫靈山",
+    "type": "教主",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性",
+      "醫藥"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "modifier",
+        "trigger": "continuous",
+        "conditions": [],
+        "targets": [
+          {
+            "owner": "self",
+            "cardType": "魔法"
+          }
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "amount": -1,
+            "target": {
+              "owner": "self",
+              "cardType": "魔法"
+            }
+          }
+        ],
+        "duration": "while_this_leader_in_play",
+        "id": "cen01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": "discard",
+            "cardType": "魔法",
+            "amount": 1,
+            "filters": [
+              {
+                "stat": "printed_calamity",
+                "operator": "gte",
+                "amount": 4
+              },
+              {
+                "metric": "stardust_requirement_satisfied",
+                "owner": "self"
+              }
+            ]
+          }
+        ],
+        "operations": [
+          {
+            "op": "trigger_base_effect",
+            "targetIndex": 0,
+            "part": "base_only"
+          },
+          {
+            "op": "exile",
+            "targetIndex": 0,
+            "from": "discard",
+            "amount": 1,
+            "conditions": [
+              {
+                "metric": "target_still_in_zone",
+                "targetIndex": 0,
+                "zone": "discard",
+                "owner": "self"
+              }
+            ]
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "cen01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [
+      "附著魔法若在結算後已移上場，不能執行最後的除外。"
+    ],
+    "rulings": [
+      {
+        "category": "紫靈山",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%B4%AB%E9%9D%88%E5%B1%B1"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen02",
+    "name": "終成蟲體",
+    "faction": "紫靈山",
+    "type": "儀式",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "野性",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 3,
+            "voice": {
+              "operator": "gte",
+              "amount": 5
+            }
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "cen02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen03",
+    "name": "渡生法會",
+    "faction": "紫靈山",
+    "type": "儀式",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "exile",
+            "cardType": null,
+            "operator": "gte",
+            "amount": 6
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "cen03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen04",
+    "name": "永生靈藥",
+    "faction": "紫靈山",
+    "type": "儀式",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "知識",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "醫藥",
+            "operator": "gte",
+            "amount": 4
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "cen04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen05",
+    "name": "千雪",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "remove_sin",
+            "target": "own_field_follower",
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 2
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "id": "cen05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen06",
+    "name": "黃石",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "accuse_volume",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "discard",
+                "type": "spell"
+              }
+            }
+          }
+        ],
+        "id": "cen06-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_spell_played",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "self_card",
+            "amount": 1
+          },
+          {
+            "op": "sacrifice",
+            "target": "self_card",
+            "fromZones": [
+              "hand"
+            ],
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "zone",
+            "owner": "self_card",
+            "eq": "hand"
+          }
+        ],
+        "limits": {
+          "optional_sequence": true
+        },
+        "id": "cen06-2",
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen07",
+    "name": "銀河",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "target": "own_spells",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "知識",
+                "size": 3
+              }
+            }
+          }
+        ],
+        "id": "cen07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen08",
+    "name": "養殖者",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "煉金"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "follower_enters_field",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_discard_card",
+            "optional": true,
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          },
+          {
+            "stat": "original_volume",
+            "owner": "entering_follower",
+            "gte": 5
+          }
+        ],
+        "id": "cen08-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "觸發文字未指定新進場信徒的控制者。"
+    ],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen09",
+    "name": "掌中符",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 4,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "煉金",
+                "size": 2
+              }
+            },
+            "operations": [
+              {
+                "op": "discard",
+                "target": "own_sacrificed_card",
+                "amount": 1
+              },
+              {
+                "op": "exile",
+                "target": "any_field_follower",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "id": "cen09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen10",
+    "name": "霜蟾",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_non_leader_card",
+            "where": {
+              "symbols": {
+                "醫藥": {
+                  "gte": 1
+                }
+              }
+            },
+            "amount": 1
+          },
+          {
+            "op": "trigger_spell_base",
+            "target": "own_discard_spell",
+            "amount": 1
+          }
+        ],
+        "id": "cen10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen11",
+    "name": "著魔煉丹師",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen11/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": true
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "self_card_used_for_flight",
+        "operations": [
+          {
+            "op": "allow_any_symbol",
+            "target": "self_card"
+          }
+        ],
+        "id": "cen11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_sin",
+            "target": "self_card"
+          }
+        ],
+        "id": "cen11-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "卡面只核實替代符號；飛升通用程序待核。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen12",
+    "name": "修行失敗者",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性",
+      "野性"
+    ],
+    "calamity": 6,
+    "volume": 6,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_hand_card",
+            "optional": true,
+            "bind": "hand_exile",
+            "amount": 1
+          },
+          {
+            "op": "destroy",
+            "target": "own_field_follower",
+            "condition": {
+              "previous_exile_occurred": false
+            },
+            "amount": 2
+          }
+        ],
+        "id": "cen12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_accuse",
+            "target": "self_card"
+          }
+        ],
+        "id": "cen12-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen13",
+    "name": "蝶夫人",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性",
+      "知識"
+    ],
+    "calamity": 4,
+    "volume": 6,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen13/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "知識": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        },
+        "id": "cen13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      },
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          },
+          {
+            "op": "play",
+            "target": "own_hand_spell",
+            "max": 1
+          }
+        ],
+        "duration": "this_turn",
+        "id": "cen13-2",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen14",
+    "name": "蜘蛛僧",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性",
+      "煉金",
+      "醫藥"
+    ],
+    "calamity": 5,
+    "volume": 7,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen14/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "煉金": 1,
+              "醫藥": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        },
+        "id": "cen14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      },
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "any_field_follower",
+            "max": 2
+          }
+        ],
+        "id": "cen14-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen15",
+    "name": "蜈蚣智者",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性",
+      "知識",
+      "醫藥"
+    ],
+    "volume": 7,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen15/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "知識": 1,
+              "醫藥": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        },
+        "id": "cen15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "target": "own_spells",
+            "delta": -2,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "庭院"
+              }
+            }
+          }
+        ],
+        "id": "cen15-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen16",
+    "name": "蛇娘子",
+    "faction": "紫靈山",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性",
+      "野性",
+      "知識",
+      "煉金"
+    ],
+    "volume": 8,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen16/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "野性": 1,
+              "知識": 1,
+              "煉金": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        },
+        "id": "cen16-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_attacks",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "own_sacrificed_card",
+            "amount": 2
+          },
+          {
+            "op": "replace_attack_result",
+            "target": "card_attacked_by_self",
+            "result": "exile"
+          }
+        ],
+        "limits": {
+          "optional_sequence": true
+        },
+        "id": "cen16-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_sin",
+            "target": "self_card"
+          }
+        ],
+        "id": "cen16-3",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen17",
+    "name": "還魂橋",
+    "faction": "紫靈山",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_field_follower_exiled",
+        "operations": [
+          {
+            "op": "return",
+            "target": "own_discard_card",
+            "destination": "own_hand",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          }
+        ],
+        "id": "cen17-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen18",
+    "name": "百蠱堂",
+    "faction": "紫靈山",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 4,
+    "guard": 6,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen18/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": true
+      }
+    ],
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_card",
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "flight_requirement",
+            "target": "self",
+            "delta": -1,
+            "duration": "this_turn"
+          },
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "target": "own_spells",
+            "delta": -2,
+            "duration": "this_turn"
+          },
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn",
+        "id": "cen18-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen19",
+    "name": "空蟲院",
+    "faction": "紫靈山",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "野性"
+    ],
+    "calamity": 3,
+    "guard": 4,
+    "locationType": "庭院",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "where": {
+              "volume": {
+                "lt": {
+                  "stat": "symbol_count",
+                  "owner": "self",
+                  "symbol": "野性"
+                }
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "id": "cen19-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen20",
+    "name": "汞月湖",
+    "faction": "紫靈山",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "庭院",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen20/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": true
+      }
+    ],
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "flight_requirement",
+            "target": "self",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 3
+              }
+            }
+          }
+        ],
+        "id": "cen20-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen21",
+    "name": "蠱丹法",
+    "faction": "紫靈山",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 5,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen21/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "飛升",
+        "rule": "ascension",
+        "referenceOnly": true
+      }
+    ],
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "flight_requirement",
+            "target": "self",
+            "delta": -1,
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn",
+        "id": "cen21-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_card",
+            "max": 4,
+            "limitScope": "combined",
+            "fromZones": [
+              "deck_top",
+              "hand",
+              "discard"
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 5
+          }
+        ],
+        "id": "cen21-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 5,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen22",
+    "name": "轉生術",
+    "faction": "紫靈山",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 6,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "shuffle_into_deck",
+            "target": "own_discard_follower",
+            "destination": "own_deck",
+            "amount": 1
+          }
+        ],
+        "id": "cen22-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "shuffle_into_deck",
+            "target": "own_discard_card",
+            "destination": "own_deck",
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "煉金",
+                "size": 1
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 6
+          }
+        ],
+        "limits": {
+          "replaces": "spell_base",
+          "optional_replacement": true
+        },
+        "id": "cen22-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 6,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen23",
+    "name": "嚙災",
+    "faction": "紫靈山",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 6,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "max": "any",
+            "where": {
+              "sinful": true
+            }
+          }
+        ],
+        "id": "cen23-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "知識",
+                "size": 1
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 6
+          }
+        ],
+        "id": "cen23-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 6,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cen24",
+    "name": "蠱祖降臨",
+    "faction": "紫靈山",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 5,
+    "stardust": 8,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cen24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "own_deck",
+            "amount": 1
+          },
+          {
+            "op": "discard",
+            "target": "own_hand_card",
+            "amount": 2
+          }
+        ],
+        "id": "cen24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "win",
+            "player": "self"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 8
+          },
+          {
+            "stat": "symbol_count",
+            "owner": "self",
+            "symbol": "野性",
+            "gt": {
+              "stat": "field_followers",
+              "owner": "enemy"
+            }
+          }
+        ],
+        "id": "cen24-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 8,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

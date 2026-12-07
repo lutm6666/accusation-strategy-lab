@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "kit01",
+    "name": "主廚",
+    "faction": "禁忌廚房",
+    "type": "教主",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然",
+      "灰燼"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "enemy_end_turn_hand_limit_step",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "current_enemy",
+            "zone": "hand",
+            "cardType": null,
+            "operator": "gt",
+            "amount": 5
+          }
+        ],
+        "targets": [
+          "current_enemy"
+        ],
+        "operations": [
+          {
+            "op": "replace_hand_limit",
+            "player": "current_enemy",
+            "amount": 5
+          },
+          {
+            "op": "discard_hand_excess",
+            "player": "current_enemy"
+          }
+        ],
+        "duration": null,
+        "id": "kit01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": "field",
+            "cardType": "信徒",
+            "amount": 1
+          },
+          {
+            "ownerAny": [
+              "self",
+              "chosen_enemy"
+            ],
+            "kind": "draw_recipient"
+          }
+        ],
+        "operations": [
+          {
+            "op": "destroy",
+            "targetIndex": 0,
+            "amount": 1,
+            "resultRef": "destroyed_follower"
+          },
+          {
+            "op": "draw",
+            "targetIndex": 1,
+            "from": "own_deck_of_recipient",
+            "to": "own_hand_of_recipient",
+            "amount": {
+              "metric": "distinct_symbol_count",
+              "of": "destroyed_follower"
+            }
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "kit01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [
+      "敵方回合結束手牌上限由 6 調成 5，不改正常抽牌步驟。"
+    ],
+    "rulings": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit02",
+    "name": "秘密菜單",
+    "faction": "禁忌廚房",
+    "type": "儀式",
+    "source": "光與盛宴",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "凋零",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "禁忌",
+            "operator": "gte",
+            "amount": 4
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "kit02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit03",
+    "name": "廚餘回收",
+    "faction": "禁忌廚房",
+    "type": "儀式",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "discard",
+            "cardType": null,
+            "operator": "gte",
+            "amount": 9
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "kit03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit04",
+    "name": "飯後甜點",
+    "faction": "禁忌廚房",
+    "type": "儀式",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "自然",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "card_count",
+            "owner": "chosen_enemy",
+            "zone": "deck",
+            "cardType": null,
+            "operator": "eq",
+            "amount": 0
+          }
+        ],
+        "targets": [
+          "this_card",
+          "chosen_enemy"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "kit04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit05",
+    "name": "迷路的露蹄",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然",
+      "自然",
+      "禁忌"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit05/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "供品",
+        "rule": "offering",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ],
+        "id": "kit05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy",
+            "count": 1
+          }
+        ],
+        "id": "kit05-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            2,
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit06",
+    "name": "斷腿兔子",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零",
+      "凋零",
+      "自然"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit06/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "供品",
+        "rule": "offering",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ],
+        "id": "kit06-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "own_hand",
+            "count": 1
+          }
+        ],
+        "id": "kit06-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            2,
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit07",
+    "name": "不可觸岩鹽",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "禁忌",
+      "灰燼",
+      "灰燼"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit07/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "供品",
+        "rule": "offering",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ],
+        "id": "kit07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_follower",
+            "count": 1
+          }
+        ],
+        "id": "kit07-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            2,
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit08",
+    "name": "流淚的罪人",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零",
+      "凋零",
+      "禁忌"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit08/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "供品",
+        "rule": "offering",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ],
+        "id": "kit08-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "optional_or_else",
+            "optional": {
+              "op": "discard",
+              "target": "own_hand_ritual",
+              "count": 1
+            },
+            "otherwise": {
+              "op": "destroy",
+              "target": "own_board_ritual",
+              "count": 1
+            }
+          }
+        ],
+        "id": "kit08-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            2,
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit09",
+    "name": "臃腫肉團",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零",
+      "禁忌",
+      "禁忌"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit09/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "供品",
+        "rule": "offering",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ],
+        "id": "kit09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_other_card",
+            "count": 1
+          },
+          {
+            "op": "shuffle_into_deck",
+            "target": "self",
+            "destination": "own_deck"
+          }
+        ],
+        "id": "kit09-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "與食材輸送帶同場且棄牌區非空時，先結算這張牌的被破壞效果，因此其最後進牌庫。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            2,
+            3,
+            6
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          3,
+          6
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit10",
+    "name": "餐廚學徒",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "search",
+            "sources": [
+              "own_discard",
+              "own_deck"
+            ],
+            "filter": "follower",
+            "max_count": 1,
+            "destination": "own_board"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "凋零",
+            "group_size": 2
+          }
+        ],
+        "id": "kit10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit11",
+    "name": "甜點師",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 4,
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "each_player",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "禁忌",
+            "group_size": 2
+          }
+        ],
+        "id": "kit11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit12",
+    "name": "洗碗工",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 4,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "shuffle_into_deck",
+            "target": "own_discard_follower",
+            "destination": "own_deck"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "own_board_locations",
+            "location_type": "墓園"
+          }
+        ],
+        "id": "kit12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit13",
+    "name": "燒烤魔",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "targets": [
+          {
+            "target": "board_follower",
+            "stat": "volume",
+            "operator": "<=",
+            "threshold": {
+              "query": "own_symbol_count",
+              "symbol": "灰燼"
+            }
+          }
+        ],
+        "id": "kit13-1",
+        "conditions": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit14",
+    "name": "調酒師",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 2,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "prohibit",
+            "action": "execute_ritual",
+            "subject": "target_enemy_player"
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ],
+        "duration": "target_enemy_next_turn",
+        "id": "kit14-1",
+        "conditions": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit15",
+    "name": "櫃檯接待員",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "conditional_operation",
+            "target": "accused_follower",
+            "condition": {
+              "op": "own_symbol_count_at_least",
+              "symbol": "禁忌",
+              "count": 5
+            },
+            "if_true": {
+              "op": "destroy",
+              "target": "accused_follower",
+              "count": 1
+            },
+            "if_false": {
+              "op": "move",
+              "source": "accused_follower",
+              "destination": "its_hand",
+              "count": 1
+            }
+          }
+        ],
+        "id": "kit15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit16",
+    "name": "餐廳經理",
+    "faction": "禁忌廚房",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_graveyard_location_leaves_board",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "current_turn_is_controller"
+          }
+        ],
+        "id": "kit16-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_ritual_leaves_board",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "enemy_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "current_turn_is_controller"
+          }
+        ],
+        "id": "kit16-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "與冷藏櫃同場且儀式完成的題例，由當前回合玩家決定觸發的先後。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            5
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          5
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit17",
+    "name": "屠宰場",
+    "faction": "禁忌廚房",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_follower",
+            "count": 1
+          },
+          {
+            "op": "move",
+            "source": "own_discard",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "禁忌",
+            "group_size": 3
+          }
+        ],
+        "id": "kit17-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [
+      "破壞供品若觸發新效果，先結算新效果，再回到屠宰場。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit18",
+    "name": "惡魔烤箱",
+    "faction": "禁忌廚房",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "墓園",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_followers",
+            "count": 3
+          },
+          {
+            "op": "complete_ritual",
+            "target": "own_board_ritual",
+            "count": 1
+          },
+          {
+            "op": "destroy",
+            "target": "self",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "灰燼",
+            "count": 4
+          }
+        ],
+        "id": "kit18-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit19",
+    "name": "冷藏櫃",
+    "faction": "禁忌廚房",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "墓園",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_executes_ritual",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_discard",
+            "destination": "own_intrigue",
+            "count": 1
+          }
+        ],
+        "id": "kit19-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "after_own_board_ritual_completed",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "self",
+            "count": 1
+          }
+        ],
+        "id": "kit19-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "第一能力在執行時觸發；即使對手控訴儀式仍會觸發。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            4,
+            5
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          4,
+          5
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit20",
+    "name": "食材輸送帶",
+    "faction": "禁忌廚房",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit20/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "replacement",
+        "trigger": "after_own_board_follower_destroyed",
+        "operations": [
+          {
+            "op": "replace_destination",
+            "target": "destroyed_follower",
+            "destination": "own_intrigue"
+          }
+        ],
+        "id": "kit20-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "若臃腫肉團有牌可除外並先洗回牌庫，則不再進陰謀區。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "禁忌廚房",
+          "questionIndexes": [
+            6
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          6
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%A6%81%E5%BF%8C%E5%BB%9A%E6%88%BF"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit21",
+    "name": "痛苦調味",
+    "faction": "禁忌廚房",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy",
+            "count": 1
+          },
+          {
+            "op": "discard",
+            "target": "enemy_hand",
+            "count": 1
+          }
+        ],
+        "id": "kit21-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "enemy_board_ritual",
+            "count": 1,
+            "bind_result": "affected_enemy"
+          },
+          {
+            "op": "repeat",
+            "criterion": {
+              "op": "repeat_for_each_full_group",
+              "query": "own_symbols",
+              "symbol": "自然",
+              "group_size": 2
+            },
+            "operation": {
+              "op": "exile",
+              "target": "that_enemy_deck_top",
+              "count": 1
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "id": "kit21-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit22",
+    "name": "開胃菜",
+    "faction": "禁忌廚房",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 5,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy_player",
+            "count": 2
+          }
+        ],
+        "id": "kit22-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_resolves_instead_of_base",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "enemy_player_hand",
+            "count": 2,
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 4,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "id": "kit22-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit23",
+    "name": "精心燉煮",
+    "faction": "禁忌廚房",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "own_board_ritual",
+            "count": 1,
+            "condition": "ritual_requirements_met"
+          }
+        ],
+        "id": "kit23-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 4,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 1
+          }
+        ],
+        "id": "kit23-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "kit24",
+    "name": "餘興節目",
+    "faction": "禁忌廚房",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/kit24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "both_board_rituals",
+            "count": "all",
+            "record_result": "rituals_removed_by_base_effect"
+          }
+        ],
+        "id": "kit24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "target_enemy_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 4,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "rituals_removed_by_base_effect"
+          }
+        ],
+        "id": "kit24-2",
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

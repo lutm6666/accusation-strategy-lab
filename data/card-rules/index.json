@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-07",
+  "upstream": {
+    "url": "https://accusation-card-tool.pages.dev/cards.json",
+    "sha256": "b7cdf05426abe88c9bb5eaa382b31be90324ae054ec833873bda1e5bd315fcd4",
+    "baseRules": "https://accusation-card-tool.pages.dev/rules.pdf",
+    "qa": "https://accusation-card-tool.pages.dev/#/qa"
+  },
+  "coverage": {
+    "total": 213,
+    "ritual": 24,
+    "leader": 8,
+    "mode": "source comparison; not executed by a rules engine"
+  },
+  "groups": [
+    {
+      "key": "cro",
+      "faction": "鴉教團",
+      "count": 24,
+      "path": "data/card-rules/cro.json"
+    },
+    {
+      "key": "fox",
+      "faction": "白狐神社",
+      "count": 24,
+      "path": "data/card-rules/fox.json"
+    },
+    {
+      "key": "dor",
+      "faction": "門教團",
+      "count": 24,
+      "path": "data/card-rules/dor.json"
+    },
+    {
+      "key": "asy",
+      "faction": "瘋人院",
+      "count": 24,
+      "path": "data/card-rules/asy.json"
+    },
+    {
+      "key": "mot",
+      "faction": "逐光者",
+      "count": 24,
+      "path": "data/card-rules/mot.json"
+    },
+    {
+      "key": "kit",
+      "faction": "禁忌廚房",
+      "count": 24,
+      "path": "data/card-rules/kit.json"
+    },
+    {
+      "key": "vir",
+      "faction": "疫病中心",
+      "count": 24,
+      "path": "data/card-rules/vir.json"
+    },
+    {
+      "key": "cen",
+      "faction": "紫靈山",
+      "count": 24,
+      "path": "data/card-rules/cen.json"
+    },
+    {
+      "key": "exi",
+      "faction": "放逐者",
+      "count": 21,
+      "path": "data/card-rules/exi.json"
+    }
+  ]
+}

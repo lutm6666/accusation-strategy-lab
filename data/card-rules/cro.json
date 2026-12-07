@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "cro01",
+    "name": "第十三夜",
+    "faction": "鴉教團",
+    "type": "教主",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕",
+      "知識"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_chant_triggered",
+        "conditions": [],
+        "targets": [
+          "self"
+        ],
+        "operations": [
+          {
+            "op": "draw",
+            "owner": "self",
+            "from": "deck",
+            "to": "hand",
+            "amount": 1
+          }
+        ],
+        "duration": null,
+        "id": "cro01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": "hand",
+            "cardType": null,
+            "amount": 2
+          },
+          {
+            "owner": "self",
+            "zone": "discard",
+            "cardType": null,
+            "amount": 1,
+            "exclude": "cards_discarded_by_this_effect"
+          }
+        ],
+        "operations": [
+          {
+            "op": "discard",
+            "owner": "self",
+            "from": "hand",
+            "to": "discard",
+            "amount": 2
+          },
+          {
+            "op": "move",
+            "owner": "self",
+            "from": "discard",
+            "to": "hand",
+            "amount": 1,
+            "exclude": "cards_discarded_by_this_effect"
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "cro01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [
+      "詠頌被控訴不算觸發。詠頌未被控訴、只是自身條件不足，仍觸發教主抽牌。"
+    ],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          5,
+          6
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro02",
+    "name": "黑色葬禮",
+    "faction": "鴉教團",
+    "type": "儀式",
+    "source": "夜與序幕",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "凋零",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "discard",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 4
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "cro02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro03",
+    "name": "群鴉風暴",
+    "faction": "鴉教團",
+    "type": "儀式",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "地點",
+            "operator": "gte",
+            "amount": 3
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "cro03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro04",
+    "name": "無聲奉獻",
+    "faction": "鴉教團",
+    "type": "儀式",
+    "source": "夜與序幕",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 4,
+            "symbol": "夜幕"
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "cro04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "須計算夜幕信徒，不以解構或獻祭抵人頭。"
+    ],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro05",
+    "name": "鴉仕女",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 3,
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "player": "self",
+            "amount": 1
+          }
+        ],
+        "id": "cro05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro06",
+    "name": "鴉司祭",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕",
+      "知識"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "hand",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "toZone": "field",
+            "toOwner": "self",
+            "minimumTargets": 0,
+            "maximumTargets": 1,
+            "result": "placed_follower"
+          },
+          {
+            "op": "trigger_effect",
+            "effect": "chant",
+            "target": "placed_follower",
+            "createAccusationWindow": false
+          }
+        ],
+        "id": "cro06-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "衍生詠頌沒有新的控訴窗口；放置本身不啟動駐守或解構。"
+    ],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          3,
+          4,
+          7
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro07",
+    "name": "信使",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "player": "self",
+            "amount": 1
+          },
+          {
+            "op": "discard",
+            "player": "each_player",
+            "fromZone": "hand",
+            "amount": 1
+          }
+        ],
+        "id": "cro07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro08",
+    "name": "烏血醫生",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower"
+            },
+            "amount": 1
+          }
+        ],
+        "id": "cro08-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro09",
+    "name": "失眠掘墓人",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "follower",
+              "volume": {
+                "lte": 3
+              }
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1,
+            "result": "returned_follower"
+          },
+          {
+            "op": "trigger_effect",
+            "effect": "chant",
+            "target": "returned_follower",
+            "conditions": [
+              {
+                "metric": "card_count",
+                "relation": "gte",
+                "value": 1,
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "location",
+                  "locationType": "墓園"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "cro09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "來源指定觸發拿回手的信徒詠頌，未寫將其進場。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro10",
+    "name": "迷路的亡魂",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 2,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "ritual"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "cro10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro11",
+    "name": "割舌的僧侶",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "禁忌"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "accuse",
+            "target": "source"
+          }
+        ],
+        "id": "cro11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "calamity",
+            "delta": 1,
+            "target": {
+              "zone": "played_effect",
+              "owner": "self",
+              "cardType": "spell"
+            },
+            "perGroup": {
+              "metric": "symbol_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "夜幕"
+            }
+          }
+        ],
+        "id": "cro11-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro12",
+    "name": "鐘塔守衛",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "禁忌"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "source_accuses",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "location"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "id": "cro12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro13",
+    "name": "灰眼童",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕",
+      "凋零"
+    ],
+    "volume": 5,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "source_accuses",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "cro13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "控訴的觸發效果在灰眼童進場之前結算；場上無其他信徒時不會破壞自己。"
+    ],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          2
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      },
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro14",
+    "name": "鴉雛",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "discard",
+            "player": "self",
+            "fromZone": "hand",
+            "amount": 2,
+            "result": "newly_discarded"
+          },
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "exclude": "newly_discarded"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "id": "cro14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "become_sinful",
+            "target": "source"
+          }
+        ],
+        "id": "cro14-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          7
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro15",
+    "name": "黑夫人",
+    "faction": "鴉教團",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "凋零"
+            },
+            "operations": [
+              {
+                "op": "discard",
+                "player": "chosen_opponent",
+                "fromZone": "hand",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "id": "cro15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro16",
+    "name": "夜渡橋",
+    "faction": "鴉教團",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 2,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "禁忌"
+            },
+            "operations": [
+              {
+                "op": "destroy",
+                "target": {
+                  "zone": "field",
+                  "owner": "either",
+                  "cardType": "follower"
+                },
+                "minimumTargets": 1,
+                "maximumTargets": 1,
+                "chosenBy": "location_action_player"
+              }
+            ]
+          }
+        ],
+        "id": "cro16-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          8
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro17",
+    "name": "鐘塔",
+    "faction": "鴉教團",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "follower_after_accusation",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "accusing_follower",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "cro17-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "破壞時間在控訴之後。知罪者先成為罪惡並處理其觸發效果，不因鐘塔而略過。"
+    ],
+    "rulings": [
+      {
+        "category": "門教團",
+        "questionIndexes": [
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%96%80%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro18",
+    "name": "巢修道院",
+    "faction": "鴉教團",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_first_chant_of_turn_after_resolution",
+        "operations": [
+          {
+            "op": "trigger_effect",
+            "effect": "chant",
+            "target": "starting_chant_of_resolved_chain",
+            "additionalTimes": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "知識"
+          }
+        ],
+        "limits": {
+          "perTurn": 1
+        },
+        "id": "cro18-1",
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [
+      "QA 的連鎖例：本回合尚未使用巢修道院，由鴉司祭帶出鴉雛時，先結完鴉雛，再額外觸發鴉司祭。"
+    ],
+    "rulings": [
+      {
+        "category": "鴉教團",
+        "questionIndexes": [
+          7
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%B4%89%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro19",
+    "name": "羽墓園",
+    "faction": "鴉教團",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 4,
+    "guard": 6,
+    "locationType": "墓園",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "凋零"
+            },
+            "operations": [
+              {
+                "op": "move",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self",
+                  "cardType": "follower"
+                },
+                "toZone": "hand",
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "op": "destroy",
+            "target": "source",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "cro19-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro20",
+    "name": "湖畔墓園",
+    "faction": "鴉教團",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 4,
+    "guard": 4,
+    "locationType": "墓園",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro20/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "card_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "discard",
+                "owner": "self",
+                "cardType": "follower"
+              }
+            },
+            "operations": [
+              {
+                "op": "move",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self",
+                  "cardType": "spell"
+                },
+                "toZone": "hand",
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "op": "destroy",
+            "target": "source",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "cro20-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro21",
+    "name": "黯燭",
+    "faction": "鴉教團",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "excludeCardType": "leader"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "cro21-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "at_spell_play_before_accusation",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "calamity",
+            "delta": 2,
+            "target": "source"
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "cro21-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro22",
+    "name": "烏骨療法",
+    "faction": "鴉教團",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "clear_sinful",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower"
+            },
+            "amount": 1
+          }
+        ],
+        "id": "cro22-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower"
+            },
+            "amount": 1,
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 2,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "cro22-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro23",
+    "name": "失聲詛咒",
+    "faction": "鴉教團",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "accuse_chant",
+            "actor": "opponent",
+            "target": "self_chant"
+          }
+        ],
+        "duration": "current_turn",
+        "id": "cro23-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base",
+            "operations": [
+              {
+                "op": "prevent",
+                "event": "accuse",
+                "actor": "opponent",
+                "target": "self_effect"
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "duration": "current_turn",
+        "id": "cro23-2",
+        "targets": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "cro24",
+    "name": "鳴災",
+    "faction": "鴉教團",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/cro24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower",
+              "sinful": true
+            },
+            "minimumTargets": 0,
+            "maximumTargets": 2
+          }
+        ],
+        "id": "cro24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base",
+            "operations": [
+              {
+                "op": "exile",
+                "target": {
+                  "zone": "field",
+                  "owner": "either",
+                  "cardType": "follower",
+                  "sinful": true
+                },
+                "minimumTargets": 0,
+                "maximumTargets": 2
+              }
+            ],
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "cro24-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

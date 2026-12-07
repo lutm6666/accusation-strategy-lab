@@ -1,0 +1,1175 @@
+[
+  {
+    "id": "exi01",
+    "name": "斷翅的鴉",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 3,
+    "volume": 2,
+    "stardust": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "own_deck",
+            "amount": 1
+          },
+          {
+            "op": "discard",
+            "target": "own_hand_card",
+            "amount": 1
+          }
+        ],
+        "id": "exi01-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "來源 stardust=1，但信徒卡文無星塵段；保留上游欄值，勿主張星塵為詠頌要求。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi02",
+    "name": "酒鬼傑克",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_field_follower",
+            "amount": 1
+          }
+        ],
+        "limits": {
+          "before_self_enters_field": true
+        },
+        "id": "exi02-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi03",
+    "name": "黑尾",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "野性"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "execute_ritual_calamity",
+            "target": "both_players",
+            "delta": -1
+          }
+        ],
+        "id": "exi03-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "雙方各有一張時可疊加成 −2；災厄及聲量可為負值。"
+    ],
+    "rulings": [
+      {
+        "category": "放逐者",
+        "questionIndexes": [
+          4
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi04",
+    "name": "沼澤女巫",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "自然"
+    ],
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "guard_assignment",
+        "operations": [
+          {
+            "op": "allow_guard",
+            "amount": 3
+          },
+          {
+            "op": "prohibit_guard_location_type",
+            "locationType": "荒野"
+          }
+        ],
+        "id": "exi04-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "已駐守的地點若被改成荒野，改解除駐守，仍為非罪惡。"
+    ],
+    "rulings": [
+      {
+        "category": "放逐者",
+        "questionIndexes": [
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi05",
+    "name": "竊密者",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "volume": 2,
+    "stardust": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_ritual",
+            "max": 1,
+            "fromZones": [
+              "hand",
+              "discard"
+            ]
+          }
+        ],
+        "id": "exi05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "來源 stardust=1，但信徒卡文無星塵段；保留上游欄值，勿主張星塵為詠頌要求。"
+    ],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi06",
+    "name": "說謊的病患",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "煉金"
+    ],
+    "volume": 5,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "self_card",
+            "amount": 1
+          }
+        ],
+        "id": "exi06-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_becomes_sinful",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "self_card",
+            "amount": 1
+          }
+        ],
+        "id": "exi06-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi07",
+    "name": "空白",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "醫藥"
+    ],
+    "volume": 0,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_spell_played",
+        "operations": [
+          {
+            "op": "remove_sin",
+            "target": "own_field_follower",
+            "amount": 1
+          },
+          {
+            "op": "return",
+            "target": "self_card",
+            "destination": "own_hand",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "original_calamity",
+            "owner": "played_spell",
+            "lte": 2
+          }
+        ],
+        "id": "exi07-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "打出時已鎖定星塵計算；此卡回手不回溯減少原有星塵。"
+    ],
+    "rulings": [
+      {
+        "category": "放逐者",
+        "questionIndexes": [
+          2
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi08",
+    "name": "邪祟獵人",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 3,
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "where": {
+              "volume": {
+                "gte": 3
+              },
+              "sinful": true
+            },
+            "amount": 1
+          }
+        ],
+        "id": "exi08-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi09",
+    "name": "盜火賊",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 3,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_spell",
+            "max": 2,
+            "bind": "exiled_count"
+          },
+          {
+            "op": "exile",
+            "target": "target_opponent_discard_card",
+            "amount": {
+              "eq": "exiled_count"
+            }
+          }
+        ],
+        "id": "exi09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi10",
+    "name": "追書者地窖",
+    "faction": "放逐者",
+    "type": "地點",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "圖書館",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "discard",
+                "type": "ritual"
+              }
+            }
+          }
+        ],
+        "id": "exi10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi11",
+    "name": "惱人廣播器",
+    "faction": "放逐者",
+    "type": "地點",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "any_follower_accuse_ability_would_trigger",
+        "operations": [
+          {
+            "op": "negate",
+            "target": "triggering_accuse_ability"
+          },
+          {
+            "op": "move",
+            "target": "self_card",
+            "destination": "own_plot",
+            "amount": 1
+          }
+        ],
+        "id": "exi11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "在該能力檢查自身條件前無效化；雙方皆有本地點時，僅當前回合玩家那一張移入陰謀區。"
+    ],
+    "rulings": [
+      {
+        "category": "放逐者",
+        "questionIndexes": [
+          5,
+          6
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi12",
+    "name": "Δ議會紀念碑",
+    "faction": "放逐者",
+    "type": "地點",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "庭院",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "ritual_calamity",
+            "target": "own_rituals",
+            "delta": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "field_locations",
+            "owner": "self",
+            "locationType": "庭院",
+            "gte": 2
+          },
+          {
+            "stat": "completed_rituals",
+            "owner": "self",
+            "has_completed": 1
+          }
+        ],
+        "id": "exi12-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "來源措辭為已完成一個儀式；未另有 2v2 中完成超過一個的專門裁定。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi13",
+    "name": "亡途鐵道",
+    "faction": "放逐者",
+    "type": "地點",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 4,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "own_hand_card",
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "execute_ritual_calamity",
+            "target": "own_rituals",
+            "delta": 1,
+            "repeat": {
+              "floor_divide": [
+                {
+                  "count": {
+                    "owner": "self",
+                    "zone": "discard"
+                  }
+                },
+                7
+              ]
+            },
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn",
+        "id": "exi13-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi14",
+    "name": "荊棘墓園",
+    "faction": "放逐者",
+    "type": "地點",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 4,
+    "guard": 4,
+    "locationType": "墓園",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "opponent_field_location_or_follower",
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "discard",
+                "type": "location",
+                "locationType": "荒野"
+              }
+            },
+            "amount": 1
+          },
+          {
+            "op": "exile",
+            "target": "own_discard_location",
+            "locationType": "荒野",
+            "all": true
+          },
+          {
+            "op": "destroy",
+            "target": "self_card",
+            "amount": 1
+          }
+        ],
+        "id": "exi14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi15",
+    "name": "劣質藥劑",
+    "faction": "放逐者",
+    "type": "魔法",
+    "source": "比賽積分兌換",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "remove_sin",
+            "target": "any_field_follower",
+            "amount": 1
+          }
+        ],
+        "id": "exi15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_field_follower",
+            "where": {
+              "sinful": false
+            },
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "ritual_calamity",
+            "target": "own_rituals",
+            "delta": 1,
+            "duration": "this_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 3
+          }
+        ],
+        "duration": "this_turn",
+        "id": "exi15-2",
+        "targets": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi16",
+    "name": "影子地圖",
+    "faction": "放逐者",
+    "type": "魔法",
+    "source": "比賽積分兌換",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "search",
+            "target": "own_deck_card",
+            "max": 1,
+            "destination": "own_hand",
+            "reveal": true
+          }
+        ],
+        "id": "exi16-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "place",
+            "target": "own_hand_location",
+            "destination": "own_field",
+            "optional": true,
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "id": "exi16-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [
+      "以尋找拿到的牌須公開。"
+    ],
+    "rulings": [
+      {
+        "category": "放逐者",
+        "questionIndexes": [
+          7
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi17",
+    "name": "不穩定召喚",
+    "faction": "放逐者",
+    "type": "魔法",
+    "source": "比賽積分兌換",
+    "symbols": [],
+    "calamity": 2,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_ritual",
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "execute_ritual_calamity",
+            "target": "own_rituals",
+            "delta": 2,
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn",
+        "id": "exi17-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "圖書館"
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 3
+          }
+        ],
+        "id": "exi17-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi18",
+    "name": "推倒聖像",
+    "faction": "放逐者",
+    "type": "魔法",
+    "source": "比賽積分兌換",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "opponent_field_leader"
+          },
+          {
+            "op": "disable_printed_abilities",
+            "target": "attachment_target"
+          }
+        ],
+        "duration": "while_attached",
+        "id": "exi18-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "follower",
+                "faction": "放逐者"
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 4
+          }
+        ],
+        "id": "exi18-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi31",
+    "name": "小麵團狗",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "野性",
+      "禁忌"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi31/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "供品",
+        "rule": "offering",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "has_keyword",
+            "keyword": "供品"
+          }
+        ],
+        "id": "exi31-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "move",
+            "target": "self_card",
+            "destination": "own_plot",
+            "amount": 1
+          },
+          {
+            "op": "set_sinful",
+            "target": "own_field_follower",
+            "amount": 1
+          }
+        ],
+        "id": "exi31-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi32",
+    "name": "小報記者",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi32/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "own_hand",
+            "all": true
+          }
+        ],
+        "id": "exi32-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "target_opponent_hand",
+            "all": true
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          }
+        ],
+        "id": "exi32-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "exi33",
+    "name": "殉道者",
+    "faction": "放逐者",
+    "type": "信徒",
+    "source": "比賽積分兌換",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/exi33/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "聖戰",
+        "rule": "holy_war",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "has_keyword",
+            "keyword": "聖戰"
+          },
+          {
+            "op": "require_solo_attack",
+            "target": "self_card"
+          }
+        ],
+        "id": "exi33-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_attacks",
+        "operations": [
+          {
+            "op": "replace_attack_result",
+            "target": "card_attacked_by_self",
+            "result": "exile"
+          },
+          {
+            "op": "exile",
+            "target": "self_card",
+            "amount": 1
+          }
+        ],
+        "id": "exi33-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

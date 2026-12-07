@@ -1,0 +1,2077 @@
+{
+  "vir05": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "all_opponent_field_followers",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "禁忌",
+                "size": 4
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "vir06": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "follower_accused_by_self"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "volume",
+            "owner": "follower_accused_by_self",
+            "lt": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "聖地"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "vir07": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_follower",
+            "max": 2
+          },
+          {
+            "op": "place",
+            "target": "own_discard_location",
+            "locationType": "荒野",
+            "destination": "own_field",
+            "repeat": {
+              "per": "followers_exiled_by_previous_operation"
+            },
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  "vir08": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_spell_played",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_follower",
+            "amount": 1
+          },
+          {
+            "op": "return",
+            "target": "own_discard_card",
+            "destination": "own_hand",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "calamity",
+            "owner": "played_spell",
+            "gte": 4
+          }
+        ]
+      }
+    ]
+  },
+  "vir09": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          },
+          {
+            "op": "search",
+            "target": "own_deck_spell",
+            "max": 1,
+            "destination": "own_hand"
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ]
+  },
+  "vir10": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "play",
+            "target": "own_spell",
+            "fromZones": [
+              "hand",
+              "plot"
+            ],
+            "optional": true,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "荒野"
+              }
+            },
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "vir11": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "accuse_volume",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "enemy",
+                "zone": "field",
+                "type": "follower",
+                "sinful": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "completed_rituals",
+            "owner": "self",
+            "has_completed": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "來源措辭為已完成一個儀式；未另有 2v2 中完成超過一個的專門裁定。"
+    ]
+  },
+  "vir12": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_field_location",
+            "locationType": "荒野",
+            "amount": 1
+          },
+          {
+            "op": "draw",
+            "target": "own_deck",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_field_wilderness_destroyed",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ]
+  },
+  "vir13": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "opponent_field_follower",
+            "where": {
+              "volume": {
+                "lt": {
+                  "floor_divide": [
+                    {
+                      "stat": "symbol_count",
+                      "owner": "self",
+                      "symbol": "知識"
+                    },
+                    2
+                  ]
+                }
+              }
+            },
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "vir14": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "play",
+            "target": "own_attachment_spell",
+            "max": 1,
+            "fromZones": [
+              "hand",
+              "plot",
+              "discard"
+            ],
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "vir15": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_attack",
+            "target": "all_field_followers",
+            "where": {
+              "volume": {
+                "lte": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "all_field_followers",
+            "delta": -1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "field_locations",
+            "owner": "self",
+            "eq": 1
+          }
+        ]
+      }
+    ]
+  },
+  "vir16": {
+    "effects": [],
+    "notes": [
+      "上游標記此地點沒有牌面效果。"
+    ]
+  },
+  "vir17": {
+    "effects": [],
+    "notes": [
+      "上游標記此地點沒有牌面效果。"
+    ]
+  },
+  "vir18": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "search",
+            "target": "own_spell",
+            "max": 1,
+            "fromZones": [
+              "deck",
+              "discard"
+            ],
+            "destination": "own_hand"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_field_location",
+            "locationType": "荒野",
+            "amount": 1
+          },
+          {
+            "op": "move",
+            "target": "self_card",
+            "destination": "own_plot",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "limits": {
+          "optional_sequence": true
+        }
+      }
+    ]
+  },
+  "vir19": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -2,
+            "duration": "while_attached"
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "自然",
+                "size": 1
+              }
+            },
+            "duration": "this_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "vir20": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "prohibit_sin",
+            "target": "attachment_target"
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 1
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "vir21": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower",
+            "where": {
+              "sinful": true,
+              "volume": {
+                "lte": 2
+              }
+            }
+          },
+          {
+            "op": "replace_card_type",
+            "target": "attachment_target",
+            "newType": "location",
+            "locationType": "荒野",
+            "guardFrom": "attachment_target.original_volume"
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "attachment_target",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "vir22": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -2,
+            "duration": "while_attached"
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "any_field_follower",
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "禁忌",
+                "size": 2
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "vir23": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -2,
+            "duration": "while_attached"
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "opponent_field_follower",
+            "where": {
+              "volume": {
+                "lt": {
+                  "stat": "volume",
+                  "owner": "attachment_target"
+                }
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 3
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "vir24": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_follower",
+            "bind": "first_exiled_follower",
+            "amount": 1
+          },
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "where": {
+              "volume": {
+                "eq": {
+                  "stat": "volume",
+                  "owner": "first_exiled_follower"
+                }
+              }
+            },
+            "all": true
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "win",
+            "player": "self"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 5
+          },
+          {
+            "stat": "exiled_followers",
+            "owner": "self",
+            "gt": {
+              "stat": "field_followers",
+              "owner": "both"
+            }
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "勝利判定使用星塵段結算當下的區域計數；上游沒說第一張被除外的信徒若受臨時聲量修正後如何取得參照值。"
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "cen05": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "remove_sin",
+            "target": "own_field_follower",
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 2
+              }
+            },
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cen06": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "accuse_volume",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "discard",
+                "type": "spell"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_spell_played",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "self_card",
+            "amount": 1
+          },
+          {
+            "op": "sacrifice",
+            "target": "self_card",
+            "fromZones": [
+              "hand"
+            ],
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "zone",
+            "owner": "self_card",
+            "eq": "hand"
+          }
+        ],
+        "limits": {
+          "optional_sequence": true
+        }
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "cen07": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "target": "own_spells",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "知識",
+                "size": 3
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cen08": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "follower_enters_field",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_discard_card",
+            "optional": true,
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          },
+          {
+            "stat": "original_volume",
+            "owner": "entering_follower",
+            "gte": 5
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "觸發文字未指定新進場信徒的控制者。"
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "cen09": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "煉金",
+                "size": 2
+              }
+            },
+            "operations": [
+              {
+                "op": "discard",
+                "target": "own_sacrificed_card",
+                "amount": 1
+              },
+              {
+                "op": "exile",
+                "target": "any_field_follower",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cen10": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_non_leader_card",
+            "where": {
+              "symbols": {
+                "醫藥": {
+                  "gte": 1
+                }
+              }
+            },
+            "amount": 1
+          },
+          {
+            "op": "trigger_spell_base",
+            "target": "own_discard_spell",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "cen11": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "self_card_used_for_flight",
+        "operations": [
+          {
+            "op": "allow_any_symbol",
+            "target": "self_card"
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_sin",
+            "target": "self_card"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "卡面只核實替代符號；飛升通用程序待核。"
+    ]
+  },
+  "cen12": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_hand_card",
+            "optional": true,
+            "bind": "hand_exile",
+            "amount": 1
+          },
+          {
+            "op": "destroy",
+            "target": "own_field_follower",
+            "condition": {
+              "previous_exile_occurred": false
+            },
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_accuse",
+            "target": "self_card"
+          }
+        ]
+      }
+    ]
+  },
+  "cen13": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "知識": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        }
+      },
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          },
+          {
+            "op": "play",
+            "target": "own_hand_spell",
+            "max": 1
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ]
+  },
+  "cen14": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "煉金": 1,
+              "醫藥": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        }
+      },
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "any_field_follower",
+            "max": 2
+          }
+        ]
+      }
+    ]
+  },
+  "cen15": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "知識": 1,
+              "醫藥": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        }
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "target": "own_spells",
+            "delta": -2,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "庭院"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cen16": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "flight_requirement",
+        "operations": [
+          {
+            "op": "require_flight_symbols",
+            "symbols": {
+              "野性": 1,
+              "知識": 1,
+              "煉金": 1
+            }
+          }
+        ],
+        "limits": {
+          "procedure": "unverified"
+        }
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_attacks",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "own_sacrificed_card",
+            "amount": 2
+          },
+          {
+            "op": "replace_attack_result",
+            "target": "card_attacked_by_self",
+            "result": "exile"
+          }
+        ],
+        "limits": {
+          "optional_sequence": true
+        }
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_sin",
+            "target": "self_card"
+          }
+        ]
+      }
+    ]
+  },
+  "cen17": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_field_follower_exiled",
+        "operations": [
+          {
+            "op": "return",
+            "target": "own_discard_card",
+            "destination": "own_hand",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          }
+        ]
+      }
+    ]
+  },
+  "cen18": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_card",
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "flight_requirement",
+            "target": "self",
+            "delta": -1,
+            "duration": "this_turn"
+          },
+          {
+            "op": "modify",
+            "stat": "stardust_requirement",
+            "target": "own_spells",
+            "delta": -2,
+            "duration": "this_turn"
+          },
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ]
+  },
+  "cen19": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "where": {
+              "volume": {
+                "lt": {
+                  "stat": "symbol_count",
+                  "owner": "self",
+                  "symbol": "野性"
+                }
+              }
+            },
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cen20": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "flight_requirement",
+            "target": "self",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 3
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cen21": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "flight_requirement",
+            "target": "self",
+            "delta": -1,
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_card",
+            "max": 4,
+            "limitScope": "combined",
+            "fromZones": [
+              "deck_top",
+              "hand",
+              "discard"
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 5
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "cen22": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "shuffle_into_deck",
+            "target": "own_discard_follower",
+            "destination": "own_deck",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "shuffle_into_deck",
+            "target": "own_discard_card",
+            "destination": "own_deck",
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "煉金",
+                "size": 1
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 6
+          }
+        ],
+        "limits": {
+          "replaces": "spell_base",
+          "optional_replacement": true
+        }
+      }
+    ]
+  },
+  "cen23": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "max": "any",
+            "where": {
+              "sinful": true
+            }
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "知識",
+                "size": 1
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 6
+          }
+        ]
+      }
+    ]
+  },
+  "cen24": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "own_deck",
+            "amount": 1
+          },
+          {
+            "op": "discard",
+            "target": "own_hand_card",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "win",
+            "player": "self"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 8
+          },
+          {
+            "stat": "symbol_count",
+            "owner": "self",
+            "symbol": "野性",
+            "gt": {
+              "stat": "field_followers",
+              "owner": "enemy"
+            }
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "exi01": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "own_deck",
+            "amount": 1
+          },
+          {
+            "op": "discard",
+            "target": "own_hand_card",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "來源 stardust=1，但信徒卡文無星塵段；保留上游欄值，勿主張星塵為詠頌要求。"
+    ]
+  },
+  "exi02": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_field_follower",
+            "amount": 1
+          }
+        ],
+        "limits": {
+          "before_self_enters_field": true
+        }
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "exi03": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "execute_ritual_calamity",
+            "target": "both_players",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "雙方各有一張時可疊加成 −2；災厄及聲量可為負值。"
+    ],
+    "qaCategories": [
+      "放逐者"
+    ]
+  },
+  "exi04": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "guard_assignment",
+        "operations": [
+          {
+            "op": "allow_guard",
+            "amount": 3
+          },
+          {
+            "op": "prohibit_guard_location_type",
+            "locationType": "荒野"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "已駐守的地點若被改成荒野，改解除駐守，仍為非罪惡。"
+    ],
+    "qaCategories": [
+      "放逐者"
+    ]
+  },
+  "exi05": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_ritual",
+            "max": 1,
+            "fromZones": [
+              "hand",
+              "discard"
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "來源 stardust=1，但信徒卡文無星塵段；保留上游欄值，勿主張星塵為詠頌要求。"
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "exi06": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "self_card",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_becomes_sinful",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "self_card",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "exi07": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_spell_played",
+        "operations": [
+          {
+            "op": "remove_sin",
+            "target": "own_field_follower",
+            "amount": 1
+          },
+          {
+            "op": "return",
+            "target": "self_card",
+            "destination": "own_hand",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "original_calamity",
+            "owner": "played_spell",
+            "lte": 2
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "打出時已鎖定星塵計算；此卡回手不回溯減少原有星塵。"
+    ],
+    "qaCategories": [
+      "放逐者"
+    ]
+  },
+  "exi08": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "where": {
+              "volume": {
+                "gte": 3
+              },
+              "sinful": true
+            },
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "exi09": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_spell",
+            "max": 2,
+            "bind": "exiled_count"
+          },
+          {
+            "op": "exile",
+            "target": "target_opponent_discard_card",
+            "amount": {
+              "eq": "exiled_count"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "exi10": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "discard",
+                "type": "ritual"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "exi11": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "any_follower_accuse_ability_would_trigger",
+        "operations": [
+          {
+            "op": "negate",
+            "target": "triggering_accuse_ability"
+          },
+          {
+            "op": "move",
+            "target": "self_card",
+            "destination": "own_plot",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "在該能力檢查自身條件前無效化；雙方皆有本地點時，僅當前回合玩家那一張移入陰謀區。"
+    ],
+    "qaCategories": [
+      "放逐者"
+    ]
+  },
+  "exi12": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "ritual_calamity",
+            "target": "own_rituals",
+            "delta": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "field_locations",
+            "owner": "self",
+            "locationType": "庭院",
+            "gte": 2
+          },
+          {
+            "stat": "completed_rituals",
+            "owner": "self",
+            "has_completed": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "來源措辭為已完成一個儀式；未另有 2v2 中完成超過一個的專門裁定。"
+    ]
+  },
+  "exi13": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "own_hand_card",
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "execute_ritual_calamity",
+            "target": "own_rituals",
+            "delta": 1,
+            "repeat": {
+              "floor_divide": [
+                {
+                  "count": {
+                    "owner": "self",
+                    "zone": "discard"
+                  }
+                },
+                7
+              ]
+            },
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ]
+  },
+  "exi14": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "opponent_field_location_or_follower",
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "discard",
+                "type": "location",
+                "locationType": "荒野"
+              }
+            },
+            "amount": 1
+          },
+          {
+            "op": "exile",
+            "target": "own_discard_location",
+            "locationType": "荒野",
+            "all": true
+          },
+          {
+            "op": "destroy",
+            "target": "self_card",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "exi15": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "remove_sin",
+            "target": "any_field_follower",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_field_follower",
+            "where": {
+              "sinful": false
+            },
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "ritual_calamity",
+            "target": "own_rituals",
+            "delta": 1,
+            "duration": "this_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 3
+          }
+        ],
+        "duration": "this_turn"
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "exi16": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "search",
+            "target": "own_deck_card",
+            "max": 1,
+            "destination": "own_hand",
+            "reveal": true
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "place",
+            "target": "own_hand_location",
+            "destination": "own_field",
+            "optional": true,
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "以尋找拿到的牌須公開。"
+    ],
+    "qaCategories": [
+      "放逐者"
+    ]
+  },
+  "exi17": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_ritual",
+            "amount": 1
+          },
+          {
+            "op": "modify",
+            "stat": "execute_ritual_calamity",
+            "target": "own_rituals",
+            "delta": 2,
+            "duration": "this_turn"
+          }
+        ],
+        "duration": "this_turn"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "圖書館"
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 3
+          }
+        ]
+      }
+    ]
+  },
+  "exi18": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "opponent_field_leader"
+          },
+          {
+            "op": "disable_printed_abilities",
+            "target": "attachment_target"
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "follower",
+                "faction": "放逐者"
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 4
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "exi31": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "has_keyword",
+            "keyword": "供品"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "move",
+            "target": "self_card",
+            "destination": "own_plot",
+            "amount": 1
+          },
+          {
+            "op": "set_sinful",
+            "target": "own_field_follower",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "exi32": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "own_hand",
+            "all": true
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "target_opponent_hand",
+            "all": true
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          }
+        ]
+      }
+    ]
+  },
+  "exi33": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "has_keyword",
+            "keyword": "聖戰"
+          },
+          {
+            "op": "require_solo_attack",
+            "target": "self_card"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_attacks",
+        "operations": [
+          {
+            "op": "replace_attack_result",
+            "target": "card_attacked_by_self",
+            "result": "exile"
+          },
+          {
+            "op": "exile",
+            "target": "self_card",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  }
+}

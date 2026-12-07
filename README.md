@@ -10,3 +10,7 @@
 這是靜態網站。直接開啟 `index.html`，或在固定目錄執行 `python -m http.server 8000`。不需要帳號、後端或外部套件；卡面原文和裁定仍請使用原查卡工具。打法與範始牌組只代表戰術推論，還未經實戰驗證。
 
 詳細來源見 [RULES_AND_SOURCES.md](RULES_AND_SOURCES.md)。
+
+## 研究資料與預組比較
+
+開啟 `research.html`（請用 HTTP 開站）可查 213 張卡的結構化規則、56 組方向搭配、11 副樣本和精確開局機率。正式資料介面、重建與未驗證的完整對局限制見 [研究資料說明](research/README.md)。

@@ -1,0 +1,2450 @@
+{
+  "schemaVersion": 1,
+  "coverage": "8x7 directional main/sub hypotheses, not a ranking",
+  "metrics": "Native 20 ordinary cards; symbols count printed icons, not turn or win rate.",
+  "resources": {
+    "cro": {
+      "symbolIcons": {
+        "夜幕": 6,
+        "知識": 3,
+        "禁忌": 4,
+        "凋零": 5
+      },
+      "followers": 11,
+      "locations": 5,
+      "spells": 4,
+      "bridges": 1,
+      "printedVoiceAtLeast3": 9
+    },
+    "fox": {
+      "symbolIcons": {
+        "野性": 7,
+        "知識": 3,
+        "自然": 6,
+        "夜幕": 6
+      },
+      "followers": 10,
+      "locations": 6,
+      "spells": 4,
+      "bridges": 1,
+      "printedVoiceAtLeast3": 3
+    },
+    "dor": {
+      "symbolIcons": {
+        "知識": 5,
+        "禁忌": 2,
+        "煉金": 3,
+        "凋零": 5
+      },
+      "followers": 10,
+      "locations": 4,
+      "spells": 6,
+      "bridges": 1,
+      "printedVoiceAtLeast3": 7
+    },
+    "asy": {
+      "symbolIcons": {
+        "凋零": 4,
+        "夜幕": 3,
+        "煉金": 4,
+        "醫藥": 4
+      },
+      "followers": 11,
+      "locations": 4,
+      "spells": 5,
+      "bridges": 0,
+      "printedVoiceAtLeast3": 5
+    },
+    "mot": {
+      "symbolIcons": {
+        "灰燼": 5,
+        "野性": 4,
+        "煉金": 5,
+        "自然": 5
+      },
+      "followers": 11,
+      "locations": 5,
+      "spells": 4,
+      "bridges": 2,
+      "printedVoiceAtLeast3": 7
+    },
+    "kit": {
+      "symbolIcons": {
+        "自然": 4,
+        "禁忌": 8,
+        "凋零": 9,
+        "灰燼": 5
+      },
+      "followers": 12,
+      "locations": 4,
+      "spells": 4,
+      "bridges": 1,
+      "printedVoiceAtLeast3": 10
+    },
+    "vir": {
+      "symbolIcons": {
+        "禁忌": 4,
+        "知識": 4,
+        "自然": 5,
+        "醫藥": 4
+      },
+      "followers": 8,
+      "locations": 5,
+      "spells": 7,
+      "bridges": 0,
+      "printedVoiceAtLeast3": 4
+    },
+    "cen": {
+      "symbolIcons": {
+        "醫藥": 5,
+        "知識": 7,
+        "煉金": 5,
+        "野性": 8
+      },
+      "followers": 12,
+      "locations": 4,
+      "spells": 4,
+      "bridges": 1,
+      "printedVoiceAtLeast3": 9
+    }
+  },
+  "pairs": [
+    {
+      "key": "cro:fox",
+      "main": "鴉教團",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox10",
+        "fox17",
+        "fox18"
+      ],
+      "hypothesis": "夜幕與多符號地點加速鋪場，祈願之子可保護場上儀式。",
+      "tradeoff": "場上夜幕信徒與夜幕符號不同，地點不計入無聲奉獻的人頭。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cro:dor",
+      "main": "鴉教團",
+      "sub": "門教團",
+      "supportIds": [
+        "dor09",
+        "dor11",
+        "dor15"
+      ],
+      "hypothesis": "概念術士回收魔法、博士撈回儀式；檔案庫可補減免。",
+      "tradeoff": "減免不能替代儀式要求的人頭或地點數。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cro:asy",
+      "main": "鴉教團",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy07",
+        "asy14",
+        "asy19"
+      ],
+      "hypothesis": "小丑提供帶除外的控訴，主治醫師回收信徒。",
+      "tradeoff": "諮商室吃煉金，不要只靠夜幕和凋零就預期它會增益。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cro:mot",
+      "main": "鴉教團",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot11",
+        "mot15",
+        "mot17"
+      ],
+      "hypothesis": "逐星霧蹄找信徒、搬運者補地點，支援群鴉風暴。",
+      "tradeoff": "搬運者要有橋；通常回陰謀區不等於直接算場上地點。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cro:kit",
+      "main": "鴉教團",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit06",
+        "kit09",
+        "kit10"
+      ],
+      "hypothesis": "供品補凋零；餐廚學徒補場，黑色葬禮看棄牌區人頭。",
+      "tradeoff": "供品不能控訴；臃腫肉團被拆後可能洗回，反而減少棄區人頭。",
+      "deckIds": [
+        "墓園與備料"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cro:vir",
+      "main": "鴉教團",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir07",
+        "vir09",
+        "vir11"
+      ],
+      "hypothesis": "找魔法與提高災厄是主軸；荒野回場可補群鴉風暴。",
+      "tradeoff": "除外己方信徒與黑色葬禮要累積棄區信徒可能衝突。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cro:cen",
+      "main": "鴉教團",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen06",
+        "cen07",
+        "cen17"
+      ],
+      "hypothesis": "已用魔法增加黃石控訴；知識支援星塵減免。",
+      "tradeoff": "還魂橋要有己方信徒被除外才有收益，不是無條件撈牌。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:cro",
+      "main": "白狐神社",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro06",
+        "cro09",
+        "cro23"
+      ],
+      "hypothesis": "用鴉司祭補場、控訴封鎖魔法護航兩個儀式。",
+      "tradeoff": "失聲詛咒要星塵達標才封鎖詠頌以外的控訴。",
+      "deckIds": [
+        "穩穩蓋場"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:dor",
+      "main": "白狐神社",
+      "sub": "門教團",
+      "supportIds": [
+        "dor05",
+        "dor09",
+        "dor15"
+      ],
+      "hypothesis": "走稻魂祭的符號減免路線，兼加魔法回收。",
+      "tradeoff": "返靈舞是守護總和，不能以減免當成守護增加。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:asy",
+      "main": "白狐神社",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy07",
+        "asy14",
+        "asy18"
+      ],
+      "hypothesis": "把被處理的信徒撈回，可留牌回應對手災厄。",
+      "tradeoff": "瘋人院花園吃凋零，且回手的信徒不能同時維持駐守。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:mot",
+      "main": "白狐神社",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot11",
+        "mot13",
+        "mot15"
+      ],
+      "hypothesis": "找得到駐守人手，也可讓地點變荒野並重建地點。",
+      "tradeoff": "別無意間把神隱修士需要的聖地改成荒野。",
+      "deckIds": [
+        "荒野重建"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:kit",
+      "main": "白狐神社",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit05",
+        "kit10",
+        "kit18"
+      ],
+      "hypothesis": "供品自然符號補稻魂祭；學徒可鋪信徒，烤箱另有完成手段。",
+      "tradeoff": "烤箱門檻是灰燼且要拆己方素材，白狐純自然不保證能開。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:vir",
+      "main": "白狐神社",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir07",
+        "vir10",
+        "vir17"
+      ],
+      "hypothesis": "回收荒野同時補自然與地點數，花藝師利用荒野接魔法。",
+      "tradeoff": "回荒野要先有棄區資源，除外己方信徒可能失去守護。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "fox:cen",
+      "main": "白狐神社",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen05",
+        "cen11",
+        "cen22"
+      ],
+      "hypothesis": "解除罪惡及回收牌堆，讓駐守牌循環更久。",
+      "tradeoff": "解除罪惡不會自動重啟駐守；需要另有重新啟動手段。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:cro",
+      "main": "門教團",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro06",
+        "cro09",
+        "cro21"
+      ],
+      "hypothesis": "鴉司祭補場、鴉派墓園循環與黯燭增加處理選項。",
+      "tradeoff": "鴉司祭讓信徒進場不代表能啟動解構。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:fox",
+      "main": "門教團",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox05",
+        "fox10",
+        "fox19"
+      ],
+      "hypothesis": "本殿能把儀式從牌庫或棄區送上場，祈願之子保護儀式。",
+      "tradeoff": "祈願之子需要自然符號；門的知識與煉金不代替自然。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:asy",
+      "main": "門教團",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy06",
+        "asy11",
+        "asy14"
+      ],
+      "hypothesis": "補解構與信徒回收；數列女士能改善反應型手牌。",
+      "tradeoff": "其控訴聲量依罪惡信徒數，不保證每局高聲量。",
+      "deckIds": [
+        "把魔法變儀式資源"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:mot",
+      "main": "門教團",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot11",
+        "mot12",
+        "mot20"
+      ],
+      "hypothesis": "逐星霧蹄能力可直接啟動駐守或解構，黃金平原補煉金。",
+      "tradeoff": "螢火蟲男孩從雙方牌頂獻祭，注意自己的剩餘牌庫。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:kit",
+      "main": "門教團",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit06",
+        "kit10",
+        "kit17"
+      ],
+      "hypothesis": "多凋零供品支援研究間與增幅管道；屠宰場能回收已用牌。",
+      "tradeoff": "供品被拆可能觸發代價，且不能拿來留手控訴。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:vir",
+      "main": "門教團",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir09",
+        "vir11",
+        "vir14"
+      ],
+      "hypothesis": "運送員找魔法，製藥廠可重複利用附著魔法。",
+      "tradeoff": "製藥廠需醫藥且只接附著，不會重用所有法術。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "dor:cen",
+      "main": "門教團",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen06",
+        "cen07",
+        "cen10"
+      ],
+      "hypothesis": "知識也能壓星塵門檻；黃石靠棄區魔法，霜蟾再用基本效果。",
+      "tradeoff": "霜蟾要除外己方醫藥非教主牌；沒醫藥場面就無法倚賴。",
+      "deckIds": [
+        "檔案與星塵"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:cro",
+      "main": "瘋人院",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro08",
+        "cro12",
+        "cro22"
+      ],
+      "hypothesis": "可選擇讓信徒轉罪惡或解除罪惡，向不同儀式切換。",
+      "tradeoff": "準備辦理出院時，別把己方非罪惡信徒改成罪惡。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:fox",
+      "main": "瘋人院",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox10",
+        "fox11",
+        "fox15"
+      ],
+      "hypothesis": "由駐守和禁止敵方襲擊保住場面；神巫之間可解除罪惡。",
+      "tradeoff": "解除罪惡的地點行動還要知識門檻與行動，並非免費。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:dor",
+      "main": "瘋人院",
+      "sub": "門教團",
+      "supportIds": [
+        "dor06",
+        "dor18",
+        "dor20"
+      ],
+      "hypothesis": "額外解構、減少首張魔法行動與短暫限制儀式。",
+      "tradeoff": "增幅管道先要凋零達標；現實扭曲禁儀式是星塵分支。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:mot",
+      "main": "瘋人院",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot06",
+        "mot09",
+        "mot17"
+      ],
+      "hypothesis": "夜鹿製造罪惡目標，聖戰對罪惡信徒施壓。",
+      "tradeoff": "鶚面祭司限單獨襲擊，且襲擊會消耗非罪惡場面。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:kit",
+      "main": "瘋人院",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit10",
+        "kit14",
+        "kit17"
+      ],
+      "hypothesis": "學徒補人，調酒師拖對手儀式，屠宰場回收功能牌。",
+      "tradeoff": "供品不宜占滿原本想留作控訴的信徒席位。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:vir",
+      "main": "瘋人院",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir09",
+        "vir14",
+        "vir19"
+      ],
+      "hypothesis": "附著壓低已進場信徒聲量，醫藥和附著回收形成循環。",
+      "tradeoff": "場上聲量降低不等於降低對手手牌控訴值。",
+      "deckIds": [
+        "附著反控"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "asy:cen",
+      "main": "瘋人院",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen05",
+        "cen06",
+        "cen22"
+      ],
+      "hypothesis": "一面維持非罪惡人頭，一面用棄區魔法提高黃石控訴。",
+      "tradeoff": "為辦理出院解除罪惡，可能讓控訴之夜離門檻更遠。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:cro",
+      "main": "逐光者",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro06",
+        "cro12",
+        "cro19"
+      ],
+      "hypothesis": "鐘塔守衛回地點，墓園回適合再下場的信徒。",
+      "tradeoff": "回手不是直接進場，別少算完成四地點的行動。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:fox",
+      "main": "逐光者",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox08",
+        "fox16",
+        "fox18"
+      ],
+      "hypothesis": "副牌增加橋和自然，稻草人能把荒野保在場上。",
+      "tradeoff": "先按四個地點＋橋規劃；不要等所有灰燼都滿才推第一分。",
+      "deckIds": [
+        "八地點橋路線"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:dor",
+      "main": "逐光者",
+      "sub": "門教團",
+      "supportIds": [
+        "dor15",
+        "dor17",
+        "dor19"
+      ],
+      "hypothesis": "知識地點幫符號儀式；中庭與物質瓦解可調整場面。",
+      "tradeoff": "門教團的圖書館增加地點但不算橋。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:asy",
+      "main": "逐光者",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy07",
+        "asy13",
+        "asy23"
+      ],
+      "hypothesis": "小丑應對敵方爆發，護理與催眠路線可幫對手減員。",
+      "tradeoff": "靠手術控場不代替己方橋與地點；牽涉罪惡場面時先數星塵。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:kit",
+      "main": "逐光者",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit07",
+        "kit13",
+        "kit19"
+      ],
+      "hypothesis": "兩枚灰燼供品加快燃燒飛蛾，頂住後可用灰燼處理人頭。",
+      "tradeoff": "不可觸岩鹽被拆有代價；供品也不能跟著進攻。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:vir",
+      "main": "逐光者",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir07",
+        "vir12",
+        "vir19"
+      ],
+      "hypothesis": "荒野可重建也能轉為魔法災厄，聲量削弱輔助聖戰。",
+      "tradeoff": "附著降聲量不自行把信徒轉成罪惡，仍要檢查目標合法。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "mot:cen",
+      "main": "逐光者",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen11",
+        "cen17",
+        "cen19"
+      ],
+      "hypothesis": "還魂橋是四地點的橋位，空蟲院另有移除低聲量信徒。",
+      "tradeoff": "不要為了飛升收益選牌，直到通用程序有來源可核對。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:cro",
+      "main": "禁忌廚房",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro08",
+        "cro09",
+        "cro23"
+      ],
+      "hypothesis": "凋零、禁忌與棄牌回收，能保住供品和儀式主線。",
+      "tradeoff": "快到九張棄牌時減少回收；不急著用飯後甜點。",
+      "deckIds": [
+        "棄牌供餐"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:fox",
+      "main": "禁忌廚房",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox06",
+        "fox08",
+        "fox20"
+      ],
+      "hypothesis": "原始完成條件外，尚可嘗試雙聖地或高守護神龕的完成效果。",
+      "tradeoff": "附屬未必湊得到雙聖地；先算聖地密度與實際守護來源。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:dor",
+      "main": "禁忌廚房",
+      "sub": "門教團",
+      "supportIds": [
+        "dor09",
+        "dor16",
+        "dor23"
+      ],
+      "hypothesis": "手牌交換及魔法回收調整棄區；凋零能成為研究間的獻祭資源。",
+      "tradeoff": "獻祭拿走棄牌區牌，會拖慢廚餘回收。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:asy",
+      "main": "禁忌廚房",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy07",
+        "asy14",
+        "asy17"
+      ],
+      "hypothesis": "小丑增加控訴強度、主治醫師用完可以再補功能信徒。",
+      "tradeoff": "地點與控訴可佔行動及手牌，供品本身不能提供反擊。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:mot",
+      "main": "禁忌廚房",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot05",
+        "mot19",
+        "mot24"
+      ],
+      "hypothesis": "補灰燼密度；遭拆地點時改由點亮燈火回場。",
+      "tradeoff": "逐光者的雙邊清場可拆己方烤箱，堆場後不宜隨便帶。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:vir",
+      "main": "禁忌廚房",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir09",
+        "vir17",
+        "vir19"
+      ],
+      "hypothesis": "額外醫藥與自然場面，並找魔法來維持控場與施壓。",
+      "tradeoff": "氣力集中在附著時，並不會自動推進棄牌區九張。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "kit:cen",
+      "main": "禁忌廚房",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen06",
+        "cen17",
+        "cen18"
+      ],
+      "hypothesis": "黃石利用已用魔法，還魂橋與百蠱堂提供額外回收或增益。",
+      "tradeoff": "百蠱堂要除外已棄牌，與廚餘回收存在直接取捨。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:cro",
+      "main": "疫病中心",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro05",
+        "cro06",
+        "cro21"
+      ],
+      "hypothesis": "快速放信徒補星塵，黯燭處理附著對策或敵方地點。",
+      "tradeoff": "被放到場上的信徒不等同於花行動打出，勿套一般出牌觸發。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:fox",
+      "main": "疫病中心",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox07",
+        "fox08",
+        "fox17"
+      ],
+      "hypothesis": "副牌支援自然與荒野，保護或主動消耗荒野取場面優勢。",
+      "tradeoff": "焚香師和稻草人同時在手時，先決定哪個荒野值得保留。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:dor",
+      "main": "疫病中心",
+      "sub": "門教團",
+      "supportIds": [
+        "dor09",
+        "dor19",
+        "dor23"
+      ],
+      "hypothesis": "回收附著魔法、調整手牌和直接除外干擾。",
+      "tradeoff": "除外敵方信徒不會增加自己的除外區信徒數。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:asy",
+      "main": "疫病中心",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy15",
+        "asy22",
+        "asy23"
+      ],
+      "hypothesis": "兩張附著補擴大感染；醫藥與藥劑師也補控訴。",
+      "tradeoff": "移除敵方被附著的信徒可能同時讓自己失去附著張數。",
+      "deckIds": [
+        "附著循環"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:mot",
+      "main": "疫病中心",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot13",
+        "mot14",
+        "mot24"
+      ],
+      "hypothesis": "創造荒野並重建，以荒野支援多段魔法。",
+      "tradeoff": "變成荒野的地點不必然讓場上已有附著條件成立。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:kit",
+      "main": "疫病中心",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit05",
+        "kit10",
+        "kit23"
+      ],
+      "hypothesis": "供品補自然，學徒維持信徒與星塵，滿條件時加一個完成手段。",
+      "tradeoff": "精心燉煮仍要求儀式已滿足；不能跳過附著數門檻。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "vir:cen",
+      "main": "疫病中心",
+      "sub": "紫靈山",
+      "supportIds": [
+        "cen07",
+        "cen18",
+        "cen23"
+      ],
+      "hypothesis": "少付星塵並主動除外，能加速魔法型場面。",
+      "tradeoff": "除外雙方罪惡信徒時也可能把附著和星塵一起清掉。",
+      "deckIds": [
+        "附著與飛升"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:cro",
+      "main": "紫靈山",
+      "sub": "鴉教團",
+      "supportIds": [
+        "cro09",
+        "cro19",
+        "cro21"
+      ],
+      "hypothesis": "回收信徒與累積已用魔法，黯燭可以清除關鍵場面牌。",
+      "tradeoff": "除外後的牌不等同棄牌中的回收素材。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:fox",
+      "main": "紫靈山",
+      "sub": "白狐神社",
+      "supportIds": [
+        "fox05",
+        "fox10",
+        "fox14"
+      ],
+      "hypothesis": "補知識、野性和可穩定留場的信徒，較容易保符號。",
+      "tradeoff": "櫻華不變罪惡，但不等於自帶高於五的聲量。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:dor",
+      "main": "紫靈山",
+      "sub": "門教團",
+      "supportIds": [
+        "dor06",
+        "dor09",
+        "dor23"
+      ],
+      "hypothesis": "補知識與煉金，回收已用魔法，集中走永生靈藥和渡生法會。",
+      "tradeoff": "先不要把牌組表現建立在未核實的通用飛升程序。",
+      "deckIds": [
+        "除外與雙色儀式"
+      ],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:asy",
+      "main": "紫靈山",
+      "sub": "瘋人院",
+      "supportIds": [
+        "asy13",
+        "asy14",
+        "asy16"
+      ],
+      "hypothesis": "醫藥符號配合回收，手術室可維持非罪惡場面。",
+      "tradeoff": "實習護士要凋零和己方罪惡素材；不是見場面就能清。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:mot",
+      "main": "紫靈山",
+      "sub": "逐光者",
+      "supportIds": [
+        "mot08",
+        "mot13",
+        "mot22"
+      ],
+      "hypothesis": "野性信徒、荒野與大幅場面位移，適合條件測試。",
+      "tradeoff": "蛾之夢會讓雙方信徒進陰謀區，先驗自己還剩多少星塵與野性。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:kit",
+      "main": "紫靈山",
+      "sub": "禁忌廚房",
+      "supportIds": [
+        "kit10",
+        "kit13",
+        "kit18"
+      ],
+      "hypothesis": "快速鋪信徒或利用供品，增加異路完成儀式的可能。",
+      "tradeoff": "烤箱灰燼是獨立門檻，不是飛升減免可抵。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    },
+    {
+      "key": "cen:vir",
+      "main": "紫靈山",
+      "sub": "疫病中心",
+      "supportIds": [
+        "vir08",
+        "vir09",
+        "vir19"
+      ],
+      "hypothesis": "醫藥和法術檢索兼顧；高災厄魔法後可用己方信徒除外回收。",
+      "tradeoff": "依賴解剖師時要留足己方信徒，別先耗光星塵供應。",
+      "deckIds": [],
+      "status": "source_based_strategy_hypothesis"
+    }
+  ],
+  "decks": [
+    {
+      "key": "fox:cro",
+      "title": "穩穩蓋場",
+      "main": "白狐神社",
+      "sub": "鴉教團",
+      "mainIds": [
+        "fox05",
+        "fox06",
+        "fox08",
+        "fox10",
+        "fox11",
+        "fox12",
+        "fox14",
+        "fox16",
+        "fox17",
+        "fox18",
+        "fox19",
+        "fox20"
+      ],
+      "subIds": [
+        "cro05",
+        "cro06",
+        "cro08",
+        "cro09",
+        "cro10",
+        "cro12",
+        "cro22",
+        "cro23"
+      ],
+      "fixedIds": [
+        "fox01",
+        "fox02",
+        "fox03",
+        "fox04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "location": {
+            "count": 6,
+            "amongInitial3": 0.6807017543859649
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "knowledge": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5789473684210527
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 13,
+            "amongInitial3": 0.9692982456140351
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "knowledge": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "wither": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5701754385964912
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "dor:asy",
+      "title": "把魔法變儀式資源",
+      "main": "門教團",
+      "sub": "瘋人院",
+      "mainIds": [
+        "dor05",
+        "dor06",
+        "dor08",
+        "dor09",
+        "dor10",
+        "dor11",
+        "dor15",
+        "dor16",
+        "dor19",
+        "dor20",
+        "dor21",
+        "dor24"
+      ],
+      "subIds": [
+        "asy06",
+        "asy07",
+        "asy11",
+        "asy14",
+        "asy16",
+        "asy19",
+        "asy22",
+        "asy23"
+      ],
+      "fixedIds": [
+        "dor01",
+        "dor02",
+        "dor03",
+        "dor04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "knowledge": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "alchemy": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "wither": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.42105263157894735
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 6,
+            "amongInitial3": 0.6807017543859649
+          },
+          "knowledge": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "alchemy": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "taboo": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "wither": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.42105263157894735
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "vir:cen",
+      "title": "附著與飛升",
+      "main": "疫病中心",
+      "sub": "紫靈山",
+      "mainIds": [
+        "vir06",
+        "vir07",
+        "vir08",
+        "vir09",
+        "vir10",
+        "vir11",
+        "vir14",
+        "vir16",
+        "vir17",
+        "vir19",
+        "vir20",
+        "vir22"
+      ],
+      "subIds": [
+        "cen05",
+        "cen06",
+        "cen07",
+        "cen10",
+        "cen11",
+        "cen17",
+        "cen18",
+        "cen23"
+      ],
+      "fixedIds": [
+        "vir01",
+        "vir02",
+        "vir03",
+        "vir04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "knowledge": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "medicine": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "taboo": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4385964912280702
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 11,
+            "amongInitial3": 0.9263157894736842
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "knowledge": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "alchemy": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "medicine": {
+            "count": 6,
+            "amongInitial3": 0.6807017543859649
+          },
+          "taboo": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5307017543859649
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "cro:kit",
+      "title": "墓園與備料",
+      "main": "鴉教團",
+      "sub": "禁忌廚房",
+      "mainIds": [
+        "cro05",
+        "cro06",
+        "cro07",
+        "cro08",
+        "cro09",
+        "cro10",
+        "cro12",
+        "cro13",
+        "cro15",
+        "cro19",
+        "cro21",
+        "cro23"
+      ],
+      "subIds": [
+        "kit05",
+        "kit06",
+        "kit08",
+        "kit09",
+        "kit10",
+        "kit14",
+        "kit17",
+        "kit19"
+      ],
+      "fixedIds": [
+        "cro01",
+        "cro02",
+        "cro03",
+        "cro04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 11,
+            "amongInitial3": 0.9263157894736842
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 9,
+            "amongInitial3": 0.8552631578947368
+          },
+          "knowledge": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "wither": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5307017543859649
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 15,
+            "amongInitial3": 0.9912280701754386
+          },
+          "location": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 13,
+            "amongInitial3": 0.9692982456140351
+          },
+          "knowledge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "wither": {
+            "count": 9,
+            "amongInitial3": 0.8552631578947368
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.39473684210526316
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "fox:mot",
+      "title": "荒野重建",
+      "main": "白狐神社",
+      "sub": "逐光者",
+      "mainIds": [
+        "fox05",
+        "fox06",
+        "fox08",
+        "fox10",
+        "fox11",
+        "fox12",
+        "fox14",
+        "fox16",
+        "fox17",
+        "fox18",
+        "fox19",
+        "fox20"
+      ],
+      "subIds": [
+        "mot05",
+        "mot09",
+        "mot11",
+        "mot13",
+        "mot15",
+        "mot17",
+        "mot19",
+        "mot24"
+      ],
+      "fixedIds": [
+        "fox01",
+        "fox02",
+        "fox03",
+        "fox04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "location": {
+            "count": 6,
+            "amongInitial3": 0.6807017543859649
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "knowledge": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5789473684210527
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 12,
+            "amongInitial3": 0.9508771929824561
+          },
+          "location": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "bridge": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "voice3": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "knowledge": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "alchemy": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "ash": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "nature": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.7
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "dor:cen",
+      "title": "檔案與星塵",
+      "main": "門教團",
+      "sub": "紫靈山",
+      "mainIds": [
+        "dor05",
+        "dor06",
+        "dor08",
+        "dor09",
+        "dor10",
+        "dor11",
+        "dor15",
+        "dor16",
+        "dor19",
+        "dor20",
+        "dor21",
+        "dor24"
+      ],
+      "subIds": [
+        "cen06",
+        "cen07",
+        "cen08",
+        "cen09",
+        "cen10",
+        "cen17",
+        "cen18",
+        "cen22"
+      ],
+      "fixedIds": [
+        "dor01",
+        "dor02",
+        "dor03",
+        "dor04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "knowledge": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "alchemy": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "wither": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.42105263157894735
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 11,
+            "amongInitial3": 0.9263157894736842
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "knowledge": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "alchemy": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "wither": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.44385964912280707
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "asy:vir",
+      "title": "附著反控",
+      "main": "瘋人院",
+      "sub": "疫病中心",
+      "mainIds": [
+        "asy07",
+        "asy10",
+        "asy11",
+        "asy12",
+        "asy13",
+        "asy14",
+        "asy15",
+        "asy16",
+        "asy18",
+        "asy19",
+        "asy22",
+        "asy23"
+      ],
+      "subIds": [
+        "vir09",
+        "vir11",
+        "vir14",
+        "vir17",
+        "vir19",
+        "vir20",
+        "vir22",
+        "vir23"
+      ],
+      "fixedIds": [
+        "asy01",
+        "asy02",
+        "asy03",
+        "asy04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 11,
+            "amongInitial3": 0.9263157894736842
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "knowledge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "alchemy": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.44385964912280707
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 9,
+            "amongInitial3": 0.8552631578947368
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "knowledge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "alchemy": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "medicine": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4736842105263158
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "mot:fox",
+      "title": "八地點橋路線",
+      "main": "逐光者",
+      "sub": "白狐神社",
+      "mainIds": [
+        "mot05",
+        "mot06",
+        "mot09",
+        "mot10",
+        "mot11",
+        "mot13",
+        "mot15",
+        "mot16",
+        "mot17",
+        "mot18",
+        "mot19",
+        "mot24"
+      ],
+      "subIds": [
+        "fox08",
+        "fox10",
+        "fox11",
+        "fox14",
+        "fox16",
+        "fox17",
+        "fox18",
+        "fox19"
+      ],
+      "fixedIds": [
+        "mot01",
+        "mot02",
+        "mot03",
+        "mot04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 11,
+            "amongInitial3": 0.9263157894736842
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "voice3": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "knowledge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "alchemy": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "ash": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "nature": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5307017543859649
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 11,
+            "amongInitial3": 0.9263157894736842
+          },
+          "location": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "bridge": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "voice3": {
+            "count": 6,
+            "amongInitial3": 0.6807017543859649
+          },
+          "knowledge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "alchemy": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "ash": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "nature": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.7333333333333334
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "kit:cro",
+      "title": "棄牌供餐",
+      "main": "禁忌廚房",
+      "sub": "鴉教團",
+      "mainIds": [
+        "kit05",
+        "kit06",
+        "kit07",
+        "kit08",
+        "kit09",
+        "kit10",
+        "kit13",
+        "kit14",
+        "kit17",
+        "kit18",
+        "kit19",
+        "kit23"
+      ],
+      "subIds": [
+        "cro08",
+        "cro09",
+        "cro12",
+        "cro13",
+        "cro15",
+        "cro19",
+        "cro21",
+        "cro23"
+      ],
+      "fixedIds": [
+        "kit01",
+        "kit02",
+        "kit03",
+        "kit04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 12,
+            "amongInitial3": 0.9508771929824561
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "knowledge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "nature": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "wither": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4631578947368421
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 13,
+            "amongInitial3": 0.9692982456140351
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 12,
+            "amongInitial3": 0.9508771929824561
+          },
+          "knowledge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "nature": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "medicine": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "taboo": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "wither": {
+            "count": 9,
+            "amongInitial3": 0.8552631578947368
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4789473684210527
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "vir:asy",
+      "title": "附著循環",
+      "main": "疫病中心",
+      "sub": "瘋人院",
+      "mainIds": [
+        "vir06",
+        "vir07",
+        "vir08",
+        "vir09",
+        "vir10",
+        "vir11",
+        "vir14",
+        "vir16",
+        "vir17",
+        "vir19",
+        "vir20",
+        "vir22"
+      ],
+      "subIds": [
+        "asy07",
+        "asy13",
+        "asy14",
+        "asy15",
+        "asy16",
+        "asy19",
+        "asy22",
+        "asy23"
+      ],
+      "fixedIds": [
+        "vir01",
+        "vir02",
+        "vir03",
+        "vir04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "knowledge": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "alchemy": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "medicine": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "taboo": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4385964912280702
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 10,
+            "amongInitial3": 0.8947368421052632
+          },
+          "location": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "bridge": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "voice3": {
+            "count": 6,
+            "amongInitial3": 0.6807017543859649
+          },
+          "knowledge": {
+            "count": 3,
+            "amongInitial3": 0.4035087719298246
+          },
+          "alchemy": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "medicine": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "taboo": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "wither": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.5043859649122807
+          }
+        }
+      },
+      "gameWinRate": null
+    },
+    {
+      "key": "cen:dor",
+      "title": "除外與雙色儀式",
+      "main": "紫靈山",
+      "sub": "門教團",
+      "mainIds": [
+        "cen05",
+        "cen06",
+        "cen07",
+        "cen08",
+        "cen09",
+        "cen10",
+        "cen11",
+        "cen12",
+        "cen17",
+        "cen18",
+        "cen19",
+        "cen22"
+      ],
+      "subIds": [
+        "dor05",
+        "dor06",
+        "dor09",
+        "dor11",
+        "dor15",
+        "dor19",
+        "dor23",
+        "dor24"
+      ],
+      "fixedIds": [
+        "cen01",
+        "cen02",
+        "cen03",
+        "cen04"
+      ],
+      "format": "1 leader + 3 rituals + 12 main + 8 secondary",
+      "evaluation": "rule-legal example, not playtested",
+      "opening": {
+        "original": {
+          "follower": {
+            "count": 12,
+            "amongInitial3": 0.9508771929824561
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 9,
+            "amongInitial3": 0.8552631578947368
+          },
+          "knowledge": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "alchemy": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 5,
+            "amongInitial3": 0.6008771929824561
+          },
+          "taboo": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4631578947368421
+          }
+        },
+        "custom": {
+          "follower": {
+            "count": 12,
+            "amongInitial3": 0.9508771929824561
+          },
+          "location": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "bridge": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "voice3": {
+            "count": 8,
+            "amongInitial3": 0.8070175438596492
+          },
+          "knowledge": {
+            "count": 7,
+            "amongInitial3": 0.7491228070175439
+          },
+          "alchemy": {
+            "count": 4,
+            "amongInitial3": 0.5087719298245614
+          },
+          "ash": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "nature": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "medicine": {
+            "count": 2,
+            "amongInitial3": 0.28421052631578947
+          },
+          "taboo": {
+            "count": 1,
+            "amongInitial3": 0.15000000000000002
+          },
+          "wither": {
+            "count": 0,
+            "amongInitial3": 0
+          },
+          "followerAndLocation": {
+            "amongInitial3": 0.4631578947368421
+          }
+        }
+      },
+      "gameWinRate": null
+    }
+  ]
+}

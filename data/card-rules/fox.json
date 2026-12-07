@@ -1,0 +1,1428 @@
+[
+  {
+    "id": "fox01",
+    "name": "雪白尾",
+    "faction": "白狐神社",
+    "type": "教主",
+    "source": "夜與序幕",
+    "symbols": [
+      "野性",
+      "知識"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "modifier",
+        "trigger": "continuous",
+        "conditions": [],
+        "targets": [
+          "own_ritual_execution"
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "ritual_execution_calamity",
+            "amount": 1,
+            "target": "own_ritual_execution"
+          }
+        ],
+        "duration": "while_this_leader_in_play",
+        "id": "fox01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": [
+              "discard",
+              "deck"
+            ],
+            "cardType": "地點",
+            "locationType": "荒野",
+            "maxAmount": 1
+          }
+        ],
+        "operations": [
+          {
+            "op": "search_and_place",
+            "owner": "self",
+            "fromAny": [
+              "discard",
+              "deck"
+            ],
+            "to": "field",
+            "cardType": "地點",
+            "locationType": "荒野",
+            "maxAmount": 1
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "fox01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox02",
+    "name": "狐嫁夜",
+    "faction": "白狐神社",
+    "type": "儀式",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "野性",
+            "operator": "gte",
+            "amount": 5
+          },
+          {
+            "metric": "any_card_present",
+            "owner": "self",
+            "zone": "field",
+            "cardIds": [
+              "fox01",
+              "fox10"
+            ]
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "fox02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox03",
+    "name": "稻魂祭",
+    "faction": "白狐神社",
+    "type": "儀式",
+    "source": "夜與序幕",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "自然",
+            "operator": "gte",
+            "amount": 5
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "fox03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox04",
+    "name": "返靈舞",
+    "faction": "白狐神社",
+    "type": "儀式",
+    "source": "夜與序幕",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "total_guard",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "地點",
+            "operator": "gte",
+            "amount": 18
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "fox04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox05",
+    "name": "神巫",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "野性",
+      "知識"
+    ],
+    "calamity": 4,
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "夜幕"
+            },
+            "operations": [
+              {
+                "op": "move",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self",
+                  "cardType": "location"
+                },
+                "toZone": "hand",
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "id": "fox05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox06",
+    "name": "神隱修士",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            },
+            "amount": 1,
+            "requiresRitualOriginalConditions": false
+          },
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "聖地"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "card_count",
+            "relation": "gte",
+            "value": 2,
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "聖地"
+            }
+          }
+        ],
+        "id": "fox06-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "完成效果不要求目標原儀式條件；須自己效果成立且未被控訴。"
+    ],
+    "rulings": [
+      {
+        "category": "白狐神社",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%99%BD%E7%8B%90%E7%A5%9E%E7%A4%BE"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox07",
+    "name": "焚香師",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 4,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "荒野"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1,
+            "result": "destroyed_woodland"
+          },
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "follower"
+            },
+            "minimumTargets": 0,
+            "maximumTargets": 2,
+            "groupConstraint": {
+              "metric": "volume_sum",
+              "relation": "lte",
+              "value": {
+                "metric": "guard",
+                "target": "destroyed_woodland"
+              }
+            }
+          }
+        ],
+        "id": "fox07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox08",
+    "name": "稻草人",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "自然"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 3
+          }
+        ],
+        "id": "fox08-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "attack",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "荒野"
+            }
+          }
+        ],
+        "id": "fox08-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox09",
+    "name": "白衣武士",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ],
+        "id": "fox09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "attack_volume",
+            "delta": 1,
+            "target": "source",
+            "perGroup": {
+              "metric": "symbol_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "夜幕"
+            }
+          }
+        ],
+        "id": "fox09-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox10",
+    "name": "祈願之子",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "野性"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ],
+        "id": "fox10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "events": [
+              "destroy",
+              "exile"
+            ],
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "symbol": "自然"
+          }
+        ],
+        "id": "fox10-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox11",
+    "name": "燈籠巡遊",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 2,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "attack",
+            "actor": "chosen_opponent"
+          }
+        ],
+        "duration": "chosen_opponent_next_turn",
+        "id": "fox11-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ],
+        "id": "fox11-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox12",
+    "name": "面守",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕",
+      "野性"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ],
+        "id": "fox12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "accusation_volume",
+            "delta": 2,
+            "target": "source",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "follower",
+                "guarding": true
+              }
+            }
+          }
+        ],
+        "id": "fox12-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox13",
+    "name": "狐渡",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "野性"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "accusation_volume",
+            "delta": 2,
+            "target": "source",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "all_players",
+                "cardType": "location",
+                "locationType": "橋"
+              }
+            }
+          }
+        ],
+        "id": "fox13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox14",
+    "name": "櫻華",
+    "faction": "白狐神社",
+    "type": "信徒",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕",
+      "自然"
+    ],
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 1
+          }
+        ],
+        "id": "fox14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "become_sinful",
+            "target": "source"
+          }
+        ],
+        "id": "fox14-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox15",
+    "name": "神巫之間",
+    "faction": "白狐神社",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "圖書館",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "知識"
+            },
+            "operations": [
+              {
+                "op": "clear_sinful",
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "follower"
+                },
+                "amount": 1,
+                "result": "restored_follower"
+              },
+              {
+                "op": "activate_keyword",
+                "keyword": "駐守",
+                "target": "restored_follower"
+              }
+            ]
+          }
+        ],
+        "id": "fox15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox16",
+    "name": "狐尾橋",
+    "faction": "白狐神社",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "野性"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "ritual_calamity",
+            "delta": 1,
+            "target": "self_ritual_execution",
+            "perGroup": {
+              "metric": "symbol_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "野性"
+            }
+          }
+        ],
+        "id": "fox16-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox17",
+    "name": "神隱之森",
+    "faction": "白狐神社",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "自然",
+      "野性"
+    ],
+    "calamity": 0,
+    "guard": 3,
+    "locationType": "荒野",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox17/",
+    "cardTextStatus": "explicit_no_effect",
+    "effects": [],
+    "notes": [
+      "來源明示無卡牌效果。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox18",
+    "name": "稻原",
+    "faction": "白狐神社",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "自然",
+      "自然",
+      "夜幕"
+    ],
+    "calamity": 0,
+    "guard": 2,
+    "locationType": "荒野",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox18/",
+    "cardTextStatus": "explicit_no_effect",
+    "effects": [],
+    "notes": [
+      "來源明示無卡牌效果。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox19",
+    "name": "本殿",
+    "faction": "白狐神社",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "野性"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "search",
+            "fromZones": [
+              {
+                "zone": "discard",
+                "owner": "self",
+                "cardType": "ritual"
+              },
+              {
+                "zone": "deck",
+                "owner": "self",
+                "cardType": "ritual"
+              }
+            ],
+            "toZone": "field",
+            "toOwner": "self",
+            "minimumTargets": 0,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "fox19-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox20",
+    "name": "遺忘神龕",
+    "faction": "白狐神社",
+    "type": "地點",
+    "source": "夜與序幕",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox20/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            },
+            "amount": 1,
+            "requiresRitualOriginalConditions": false
+          },
+          {
+            "op": "destroy",
+            "target": "source",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "guard",
+            "relation": "gte",
+            "value": 10,
+            "target": "source"
+          }
+        ],
+        "id": "fox20-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "守護不足仍能執行地點行動但無法完成此效果；遭控訴不算觸發成功。完成效果不要求目標原儀式條件。"
+    ],
+    "rulings": [
+      {
+        "category": "白狐神社",
+        "questionIndexes": [
+          1,
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%99%BD%E7%8B%90%E7%A5%9E%E7%A4%BE"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox21",
+    "name": "狐火",
+    "faction": "白狐神社",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower",
+              "volume": {
+                "lte": 3
+              }
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "fox21-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower",
+              "volume": {
+                "lte": 2
+              }
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1,
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "fox21-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox22",
+    "name": "魂燈",
+    "faction": "白狐神社",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "choice",
+            "player": "chosen_opponent",
+            "options": [
+              {
+                "op": "discard",
+                "player": "chosen_opponent",
+                "fromZone": "hand",
+                "amount": 1,
+                "cardType": "follower",
+                "optional": true
+              },
+              {
+                "op": "discard",
+                "player": "chosen_opponent",
+                "fromZone": "hand",
+                "amount": 1,
+                "selection": "random",
+                "fallback": true
+              }
+            ]
+          }
+        ],
+        "id": "fox22-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "fox22-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox23",
+    "name": "時雨",
+    "faction": "白狐神社",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "card_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "location"
+              }
+            },
+            "operations": [
+              {
+                "op": "draw",
+                "player": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "id": "fox23-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "destroy_all",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "荒野"
+            },
+            "result": "destroyed_woodlands"
+          },
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "follower"
+            },
+            "amount": {
+              "sameCountAs": "destroyed_woodlands"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "fox23-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "fox24",
+    "name": "結靈",
+    "faction": "白狐神社",
+    "type": "魔法",
+    "source": "夜與序幕",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/fox24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "attack_volume",
+            "delta": 2,
+            "target": "next_self_attack",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "follower",
+                "guarding": true
+              }
+            }
+          }
+        ],
+        "duration": "next_attack_this_turn",
+        "id": "fox24-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "attack",
+            "player": "self",
+            "startingVolume": 2,
+            "turnActionCost": 0,
+            "allowsOtherFollowers": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 2,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "fox24-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [
+      "星塵襲擊即使搭配其他信徒也不再耗行動；實驗體不得與其合攻。"
+    ],
+    "rulings": [
+      {
+        "category": "白狐神社",
+        "questionIndexes": [
+          2
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%99%BD%E7%8B%90%E7%A5%9E%E7%A4%BE"
+      },
+      {
+        "category": "門教團",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%96%80%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

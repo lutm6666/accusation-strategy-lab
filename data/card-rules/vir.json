@@ -1,0 +1,1444 @@
+[
+  {
+    "id": "vir01",
+    "name": "零號病患",
+    "faction": "疫病中心",
+    "type": "教主",
+    "source": "疫與飛升",
+    "symbols": [
+      "自然",
+      "醫藥"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "modifier",
+        "trigger": "continuous",
+        "conditions": [],
+        "targets": [
+          {
+            "owner": "enemy",
+            "zone": "field",
+            "cardType": "信徒",
+            "state": "attached_to_by_magic"
+          }
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "voice",
+            "amount": -1,
+            "target": {
+              "owner": "enemy",
+              "zone": "field",
+              "cardType": "信徒",
+              "state": "attached_to_by_magic"
+            }
+          }
+        ],
+        "duration": "while_this_leader_in_play",
+        "id": "vir01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "enemy",
+            "zone": "field",
+            "cardType": "信徒",
+            "filter": {
+              "stat": "voice",
+              "operator": "lte",
+              "amount": 0
+            },
+            "amount": 1
+          }
+        ],
+        "operations": [
+          {
+            "op": "gain_control",
+            "targetIndex": 0,
+            "recipient": "self",
+            "amount": 1
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "vir01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir02",
+    "name": "毀滅計畫",
+    "faction": "疫病中心",
+    "type": "儀式",
+    "source": "疫與飛升",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "exile",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 4
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "vir02-1",
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "modifier",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "exile",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 7
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "amount": 1,
+            "target": "this_card"
+          }
+        ],
+        "id": "vir02-2",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir03",
+    "name": "擴大感染",
+    "faction": "疫病中心",
+    "type": "儀式",
+    "source": "疫與飛升",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "自然",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "card_count",
+            "owner": "all_players",
+            "zone": "field",
+            "cardType": "魔法",
+            "operator": "gte",
+            "amount": 3,
+            "state": "attached"
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "vir03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "原文未限定己方；依基本規則，未限定的「場上」涵蓋雙方。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir04",
+    "name": "疫苗研製",
+    "faction": "疫病中心",
+    "type": "儀式",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "distinct_symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "operator": "gte",
+            "amount": 6
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "vir04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "所需的是符號種類，不因解構或上鎖的檔案庫而抵免。"
+    ],
+    "rulings": [
+      {
+        "category": "疫病中心",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%96%AB%E7%97%85%E4%B8%AD%E5%BF%83"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir05",
+    "name": "垂死引路人",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "禁忌"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "all_opponent_field_followers",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "禁忌",
+                "size": 4
+              }
+            }
+          }
+        ],
+        "id": "vir05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir06",
+    "name": "慈懷",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "follower_accused_by_self"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "volume",
+            "owner": "follower_accused_by_self",
+            "lt": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "聖地"
+              }
+            }
+          }
+        ],
+        "id": "vir06-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir07",
+    "name": "感染的聖女",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 4,
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_follower",
+            "max": 2
+          },
+          {
+            "op": "place",
+            "target": "own_discard_location",
+            "locationType": "荒野",
+            "destination": "own_field",
+            "repeat": {
+              "per": "followers_exiled_by_previous_operation"
+            },
+            "amount": 2
+          }
+        ],
+        "id": "vir07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir08",
+    "name": "解剖師",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_spell_played",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_follower",
+            "amount": 1
+          },
+          {
+            "op": "return",
+            "target": "own_discard_card",
+            "destination": "own_hand",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "calamity",
+            "owner": "played_spell",
+            "gte": 4
+          }
+        ],
+        "id": "vir08-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir09",
+    "name": "危險物運送員",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          },
+          {
+            "op": "search",
+            "target": "own_deck_spell",
+            "max": 1,
+            "destination": "own_hand"
+          }
+        ],
+        "duration": "this_turn",
+        "id": "vir09-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir10",
+    "name": "Δ議會花藝師",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 4,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "play",
+            "target": "own_spell",
+            "fromZones": [
+              "hand",
+              "plot"
+            ],
+            "optional": true,
+            "repeat": {
+              "count": {
+                "owner": "self",
+                "zone": "field",
+                "type": "location",
+                "locationType": "荒野"
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "id": "vir10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir11",
+    "name": "Δ議會預言者",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 0,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "accuse_volume",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "count": {
+                "owner": "enemy",
+                "zone": "field",
+                "type": "follower",
+                "sinful": true
+              }
+            }
+          }
+        ],
+        "id": "vir11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "completed_rituals",
+            "owner": "self",
+            "has_completed": 1
+          }
+        ],
+        "id": "vir11-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "來源措辭為已完成一個儀式；未另有 2v2 中完成超過一個的專門裁定。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir12",
+    "name": "黑蓮",
+    "faction": "疫病中心",
+    "type": "信徒",
+    "source": "疫與飛升",
+    "symbols": [
+      "自然",
+      "禁忌"
+    ],
+    "calamity": 4,
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_field_location",
+            "locationType": "荒野",
+            "amount": 1
+          },
+          {
+            "op": "draw",
+            "target": "own_deck",
+            "amount": 1
+          }
+        ],
+        "id": "vir12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_field_wilderness_destroyed",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "own_spells",
+            "delta": 1,
+            "duration": "this_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "is_own_turn",
+            "owner": "self",
+            "eq": true
+          }
+        ],
+        "duration": "this_turn",
+        "id": "vir12-2",
+        "targets": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir13",
+    "name": "扭曲書庫",
+    "faction": "疫病中心",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "圖書館",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "opponent_field_follower",
+            "where": {
+              "volume": {
+                "lt": {
+                  "floor_divide": [
+                    {
+                      "stat": "symbol_count",
+                      "owner": "self",
+                      "symbol": "知識"
+                    },
+                    2
+                  ]
+                }
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "id": "vir13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir14",
+    "name": "隱密製藥廠",
+    "faction": "疫病中心",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "play",
+            "target": "own_attachment_spell",
+            "max": 1,
+            "fromZones": [
+              "hand",
+              "plot",
+              "discard"
+            ],
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 2
+              }
+            }
+          }
+        ],
+        "id": "vir14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir15",
+    "name": "隔離堡",
+    "faction": "疫病中心",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "prohibit_attack",
+            "target": "all_field_followers",
+            "where": {
+              "volume": {
+                "lte": 1
+              }
+            }
+          }
+        ],
+        "id": "vir15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_active",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "all_field_followers",
+            "delta": -1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "field_locations",
+            "owner": "self",
+            "eq": 1
+          }
+        ],
+        "id": "vir15-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir16",
+    "name": "遠古荒原",
+    "faction": "疫病中心",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "知識",
+      "自然",
+      "禁忌"
+    ],
+    "calamity": 0,
+    "guard": 2,
+    "locationType": "荒野",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir16/",
+    "cardTextStatus": "explicit_no_effect",
+    "effects": [],
+    "notes": [
+      "上游標記此地點沒有牌面效果。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir17",
+    "name": "淨化之丘",
+    "faction": "疫病中心",
+    "type": "地點",
+    "source": "疫與飛升",
+    "symbols": [
+      "自然",
+      "醫藥"
+    ],
+    "calamity": 0,
+    "guard": 3,
+    "locationType": "荒野",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir17/",
+    "cardTextStatus": "explicit_no_effect",
+    "effects": [],
+    "notes": [
+      "上游標記此地點沒有牌面效果。"
+    ],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir18",
+    "name": "起源地探索",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 6,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "search",
+            "target": "own_spell",
+            "max": 1,
+            "fromZones": [
+              "deck",
+              "discard"
+            ],
+            "destination": "own_hand"
+          }
+        ],
+        "id": "vir18-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_field_location",
+            "locationType": "荒野",
+            "amount": 1
+          },
+          {
+            "op": "move",
+            "target": "self_card",
+            "destination": "own_plot",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "limits": {
+          "optional_sequence": true
+        },
+        "id": "vir18-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir19",
+    "name": "原始樣本-衰弱",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -2,
+            "duration": "while_attached"
+          }
+        ],
+        "duration": "while_attached",
+        "id": "vir19-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "自然",
+                "size": 1
+              }
+            },
+            "duration": "this_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "duration": "this_turn",
+        "id": "vir19-2",
+        "targets": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir20",
+    "name": "原始樣本-遺忘",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir20/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "prohibit_sin",
+            "target": "attachment_target"
+          }
+        ],
+        "duration": "while_attached",
+        "id": "vir20-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_cast",
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "target": "self_card",
+            "delta": 1,
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "醫藥",
+                "size": 1
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "id": "vir20-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir21",
+    "name": "原始樣本-寄生",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower",
+            "where": {
+              "sinful": true,
+              "volume": {
+                "lte": 2
+              }
+            }
+          },
+          {
+            "op": "replace_card_type",
+            "target": "attachment_target",
+            "newType": "location",
+            "locationType": "荒野",
+            "guardFrom": "attachment_target.original_volume"
+          }
+        ],
+        "duration": "while_attached",
+        "id": "vir21-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "attachment_target",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "id": "vir21-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir22",
+    "name": "進化樣本-啟示",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -2,
+            "duration": "while_attached"
+          }
+        ],
+        "duration": "while_attached",
+        "id": "vir22-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "any_field_follower",
+            "repeat": {
+              "per_symbol_group": {
+                "owner": "self",
+                "symbol": "禁忌",
+                "size": 2
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 2
+          }
+        ],
+        "id": "vir22-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir23",
+    "name": "進化樣本-救贖",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "attach_spell",
+            "target": "any_field_follower"
+          },
+          {
+            "op": "modify",
+            "stat": "volume",
+            "target": "attachment_target",
+            "delta": -2,
+            "duration": "while_attached"
+          }
+        ],
+        "duration": "while_attached",
+        "id": "vir23-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "gain_control",
+            "target": "opponent_field_follower",
+            "where": {
+              "volume": {
+                "lt": {
+                  "stat": "volume",
+                  "owner": "attachment_target"
+                }
+              }
+            },
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 3
+          }
+        ],
+        "id": "vir23-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "vir24",
+    "name": "進化樣本-鼠王",
+    "faction": "疫病中心",
+    "type": "魔法",
+    "source": "疫與飛升",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 5,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/vir24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_base_resolves",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_field_follower",
+            "bind": "first_exiled_follower",
+            "amount": 1
+          },
+          {
+            "op": "exile",
+            "target": "any_field_follower",
+            "where": {
+              "volume": {
+                "eq": {
+                  "stat": "volume",
+                  "owner": "first_exiled_follower"
+                }
+              }
+            },
+            "all": true
+          }
+        ],
+        "id": "vir24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "stardust_resolves",
+        "operations": [
+          {
+            "op": "win",
+            "player": "self"
+          }
+        ],
+        "conditions": [
+          {
+            "stat": "stardust",
+            "owner": "self",
+            "gte": 5
+          },
+          {
+            "stat": "exiled_followers",
+            "owner": "self",
+            "gt": {
+              "stat": "field_followers",
+              "owner": "both"
+            }
+          }
+        ],
+        "id": "vir24-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 5,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [
+      "勝利判定使用星塵段結算當下的區域計數；上游沒說第一張被除外的信徒若受臨時聲量修正後如何取得參照值。"
+    ],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

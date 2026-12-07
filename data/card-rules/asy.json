@@ -1,0 +1,1420 @@
+[
+  {
+    "id": "asy01",
+    "name": "院長",
+    "faction": "瘋人院",
+    "type": "教主",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金",
+      "醫藥"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "modifier",
+        "trigger": "continuous",
+        "conditions": [],
+        "targets": [
+          {
+            "owner": "self",
+            "cardType": "信徒"
+          }
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "accusation_voice",
+            "amount": 1,
+            "target": {
+              "owner": "self",
+              "cardType": "信徒"
+            }
+          }
+        ],
+        "duration": "while_this_leader_in_play",
+        "id": "asy01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": "discard",
+            "cardType": "信徒",
+            "filter": {
+              "stat": "voice",
+              "operator": "lte",
+              "amount": 2
+            },
+            "amount": 1
+          }
+        ],
+        "operations": [
+          {
+            "op": "move",
+            "owner": "self",
+            "from": "discard",
+            "to": "hand",
+            "cardType": "信徒",
+            "filter": {
+              "stat": "voice",
+              "operator": "lte",
+              "amount": 2
+            },
+            "amount": 1
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "asy01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [
+      "控訴聲量加值不影響快速效果比對的聲量。"
+    ],
+    "rulings": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy02",
+    "name": "切開頭顱",
+    "faction": "瘋人院",
+    "type": "儀式",
+    "source": "知與癲狂",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "醫藥",
+            "operator": "gte",
+            "amount": 5
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "asy02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy03",
+    "name": "辦理出院",
+    "faction": "瘋人院",
+    "type": "儀式",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 5,
+            "state": "non_sinful"
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "asy03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy04",
+    "name": "控訴之夜",
+    "faction": "瘋人院",
+    "type": "儀式",
+    "source": "知與癲狂",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "夜幕",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "信徒",
+            "operator": "gte",
+            "amount": 5,
+            "state": "sinful"
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "asy04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy05",
+    "name": "排隊的瘋子",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "target_enemy_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "凋零",
+            "count": 3
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ],
+        "id": "asy05-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy06",
+    "name": "艾德與比利",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "解構",
+            "value": 1
+          }
+        ],
+        "id": "asy06-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_discard",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "compare",
+            "left": {
+              "query": "own_symbol_count",
+              "symbol": "煉金"
+            },
+            "operator": ">",
+            "right": {
+              "query": "own_symbol_count",
+              "symbol": "醫藥"
+            }
+          }
+        ],
+        "id": "asy06-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy07",
+    "name": "小丑",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "夜幕"
+    ],
+    "volume": 0,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "accused_card",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "exclude_card_type",
+            "target": "accused_card",
+            "type": "儀式"
+          }
+        ],
+        "id": "asy07-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy08",
+    "name": "孤單藝術家",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "targets": [
+          {
+            "target": "board_follower",
+            "stat": "volume",
+            "operator": "<=",
+            "threshold": {
+              "query": "both_board_locations_count",
+              "location_type": "聖地"
+            }
+          }
+        ],
+        "id": "asy08-1",
+        "conditions": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy09",
+    "name": "誠實的病患",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "volume": 8,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses_or_becomes_sinful",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "self",
+            "count": 1
+          }
+        ],
+        "id": "asy09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy10",
+    "name": "夢遊人",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "夜幕"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_location_action_triggers",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_board",
+            "destination": "own_hand",
+            "count": 1,
+            "card": "self"
+          }
+        ],
+        "id": "asy10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "prohibit",
+            "action": "raid",
+            "subject": "self"
+          },
+          {
+            "op": "cannot_become_sinful",
+            "target": "self"
+          }
+        ],
+        "id": "asy10-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            7
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          7
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy11",
+    "name": "數列女士",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "解構",
+            "value": 1
+          }
+        ],
+        "id": "asy11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat_by_lookup",
+            "stat": "accusation_volume",
+            "target": "self",
+            "key": {
+              "query": "own_board_follower_count",
+              "sinful": true
+            },
+            "table": {
+              "1": 2,
+              "2": 3,
+              "3": 5,
+              "4": 8
+            },
+            "otherwise": 0
+          }
+        ],
+        "id": "asy11-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy12",
+    "name": "催眠師",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "醫藥"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_plays_spell",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_board_follower",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "spell_calamity_at_least",
+            "value": 4
+          }
+        ],
+        "id": "asy12-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "若打出安眠藥，先確定星塵增災是否令災厄達到 4；若是，催眠師回手效果早於控訴。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            2
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          2
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy13",
+    "name": "實習護士",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 4,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_sinful_follower",
+            "count": 1
+          },
+          {
+            "op": "destroy",
+            "target": "enemy_board_followers",
+            "count": {
+              "equal_to": "own_sinful_followers_destroyed"
+            },
+            "chooser": "spell_controller"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "凋零",
+            "group_size": 2
+          }
+        ],
+        "id": "asy13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            4
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          4
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy14",
+    "name": "主治醫師",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_discard_follower",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "id": "asy14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "解構",
+            "value": 1
+          }
+        ],
+        "id": "asy14-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy15",
+    "name": "藥劑師",
+    "faction": "瘋人院",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "醫藥"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "accusation_volume",
+            "delta": 1,
+            "target": "own_followers"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "醫藥",
+            "group_size": 3
+          }
+        ],
+        "id": "asy15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy16",
+    "name": "手術室",
+    "faction": "瘋人院",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "醫藥"
+    ],
+    "calamity": 0,
+    "guard": 6,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "prevent_becoming_sinful",
+            "target": "own_followers",
+            "event": "after_accusing"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "醫藥",
+            "count": 4
+          }
+        ],
+        "id": "asy16-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy17",
+    "name": "廢棄電話亭",
+    "faction": "瘋人院",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "夜幕"
+    ],
+    "calamity": 4,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "each_enemy_own_board_follower",
+            "count": 1,
+            "chooser": "affected_enemy"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "夜幕",
+            "group_size": 2
+          }
+        ],
+        "id": "asy17-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            8
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          8
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy18",
+    "name": "瘋人院花園",
+    "faction": "瘋人院",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 4,
+    "guard": 4,
+    "locationType": "庭院",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_board_follower",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "凋零",
+            "group_size": 2
+          }
+        ],
+        "id": "asy18-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy19",
+    "name": "諮商室",
+    "faction": "瘋人院",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "圖書館",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "accusation_volume",
+            "delta": 1,
+            "target": "own_followers"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "煉金",
+            "group_size": 3
+          }
+        ],
+        "id": "asy19-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy20",
+    "name": "狂亂質詢",
+    "faction": "瘋人院",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 5,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy20/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "each_player_own_board_follower",
+            "count": 1,
+            "chooser": "affected_player"
+          }
+        ],
+        "id": "asy20-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_resolves_instead_of_base",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "each_player_own_board_follower",
+            "count": {
+              "query": "own_board_follower_count_per_player",
+              "fraction": [
+                1,
+                2
+              ],
+              "round": "floor"
+            },
+            "chooser": "affected_player",
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "id": "asy20-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [
+      "是否採用星塵的替代模式在結算效果時才定，不在控訴前先宣告。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            5,
+            6
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          5,
+          6
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy21",
+    "name": "安眠藥",
+    "faction": "瘋人院",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "both_board_followers",
+            "count": "all"
+          }
+        ],
+        "id": "asy21-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "醫藥",
+            "group_size": 1
+          }
+        ],
+        "id": "asy21-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            2
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          2
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy22",
+    "name": "強制拘束",
+    "faction": "瘋人院",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 5,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "attach",
+            "target": "board_follower",
+            "effects": [
+              {
+                "op": "prohibit",
+                "action": "raid",
+                "subject": "attached_follower"
+              },
+              {
+                "op": "prohibit",
+                "action": "remove_sinful",
+                "subject": "attached_follower"
+              }
+            ]
+          }
+        ],
+        "duration": "while_attached",
+        "id": "asy22-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "attached_follower",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 2,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "id": "asy22-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy23",
+    "name": "深度催眠",
+    "faction": "瘋人院",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 2,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "attach",
+            "target": "enemy_board_follower",
+            "effects": [
+              {
+                "op": "suppress_effect_box",
+                "target": "attached_follower"
+              }
+            ]
+          }
+        ],
+        "duration": "while_attached",
+        "id": "asy23-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "take_control",
+            "target": "attached_follower"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "id": "asy23-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [
+      "成功接管後，信徒離場時移到我方相應區域；附著魔法進打出者的棄牌區。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "瘋人院",
+          "questionIndexes": [
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%98%8B%E4%BA%BA%E9%99%A2"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "asy24",
+    "name": "特殊療法",
+    "faction": "瘋人院",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/asy24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "each_player_own_non_sinful_board_followers",
+            "count": 2
+          }
+        ],
+        "id": "asy24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "enemy_board_rituals",
+            "count": "all",
+            "filters": {
+              "sacrificed_cards_at_least": 3
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "id": "asy24-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "mot01",
+    "name": "灰燼皇后",
+    "faction": "逐光者",
+    "type": "教主",
+    "source": "光與盛宴",
+    "symbols": [
+      "野性",
+      "灰燼"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "modifier",
+        "trigger": "continuous",
+        "conditions": [],
+        "targets": [
+          {
+            "owner": "self",
+            "cardType": "信徒"
+          }
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "attack_voice",
+            "amount": 1,
+            "target": {
+              "owner": "self",
+              "cardType": "信徒"
+            }
+          }
+        ],
+        "duration": "while_this_leader_in_play",
+        "id": "mot01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": "field",
+            "cardType": "地點",
+            "amount": 1
+          },
+          {
+            "owner": "self",
+            "zone": "field",
+            "cardType": "信徒",
+            "amount": 1
+          }
+        ],
+        "operations": [
+          {
+            "op": "destroy",
+            "targetIndex": 0,
+            "amount": 1
+          },
+          {
+            "op": "remove_sinful_state",
+            "targetIndex": 1,
+            "amount": 1
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "mot01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot02",
+    "name": "燃燒飛蛾",
+    "faction": "逐光者",
+    "type": "儀式",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "自然",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "灰燼",
+            "operator": "gte",
+            "amount": 4
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "mot02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot03",
+    "name": "回歸原始",
+    "faction": "逐光者",
+    "type": "儀式",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "chosen_enemy",
+            "zone": "field",
+            "cardType": "信徒",
+            "operator": "lte",
+            "amount": 3
+          }
+        ],
+        "targets": [
+          "this_card",
+          "chosen_enemy"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "mot03-1",
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "game_start",
+        "conditions": [
+          {
+            "metric": "this_card_in_zone",
+            "owner": "self",
+            "zone": "hand"
+          }
+        ],
+        "operations": [
+          {
+            "op": "discard",
+            "owner": "self",
+            "from": "hand",
+            "amount": "all",
+            "except": "this_card"
+          }
+        ],
+        "id": "mot03-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot04",
+    "name": "最後的燈火",
+    "faction": "逐光者",
+    "type": "儀式",
+    "source": "光與盛宴",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "地點",
+            "operator": "gte",
+            "amount": 4
+          },
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "地點",
+            "operator": "gte",
+            "amount": 1,
+            "locationType": "橋"
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "mot04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot05",
+    "name": "縱火犯",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot05/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "聖戰",
+        "rule": "holy_war",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ],
+        "id": "mot05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "raid_volume",
+            "delta": 1,
+            "target": "self"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 1
+          }
+        ],
+        "id": "mot05-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "逐光者",
+          "questionIndexes": [
+            1
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot06",
+    "name": "夜鹿",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "野性"
+    ],
+    "calamity": 4,
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "target_enemy_hand"
+          },
+          {
+            "op": "move",
+            "source": "target_enemy_hand_follower",
+            "destination": "that_enemy_board",
+            "count": 1,
+            "filter": "minimum_volume",
+            "tie_chooser": "target_enemy"
+          },
+          {
+            "op": "set_sinful",
+            "target": "moved_follower",
+            "count": 1
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ],
+        "id": "mot06-1",
+        "conditions": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "最小聲量有並列時由該敵方選；若不能變罪惡，仍先入場。"
+    ],
+    "rulings": [
+      {
+        "category": {
+          "category": "逐光者",
+          "questionIndexes": [
+            2,
+            3
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      },
+      {
+        "category": "逐光者",
+        "questionIndexes": [
+          2,
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%90%E5%85%89%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot07",
+    "name": "發光蘑菇",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 4,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "move",
+            "source": "board_follower",
+            "destination": "intrigue",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 2
+          }
+        ],
+        "id": "mot07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot08",
+    "name": "貓修女",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "野性"
+    ],
+    "volume": 5,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot08/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "聖戰",
+        "rule": "holy_war",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ],
+        "id": "mot08-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "accusation_volume",
+            "delta": -1,
+            "target": "self"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "enemy_board_followers"
+          }
+        ],
+        "id": "mot08-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "逐光者",
+          "questionIndexes": [
+            1
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot09",
+    "name": "鶚面祭司",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "野性",
+      "煉金"
+    ],
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot09/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "聖戰",
+        "rule": "holy_war",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ],
+        "id": "mot09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "raid_must_be_solo",
+            "target": "self"
+          }
+        ],
+        "id": "mot09-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "after_self_raids",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "enemy_board_follower",
+            "count": 1,
+            "optional": true
+          }
+        ],
+        "targets": [
+          {
+            "target": "enemy_board_follower",
+            "stat": "volume",
+            "operator": "<",
+            "threshold": {
+              "query": "own_symbol_count",
+              "symbol": "野性"
+            }
+          }
+        ],
+        "id": "mot09-3",
+        "conditions": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "逐光者",
+          "questionIndexes": [
+            1
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot10",
+    "name": "蠟人",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_location",
+            "count": 1,
+            "location_type": "荒野"
+          },
+          {
+            "op": "destroy",
+            "target": "enemy_board_location",
+            "count": 1
+          }
+        ],
+        "id": "mot10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot11",
+    "name": "逐星霧蹄",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "野性"
+    ],
+    "calamity": 3,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot11/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "聖戰",
+        "rule": "holy_war",
+        "referenceOnly": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ],
+        "id": "mot11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "search",
+            "source": "own_deck",
+            "filter": "follower",
+            "max_count": 1,
+            "destination": "own_board",
+            "bind_result": "placed_follower"
+          },
+          {
+            "op": "activate_keyword",
+            "target": "placed_follower",
+            "one_of": [
+              "駐守",
+              "解構"
+            ]
+          }
+        ],
+        "id": "mot11-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": {
+          "category": "逐光者",
+          "questionIndexes": [
+            1
+          ]
+        },
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%5Bobject%20Object%5D"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot12",
+    "name": "螢火蟲男孩",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 4,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "each_player_own_deck_top",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "煉金",
+            "group_size": 2
+          }
+        ],
+        "id": "mot12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot13",
+    "name": "寄生的信者",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "駐守",
+            "value": 3
+          }
+        ],
+        "id": "mot13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "replace_location_type",
+            "target": "location_guarded_by_self",
+            "location_type": "荒野"
+          }
+        ],
+        "duration": "while_self_guards_that_location",
+        "id": "mot13-2",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "放逐者",
+        "questionIndexes": [
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E6%94%BE%E9%80%90%E8%80%85"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot14",
+    "name": "鳥語者",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "煉金"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "駐守",
+            "value": 2
+          }
+        ],
+        "id": "mot14-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_wilderness_location_destroyed",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "current_turn_is_controller"
+          }
+        ],
+        "id": "mot14-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot15",
+    "name": "搬運者",
+    "faction": "逐光者",
+    "type": "信徒",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 4,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "move_with_replacement",
+            "source": "own_discard_location",
+            "default_destination": "own_intrigue",
+            "replacement": {
+              "location_type": "荒野",
+              "destination": "own_board"
+            },
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "own_board_locations",
+            "location_type": "橋"
+          }
+        ],
+        "id": "mot15-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot16",
+    "name": "漆黑樹洞",
+    "faction": "逐光者",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "聖地",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "waive_turn_action_cost",
+            "target": "controller_first_raid_in_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "煉金",
+            "count": 4
+          }
+        ],
+        "limits": [
+          {
+            "op": "first_per_controller_turn",
+            "action": "raid"
+          }
+        ],
+        "id": "mot16-1",
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot17",
+    "name": "蠅橋",
+    "faction": "逐光者",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 3,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "自然",
+            "group_size": 2
+          }
+        ],
+        "id": "mot17-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot18",
+    "name": "誘蛾林道",
+    "faction": "逐光者",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "灰燼"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_raids",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_discard_card",
+            "count": 1,
+            "optional": true
+          }
+        ],
+        "id": "mot18-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot19",
+    "name": "燒毀的林地",
+    "faction": "逐光者",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然",
+      "灰燼"
+    ],
+    "calamity": 0,
+    "guard": 3,
+    "locationType": "荒野",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot19/",
+    "cardTextStatus": "explicit_no_effect",
+    "effects": [],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot20",
+    "name": "黃金平原",
+    "faction": "逐光者",
+    "type": "地點",
+    "source": "光與盛宴",
+    "symbols": [
+      "自然",
+      "煉金"
+    ],
+    "calamity": 0,
+    "guard": 3,
+    "locationType": "荒野",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot20/",
+    "cardTextStatus": "explicit_no_effect",
+    "effects": [],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot21",
+    "name": "森林大火",
+    "faction": "逐光者",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "both_board_locations",
+            "count": "all"
+          }
+        ],
+        "id": "mot21-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 1
+          }
+        ],
+        "id": "mot21-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot22",
+    "name": "蛾之夢",
+    "faction": "逐光者",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "source": "both_board_followers",
+            "destination": "intrigue",
+            "count": "all"
+          }
+        ],
+        "id": "mot22-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "野性",
+            "group_size": 1
+          }
+        ],
+        "id": "mot22-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot23",
+    "name": "動物語言",
+    "faction": "逐光者",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot23/",
+    "cardTextStatus": "structured_paraphrase",
+    "keywords": [
+      {
+        "name": "聖戰",
+        "rule": "holy_war",
+        "referenceOnly": true
+      }
+    ],
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "attach",
+            "target": "own_board_follower",
+            "effects": [
+              {
+                "op": "grant_keyword",
+                "keyword": "聖戰",
+                "target": "attached_follower"
+              }
+            ]
+          }
+        ],
+        "duration": "while_attached",
+        "id": "mot23-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "raid_volume",
+            "delta": 3,
+            "target": "attached_follower"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 2,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "duration": "current_turn",
+        "id": "mot23-2",
+        "targets": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "mot24",
+    "name": "點亮燈火",
+    "faction": "逐光者",
+    "type": "魔法",
+    "source": "光與盛宴",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/mot24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "source": [
+              "own_discard_location",
+              "own_intrigue_location"
+            ],
+            "destination": "own_board",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "自然",
+            "group_size": 2
+          }
+        ],
+        "id": "mot24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "own_discard_locations",
+            "location_type": "荒野"
+          }
+        ],
+        "id": "mot24-2",
+        "targets": null,
+        "duration": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

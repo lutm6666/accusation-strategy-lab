@@ -1,0 +1,2004 @@
+{
+  "asy05": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "target_enemy_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "凋零",
+            "count": 3
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ]
+      }
+    ]
+  },
+  "asy06": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "解構",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_discard",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "compare",
+            "left": {
+              "query": "own_symbol_count",
+              "symbol": "煉金"
+            },
+            "operator": ">",
+            "right": {
+              "query": "own_symbol_count",
+              "symbol": "醫藥"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "asy07": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "accused_card",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "exclude_card_type",
+            "target": "accused_card",
+            "type": "儀式"
+          }
+        ]
+      }
+    ]
+  },
+  "asy08": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "targets": [
+          {
+            "target": "board_follower",
+            "stat": "volume",
+            "operator": "<=",
+            "threshold": {
+              "query": "both_board_locations_count",
+              "location_type": "聖地"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "asy09": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses_or_becomes_sinful",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "self",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "asy10": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_location_action_triggers",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_board",
+            "destination": "own_hand",
+            "count": 1,
+            "card": "self"
+          }
+        ]
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "prohibit",
+            "action": "raid",
+            "subject": "self"
+          },
+          {
+            "op": "cannot_become_sinful",
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          7
+        ]
+      }
+    ]
+  },
+  "asy11": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "解構",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat_by_lookup",
+            "stat": "accusation_volume",
+            "target": "self",
+            "key": {
+              "query": "own_board_follower_count",
+              "sinful": true
+            },
+            "table": {
+              "1": 2,
+              "2": 3,
+              "3": 5,
+              "4": 8
+            },
+            "otherwise": 0
+          }
+        ]
+      }
+    ]
+  },
+  "asy12": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_plays_spell",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_board_follower",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "spell_calamity_at_least",
+            "value": 4
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "若打出安眠藥，先確定星塵增災是否令災厄達到 4；若是，催眠師回手效果早於控訴。"
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          2
+        ]
+      }
+    ]
+  },
+  "asy13": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_sinful_follower",
+            "count": 1
+          },
+          {
+            "op": "destroy",
+            "target": "enemy_board_followers",
+            "count": {
+              "equal_to": "own_sinful_followers_destroyed"
+            },
+            "chooser": "spell_controller"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "凋零",
+            "group_size": 2
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          4
+        ]
+      }
+    ]
+  },
+  "asy14": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_discard_follower",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "解構",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  "asy15": {
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "accusation_volume",
+            "delta": 1,
+            "target": "own_followers"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "醫藥",
+            "group_size": 3
+          }
+        ]
+      }
+    ]
+  },
+  "asy16": {
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "prevent_becoming_sinful",
+            "target": "own_followers",
+            "event": "after_accusing"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "醫藥",
+            "count": 4
+          }
+        ]
+      }
+    ]
+  },
+  "asy17": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "each_enemy_own_board_follower",
+            "count": 1,
+            "chooser": "affected_enemy"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "夜幕",
+            "group_size": 2
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          8
+        ]
+      }
+    ]
+  },
+  "asy18": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_board_follower",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "凋零",
+            "group_size": 2
+          }
+        ]
+      }
+    ]
+  },
+  "asy19": {
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "accusation_volume",
+            "delta": 1,
+            "target": "own_followers"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "煉金",
+            "group_size": 3
+          }
+        ]
+      }
+    ]
+  },
+  "asy20": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "each_player_own_board_follower",
+            "count": 1,
+            "chooser": "affected_player"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_resolves_instead_of_base",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "each_player_own_board_follower",
+            "count": {
+              "query": "own_board_follower_count_per_player",
+              "fraction": [
+                1,
+                2
+              ],
+              "round": "floor"
+            },
+            "chooser": "affected_player",
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "是否採用星塵的替代模式在結算效果時才定，不在控訴前先宣告。"
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "asy21": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "both_board_followers",
+            "count": "all"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "醫藥",
+            "group_size": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          2
+        ]
+      }
+    ]
+  },
+  "asy22": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "attach",
+            "target": "board_follower",
+            "effects": [
+              {
+                "op": "prohibit",
+                "action": "raid",
+                "subject": "attached_follower"
+              },
+              {
+                "op": "prohibit",
+                "action": "remove_sinful",
+                "subject": "attached_follower"
+              }
+            ]
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "attached_follower",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 2,
+            "evaluate_at": "spell_played"
+          }
+        ]
+      }
+    ]
+  },
+  "asy23": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "attach",
+            "target": "enemy_board_follower",
+            "effects": [
+              {
+                "op": "suppress_effect_box",
+                "target": "attached_follower"
+              }
+            ]
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "take_control",
+            "target": "attached_follower"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "成功接管後，信徒離場時移到我方相應區域；附著魔法進打出者的棄牌區。"
+    ],
+    "qaCategories": [
+      {
+        "category": "瘋人院",
+        "questionIndexes": [
+          3
+        ]
+      }
+    ]
+  },
+  "asy24": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "each_player_own_non_sinful_board_followers",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "enemy_board_rituals",
+            "count": "all",
+            "filters": {
+              "sacrificed_cards_at_least": 3
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ]
+      }
+    ]
+  },
+  "mot05": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ]
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "raid_volume",
+            "delta": 1,
+            "target": "self"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ]
+      }
+    ]
+  },
+  "mot06": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "reveal",
+            "target": "target_enemy_hand"
+          },
+          {
+            "op": "move",
+            "source": "target_enemy_hand_follower",
+            "destination": "that_enemy_board",
+            "count": 1,
+            "filter": "minimum_volume",
+            "tie_chooser": "target_enemy"
+          },
+          {
+            "op": "set_sinful",
+            "target": "moved_follower",
+            "count": 1
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "最小聲量有並列時由該敵方選；若不能變罪惡，仍先入場。"
+    ],
+    "qaCategories": [
+      {
+        "category": "逐光者",
+        "questionIndexes": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "mot07": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "move",
+            "source": "board_follower",
+            "destination": "intrigue",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 2
+          }
+        ]
+      }
+    ]
+  },
+  "mot08": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ]
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "accusation_volume",
+            "delta": -1,
+            "target": "self"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "enemy_board_followers"
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ]
+      }
+    ]
+  },
+  "mot09": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ]
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "raid_must_be_solo",
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "after_self_raids",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "enemy_board_follower",
+            "count": 1,
+            "optional": true
+          }
+        ],
+        "targets": [
+          {
+            "target": "enemy_board_follower",
+            "stat": "volume",
+            "operator": "<",
+            "threshold": {
+              "query": "own_symbol_count",
+              "symbol": "野性"
+            }
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ]
+      }
+    ]
+  },
+  "mot10": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_location",
+            "count": 1,
+            "location_type": "荒野"
+          },
+          {
+            "op": "destroy",
+            "target": "enemy_board_location",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "mot11": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "聖戰"
+          }
+        ]
+      },
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "search",
+            "source": "own_deck",
+            "filter": "follower",
+            "max_count": 1,
+            "destination": "own_board",
+            "bind_result": "placed_follower"
+          },
+          {
+            "op": "activate_keyword",
+            "target": "placed_follower",
+            "one_of": [
+              "駐守",
+              "解構"
+            ]
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "逐光者",
+        "questionIndexes": [
+          1
+        ]
+      }
+    ]
+  },
+  "mot12": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "each_player_own_deck_top",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "煉金",
+            "group_size": 2
+          }
+        ]
+      }
+    ]
+  },
+  "mot13": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "駐守",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "replace_location_type",
+            "target": "location_guarded_by_self",
+            "location_type": "荒野"
+          }
+        ],
+        "duration": "while_self_guards_that_location"
+      }
+    ]
+  },
+  "mot14": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "駐守",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_wilderness_location_destroyed",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "current_turn_is_controller"
+          }
+        ]
+      }
+    ]
+  },
+  "mot15": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "move_with_replacement",
+            "source": "own_discard_location",
+            "default_destination": "own_intrigue",
+            "replacement": {
+              "location_type": "荒野",
+              "destination": "own_board"
+            },
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "own_board_locations",
+            "location_type": "橋"
+          }
+        ]
+      }
+    ]
+  },
+  "mot16": {
+    "effects": [
+      {
+        "kind": "passive",
+        "trigger": "continuous",
+        "operations": [
+          {
+            "op": "waive_turn_action_cost",
+            "target": "controller_first_raid_in_turn"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "煉金",
+            "count": 4
+          }
+        ],
+        "limits": [
+          {
+            "op": "first_per_controller_turn",
+            "action": "raid"
+          }
+        ]
+      }
+    ]
+  },
+  "mot17": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "自然",
+            "group_size": 2
+          }
+        ]
+      }
+    ]
+  },
+  "mot18": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_raids",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "target": "own_discard_card",
+            "count": 1,
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  "mot19": {
+    "effects": []
+  },
+  "mot20": {
+    "effects": []
+  },
+  "mot21": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "both_board_locations",
+            "count": "all"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 1
+          }
+        ]
+      }
+    ]
+  },
+  "mot22": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "source": "both_board_followers",
+            "destination": "intrigue",
+            "count": "all"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "野性",
+            "group_size": 1
+          }
+        ]
+      }
+    ]
+  },
+  "mot23": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "attach",
+            "target": "own_board_follower",
+            "effects": [
+              {
+                "op": "grant_keyword",
+                "keyword": "聖戰",
+                "target": "attached_follower"
+              }
+            ]
+          }
+        ],
+        "duration": "while_attached"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "raid_volume",
+            "delta": 3,
+            "target": "attached_follower"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 2,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "duration": "current_turn"
+      }
+    ]
+  },
+  "mot24": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "source": [
+              "own_discard_location",
+              "own_intrigue_location"
+            ],
+            "destination": "own_board",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "自然",
+            "group_size": 2
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "own_discard_locations",
+            "location_type": "荒野"
+          }
+        ]
+      }
+    ]
+  },
+  "kit05": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "kit06": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "own_hand",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "kit07": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_follower",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "kit08": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "optional_or_else",
+            "optional": {
+              "op": "discard",
+              "target": "own_hand_ritual",
+              "count": 1
+            },
+            "otherwise": {
+              "op": "destroy",
+              "target": "own_board_ritual",
+              "count": 1
+            }
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "kit09": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "card_keyword",
+        "operations": [
+          {
+            "op": "keyword",
+            "name": "供品"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "self_destroyed",
+        "operations": [
+          {
+            "op": "exile",
+            "target": "own_discard_other_card",
+            "count": 1
+          },
+          {
+            "op": "shuffle_into_deck",
+            "target": "self",
+            "destination": "own_deck"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "與食材輸送帶同場且棄牌區非空時，先結算這張牌的被破壞效果，因此其最後進牌庫。"
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          2,
+          3,
+          6
+        ]
+      }
+    ]
+  },
+  "kit10": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "search",
+            "sources": [
+              "own_discard",
+              "own_deck"
+            ],
+            "filter": "follower",
+            "max_count": 1,
+            "destination": "own_board"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "凋零",
+            "group_size": 2
+          }
+        ]
+      }
+    ]
+  },
+  "kit11": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "each_player",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "禁忌",
+            "group_size": 2
+          }
+        ]
+      }
+    ]
+  },
+  "kit12": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "shuffle_into_deck",
+            "target": "own_discard_follower",
+            "destination": "own_deck"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "own_board_locations",
+            "location_type": "墓園"
+          }
+        ]
+      }
+    ]
+  },
+  "kit13": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "board_follower",
+            "count": 1
+          }
+        ],
+        "targets": [
+          {
+            "target": "board_follower",
+            "stat": "volume",
+            "operator": "<=",
+            "threshold": {
+              "query": "own_symbol_count",
+              "symbol": "灰燼"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "kit14": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant",
+        "operations": [
+          {
+            "op": "prohibit",
+            "action": "execute_ritual",
+            "subject": "target_enemy_player"
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ],
+        "duration": "target_enemy_next_turn"
+      }
+    ]
+  },
+  "kit15": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_accuses",
+        "operations": [
+          {
+            "op": "conditional_operation",
+            "target": "accused_follower",
+            "condition": {
+              "op": "own_symbol_count_at_least",
+              "symbol": "禁忌",
+              "count": 5
+            },
+            "if_true": {
+              "op": "destroy",
+              "target": "accused_follower",
+              "count": 1
+            },
+            "if_false": {
+              "op": "move",
+              "source": "accused_follower",
+              "destination": "its_hand",
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "kit16": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "own_graveyard_location_leaves_board",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "current_turn_is_controller"
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "own_ritual_leaves_board",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "enemy_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "current_turn_is_controller"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "與冷藏櫃同場且儀式完成的題例，由當前回合玩家決定觸發的先後。"
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          5
+        ]
+      }
+    ]
+  },
+  "kit17": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_follower",
+            "count": 1
+          },
+          {
+            "op": "move",
+            "source": "own_discard",
+            "destination": "own_hand",
+            "count": 1
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "禁忌",
+            "group_size": 3
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "破壞供品若觸發新效果，先結算新效果，再回到屠宰場。"
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          3
+        ]
+      }
+    ]
+  },
+  "kit18": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "own_board_followers",
+            "count": 3
+          },
+          {
+            "op": "complete_ritual",
+            "target": "own_board_ritual",
+            "count": 1
+          },
+          {
+            "op": "destroy",
+            "target": "self",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "own_symbol_count_at_least",
+            "symbol": "灰燼",
+            "count": 4
+          }
+        ]
+      }
+    ]
+  },
+  "kit19": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "controller_executes_ritual",
+        "operations": [
+          {
+            "op": "move",
+            "source": "own_discard",
+            "destination": "own_intrigue",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "kind": "triggered",
+        "trigger": "after_own_board_ritual_completed",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "self",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "第一能力在執行時觸發；即使對手控訴儀式仍會觸發。"
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "kit20": {
+    "effects": [
+      {
+        "kind": "replacement",
+        "trigger": "after_own_board_follower_destroyed",
+        "operations": [
+          {
+            "op": "replace_destination",
+            "target": "destroyed_follower",
+            "destination": "own_intrigue"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "若臃腫肉團有牌可除外並先洗回牌庫，則不再進陰謀區。"
+    ],
+    "qaCategories": [
+      {
+        "category": "禁忌廚房",
+        "questionIndexes": [
+          6
+        ]
+      }
+    ]
+  },
+  "kit21": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy",
+            "count": 1
+          },
+          {
+            "op": "discard",
+            "target": "enemy_hand",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "enemy_board_ritual",
+            "count": 1,
+            "bind_result": "affected_enemy"
+          },
+          {
+            "op": "repeat",
+            "criterion": {
+              "op": "repeat_for_each_full_group",
+              "query": "own_symbols",
+              "symbol": "自然",
+              "group_size": 2
+            },
+            "operation": {
+              "op": "exile",
+              "target": "that_enemy_deck_top",
+              "count": 1
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 3,
+            "evaluate_at": "spell_played"
+          }
+        ]
+      }
+    ]
+  },
+  "kit22": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "target": "enemy_player",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_resolves_instead_of_base",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "enemy_player_hand",
+            "count": 2,
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 4,
+            "evaluate_at": "spell_played"
+          }
+        ]
+      }
+    ]
+  },
+  "kit23": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "own_board_ritual",
+            "count": 1,
+            "condition": "ritual_requirements_met"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "spell_played_before_accusation",
+        "operations": [
+          {
+            "op": "modify_stat",
+            "stat": "calamity",
+            "delta": 1,
+            "target": "this_spell"
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 4,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each_full_group",
+            "query": "own_symbols",
+            "symbol": "灰燼",
+            "group_size": 1
+          }
+        ]
+      }
+    ]
+  },
+  "kit24": {
+    "effects": [
+      {
+        "kind": "spell",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "both_board_rituals",
+            "count": "all",
+            "record_result": "rituals_removed_by_base_effect"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_spell",
+        "operations": [
+          {
+            "op": "discard",
+            "target": "target_enemy_hand",
+            "count": 1
+          }
+        ],
+        "conditions": [
+          {
+            "op": "stardust_at_least",
+            "count": 4,
+            "evaluate_at": "spell_played"
+          }
+        ],
+        "targets": [
+          {
+            "zone": "enemy_player",
+            "count": 1,
+            "chooser": "controller"
+          }
+        ],
+        "limits": [
+          {
+            "op": "repeat_for_each",
+            "query": "rituals_removed_by_base_effect"
+          }
+        ]
+      }
+    ]
+  }
+}

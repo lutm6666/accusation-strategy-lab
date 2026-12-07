@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "dor01",
+    "name": "鑰匙持有人",
+    "faction": "門教團",
+    "type": "教主",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金",
+      "禁忌"
+    ],
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor01/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "modifier",
+        "trigger": "continuous",
+        "conditions": [],
+        "targets": [
+          {
+            "owner": "self",
+            "cardType": "魔法"
+          }
+        ],
+        "operations": [
+          {
+            "op": "modify",
+            "stat": "calamity",
+            "amount": 1,
+            "target": {
+              "owner": "self",
+              "cardType": "魔法"
+            }
+          }
+        ],
+        "duration": "while_this_leader_in_play",
+        "id": "dor01-1",
+        "limits": null
+      },
+      {
+        "kind": "activated",
+        "trigger": "own_turn_quick_effect",
+        "targets": [
+          {
+            "owner": "self",
+            "zone": "discard",
+            "cardType": "魔法",
+            "amount": 1
+          }
+        ],
+        "operations": [
+          {
+            "op": "sacrifice",
+            "owner": "self",
+            "from": "discard",
+            "cardType": "魔法",
+            "amount": 1
+          }
+        ],
+        "limits": {
+          "uses": 1,
+          "per": "own_turn",
+          "regularActionCost": 0
+        },
+        "id": "dor01-2",
+        "conditions": null,
+        "duration": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor02",
+    "name": "無知對談",
+    "faction": "門教團",
+    "type": "儀式",
+    "source": "知與癲狂",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor02/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "知識",
+            "operator": "gte",
+            "amount": 6
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "dor02-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor03",
+    "name": "開啟入口",
+    "faction": "門教團",
+    "type": "儀式",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor03/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "煉金",
+            "operator": "gte",
+            "amount": 6
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "dor03-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor04",
+    "name": "門之創造",
+    "faction": "門教團",
+    "type": "儀式",
+    "source": "知與癲狂",
+    "symbols": [
+      "禁忌"
+    ],
+    "calamity": 6,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor04/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "ritual",
+        "trigger": "ritual_execution",
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "煉金",
+            "operator": "gte",
+            "amount": 5
+          },
+          {
+            "metric": "symbol_count",
+            "owner": "self",
+            "zone": "field",
+            "symbol": "知識",
+            "operator": "gte",
+            "amount": 5
+          },
+          {
+            "metric": "card_count",
+            "owner": "self",
+            "zone": "field",
+            "cardType": "地點",
+            "operator": "gte",
+            "amount": 1,
+            "locationType": "圖書館"
+          }
+        ],
+        "targets": [
+          "this_card"
+        ],
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": "this_card"
+          }
+        ],
+        "id": "dor04-1",
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor05",
+    "name": "瘋狂數學家",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor05/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ],
+        "id": "dor05-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor06",
+    "name": "異象分析師",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "禁忌"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor06/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ],
+        "id": "dor06-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "source_keyword_value",
+            "operations": [
+              {
+                "op": "set_keyword_value",
+                "keyword": "解構",
+                "target": "source",
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "symbol": "知識"
+          }
+        ],
+        "id": "dor06-2",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor07",
+    "name": "門測量員",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 3,
+    "volume": 1,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor07/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "fromZone": {
+              "zone": "deck",
+              "owner": "self",
+              "position": "top"
+            },
+            "amount": 2,
+            "toZone": "under_self_ritual"
+          }
+        ],
+        "id": "dor07-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "獻祭前不得先看牌；獻祭後才可查看。"
+    ],
+    "rulings": [
+      {
+        "category": "門教團",
+        "questionIndexes": [
+          2
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%96%80%E6%95%99%E5%9C%98"
+      },
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor08",
+    "name": "失憶的研究員",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor08/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ],
+        "id": "dor08-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "become_sinful",
+            "target": "source"
+          }
+        ],
+        "id": "dor08-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor09",
+    "name": "概念術士",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 3,
+    "volume": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor09/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "spell"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "id": "dor09-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ],
+        "id": "dor09-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [
+      {
+        "category": "通用規則",
+        "questionIndexes": [],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%80%9A%E7%94%A8%E8%A6%8F%E5%89%87"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor10",
+    "name": "資料庫管理員",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 3,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor10/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "location",
+                "locationType": "圖書館"
+              }
+            },
+            "operations": [
+              {
+                "op": "activate_keyword",
+                "keyword": "解構",
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "follower",
+                  "sinful": false
+                },
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "id": "dor10-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor11",
+    "name": "Δ議會博士",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 4,
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor11/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move_all",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "ritual"
+            },
+            "toZone": "field",
+            "toOwner": "self"
+          }
+        ],
+        "id": "dor11-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor12",
+    "name": "知罪者",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "volume": 7,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor12/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "source_becomes_sinful",
+        "operations": [
+          {
+            "op": "choice",
+            "player": "self",
+            "options": [
+              {
+                "op": "discard",
+                "player": "self",
+                "fromZone": "hand",
+                "amount": 1,
+                "cardType": "ritual",
+                "optional": true
+              },
+              {
+                "op": "destroy",
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "ritual"
+                },
+                "minimumTargets": 1,
+                "maximumTargets": 1,
+                "fallback": true
+              }
+            ]
+          }
+        ],
+        "id": "dor12-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "若鐘塔在場，控訴使知罪者成為罪惡時仍須處理該效果，鐘塔在控訴後才破壞。"
+    ],
+    "rulings": [
+      {
+        "category": "門教團",
+        "questionIndexes": [
+          3
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%96%80%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor13",
+    "name": "實驗體",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零",
+      "禁忌"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor13/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "attack_volume",
+            "delta": 2,
+            "target": "source",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "follower",
+                "deconstructing": true
+              }
+            }
+          }
+        ],
+        "id": "dor13-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "restrict",
+            "event": "attack",
+            "target": "source",
+            "soloOnly": true
+          }
+        ],
+        "id": "dor13-2",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "不可搭配結靈的星塵襲擊。"
+    ],
+    "rulings": [
+      {
+        "category": "門教團",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%96%80%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor14",
+    "name": "未知語言學家",
+    "faction": "門教團",
+    "type": "信徒",
+    "source": "知與癲狂",
+    "symbols": [
+      "知識"
+    ],
+    "volume": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor14/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "trigger_stardust",
+            "target": {
+              "zone": "played_effect",
+              "owner": "opponent",
+              "cardType": "spell"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "禁忌"
+          }
+        ],
+        "id": "dor14-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor15",
+    "name": "上鎖的檔案庫",
+    "faction": "門教團",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "知識"
+    ],
+    "calamity": 0,
+    "guard": 5,
+    "locationType": "圖書館",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor15/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "ritual_any_symbol_requirement",
+            "delta": -1,
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "知識"
+          }
+        ],
+        "id": "dor15-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [
+      "源站疫病中心 QA 指明：不降低疫苗研製的不同符號種類數門檻。"
+    ],
+    "rulings": [
+      {
+        "category": "疫病中心",
+        "questionIndexes": [
+          1
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E7%96%AB%E7%97%85%E4%B8%AD%E5%BF%83"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor16",
+    "name": "門物質研究間",
+    "faction": "門教團",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 3,
+    "guard": 5,
+    "locationType": "圖書館",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor16/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "凋零"
+            },
+            "operations": [
+              {
+                "op": "sacrifice",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self"
+                },
+                "amount": 1,
+                "toZone": "under_self_ritual"
+              }
+            ]
+          }
+        ],
+        "id": "dor16-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor17",
+    "name": "研究室中庭",
+    "faction": "門教團",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "煉金"
+    ],
+    "calamity": 3,
+    "guard": 4,
+    "locationType": "庭院",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor17/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "煉金"
+            },
+            "operations": [
+              {
+                "op": "shuffle_into_deck",
+                "fromZones": [
+                  {
+                    "zone": "field",
+                    "owner": "self",
+                    "cardType": "follower"
+                  },
+                  {
+                    "zone": "discard",
+                    "owner": "self",
+                    "cardType": "follower"
+                  }
+                ],
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "id": "dor17-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor18",
+    "name": "增幅管道",
+    "faction": "門教團",
+    "type": "地點",
+    "source": "知與癲狂",
+    "symbols": [
+      "凋零"
+    ],
+    "calamity": 0,
+    "guard": 4,
+    "locationType": "橋",
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor18/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "set_action_cost",
+            "target": "first_self_spell_play_this_turn",
+            "amount": 0
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "凋零"
+          }
+        ],
+        "id": "dor18-1",
+        "targets": null,
+        "duration": null,
+        "limits": null
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor19",
+    "name": "物質瓦解",
+    "faction": "門教團",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 1,
+    "stardust": 3,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor19/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardTypes": [
+                "follower",
+                "location"
+              ]
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "id": "dor19-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base",
+            "operations": [
+              {
+                "op": "exile",
+                "target": {
+                  "zone": "field",
+                  "owner": "either",
+                  "cardTypes": [
+                    "follower",
+                    "location"
+                  ]
+                },
+                "minimumTargets": 1,
+                "maximumTargets": 1
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "dor19-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 3,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor20",
+    "name": "現實扭曲",
+    "faction": "門教團",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 5,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor20/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "perform_location_action",
+            "actor": "opponent"
+          }
+        ],
+        "duration": "opponent_next_turn",
+        "id": "dor20-1",
+        "conditions": null,
+        "targets": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "execute_ritual",
+            "actor": "opponent"
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 5,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "duration": "opponent_next_turn",
+        "id": "dor20-2",
+        "targets": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 5,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor21",
+    "name": "逆向儀式",
+    "faction": "門教團",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 2,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor21/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "ritual"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1,
+            "result": "chosen_ritual"
+          }
+        ],
+        "id": "dor21-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base_destroy",
+            "operations": [
+              {
+                "op": "exile",
+                "target": "chosen_ritual",
+                "minimumTargets": 1,
+                "maximumTargets": 1
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          },
+          {
+            "metric": "symbol_count",
+            "relation": "gt",
+            "value": {
+              "metric": "calamity",
+              "target": "chosen_ritual"
+            },
+            "owner": "self",
+            "symbol": "禁忌"
+          }
+        ],
+        "id": "dor21-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor22",
+    "name": "意識轉移",
+    "faction": "門教團",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 3,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor22/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "fromZone": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "amount": "any_number",
+            "toZone": "under_self_ritual"
+          }
+        ],
+        "id": "dor22-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "ritual_calamity",
+            "delta": 1,
+            "target": "self_ritual_execution",
+            "perGroup": {
+              "metric": "sacrificed_card_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "duration": "current_turn",
+        "id": "dor22-2",
+        "targets": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor23",
+    "name": "整理資料",
+    "faction": "門教團",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 5,
+    "stardust": 4,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor23/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "discard",
+            "player": "self",
+            "fromZone": "hand",
+            "amount": "any_number",
+            "result": "discarded_hand_cards"
+          },
+          {
+            "op": "draw",
+            "player": "self",
+            "amount": {
+              "sameCountAs": "discarded_hand_cards"
+            }
+          }
+        ],
+        "id": "dor23-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "exclude": "source"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "dor23-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 4,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [
+      "本牌在結算結束後才進棄牌區，不能以星塵選回正在結算的自己。"
+    ],
+    "rulings": [
+      {
+        "category": "門教團",
+        "questionIndexes": [
+          4
+        ],
+        "source": "https://accusation-card-tool.pages.dev/#/qa/%E9%96%80%E6%95%99%E5%9C%98"
+      }
+    ],
+    "reviewStatus": "source_compared_not_engine_verified"
+  },
+  {
+    "id": "dor24",
+    "name": "重要的數據",
+    "faction": "門教團",
+    "type": "魔法",
+    "source": "知與癲狂",
+    "symbols": [],
+    "calamity": 4,
+    "stardust": 2,
+    "sourceUrl": "https://accusation-card-tool.pages.dev/card/dor24/",
+    "cardTextStatus": "structured_paraphrase",
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "fromZone": "source",
+            "amount": 1,
+            "toZone": "under_self_ritual"
+          }
+        ],
+        "id": "dor24-1",
+        "conditions": null,
+        "targets": null,
+        "duration": null,
+        "limits": null
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "煉金"
+            },
+            "operations": [
+              {
+                "op": "draw",
+                "player": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 2,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "id": "dor24-2",
+        "targets": null,
+        "duration": null,
+        "limits": null,
+        "activation": {
+          "metric": "stardust",
+          "operator": "gte",
+          "amount": 2,
+          "snapshot": "at_spell_play",
+          "canceled_if_spell_accused": true
+        }
+      }
+    ],
+    "notes": [],
+    "rulings": [],
+    "reviewStatus": "source_compared_not_engine_verified"
+  }
+]

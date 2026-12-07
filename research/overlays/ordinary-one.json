@@ -1,0 +1,2161 @@
+{
+  "cro05": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "player": "self",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro06": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "hand",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "toZone": "field",
+            "toOwner": "self",
+            "minimumTargets": 0,
+            "maximumTargets": 1,
+            "result": "placed_follower"
+          },
+          {
+            "op": "trigger_effect",
+            "effect": "chant",
+            "target": "placed_follower",
+            "createAccusationWindow": false
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "衍生詠頌沒有新的控訴窗口；放置本身不啟動駐守或解構。"
+    ],
+    "qaCategories": [
+      "鴉教團"
+    ]
+  },
+  "cro07": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "draw",
+            "player": "self",
+            "amount": 1
+          },
+          {
+            "op": "discard",
+            "player": "each_player",
+            "fromZone": "hand",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro08": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower"
+            },
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro09": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "follower",
+              "volume": {
+                "lte": 3
+              }
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1,
+            "result": "returned_follower"
+          },
+          {
+            "op": "trigger_effect",
+            "effect": "chant",
+            "target": "returned_follower",
+            "conditions": [
+              {
+                "metric": "card_count",
+                "relation": "gte",
+                "value": 1,
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "location",
+                  "locationType": "墓園"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "來源指定觸發拿回手的信徒詠頌，未寫將其進場。"
+    ]
+  },
+  "cro10": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "ritual"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro11": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "accuse",
+            "target": "source"
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "calamity",
+            "delta": 1,
+            "target": {
+              "zone": "played_effect",
+              "owner": "self",
+              "cardType": "spell"
+            },
+            "perGroup": {
+              "metric": "symbol_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "夜幕"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cro12": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "source_accuses",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "location"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro13": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "source_accuses",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "控訴的觸發效果在灰眼童進場之前結算；場上無其他信徒時不會破壞自己。"
+    ],
+    "qaCategories": [
+      "鴉教團",
+      "通用規則"
+    ]
+  },
+  "cro14": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "discard",
+            "player": "self",
+            "fromZone": "hand",
+            "amount": 2,
+            "result": "newly_discarded"
+          },
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "exclude": "newly_discarded"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "become_sinful",
+            "target": "source"
+          }
+        ]
+      }
+    ]
+  },
+  "cro15": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "凋零"
+            },
+            "operations": [
+              {
+                "op": "discard",
+                "player": "chosen_opponent",
+                "fromZone": "hand",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cro16": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "禁忌"
+            },
+            "operations": [
+              {
+                "op": "destroy",
+                "target": {
+                  "zone": "field",
+                  "owner": "either",
+                  "cardType": "follower"
+                },
+                "minimumTargets": 1,
+                "maximumTargets": 1,
+                "chosenBy": "location_action_player"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "鴉教團"
+    ]
+  },
+  "cro17": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "follower_after_accusation",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": "accusing_follower",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "破壞時間在控訴之後。知罪者先成為罪惡並處理其觸發效果，不因鐘塔而略過。"
+    ],
+    "qaCategories": [
+      "門教團"
+    ]
+  },
+  "cro18": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "self_first_chant_of_turn_after_resolution",
+        "operations": [
+          {
+            "op": "trigger_effect",
+            "effect": "chant",
+            "target": "starting_chant_of_resolved_chain",
+            "additionalTimes": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "知識"
+          }
+        ],
+        "limits": {
+          "perTurn": 1
+        }
+      }
+    ],
+    "notes": [
+      "QA 的連鎖例：本回合尚未使用巢修道院，由鴉司祭帶出鴉雛時，先結完鴉雛，再額外觸發鴉司祭。"
+    ],
+    "qaCategories": [
+      "鴉教團"
+    ]
+  },
+  "cro19": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "凋零"
+            },
+            "operations": [
+              {
+                "op": "move",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self",
+                  "cardType": "follower"
+                },
+                "toZone": "hand",
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "op": "destroy",
+            "target": "source",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro20": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "card_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "discard",
+                "owner": "self",
+                "cardType": "follower"
+              }
+            },
+            "operations": [
+              {
+                "op": "move",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self",
+                  "cardType": "spell"
+                },
+                "toZone": "hand",
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "op": "destroy",
+            "target": "source",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      }
+    ]
+  },
+  "cro21": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "excludeCardType": "leader"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "at_spell_play_before_accusation",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "calamity",
+            "delta": 2,
+            "target": "source"
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "cro22": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "clear_sinful",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower"
+            },
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "set_sinful",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower"
+            },
+            "amount": 1,
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 2,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "cro23": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "accuse_chant",
+            "actor": "opponent",
+            "target": "self_chant"
+          }
+        ],
+        "duration": "current_turn"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base",
+            "operations": [
+              {
+                "op": "prevent",
+                "event": "accuse",
+                "actor": "opponent",
+                "target": "self_effect"
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "duration": "current_turn"
+      }
+    ]
+  },
+  "cro24": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower",
+              "sinful": true
+            },
+            "minimumTargets": 0,
+            "maximumTargets": 2
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base",
+            "operations": [
+              {
+                "op": "exile",
+                "target": {
+                  "zone": "field",
+                  "owner": "either",
+                  "cardType": "follower",
+                  "sinful": true
+                },
+                "minimumTargets": 0,
+                "maximumTargets": 2
+              }
+            ],
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "fox05": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "夜幕"
+            },
+            "operations": [
+              {
+                "op": "move",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self",
+                  "cardType": "location"
+                },
+                "toZone": "hand",
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fox06": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            },
+            "amount": 1,
+            "requiresRitualOriginalConditions": false
+          },
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "聖地"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "card_count",
+            "relation": "gte",
+            "value": 2,
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "聖地"
+            }
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "完成效果不要求目標原儀式條件；須自己效果成立且未被控訴。"
+    ],
+    "qaCategories": [
+      "白狐神社"
+    ]
+  },
+  "fox07": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "荒野"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1,
+            "result": "destroyed_woodland"
+          },
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "follower"
+            },
+            "minimumTargets": 0,
+            "maximumTargets": 2,
+            "groupConstraint": {
+              "metric": "volume_sum",
+              "relation": "lte",
+              "value": {
+                "metric": "guard",
+                "target": "destroyed_woodland"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fox08": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "attack",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "荒野"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fox09": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "attack_volume",
+            "delta": 1,
+            "target": "source",
+            "perGroup": {
+              "metric": "symbol_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "夜幕"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fox10": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "events": [
+              "destroy",
+              "exile"
+            ],
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "symbol": "自然"
+          }
+        ]
+      }
+    ]
+  },
+  "fox11": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "attack",
+            "actor": "chosen_opponent"
+          }
+        ],
+        "duration": "chosen_opponent_next_turn"
+      },
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "fox12": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "accusation_volume",
+            "delta": 2,
+            "target": "source",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "follower",
+                "guarding": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fox13": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "accusation_volume",
+            "delta": 2,
+            "target": "source",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "all_players",
+                "cardType": "location",
+                "locationType": "橋"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fox14": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "駐守",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "become_sinful",
+            "target": "source"
+          }
+        ]
+      }
+    ]
+  },
+  "fox15": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "知識"
+            },
+            "operations": [
+              {
+                "op": "clear_sinful",
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "follower"
+                },
+                "amount": 1,
+                "result": "restored_follower"
+              },
+              {
+                "op": "activate_keyword",
+                "keyword": "駐守",
+                "target": "restored_follower"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fox16": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "ritual_calamity",
+            "delta": 1,
+            "target": "self_ritual_execution",
+            "perGroup": {
+              "metric": "symbol_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "野性"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fox17": {
+    "effects": [],
+    "notes": [
+      "來源明示無卡牌效果。"
+    ]
+  },
+  "fox18": {
+    "effects": [],
+    "notes": [
+      "來源明示無卡牌效果。"
+    ]
+  },
+  "fox19": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "search",
+            "fromZones": [
+              {
+                "zone": "discard",
+                "owner": "self",
+                "cardType": "ritual"
+              },
+              {
+                "zone": "deck",
+                "owner": "self",
+                "cardType": "ritual"
+              }
+            ],
+            "toZone": "field",
+            "toOwner": "self",
+            "minimumTargets": 0,
+            "maximumTargets": 1
+          }
+        ]
+      }
+    ]
+  },
+  "fox20": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "complete_ritual",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            },
+            "amount": 1,
+            "requiresRitualOriginalConditions": false
+          },
+          {
+            "op": "destroy",
+            "target": "source",
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "guard",
+            "relation": "gte",
+            "value": 10,
+            "target": "source"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "守護不足仍能執行地點行動但無法完成此效果；遭控訴不算觸發成功。完成效果不要求目標原儀式條件。"
+    ],
+    "qaCategories": [
+      "白狐神社"
+    ]
+  },
+  "fox21": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower",
+              "volume": {
+                "lte": 3
+              }
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardType": "follower",
+              "volume": {
+                "lte": 2
+              }
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1,
+            "optional": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "fox22": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "choice",
+            "player": "chosen_opponent",
+            "options": [
+              {
+                "op": "discard",
+                "player": "chosen_opponent",
+                "fromZone": "hand",
+                "amount": 1,
+                "cardType": "follower",
+                "optional": true
+              },
+              {
+                "op": "discard",
+                "player": "chosen_opponent",
+                "fromZone": "hand",
+                "amount": 1,
+                "selection": "random",
+                "fallback": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "fox23": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "card_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "location"
+              }
+            },
+            "operations": [
+              {
+                "op": "draw",
+                "player": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "destroy_all",
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "location",
+              "locationType": "荒野"
+            },
+            "result": "destroyed_woodlands"
+          },
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "follower"
+            },
+            "amount": {
+              "sameCountAs": "destroyed_woodlands"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "fox24": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "attack_volume",
+            "delta": 2,
+            "target": "next_self_attack",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "follower",
+                "guarding": true
+              }
+            }
+          }
+        ],
+        "duration": "next_attack_this_turn"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "attack",
+            "player": "self",
+            "startingVolume": 2,
+            "turnActionCost": 0,
+            "allowsOtherFollowers": true
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 2,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "星塵襲擊即使搭配其他信徒也不再耗行動；實驗體不得與其合攻。"
+    ],
+    "qaCategories": [
+      "白狐神社",
+      "門教團"
+    ]
+  },
+  "dor05": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  "dor06": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "source_keyword_value",
+            "operations": [
+              {
+                "op": "set_keyword_value",
+                "keyword": "解構",
+                "target": "source",
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "symbol": "知識"
+          }
+        ]
+      }
+    ]
+  },
+  "dor07": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "fromZone": {
+              "zone": "deck",
+              "owner": "self",
+              "position": "top"
+            },
+            "amount": 2,
+            "toZone": "under_self_ritual"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "獻祭前不得先看牌；獻祭後才可查看。"
+    ],
+    "qaCategories": [
+      "門教團",
+      "通用規則"
+    ]
+  },
+  "dor08": {
+    "effects": [
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "become_sinful",
+            "target": "source"
+          }
+        ]
+      }
+    ]
+  },
+  "dor09": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "spell"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "kind": "keyword",
+        "trigger": "normal_play_or_explicit_keyword_activation",
+        "operations": [
+          {
+            "op": "apply_keyword",
+            "keyword": "解構",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "qaCategories": [
+      "通用規則"
+    ]
+  },
+  "dor10": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "location",
+                "locationType": "圖書館"
+              }
+            },
+            "operations": [
+              {
+                "op": "activate_keyword",
+                "keyword": "解構",
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "follower",
+                  "sinful": false
+                },
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dor11": {
+    "effects": [
+      {
+        "kind": "chant",
+        "trigger": "chant_resolves",
+        "operations": [
+          {
+            "op": "move_all",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "cardType": "ritual"
+            },
+            "toZone": "field",
+            "toOwner": "self"
+          }
+        ]
+      }
+    ]
+  },
+  "dor12": {
+    "effects": [
+      {
+        "kind": "triggered",
+        "trigger": "source_becomes_sinful",
+        "operations": [
+          {
+            "op": "choice",
+            "player": "self",
+            "options": [
+              {
+                "op": "discard",
+                "player": "self",
+                "fromZone": "hand",
+                "amount": 1,
+                "cardType": "ritual",
+                "optional": true
+              },
+              {
+                "op": "destroy",
+                "target": {
+                  "zone": "field",
+                  "owner": "self",
+                  "cardType": "ritual"
+                },
+                "minimumTargets": 1,
+                "maximumTargets": 1,
+                "fallback": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "若鐘塔在場，控訴使知罪者成為罪惡時仍須處理該效果，鐘塔在控訴後才破壞。"
+    ],
+    "qaCategories": [
+      "門教團"
+    ]
+  },
+  "dor13": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "attack_volume",
+            "delta": 2,
+            "target": "source",
+            "perGroup": {
+              "metric": "card_count",
+              "groupSize": 1,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "target": {
+                "zone": "field",
+                "owner": "self",
+                "cardType": "follower",
+                "deconstructing": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "restrict",
+            "event": "attack",
+            "target": "source",
+            "soloOnly": true
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "不可搭配結靈的星塵襲擊。"
+    ],
+    "qaCategories": [
+      "門教團"
+    ]
+  },
+  "dor14": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "trigger_stardust",
+            "target": {
+              "zone": "played_effect",
+              "owner": "opponent",
+              "cardType": "spell"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "禁忌"
+          }
+        ]
+      }
+    ]
+  },
+  "dor15": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "ritual_any_symbol_requirement",
+            "delta": -1,
+            "target": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "ritual"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "知識"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "源站疫病中心 QA 指明：不降低疫苗研製的不同符號種類數門檻。"
+    ],
+    "qaCategories": [
+      "疫病中心"
+    ]
+  },
+  "dor16": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "凋零"
+            },
+            "operations": [
+              {
+                "op": "sacrifice",
+                "fromZone": {
+                  "zone": "discard",
+                  "owner": "self"
+                },
+                "amount": 1,
+                "toZone": "under_self_ritual"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dor17": {
+    "effects": [
+      {
+        "kind": "location_action",
+        "trigger": "location_action_resolves",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "煉金"
+            },
+            "operations": [
+              {
+                "op": "shuffle_into_deck",
+                "fromZones": [
+                  {
+                    "zone": "field",
+                    "owner": "self",
+                    "cardType": "follower"
+                  },
+                  {
+                    "zone": "discard",
+                    "owner": "self",
+                    "cardType": "follower"
+                  }
+                ],
+                "toOwner": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dor18": {
+    "effects": [
+      {
+        "kind": "continuous",
+        "trigger": "while_source_effect_active",
+        "operations": [
+          {
+            "op": "set_action_cost",
+            "target": "first_self_spell_play_this_turn",
+            "amount": 0
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "symbol_count",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "symbol": "凋零"
+          }
+        ]
+      }
+    ]
+  },
+  "dor19": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "either",
+              "cardTypes": [
+                "follower",
+                "location"
+              ]
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base",
+            "operations": [
+              {
+                "op": "exile",
+                "target": {
+                  "zone": "field",
+                  "owner": "either",
+                  "cardTypes": [
+                    "follower",
+                    "location"
+                  ]
+                },
+                "minimumTargets": 1,
+                "maximumTargets": 1
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 3,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  },
+  "dor20": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "perform_location_action",
+            "actor": "opponent"
+          }
+        ],
+        "duration": "opponent_next_turn"
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "prevent",
+            "event": "execute_ritual",
+            "actor": "opponent"
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 5,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "duration": "opponent_next_turn"
+      }
+    ]
+  },
+  "dor21": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "destroy",
+            "target": {
+              "zone": "field",
+              "owner": "opponent",
+              "cardType": "ritual"
+            },
+            "minimumTargets": 1,
+            "maximumTargets": 1,
+            "result": "chosen_ritual"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "replace_base",
+        "operations": [
+          {
+            "op": "replace",
+            "replaces": "base_destroy",
+            "operations": [
+              {
+                "op": "exile",
+                "target": "chosen_ritual",
+                "minimumTargets": 1,
+                "maximumTargets": 1
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          },
+          {
+            "metric": "symbol_count",
+            "relation": "gt",
+            "value": {
+              "metric": "calamity",
+              "target": "chosen_ritual"
+            },
+            "owner": "self",
+            "symbol": "禁忌"
+          }
+        ]
+      }
+    ]
+  },
+  "dor22": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "fromZone": {
+              "zone": "field",
+              "owner": "self",
+              "cardType": "follower"
+            },
+            "amount": "any_number",
+            "toZone": "under_self_ritual"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "modify",
+            "metric": "ritual_calamity",
+            "delta": 1,
+            "target": "self_ritual_execution",
+            "perGroup": {
+              "metric": "sacrificed_card_count",
+              "groupSize": 3,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self"
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ],
+        "duration": "current_turn"
+      }
+    ]
+  },
+  "dor23": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "discard",
+            "player": "self",
+            "fromZone": "hand",
+            "amount": "any_number",
+            "result": "discarded_hand_cards"
+          },
+          {
+            "op": "draw",
+            "player": "self",
+            "amount": {
+              "sameCountAs": "discarded_hand_cards"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "move",
+            "fromZone": {
+              "zone": "discard",
+              "owner": "self",
+              "exclude": "source"
+            },
+            "toZone": "hand",
+            "toOwner": "self",
+            "amount": 1
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 4,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "本牌在結算結束後才進棄牌區，不能以星塵選回正在結算的自己。"
+    ],
+    "qaCategories": [
+      "門教團"
+    ]
+  },
+  "dor24": {
+    "effects": [
+      {
+        "kind": "spell_base",
+        "trigger": "spell_resolves",
+        "operations": [
+          {
+            "op": "sacrifice",
+            "fromZone": "source",
+            "amount": 1,
+            "toZone": "under_self_ritual"
+          }
+        ]
+      },
+      {
+        "kind": "stardust",
+        "trigger": "after_base_resolution",
+        "operations": [
+          {
+            "op": "repeat",
+            "count": {
+              "metric": "symbol_count",
+              "groupSize": 2,
+              "rounding": "floor",
+              "snapshot": "at_effect_trigger",
+              "owner": "self",
+              "symbol": "煉金"
+            },
+            "operations": [
+              {
+                "op": "draw",
+                "player": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "metric": "stardust",
+            "relation": "gte",
+            "value": 2,
+            "owner": "self",
+            "snapshot": "at_spell_play"
+          }
+        ]
+      }
+    ]
+  }
+}
