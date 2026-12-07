@@ -29,9 +29,9 @@ function combination(n,k) {
 function calculate() {
   const [N,K,n,k] = fields.map(el => Number(el.value));
   const error = document.querySelector("#calc-error");
-  const valid = Number.isInteger(N)&&Number.isInteger(K)&&Number.isInteger(n)&&Number.isInteger(k)&&N>0&&K>=0&&K<=N&&n>=0&&n<=N&&k>=1&&k<=n&&k<=K;
+  const valid = Number.isInteger(N)&&Number.isInteger(K)&&Number.isInteger(n)&&Number.isInteger(k)&&N>0&&K>=0&&K<=N&&n>=0&&n<=N&&k>=1;
   if (!valid) {
-    error.textContent = "請確認：牌組張數需大於 0；關鍵卡與抽牌數不可超出牌組；最低需求需介於 1 與抽牌數、關鍵卡張數之間。";
+    error.textContent = "請確認：牌組張數需大於 0；關鍵卡與抽牌數不可超出牌組；最低需求需為正整數。";
     document.querySelector("#probability").innerHTML = "—<span>%</span>";
     document.querySelector("#probability-detail").textContent = "請修正上方數值";
     document.querySelector("#expected").textContent = "—";
