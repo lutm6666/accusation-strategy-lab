@@ -99,8 +99,8 @@ module.exports={
  kit18:{location(g,id,seat){
   if(g.symbols(seat,'灰燼')<4)return false;
   const pool=fol(g,seat);
-  if(!pool.length)return false;
-  if(pool.length<3)g.fail('Demon Oven exact three destructions with too few followers needs a ruling',{id,available:pool.length});
+  // The exact three destructions are a trigger cost, not a partial effect.
+  if(pool.length<3)return false;
   const targets=g.choose(seat,'kitchen-oven-three',pool.map(c=>c.id),{min:3,max:3});
   let directlyDestroyed=0;
   for(const target of targets){

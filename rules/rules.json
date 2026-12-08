@@ -329,6 +329,12 @@
     ],
     "defaultMandatory": true,
     "stopSequenceOnIncompleteEffect": true,
+    "sequentialTriggerCosts": {
+      "inferFromThenAlone": false,
+      "requireFullPaymentBeforeFollowup": true,
+      "resolveFollowupInOrderAsFarAsPossible": true,
+      "rollBackCompletedStepsOnIncompleteFollowup": false
+    },
     "simultaneousBothSidesException": true,
     "simultaneousOrder": "active_player_first_then_other",
     "withinPlayerOrder": "player_choice",

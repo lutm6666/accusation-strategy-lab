@@ -118,6 +118,21 @@ test('kit18 oven can directly complete a ritual that does not yet satisfy printe
  g.locationAction(k('18'));
  assert.equal(g.card(k('02')).zone,'score');assert.equal(g.card(k('18')).zone,'discard');
 });
+test('kit18 has no partial payment when only two followers are available despite four Ash',()=>{
+ const g=setup();to(g,'field',k('18'),k('07'),k('13'),k('02'));
+ assert.equal(g.symbols(0,'灰燼'),4);
+ g.locationAction(k('18'));
+ assert.equal(g.card(k('07')).zone,'field');assert.equal(g.card(k('13')).zone,'field');
+ assert.equal(g.card(k('02')).zone,'field');assert.equal(g.card(k('18')).zone,'field');
+ assert.ok(!ev(g,'destroy'));assert.ok(!ev(g,'ritual-complete'));assert.equal(g.result,null);
+});
+test('kit18 keeps three paid destructions when no field ritual can be completed',()=>{
+ const g=setup();to(g,'field',k('18'),k('06'),k('13'),k('07'));g.sin(k('07'));
+ assert.equal(g.symbols(0,'灰燼'),4);
+ g.locationAction(k('18'));
+ assert.deepEqual(g.trace.filter(e=>e.name==='destroy').map(e=>e.id),[k('06'),k('13'),k('07')]);
+ assert.equal(g.card(k('18')).zone,'field');assert.ok(!ev(g,'ritual-complete'));assert.equal(g.result,null);
+});
 test('kit19 cabinet operates before the accusation window even if execution is countered',()=>{
  const g=setup({accuse:first});to(g,'field',k('19'),k('02'),k('06'),k('08'),k('09'));to(g,'discard',k('21'));to(g,'hand',f('06'));
  g.end(k('02'));assert.equal(g.card(k('21')).zone,'plot');assert.equal(g.card(k('02')).zone,'field');
