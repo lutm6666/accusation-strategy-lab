@@ -165,6 +165,29 @@ test('dor23 cycles chosen hand cards; star recovery cannot include source in lim
  to(x,'field',d('05'),d('06'),d('07'),d('08'));to(x,'hand',d('23'),d('09'));
  x.play(d('23'));assert.equal(x.card(d('23')).zone,'discard');assert.equal(x.card(d('09')).zone,'hand');
 });
+test('dor23 independently recovers with stardust after drawing as many cards as remain',()=>{
+ for(const remaining of [0,1]){
+  for(const star of [false,true]){
+   const x=g({'gate-cycle-hand':()=>[d('09'),d('10')],
+    'gate-recover':({options})=>{assert.ok(!options.includes(d('23')));return [d('09')];}});
+   to(x,'field',d('05'),d('06'),d('07'),...(star?[d('08')]:[]));
+   to(x,'hand',d('23'),d('09'),d('10'));
+   for(const q of x.cardsIn(0,'deck'))if(!remaining||q.id!==d('11'))x.move(q.id,'discard');
+   assert.equal(x.cardsIn(0,'deck').length,remaining);
+   x.play(d('23'));
+   assert.equal(x.cardsIn(0,'deck').length,0);
+   assert.equal(x.card(d('11')).zone,remaining?'hand':'discard');
+   assert.equal(x.card(d('09')).zone,star?'hand':'discard');
+   assert.equal(x.card(d('10')).zone,'discard');assert.equal(x.card(d('23')).zone,'discard');
+   const short=at(x,remaining?'draw-shortfall':'draw-empty');
+   assert.ok(short);
+   const extra=at(x,'stardust-extra',d('23'));
+   if(star){assert.equal(extra.baseSucceeded,false);assert.ok(short.seq<extra.seq);}
+   else assert.equal(extra,undefined);
+   x.invariant();
+  }
+ }
+});
 test('dor24 may sacrifice itself from limbo, then counts alchemy and draws after placement',()=>{
  const x=g();to(x,'field',d('03'),d('07'),d('09'));to(x,'hand',d('24'));x.play(d('24'));
  assert.equal(x.card(d('24')).sacrificedTo,d('03'));assert.ok(at(x,'sacrifice',d('24')).seq<at(x,'draw').seq);x.invariant();

@@ -115,7 +115,8 @@ module.exports={
    const hand=inZone(g,seat,'hand');
    const ids=g.choose(seat,'gate-cycle-hand',hand.map(c=>c.id),{min:0,max:hand.length});
    for(const id of ids)g.discard(id);
-   return g.draw(seat,ids.length);
+   // 整理資料：換抽並非星塵回收的代價，牌庫不足時抽至用盡。
+   return g.draw(seat,ids.length,{upTo:true});
   },
   starExtra(g,id,seat){
     const target=one(g,seat,'gate-recover',inZone(g,seat,'discard').filter(c=>c.id!==id));if(!target)return false;

@@ -312,6 +312,9 @@
     ],
     "cancelAllIfAccused": true,
     "baseFailureAdditionalBranch": "requires_card_or_qa_ruling",
+    "confirmedIndependentAdditionalEffects": {
+      "dor23": { "baseDrawWhenShort": "draw_up_to_remaining_deck", "additionalOnBaseShortfall": true }
+    },
     "source": "P11"
   },
   "timing": {

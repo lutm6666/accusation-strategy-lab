@@ -11,7 +11,7 @@ const controls=[base,policy];
 function coverage(){
  return catalogs.dor.map(c=>({id:c.id,source:c.sourceUrl,hooks:Object.keys(gate[c.id]??{}),
   tests:'tests/duel-gate.test.cjs',
-  boundaries:c.id==='dor23'?['partially_available_multi_draw']:[]}));
+  boundaries:[]}));
 }
 function matrix(start=3856,count=50,logDir,profile={}){
  const pilots=profile.pilots??controls;
