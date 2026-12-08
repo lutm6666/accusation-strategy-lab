@@ -30,7 +30,23 @@
   const rules=[[/sacrifice.*ritual/,'選擇接收供品的儀式'],[/sacrifice.*zone/,'選擇供品來自哪一區'],[/search.*zone/,'選擇要搜尋的區域'],[/complete/,'選擇要完成的儀式'],[/search/,'選擇要搜尋的牌'],[/discard/,'選擇棄牌或棄牌區目標'],[/sacrifice/,'選擇要獻祭的牌'],[/destroy/,'選擇要破壞的目標'],[/exile/,'選擇要除外的目標'],[/recover|return/,'選擇要取回或送回的牌'],[/clear/,'選擇要解除罪惡的信徒'],[/sin/,'選擇要轉為罪惡的信徒'],[/place/,'選擇要放置的牌'],[/seize/,'選擇要奪取的目標'],[/cast/,'選擇要執行的魔法']];
   return rules.find(([pattern])=>pattern.test(label))?.[1]??'選擇效果的對象或方式';
  }
- let last,config=null,commands=[],custom=null,selected=[],active=false;
+ let last,config=null,commands=[],custom=null,selected=[],active=false,ready=false;
+ const persistence=globalThis.ACC_MATCH_SAVE;
+ let local=null;try{local=window.localStorage;}catch{}
+ const readSave=()=>persistence&&local?persistence.read(local):{status:'unavailable',data:null};
+ function showSave(){
+  const {data,status}=readSave(), resume=$('resume'), note=$('save-note');
+  resume.hidden=!data;resume.disabled=!ready;
+  resume.textContent=data?.result==='finished'?'查看上一局結果':'繼續上一局';
+  note.textContent=data?'存檔只保存在這個瀏覽器。開新局才會覆蓋。':
+    status==='unavailable'?'此瀏覽器無法儲存對戰。':status==='invalid'?'找不到可讀取的舊存檔。':'';
+  return {data,status};
+ }
+ function save(){
+  const draft=last?.prompt&&selected.length?{key:last.prompt.key,ids:[...selected]}:null;
+  const saved=persistence&&local&&persistence.write(local,config,commands,last.game.result||last.stopped?'finished':'paused',draft);
+  $('save-state').textContent=saved?'已自動存檔':'目前無法自動存檔';
+ }
  const url=new URL(location.href);
  const draft=new URLSearchParams(url.hash.slice(1)).get('deck');
  if(draft){
@@ -38,7 +54,30 @@
   catch{$('setup-note').textContent='此自訂牌表不完整或不合法。請回組牌區修正，或用原裝開局。';}
  }
  const named=(g,id)=>g.registry.get(id)?.name??String(id);
- const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols});
+ const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols,inspect});
+ const mobileView=()=>window.matchMedia('(max-width:740px), (max-height:540px) and (pointer:coarse)').matches;
+ function closeDialog(name){const modal=$(name);if(modal?.open)modal.close();}
+ function inspect(id){
+  const g=last?.game;if(!table||!g?.registry.has(id))return;
+  $('card-slot').replaceChildren(table.card(g,g.card(id)));
+  if(!$('card-dialog').open)$('card-dialog').showModal();
+ }
+ function openDecision(){
+  if(!table)return;
+  const decision=$('decision'),modal=$('choice-dialog');
+  $('dialog-slot').append(decision);
+  if(!modal.open)modal.showModal();
+ }
+ if(table){
+  $('close-choice').addEventListener('click',()=>closeDialog('choice-dialog'));
+  $('open-choice').addEventListener('click',openDecision);
+  $('mobile-choose').addEventListener('click',openDecision);
+  $('close-card').addEventListener('click',()=>closeDialog('card-dialog'));
+  $('mobile-end').addEventListener('click',()=>{
+   const p=last?.prompt;const i=p?.kind==='action'?p.options.findIndex(a=>a.kind==='end'&&!a.ritual):-1;
+   if(i>=0&&last.game.cardsIn(0,'deck').length)commit(i);
+  });
+ }
  const optionText=(g,id,label)=>{
   const c=g.registry.get(id);
   if(c){
@@ -60,9 +99,15 @@
   if(includeCustom&&custom)input.append(new Option(factions[custom.main]+'＋'+factions[custom.sub]+'（你的牌組）','custom'));
  };
  fill($('player'),true);fill($('opponent'),false);$('player').value=custom?'custom':'fox';$('opponent').value='cro';
- $('start').disabled=false;
+ showSave();
  if(custom)$('setup-note').textContent='已載入並驗證你的 24 張自訂牌組。';
  else if(!draft)$('setup-note').textContent='不確定選誰？第一局可以用白狐神社對鴉教團。';
+ const enable=ok=>{
+  ready=true;$('start').disabled=false;showSave();
+  if(ok===false)$('setup-note').textContent='完整效果資料未載入，本次只顯示摘要。可重新整理再試。';
+ };
+ if(globalThis.ACC_CARD_EFFECTS?.ready)globalThis.ACC_CARD_EFFECTS.ready.then(enable);
+ else enable();
  function card(g,c){
   const item=el('details',null,'battle-card');item.dataset.type=c.type;if(c.sin)item.dataset.sin='true';
   const heading=el('summary',c.name);
@@ -181,7 +226,7 @@
    if(i>=0)selected.splice(i,1);
    else if(p.max===1)selected=[id];
    else if(selected.length<p.max)selected.push(id);
-   update();
+   update();save();
   }));
   const send=button('確認選擇',()=>commit([...selected]),'primary');
   function update(){
@@ -193,8 +238,15 @@
    configText.textContent=(order?'按點選順序結算。':'')+'已選 '+selected.length+'，需選 '+(p.min===p.max?p.min:p.min+'–'+p.max)+' 項。';
    send.disabled=selected.length<p.min||selected.length>p.max||(p.min===0&&!selected.length);
   }
-  wrap.append(...all,configText,send);
-  if(order)wrap.append(button('重新排序',()=>{selected=[];update();}));
+  for(const [i,option] of p.options.entries()){
+   if(table&&g.registry.has(option)){
+    const line=el('div',null,'battle-choice-line');
+    const view=button('卡面',()=>inspect(option));view.setAttribute('aria-label','查看卡面：'+named(g,option));
+    line.append(all[i],view);wrap.append(line);
+   }else wrap.append(all[i]);
+  }
+  wrap.append(configText,send);
+  if(order)wrap.append(button('重新排序',()=>{selected=[];update();save();}));
   if(p.min===0)wrap.append(button(p.label==='accuse'?'不控訴':p.label==='guard'?'不駐守':p.kind==='mulligan'?'保留整手，不調度':'略過這個選擇',()=>commit([])));
   update();host.append(wrap);
  }
@@ -210,11 +262,15 @@
    side(g,1,labels[1]);side(g,0,labels[0]);$('hand').replaceChildren(...g.cardsIn(0,'hand').map(c=>card(g,c)));
   }
   $('log').replaceChildren(...g.trace.map(e=>describe(g,e)).filter(Boolean).slice(-22).reverse().map(x=>el('li',x)));
-  const inlineGuard=Boolean(table&&['guard','chant-or-guard'].includes(p?.label));
+  const autoPopup=Boolean(table&&(p?.kind==='choice'||p?.kind==='mulligan'&&mobileView()));
   if(table){
-   if(inlineGuard)$('center').append(decision);
-   else $('journal').before(decision);
-   decision.classList.toggle('table-guard-decision',inlineGuard);
+   if(autoPopup)$('dialog-slot').append(decision);
+   else {closeDialog('choice-dialog');$('journal').before(decision);}
+   table.mobile(g,labels,[$('mobile-opp'),$('mobile-self'),$('mobile-hand')]);
+   $('mobile-event').textContent=table.recentLine();
+   const mobileAction=$('mobile-choose');
+   mobileAction.textContent=stopped||g.result?'查看結果':p?.kind==='mulligan'?'選擇調度':p?.kind==='choice'?'回到選擇':'可用行動';
+   $('mobile-end').hidden=!(p?.kind==='action'&&g.cardsIn(0,'deck').length>0&&!p.options.some(a=>a.kind==='end'&&a.ritual));
   }
   const host=$('options');host.replaceChildren();const title=$('decision-title'),sub=$('decision-text');
   if(stopped||g.result){
@@ -231,20 +287,24 @@
     const kind={chant:'詠頌',spell:'魔法',ritual:'儀式',location:'地點行動'}[p.window?.kind]??'效果';
     sub.textContent='「'+named(g,p.source)+'」正在執行'+kind+'（災厄 '+p.window?.doom+'）。可用 1 名聲量達標的手牌信徒控訴。';
    }else if(p.label==='guard'){
-    sub.textContent=(p.source?'「'+named(g,p.source)+'」現在可以駐守。':'現在可以駐守。')+
-     (table?'直接點己方地點卡上的「駐守此處」，或從下面選擇。':'選一個己方地點再確認；也可以不駐守。');
+    sub.textContent=(p.source?'「'+named(g,p.source)+'」現在可以駐守。':'現在可以駐守。')+' 選一個己方地點再確認；也可以不駐守。';
    }else if(p.label==='chant-or-guard')sub.textContent='這張牌同時能詠頌和駐守。先選要處理哪個，這不是二選一。';
    else if(p.kind==='mulligan')sub.textContent='選中要換掉的牌，會抽同數量，再把換下的牌洗回牌庫。';
    else sub.textContent=(p.source?'「'+named(g,p.source)+'」需要你的決定。':'請依目前效果選擇。')+' 若要求多個目標，會按點選順序處理。';
    chooseOptions(g,p,host);
   }
-  if(focus){
-   if(inlineGuard)decision.scrollIntoView({block:'center'});
-   title.focus({preventScroll:true});
-  }
+  if(autoPopup&&!$('choice-dialog').open)$('choice-dialog').showModal();
+  if(focus&&(!table||!mobileView()||autoPopup))title.focus({preventScroll:true});
  }
- function run(focus=true){
-  try{last=session(config,commands);selected=[];render(focus);}
+ function run(focus=true,draft=null){
+  try{
+   const next=session(config,commands);
+   if(draft&&next.prompt&&draft.key===next.prompt.key&&next.prompt.kind!=='action'){
+    const proposed=[...new Set(draft.ids)];
+    selected=proposed.length<=next.prompt.max&&proposed.every(x=>next.prompt.options.includes(x))?proposed:[];
+   }else selected=[];
+   last=next;render(focus);save();
+  }
   catch(e){
    $('decision-title').textContent='對局無法繼續';
    $('decision-text').textContent='程式無法完成此操作，本局不計勝負。'+e.message;
@@ -254,19 +314,27 @@
  }
  function commit(answer){
   if(!active||!last?.prompt||last?.stopped)return;
+  closeDialog('card-dialog');
   commands.push({key:last.prompt.key,answer});
   run();
  }
  function reset(){
+  closeDialog('choice-dialog');closeDialog('card-dialog');
   active=false;config=null;last=null;commands=[];table?.reset();
-  $('live').hidden=true;$('setup').hidden=false;$('start').focus();
+  $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }
  $('restart').addEventListener('click',()=>{
-  if((last?.game.result||last?.stopped)||confirm('離開會放棄目前對局。要返回開局設定嗎？'))reset();
+  if(readSave().data||last?.game.result||last?.stopped||confirm('目前無法保存對局。確定要返回開局設定嗎？'))reset();
  });
  function rnd(){return crypto.getRandomValues(new Uint32Array(1))[0];}
+ $('resume').addEventListener('click',()=>{
+  const {data}=readSave();if(!data||active||!ready){showSave();return;}
+  config=data.config;active=true;commands=data.commands;
+  $('live').hidden=false;$('setup').hidden=true;run(true,data.draft);$('live').scrollIntoView({block:'start'});
+ });
  $('setup').addEventListener('submit',e=>{
-  e.preventDefault();if(active)return;
+  e.preventDefault();if(active||!ready)return;
+  if(readSave().data?.result==='paused'&&!confirm('開始新局會覆蓋這個瀏覽器的上一局。確定嗎？'))return;
   const first=$('first').value;
   config={seed:$('seed').value===''?rnd():$('seed').valueAsNumber,first:first==='random'?rnd()%2:Number(first),
    player:$('player').value,opponent:$('opponent').value,level:$('level').value,custom};

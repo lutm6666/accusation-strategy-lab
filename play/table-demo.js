@@ -5,7 +5,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
  const publicZones=new Set(['field','plot','score','discard','exile']);
  const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
- function renderer({types,named,describe,commit,symbols}){
+ function renderer({types,named,describe,commit,symbols,inspect}){
   let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[];
   function begin(g,p){
    if(g.trace.length<lastShown)lastShown=0;
@@ -18,7 +18,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    source=p?.source??null;
    lastShown=g.trace.length;
   }
-  function reset(){lastShown=0;}
+  const offsets=[0,0,0];
+  function reset(){lastShown=0;offsets.fill(0);}
   function card(g,c){
    const x=el('article',null,'table-card');x.dataset.type=c.type;
    if(c.sin)x.dataset.sin='true';
@@ -37,7 +38,9 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     c.symbols.forEach(s=>row.append(el('span',s)));
     x.append(row);
    }
-   x.append(el('p',globalThis.ACC_EFFECTS?.[c.printedId]??'完整效果請見原卡面。','table-card-effect'));
+   const summary=globalThis.ACC_EFFECTS?.[c.printedId];
+   if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(x,c.printedId,summary);
+   else x.append(el('p',summary??'完整效果請見原卡面。','table-card-effect'));
    for(const [target,desc] of [[c.guardTarget,'駐守'],[c.deconstructTarget,'解構'],[c.attachedTo,'附著']])
     if(target)x.append(el('div',desc+'：'+named(g,target)+(desc==='駐守'?'（守護 +'+c.guardAmount+'）':''),'table-link'));
    if(c.zone==='field'){
@@ -127,14 +130,58 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    host.replaceChildren(head,live);
    if(pending&&(pending.owner===0||publicZones.has(pending.zone)||p?.label==='accuse')){
     const preview=el('div',null,'table-pending');
-    preview.append(el('h4','正在處理：'+pending.name),el('p',globalThis.ACC_EFFECTS?.[pending.printedId]??'請看目前操作。'));
+    preview.append(el('h4','正在處理：'+pending.name));
+    if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(preview,pending.printedId,globalThis.ACC_EFFECTS?.[pending.printedId]);
     host.append(preview);
    }
    if(recentEvents.length){
     const log=el('details');log.append(el('summary','展開最近出牌與結算'),list);host.append(log);
    }
   }
-  return {begin,reset,card,row,side,center};
+  function tiles(g,cards,host,index){
+   const cap=4, last=Math.max(0,Math.ceil(cards.length/cap)-1);
+   offsets[index]=Math.min(offsets[index],last);
+   const bar=el('div',null,'table-mobile-pager'), row=el('div',null,'table-mobile-tiles');
+   if(last){
+    for(const [delta,name] of [[-1,'上一組'],[1,'下一組']]){
+     const b=el('button',delta<0?'‹':'›');b.type='button';b.setAttribute('aria-label',name);
+     b.disabled=offsets[index]+delta<0||offsets[index]+delta>last;
+     b.addEventListener('click',()=>{offsets[index]+=delta;tiles(g,cards,host,index);});
+     bar.append(b);
+    }
+    bar.insertBefore(el('span',(offsets[index]+1)+'／'+(last+1)),bar.lastChild);
+   }
+   for(const c of cards.slice(offsets[index]*cap,(offsets[index]+1)*cap)){
+    const b=el('button',null,'table-mobile-card');b.type='button';b.dataset.kind=c.type;
+    b.append(el('strong',c.name));const token=c.type==='location'?'守護 '+(c.zone==='field'?g.guard(c.id):c.guard??0):c.type==='follower'?(c.sin?'罪惡':'聲量 '+c.volume):types[c.type];
+    b.append(el('small',token));
+    if(c.sin)b.dataset.sin='true';
+    if(recent.has(c.id))b.dataset.recent='true';
+    if(guardTargets.includes(c.id))b.append(el('small','可駐守'));
+    b.addEventListener('click',()=>inspect(c.id));row.append(b);
+   }
+   if(!cards.length)row.append(el('p','空','table-mobile-empty'));
+   host.replaceChildren(row,bar);
+  }
+  function mobile(g,labels,hosts){
+   for(const [idx,zone,seat,title] of [[0,'field',1,'電腦'],[1,'field',0,'你'],[2,'hand',0,'手牌']]){
+    const host=hosts[idx], cards=g.cardsIn(seat,zone), head=el('div',null,'table-mobile-head'), list=el('div',null,'table-mobile-list');
+    host.dataset.active=String(idx!==2&&g.phase==='main'&&g.turn===seat&&!g.result&&!g.stopped);
+    head.append(el('strong',idx===2?title:title+' · '+labels[seat]));
+    if(idx===2)head.append(el('span',cards.length+' 張 · 點牌看效果'));
+    else{
+     const complete=g.cardsIn(seat,'score').length;
+     const state=el('span','儀式 '+complete+'／2 · 牌庫 '+g.cardsIn(seat,'deck').length+' · 星塵 '+g.stardust(seat));
+     head.append(state);
+    }
+    host.replaceChildren(head,list);
+    tiles(g,cards,list,idx);
+   }
+  }
+  function recentLine(){
+   return [...events].reverse().find(x=>x.event.name!=='turn-start')?.text??'尚未出牌';
+  }
+  return {begin,reset,card,row,side,center,mobile,recentLine};
  }
  return {renderer};
 })();

@@ -7,3 +7,4 @@
 .battle-stats{display:flex;gap:.25rem .55rem;flex-wrap:wrap;font-size:.9rem}.battle-zone{font-size:.88rem;margin-top:.2rem}.battle-zone summary{min-height:38px;display:list-item;align-content:center}.battle-journal ol{padding-left:1.35rem;margin-bottom:0;font-size:.9rem}.battle-journal li{padding:.12rem 0}.battle-foot{margin-top:1rem;font-size:.9rem}
 @media(max-width:740px){.battle-grid{grid-template-columns:1fr}.battle-control{grid-row:1}.battle-status .muted{font-size:.85rem}.battle .panel{padding:.85rem}.battle-status button{font-size:.87rem}.battle-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:365px){.battle-form{grid-template-columns:1fr}.battle-status{align-items:flex-start}.battle-cards{grid-template-columns:1fr}}
+.battle [hidden]{display:none!important}
