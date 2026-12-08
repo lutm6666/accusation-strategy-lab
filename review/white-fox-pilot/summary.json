@@ -69,19 +69,16 @@
       "count": 1000,
       "seedFirst": 56,
       "seedLast": 555,
-      "valid": 995,
-      "custom_win": 420,
-      "original_win": 575,
-      "unresolved": 5,
-      "customWinRate": null,
+      "valid": 1000,
+      "custom_win": 423,
+      "original_win": 577,
+      "unresolved": 0,
+      "customWinRate": 0.423,
       "unresolvedOutcomeBounds": [
-        0.42,
-        0.425
+        0.423,
+        0.423
       ],
-      "unresolvedReasons": {
-        "fox24: selected Stardust raid has an unresolved ruling": 4,
-        "Raid with a follower that cannot become sinful needs a specific ruling": 1
-      }
+      "unresolvedReasons": {}
     },
     {
       "policy": "public-board-heuristic-v1",
@@ -104,18 +101,16 @@
       "count": 1000,
       "seedFirst": 1056,
       "seedLast": 1555,
-      "valid": 998,
-      "custom_win": 453,
-      "original_win": 545,
-      "unresolved": 2,
-      "customWinRate": null,
+      "valid": 1000,
+      "custom_win": 452,
+      "original_win": 548,
+      "unresolved": 0,
+      "customWinRate": 0.452,
       "unresolvedOutcomeBounds": [
-        0.453,
-        0.455
+        0.452,
+        0.452
       ],
-      "unresolvedReasons": {
-        "fox24: selected Stardust raid has an unresolved ruling": 2
-      }
+      "unresolvedReasons": {}
     }
   ]
 }

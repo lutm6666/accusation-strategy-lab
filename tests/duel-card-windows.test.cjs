@@ -52,3 +52,34 @@ test('fox07 uses real pre-destruction total guard after the guarding follower de
  A.equal(g.card('0:fox08').zone,'field');
  A.equal(g.card('0:fox08').guardTarget,null);
 });
+test('fox14 may raid twice in one turn; partners become sinful and both actions are charged',()=>{
+ const g=new Game({decks:[fox,fox],handlers,shuffle:a=>a,random:()=>0,
+   choose:({options,min})=>options.slice(0,min)});
+ g.mulligan(0,[]);g.mulligan(1,[]);g.act({kind:'end'});
+ for(const id of ['0:fox18','0:fox17','1:fox16','1:fox14','1:fox05','1:fox09'])g.move(id,'field');
+ g.guardTo('1:fox14','1:fox16',1);
+ for(const [partner,target] of [['1:fox05','0:fox18'],['1:fox09','0:fox17']]){
+   g.act({kind:'attack',ids:['1:fox14',partner],target});
+   A.equal(g.card(target).zone,'discard');
+   A.equal(g.card(partner).sin,true);
+   A.equal(g.card('1:fox14').sin,false);
+   A.equal(g.card('1:fox14').guardTarget,'1:fox16');
+ }
+ A.equal(g.actions,0);
+ A.equal(g.trace.filter(e=>e.name==='sin-prevented'&&e.id==='1:fox14').length,2);
+});
+test('fox14 qualifies as a verified contributor to the free fox24 Stardust raid',()=>{
+ const g=new Game({decks:[fox,fox],handlers,shuffle:a=>a,random:()=>0,
+   choose:({label,options,min})=>label==='fox24-attack-plan'?['p0']:options.slice(0,min)});
+ g.mulligan(0,[]);g.mulligan(1,[]);
+ for(const id of ['1:fox17','0:fox14','0:fox05'])g.move(id,'field');
+ if(g.card('0:fox24').zone!=='hand')g.move('0:fox24','hand');
+ A.ok(g.raidPlans(0,{free:true,extraVoice:2}).some(p=>p.ids.includes('0:fox14')&&!p.uncertain));
+ g.act({kind:'play',id:'0:fox24'});
+ const event=g.trace.find(e=>e.name==='attack');
+ A.deepEqual(event.ids,['0:fox14']);
+ A.equal(event.free,true);
+ A.equal(g.trace.filter(e=>e.name==='spend').length,1);
+ A.equal(g.card('1:fox17').zone,'discard');
+ A.equal(g.card('0:fox14').sin,false);
+});

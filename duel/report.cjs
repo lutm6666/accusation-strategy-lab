@@ -24,6 +24,7 @@ write('card-coverage.json',coverage());
 const actual=batches.map(([n,seed])=>batch(n,seed));
 const example=actual.flatMap(s=>s.games).find(g=>g.outcome==='unresolved');
 if(example)write('example-stop.json',replay(example.seed,example.customFirst,{withTrace:true}));
+else fs.rmSync(path.join(into,'example-stop.json'),{force:true});
 const tally={};
 const columns=['seed','customFirst','outcome','reasonIndex','turn','traceSha256','stopCardId'];
 for(const s of actual){

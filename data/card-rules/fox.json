@@ -801,7 +801,9 @@
         "limits": null
       }
     ],
-    "notes": [],
+    "notes": [
+      "玩家確認：櫻華可正常參與襲擊；襲擊後仍為非罪惡，下次符合條件可再參與。見 rules/RULINGS.md。"
+    ],
     "rulings": [],
     "reviewStatus": "source_compared_not_engine_verified"
   },

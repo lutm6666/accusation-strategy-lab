@@ -293,7 +293,8 @@
     "test": "tests/duel-fox-followers.test.cjs",
     "hooks": [
       "guardValue",
-      "immuneSin"
+      "immuneSin",
+      "mayRaidWhileImmune"
     ]
   },
   {

@@ -415,10 +415,13 @@ class Game {
     const c=this.card(id);
     return c.zone==='field'&&c.owner!==seat&&c.type==='location'&&this.passive('preventAttackTarget',c,c.owner,'attack')<=0;
   }
+  raidNeedsRuling(id){
+    return this.condition(id,'immuneSin')&&!this.condition(id,'mayRaidWhileImmune');
+  }
   raidPlans(seat,{free=false,extraVoice=0}={}){
     requireMove(seat===this.turn&&integer(extraVoice,0),'Invalid raid plan request');
     if(this.attackLocked(seat)||(!free&&this.actions<1))return [];
-    const attackers=this.eligibleAttackers(seat).map(id=>({id,v:this.voice(id,'attack'),immune:this.condition(id,'immuneSin')}));
+    const attackers=this.eligibleAttackers(seat).map(id=>({id,v:this.voice(id,'attack'),needsRuling:this.raidNeedsRuling(id)}));
     const plans=[],base=extraVoice+this.raidBonus(seat);
     const suffix=Array(attackers.length+1).fill(0);
     for(let i=attackers.length-1;i>=0;i--)suffix[i]=suffix[i+1]+attackers[i].v;
@@ -428,7 +431,7 @@ class Game {
         if(sum>=required&&(chosen.length||free&&extraVoice>0)){
           // Only inclusion-minimal plans are pilots' candidates. The executor still accepts legal supersets.
           if((chosen.length===1&&!free)||chosen.every(x=>sum-x.v<required))
-            plans.push({ids:chosen.map(x=>x.id),target:location.id,uncertain:chosen.some(x=>x.immune)});
+            plans.push({ids:chosen.map(x=>x.id),target:location.id,uncertain:chosen.some(x=>x.needsRuling)});
           return;
         }
         if(sum+suffix[i]<required)return;
@@ -446,7 +449,7 @@ class Game {
     requireMove(ids.every(id=>legal.includes(id)),'Invalid raiding follower');
     const total=ids.reduce((n,id)=>n+this.voice(id,'attack'),0)+extraVoice+this.raidBonus(seat),guard=this.guard(target);
     requireMove(total>=guard,'Eligible attackers fall short of guard');
-    if(ids.some(id=>this.condition(id,'immuneSin')))this.fail('Raid with a follower that cannot become sinful needs a specific ruling',{ids:[...ids],target});
+    if(ids.some(id=>this.raidNeedsRuling(id)))this.fail('Raid with a follower that cannot become sinful needs a specific ruling',{ids:[...ids],target});
     this.spend(free?0:1);const bonus=this.raidBonus(seat);this.attackBonuses.delete(seat);
     this.event('attack',{seat,ids:[...ids],target,total,guard,free,extraVoice,bonus});
     for(const id of ids)this.sin(id);

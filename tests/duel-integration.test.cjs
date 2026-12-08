@@ -1,6 +1,8 @@
 'use strict';
 const A=require('node:assert/strict');
 const test=require('node:test');
+const fs=require('node:fs');
+const path=require('node:path');
 const {coverage,replay,batch,seeded}=require('../duel/match.cjs');
 
 test('project-confirmed rule separates normal-entry support from the accused Calamity effect',()=>{
@@ -37,14 +39,17 @@ test('paired stage uses each seed twice and isolates unresolved from any win rat
 });
 test('published completed replay, stopped replay and stage ledger agree with the executable pilot',()=>{
  const good=require('../review/white-fox-pilot/first-complete.json');
- const stopped=require('../review/white-fox-pilot/example-stop.json');
+ const stopPath=path.join(__dirname,'../review/white-fox-pilot/example-stop.json');
  const summary=require('../review/white-fox-pilot/summary.json');
  const asJson=x=>JSON.parse(JSON.stringify(x));
  A.deepEqual(asJson(replay(good.seed,good.customFirst,{withTrace:true})),good);
- A.deepEqual(asJson(replay(stopped.seed,stopped.customFirst,{withTrace:true})),stopped);
  A.notEqual(good.outcome,'unresolved');
- A.equal(stopped.outcome,'unresolved');
- A.equal(stopped.trace.some(e=>e.name==='win'),false);
+ if(summary.stages.some(s=>s.unresolved>0)){
+   const stopped=JSON.parse(fs.readFileSync(stopPath,'utf8'));
+   A.deepEqual(asJson(replay(stopped.seed,stopped.customFirst,{withTrace:true})),stopped);
+   A.equal(stopped.outcome,'unresolved');
+   A.equal(stopped.trace.some(e=>e.name==='win'),false);
+ }else A.equal(fs.existsSync(stopPath),false);
  for(const s of summary.stages){
    const ledger=require('../review/white-fox-pilot/attempts-'+s.seedFirst+'.json');
    const rows=ledger.rows;
