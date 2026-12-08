@@ -28,3 +28,5 @@
 鴉雛裁定確認後，見 [白狐／橋控對鴉預組的跨牌組驗證](review/crow-prebuilt/resolved/RESULTS.md)。
 
 櫻華控訴裁定確認後，見 [鴉預組完整配對與打法敏感度比較](review/crow-prebuilt/final/RESULTS.md)。
+
+時雨裁定確認後，見 [白狐與鴉教團 6,600 場合法完局報告](review/crow-prebuilt/shigure/RESULTS.md)。

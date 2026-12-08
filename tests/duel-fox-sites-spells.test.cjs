@@ -209,9 +209,23 @@ test('fox24 unsupported targets are not converted to attacks or ignored when no 
   assert.equal(called(g,'attack').length,0);
 });
 
-test('fox23 does not infer partial or failed exact selection when enemy has a positive insufficient set', () => {
-  const g=mock([location('a',{locationType:'荒野'}),location('b',{locationType:'荒野'}),follower('only-rival',{owner:1})]);
-  assert.throws(()=>fox.fox23.starExtra(g,'fox23',0),/unresolved equal-count destruction/);
-  assert.equal(g.card('only-rival').zone,'field');
-  assert.deepEqual(called(g,'destroy').map(c=>c.id),['a','b']);
+test('fox23 still destroys the only rival follower when two own wilds were destroyed', () => {
+  const g=mock([location('a',{locationType:'荒野'}),location('b',{locationType:'荒野'}),follower('only-rival',{owner:1}),follower('ally')]);
+  assert.equal(fox.fox23.starExtra(g,'fox23',0),true);
+  assert.equal(g.card('only-rival').zone,'discard');
+  assert.equal(g.card('ally').zone,'field');
+  assert.deepEqual(called(g,'destroy').map(c=>c.id),['a','b','only-rival']);
+  assert.deepEqual(called(g,'choose')[0],{called:'choose',seat:0,label:'fox23-destroy',ids:['only-rival'],min:1,max:1});
+});
+
+test('fox23 counts actual wild destruction rather than the number attempted', () => {
+  const g=mock([location('protected',{locationType:'荒野'}),location('a',{locationType:'荒野'}),
+    follower('rival1',{owner:1}),follower('rival2',{owner:1})]);
+  const destroy=g.destroy;
+  g.destroy=id=>id==='protected'?false:destroy(id);
+  assert.equal(fox.fox23.starExtra(g,'fox23',0),true);
+  assert.equal(g.card('protected').zone,'field');
+  assert.equal(g.card('rival1').zone,'discard');
+  assert.equal(g.card('rival2').zone,'field');
+  assert.equal(called(g,'choose')[0].max,1);
 });

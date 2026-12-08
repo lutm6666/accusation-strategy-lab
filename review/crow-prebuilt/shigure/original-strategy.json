@@ -1,0 +1,106 @@
+{
+  "replay": {
+    "seedFirst": 2756,
+    "seedCount": 100,
+    "policyId": "public-board-heuristic-v1",
+    "results": {
+      "whiteFox": {
+        "complete": 200,
+        "unresolved": 0,
+        "stops": {},
+        "challengerWins": 150,
+        "crowWins": 50,
+        "challengerFirstWins": 67,
+        "challengerSecondWins": 83,
+        "challengerWinRate": 0.75
+      },
+      "custom": {
+        "complete": 200,
+        "unresolved": 0,
+        "stops": {},
+        "challengerWins": 136,
+        "crowWins": 64,
+        "challengerFirstWins": 58,
+        "challengerSecondWins": 78,
+        "challengerWinRate": 0.68
+      },
+      "bridge": {
+        "complete": 200,
+        "unresolved": 0,
+        "stops": {},
+        "challengerWins": 139,
+        "crowWins": 61,
+        "challengerFirstWins": 54,
+        "challengerSecondWins": 85,
+        "challengerWinRate": 0.695
+      }
+    },
+    "bridgeVersusCustom": {
+      "valid": 200,
+      "lossToWin": 31,
+      "winToLoss": 28
+    }
+  },
+  "regression": {
+    "whiteFox": {
+      "originalCompleteUnchanged": 143,
+      "originalCompleteChanged": 6,
+      "originalStopsResolved": 51,
+      "stillStopped": 0
+    },
+    "custom": {
+      "originalCompleteUnchanged": 111,
+      "originalCompleteChanged": 24,
+      "originalStopsResolved": 65,
+      "stillStopped": 0
+    },
+    "bridge": {
+      "originalCompleteUnchanged": 135,
+      "originalCompleteChanged": 17,
+      "originalStopsResolved": 48,
+      "stillStopped": 0
+    }
+  },
+  "validation": {
+    "seedFirst": 2856,
+    "seedCount": 500,
+    "policyId": "public-board-heuristic-v1",
+    "results": {
+      "whiteFox": {
+        "complete": 1000,
+        "unresolved": 0,
+        "stops": {},
+        "challengerWins": 799,
+        "crowWins": 201,
+        "challengerFirstWins": 355,
+        "challengerSecondWins": 444,
+        "challengerWinRate": 0.799
+      },
+      "custom": {
+        "complete": 1000,
+        "unresolved": 0,
+        "stops": {},
+        "challengerWins": 762,
+        "crowWins": 238,
+        "challengerFirstWins": 337,
+        "challengerSecondWins": 425,
+        "challengerWinRate": 0.762
+      },
+      "bridge": {
+        "complete": 1000,
+        "unresolved": 0,
+        "stops": {},
+        "challengerWins": 799,
+        "crowWins": 201,
+        "challengerFirstWins": 343,
+        "challengerSecondWins": 456,
+        "challengerWinRate": 0.799
+      }
+    },
+    "bridgeVersusCustom": {
+      "valid": 1000,
+      "lossToWin": 139,
+      "winToLoss": 102
+    }
+  }
+}

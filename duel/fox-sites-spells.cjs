@@ -136,12 +136,12 @@ module.exports = {
         if (g.card(c.id).zone !== 'field') destroyed++;
       }
       const opponents = field(g, null, 'follower', c => enemies(g, seat, c));
-      // No target is unambiguous. A positive but insufficient set is not:
-      // neither the printed card nor the FAQ settles partial selection versus failure.
+      // Card-specific owner ruling: if the rival has too few followers,
+      // destroy all available rival followers instead of requiring the full count.
       if (!destroyed || !opponents.length) return destroyed === 0;
-      if (opponents.length < destroyed) return unsupported(g, 'fox23: unresolved equal-count destruction with insufficient enemy followers');
+      const count = Math.min(destroyed, opponents.length);
       {
-        const victims = g.choose(seat, 'fox23-destroy', opponents.map(c => c.id), { min: destroyed, max: destroyed });
+        const victims = g.choose(seat, 'fox23-destroy', opponents.map(c => c.id), { min: count, max: count });
         for (const victim of victims) {
           if (ended(g)) return true;
           if (g.card(victim).zone === 'field') g.destroy(victim);

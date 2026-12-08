@@ -1305,7 +1305,10 @@
               "cardType": "follower"
             },
             "amount": {
-              "sameCountAs": "destroyed_woodlands"
+              "sameCountAs": "destroyed_woodlands",
+              "onInsufficientTargets": "destroy_available",
+              "evidence": "project_user_confirmed",
+              "reference": "rules/RULINGS.md"
             }
           }
         ],
@@ -1331,7 +1334,9 @@
         }
       }
     ],
-    "notes": [],
+    "notes": [
+      "本專案玩家確認：己方荒野成功破壞數超過敵方現有信徒數時，時雨星塵仍破壞其現有信徒；不外推其他卡。"
+    ],
     "rulings": [],
     "reviewStatus": "source_compared_not_engine_verified"
   },

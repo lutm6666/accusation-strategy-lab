@@ -159,3 +159,14 @@ test('Crow-aware pilot prioritizes the three-location ritual using public state'
  to(g,'field',c('03'),c('16'),c('17'));to(g,'hand',c('18'),c('05'));
  assert.equal(tuned.selectAction(g,0,g.legalActions(0)).id,c('18'));
 });
+test('formerly stopped Shigure replay destroys two own wilds and the available enemy follower',()=>{
+ const pilot=require('../duel/crow-aware-policy.cjs');
+ const g=replay(3315,false,{opponent:'crow',challenger:'white-fox',pilot,withTrace:true});
+ assert.notEqual(g.outcome,'unresolved');
+ const match=g.trace.find(e=>e.name==='choice'&&e.label==='fox23-destroy'&&e.turn===10);
+ assert.equal(match.options.length,1);
+ assert.equal(match.selected.length,1);
+ const shigure=g.trace.find(e=>e.name==='stardust-extra'&&e.id==='1:fox23'&&e.turn===10);
+ assert.deepEqual(g.trace.filter(e=>e.name==='destroy'&&e.seq>shigure.seq&&e.seq<match.seq).map(e=>e.id),['1:fox17','1:fox18']);
+ assert.ok(g.trace.some(e=>e.name==='destroy'&&e.seq>match.seq&&e.id===match.selected[0]));
+});
