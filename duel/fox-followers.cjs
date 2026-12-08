@@ -73,7 +73,12 @@ module.exports = {
       const second = remaining.length ? choose(g, seat, 'fox07-destroy-second', remaining,
         { min: firstVolume > budget ? 1 : 0, max: 1 }) : undefined;
       g.destroy(first);
-      if (second !== undefined && !g.result) g.destroy(second);
+      if (second !== undefined && !g.result) {
+        // The first destruction and all its triggers resolve before the second.
+        // A target already removed by that chain cannot be destroyed again.
+        if (g.card(second).zone === 'field') g.destroy(second);
+        else g.event('fox07-target-left', { id: second, first, zone: g.card(second).zone });
+      }
       return true;
     },
   },

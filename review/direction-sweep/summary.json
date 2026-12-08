@@ -1,0 +1,1940 @@
+{
+  "policy": "public-board-heuristic-v1",
+  "seedStart": 6300,
+  "seedCount": 30,
+  "opponents": [
+    "white-fox",
+    "crow",
+    "virus"
+  ],
+  "covered": 56,
+  "fullPanels": 56,
+  "completeCells": 168,
+  "tally": {
+    "custom": {
+      "valid": 10080,
+      "stopped": 0
+    },
+    "prebuilt": {
+      "valid": 1440,
+      "stopped": 0
+    }
+  },
+  "panels": {
+    "fox": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "19f1302b0cad032b24bee98ed40758fdc0df470c498f5807ece0127dea2197a4",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 36,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 50,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 55,
+          "stopped": []
+        }
+      },
+      "resultsFile": "fox.json"
+    },
+    "cro": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "9a68cc5bdce8ced57b084b58d0442bfcbdccaa01244e30c7104cd60593b03282",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 17,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 31,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 32,
+          "stopped": []
+        }
+      },
+      "resultsFile": "cro.json"
+    },
+    "dor": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "ad11932b34e81e45dc3c81483fd785883a10dffcf8db63c6427fe3ea6deead8b",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 29,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 44,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 55,
+          "stopped": []
+        }
+      },
+      "resultsFile": "dor.json"
+    },
+    "asy": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "fe4f4eff649ff548146cef50e1a4b196623285265090a934f3b3d034d62a4366",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 30,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 45,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 57,
+          "stopped": []
+        }
+      },
+      "resultsFile": "asy.json"
+    },
+    "mot": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "db1f7b1d508512c8190e3907e0461f0211e58420fdd4c8704850328d81ae49ae",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 9,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 30,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 46,
+          "stopped": []
+        }
+      },
+      "resultsFile": "mot.json"
+    },
+    "kit": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "699fbb779e2aab4d00e75c25d357ec5940b8ad7a77fff2a041f0d7376bf7cbf7",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 7,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 29,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 24,
+          "stopped": []
+        }
+      },
+      "resultsFile": "kit.json"
+    },
+    "vir": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "5c44128acf0b4b30afc9cfa5219f0c77d2d0d09828f58bb7ee13e72743618da7",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 10,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 31,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 36,
+          "stopped": []
+        }
+      },
+      "resultsFile": "vir.json"
+    },
+    "cen": {
+      "ledgerRows": 1440,
+      "ledgerSha256": "fe9788cf79044129e7eb92aa2b4468661db67542b71895adc3dce6c0057f703c",
+      "baselines": {
+        "white-fox": {
+          "valid": 60,
+          "wins": 15,
+          "stopped": []
+        },
+        "crow": {
+          "valid": 60,
+          "wins": 38,
+          "stopped": []
+        },
+        "virus": {
+          "valid": 60,
+          "wins": 55,
+          "stopped": []
+        }
+      },
+      "resultsFile": "cen.json"
+    }
+  },
+  "directions": {
+    "fox:cro": {
+      "name": "grid-fox-cro",
+      "origin": "published:fox:cro",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 23,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -13
+        },
+        "crow": {
+          "wins": 41,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": -9
+        },
+        "virus": {
+          "wins": 54,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -1
+        }
+      }
+    },
+    "fox:dor": {
+      "name": "grid-fox-dor",
+      "origin": "prior:fox-exiles",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 18,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -18
+        },
+        "crow": {
+          "wins": 42,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": -8
+        },
+        "virus": {
+          "wins": 44,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -11
+        }
+      }
+    },
+    "fox:asy": {
+      "name": "grid-fox-asy",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 22,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -14
+        },
+        "crow": {
+          "wins": 47,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "virus": {
+          "wins": 56,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        }
+      }
+    },
+    "fox:mot": {
+      "name": "grid-fox-mot",
+      "origin": "published:fox:mot",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 36,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        },
+        "crow": {
+          "wins": 59,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": 9
+        },
+        "virus": {
+          "wins": 60,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        }
+      }
+    },
+    "fox:kit": {
+      "name": "grid-fox-kit",
+      "origin": "prior:fox-kitchen",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 18,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -18
+        },
+        "crow": {
+          "wins": 50,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        },
+        "virus": {
+          "wins": 51,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        }
+      }
+    },
+    "fox:vir": {
+      "name": "grid-fox-vir",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 24,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -12
+        },
+        "crow": {
+          "wins": 47,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "virus": {
+          "wins": 56,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        }
+      }
+    },
+    "fox:cen": {
+      "name": "grid-fox-cen",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 23,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -13
+        },
+        "crow": {
+          "wins": 52,
+          "valid": 60,
+          "baseWins": 50,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 56,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        }
+      }
+    },
+    "cro:fox": {
+      "name": "grid-cro-fox",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 8,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -9
+        },
+        "crow": {
+          "wins": 36,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        },
+        "virus": {
+          "wins": 30,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        }
+      }
+    },
+    "cro:dor": {
+      "name": "grid-cro-dor",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 11,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        },
+        "crow": {
+          "wins": 34,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        },
+        "virus": {
+          "wins": 38,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": 6
+        }
+      }
+    },
+    "cro:asy": {
+      "name": "grid-cro-asy",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 10,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -7
+        },
+        "crow": {
+          "wins": 33,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 21,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": -11
+        }
+      }
+    },
+    "cro:mot": {
+      "name": "grid-cro-mot",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 5,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -12
+        },
+        "crow": {
+          "wins": 29,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        },
+        "virus": {
+          "wins": 18,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": -14
+        }
+      }
+    },
+    "cro:kit": {
+      "name": "grid-cro-kit",
+      "origin": "prior:crow-kitchen",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 5,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -12
+        },
+        "crow": {
+          "wins": 37,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 6
+        },
+        "virus": {
+          "wins": 29,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        }
+      }
+    },
+    "cro:vir": {
+      "name": "grid-cro-vir",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 7,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -10
+        },
+        "crow": {
+          "wins": 28,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "virus": {
+          "wins": 37,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        }
+      }
+    },
+    "cro:cen": {
+      "name": "grid-cro-cen",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 17,
+          "baseValid": 60,
+          "pairedNetWins": -11
+        },
+        "crow": {
+          "wins": 40,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 9
+        },
+        "virus": {
+          "wins": 30,
+          "valid": 60,
+          "baseWins": 32,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        }
+      }
+    },
+    "dor:cro": {
+      "name": "grid-dor-cro",
+      "origin": "prior:gate-crow",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 19,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": -10
+        },
+        "crow": {
+          "wins": 45,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        },
+        "virus": {
+          "wins": 53,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        }
+      }
+    },
+    "dor:fox": {
+      "name": "grid-dor-fox",
+      "origin": "prior:gate-fox",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 14,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": -15
+        },
+        "crow": {
+          "wins": 49,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        },
+        "virus": {
+          "wins": 58,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        }
+      }
+    },
+    "dor:asy": {
+      "name": "grid-dor-asy",
+      "origin": "published:dor:asy",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 26,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 48,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        },
+        "virus": {
+          "wins": 59,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        }
+      }
+    },
+    "dor:mot": {
+      "name": "grid-dor-mot",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 20,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": -9
+        },
+        "crow": {
+          "wins": 45,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        },
+        "virus": {
+          "wins": 59,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        }
+      }
+    },
+    "dor:kit": {
+      "name": "grid-dor-kit",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 11,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": -18
+        },
+        "crow": {
+          "wins": 41,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "virus": {
+          "wins": 51,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        }
+      }
+    },
+    "dor:vir": {
+      "name": "grid-dor-vir",
+      "origin": "prior:gate-virus",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 19,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": -10
+        },
+        "crow": {
+          "wins": 46,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 53,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        }
+      }
+    },
+    "dor:cen": {
+      "name": "grid-dor-cen",
+      "origin": "published:dor:cen",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 32,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        },
+        "crow": {
+          "wins": 55,
+          "valid": 60,
+          "baseWins": 44,
+          "baseValid": 60,
+          "pairedNetWins": 11
+        },
+        "virus": {
+          "wins": 59,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        }
+      }
+    },
+    "asy:cro": {
+      "name": "grid-asy-cro",
+      "origin": "prior:asylum-crow",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 24,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        },
+        "crow": {
+          "wins": 33,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": -12
+        },
+        "virus": {
+          "wins": 42,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": -15
+        }
+      }
+    },
+    "asy:fox": {
+      "name": "grid-asy-fox",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 14,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -16
+        },
+        "crow": {
+          "wins": 52,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": 7
+        },
+        "virus": {
+          "wins": 60,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        }
+      }
+    },
+    "asy:dor": {
+      "name": "grid-asy-dor",
+      "origin": "prior:asylum-gate",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 22,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -8
+        },
+        "crow": {
+          "wins": 37,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": -8
+        },
+        "virus": {
+          "wins": 58,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        }
+      }
+    },
+    "asy:mot": {
+      "name": "grid-asy-mot",
+      "origin": "prior:asylum-moth",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 34,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        },
+        "crow": {
+          "wins": 53,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": 8
+        },
+        "virus": {
+          "wins": 60,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        }
+      }
+    },
+    "asy:kit": {
+      "name": "grid-asy-kit",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 14,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -16
+        },
+        "crow": {
+          "wins": 52,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": 7
+        },
+        "virus": {
+          "wins": 57,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        }
+      }
+    },
+    "asy:vir": {
+      "name": "grid-asy-vir",
+      "origin": "published:asy:vir",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 21,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -9
+        },
+        "crow": {
+          "wins": 42,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "virus": {
+          "wins": 59,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        }
+      }
+    },
+    "asy:cen": {
+      "name": "grid-asy-cen",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 14,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -16
+        },
+        "crow": {
+          "wins": 39,
+          "valid": 60,
+          "baseWins": 45,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        },
+        "virus": {
+          "wins": 54,
+          "valid": 60,
+          "baseWins": 57,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        }
+      }
+    },
+    "mot:cro": {
+      "name": "grid-mot-cro",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 22,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": -8
+        },
+        "virus": {
+          "wins": 40,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        }
+      }
+    },
+    "mot:fox": {
+      "name": "grid-mot-fox",
+      "origin": "published:mot:fox",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 35,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        },
+        "virus": {
+          "wins": 50,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        }
+      }
+    },
+    "mot:dor": {
+      "name": "grid-mot-dor",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 9,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        },
+        "crow": {
+          "wins": 36,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 6
+        },
+        "virus": {
+          "wins": 45,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": -1
+        }
+      }
+    },
+    "mot:asy": {
+      "name": "grid-mot-asy",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 31,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        },
+        "virus": {
+          "wins": 45,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": -1
+        }
+      }
+    },
+    "mot:kit": {
+      "name": "grid-mot-kit",
+      "origin": "prior:moth-kitchen",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 7,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        },
+        "crow": {
+          "wins": 41,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 11
+        },
+        "virus": {
+          "wins": 52,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": 6
+        }
+      }
+    },
+    "mot:vir": {
+      "name": "grid-mot-vir",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 4,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": -5
+        },
+        "crow": {
+          "wins": 34,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        },
+        "virus": {
+          "wins": 46,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        }
+      }
+    },
+    "mot:cen": {
+      "name": "grid-mot-cen",
+      "origin": "prior:moth-cinnabar",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 9,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 31,
+          "valid": 60,
+          "baseWins": 30,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        },
+        "virus": {
+          "wins": 50,
+          "valid": 60,
+          "baseWins": 46,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        }
+      }
+    },
+    "kit:cro": {
+      "name": "grid-kit-cro",
+      "origin": "prior:kitchen-crow",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 0,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": -7
+        },
+        "crow": {
+          "wins": 32,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        },
+        "virus": {
+          "wins": 18,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        }
+      }
+    },
+    "kit:fox": {
+      "name": "grid-kit-fox",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 9,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "crow": {
+          "wins": 31,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 35,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": 11
+        }
+      }
+    },
+    "kit:dor": {
+      "name": "grid-kit-dor",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 5,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        },
+        "crow": {
+          "wins": 34,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        },
+        "virus": {
+          "wins": 19,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": -5
+        }
+      }
+    },
+    "kit:asy": {
+      "name": "grid-kit-asy",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 3,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        },
+        "crow": {
+          "wins": 31,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 14,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": -10
+        }
+      }
+    },
+    "kit:mot": {
+      "name": "grid-kit-mot",
+      "origin": "prior:kitchen-moth",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 3,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        },
+        "crow": {
+          "wins": 38,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 9
+        },
+        "virus": {
+          "wins": 36,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": 12
+        }
+      }
+    },
+    "kit:vir": {
+      "name": "grid-kit-vir",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 5,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        },
+        "crow": {
+          "wins": 33,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        },
+        "virus": {
+          "wins": 29,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": 5
+        }
+      }
+    },
+    "kit:cen": {
+      "name": "grid-kit-cen",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 7,
+          "valid": 60,
+          "baseWins": 7,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        },
+        "crow": {
+          "wins": 46,
+          "valid": 60,
+          "baseWins": 29,
+          "baseValid": 60,
+          "pairedNetWins": 17
+        },
+        "virus": {
+          "wins": 34,
+          "valid": 60,
+          "baseWins": 24,
+          "baseValid": 60,
+          "pairedNetWins": 10
+        }
+      }
+    },
+    "vir:cro": {
+      "name": "grid-vir-cro",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        },
+        "crow": {
+          "wins": 22,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": -9
+        },
+        "virus": {
+          "wins": 32,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        }
+      }
+    },
+    "vir:fox": {
+      "name": "grid-vir-fox",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 11,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        },
+        "crow": {
+          "wins": 23,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": -8
+        },
+        "virus": {
+          "wins": 34,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        }
+      }
+    },
+    "vir:dor": {
+      "name": "grid-vir-dor",
+      "origin": "prior:virus-gate",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        },
+        "crow": {
+          "wins": 16,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": -15
+        },
+        "virus": {
+          "wins": 35,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -1
+        }
+      }
+    },
+    "vir:asy": {
+      "name": "grid-vir-asy",
+      "origin": "prior:virus-asylum",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 12,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "crow": {
+          "wins": 37,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 6
+        },
+        "virus": {
+          "wins": 36,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": 0
+        }
+      }
+    },
+    "vir:mot": {
+      "name": "grid-vir-mot",
+      "origin": "prior:virus-moth",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 12,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "crow": {
+          "wins": 54,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 23
+        },
+        "virus": {
+          "wins": 55,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": 19
+        }
+      }
+    },
+    "vir:kit": {
+      "name": "grid-vir-kit",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 8,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": -2
+        },
+        "crow": {
+          "wins": 33,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 47,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": 11
+        }
+      }
+    },
+    "vir:cen": {
+      "name": "grid-vir-cen",
+      "origin": "published:vir:cen",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 9,
+          "valid": 60,
+          "baseWins": 10,
+          "baseValid": 60,
+          "pairedNetWins": -1
+        },
+        "crow": {
+          "wins": 37,
+          "valid": 60,
+          "baseWins": 31,
+          "baseValid": 60,
+          "pairedNetWins": 6
+        },
+        "virus": {
+          "wins": 32,
+          "valid": 60,
+          "baseWins": 36,
+          "baseValid": 60,
+          "pairedNetWins": -4
+        }
+      }
+    },
+    "cen:cro": {
+      "name": "grid-cen-cro",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 12,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 31,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": -7
+        },
+        "virus": {
+          "wins": 52,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        }
+      }
+    },
+    "cen:fox": {
+      "name": "grid-cen-fox",
+      "origin": "prior:cinnabar-fox",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 9,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        },
+        "crow": {
+          "wins": 50,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": 12
+        },
+        "virus": {
+          "wins": 58,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 3
+        }
+      }
+    },
+    "cen:dor": {
+      "name": "grid-cen-dor",
+      "origin": "prior:cinnabar-gate",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 9,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": -6
+        },
+        "crow": {
+          "wins": 40,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        },
+        "virus": {
+          "wins": 56,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        }
+      }
+    },
+    "cen:asy": {
+      "name": "grid-cen-asy",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 12,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": -3
+        },
+        "crow": {
+          "wins": 45,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": 7
+        },
+        "virus": {
+          "wins": 57,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        }
+      }
+    },
+    "cen:mot": {
+      "name": "grid-cen-mot",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 6,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": -9
+        },
+        "crow": {
+          "wins": 42,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": 4
+        },
+        "virus": {
+          "wins": 57,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 2
+        }
+      }
+    },
+    "cen:kit": {
+      "name": "grid-cen-kit",
+      "origin": "hypothesis_seeded",
+      "previouslySampled": false,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 16,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        },
+        "crow": {
+          "wins": 46,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": 8
+        },
+        "virus": {
+          "wins": 56,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": 1
+        }
+      }
+    },
+    "cen:vir": {
+      "name": "grid-cen-vir",
+      "origin": "prior:cinnabar-virus",
+      "previouslySampled": true,
+      "valid": 180,
+      "stopped": 0,
+      "fullyPaired": true,
+      "opponents": {
+        "white-fox": {
+          "wins": 4,
+          "valid": 60,
+          "baseWins": 15,
+          "baseValid": 60,
+          "pairedNetWins": -11
+        },
+        "crow": {
+          "wins": 23,
+          "valid": 60,
+          "baseWins": 38,
+          "baseValid": 60,
+          "pairedNetWins": -15
+        },
+        "virus": {
+          "wins": 31,
+          "valid": 60,
+          "baseWins": 55,
+          "baseValid": 60,
+          "pairedNetWins": -24
+        }
+      }
+    }
+  },
+  "unresolved": {}
+}

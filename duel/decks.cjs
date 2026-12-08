@@ -106,4 +106,6 @@ const variants={
   ['mot05','mot07','mot08','mot09','mot11','mot13','mot14','mot17','mot18','mot19','mot20','mot24'],
   ['kit05','kit07','kit09','kit10','kit13','kit18','kit20','kit23'])
 };
-module.exports={catalogs,build,variants};
+const sweep=require('./sweep-decks.cjs').compositions(catalogs,build,variants);
+for(const row of Object.values(sweep))variants[row.name]=row.cards;
+module.exports={catalogs,build,variants,sweep};

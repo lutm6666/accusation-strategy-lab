@@ -1,0 +1,72 @@
+{
+  "games": 15,
+  "example": {
+    "file": "public-board-heuristic-v1-grid-kit-fox-crow-6302-1.json",
+    "seed": 6302,
+    "first": true,
+    "outcome": "original_win",
+    "traceSha256": "52db9d1512d887cfa1245cd5ac0b526069931e0cee513bf8bdf151dacf361b38",
+    "traceExcerpt": [
+      {
+        "seq": 376,
+        "turn": 17,
+        "seat": 0,
+        "id": "0:fox06",
+        "kind": "chant",
+        "name": "trigger"
+      },
+      {
+        "seq": 377,
+        "turn": 17,
+        "seat": 0,
+        "label": "fox06-complete",
+        "options": [
+          "0:kit02"
+        ],
+        "selected": [
+          "0:kit02"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 378,
+        "turn": 17,
+        "seat": 0,
+        "id": "0:kit02",
+        "from": "field",
+        "to": "score",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 379,
+        "turn": 17,
+        "seat": 0,
+        "id": "0:kit02",
+        "owner": 0,
+        "name": "ritual-complete"
+      },
+      {
+        "seq": 380,
+        "turn": 17,
+        "seat": 0,
+        "id": "0:kit19",
+        "from": "field",
+        "to": "discard",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 381,
+        "turn": 17,
+        "seat": 0,
+        "id": "0:kit19",
+        "owner": 0,
+        "guard": 5,
+        "name": "destroy"
+      }
+    ]
+  }
+}
