@@ -14,7 +14,7 @@ const allSymbols=[...new Set(Object.values(catalogs).flat().flatMap(c=>c.symbols
 const mixed=[...custom.fixedIds,...custom.mainIds,...custom.subIds].map(id=>lookup.get(id));
 const cardSets={original,custom:mixed};
 const selected=[...new Set([...original,...mixed].map(c=>c.id))].sort();
-assert.equal(lookup.size,168);
+assert.equal(lookup.size,192);
 assert.equal(selected.length,32);
 for(const deck of Object.values(cardSets)){
  assert.equal(deck.length,24);assert.equal(new Set(deck.map(c=>c.id)).size,24);assert.ok(deck.every(Boolean));
@@ -31,7 +31,8 @@ const handlers={
  ...require('./asylum.cjs'),
  ...require('./moth.cjs'),
  ...require('./kitchen.cjs'),
- ...require('./virus.cjs')
+ ...require('./virus.cjs'),
+ ...require('./cinnabar.cjs')
 };
 const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
   +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
@@ -60,12 +61,12 @@ function symbolSnapshot(g){
 }
 function auditTrace(trace,seats,outcome,decksForMatch){
  if(!trace.length){assert.equal(outcome,'unresolved');return;}
- const zone=new Map(), printedType=new Map(), transformed=new Set();
+ const zone=new Map(), printedType=new Map(), printedSymbols=new Map(),transformed=new Set();
  seats.forEach((side,seat)=>decksForMatch[side].forEach(c=>{
-    const id=seat+':'+c.id;printedType.set(id,c.type);
+    const id=seat+':'+c.id;printedType.set(id,c.type);printedSymbols.set(id,c.symbols);
     zone.set(id,{zone:c.type==='教主'?'plot':c.type==='儀式'?'hand':'deck',seat});
  }));
- let ratCheck=null;const lockedDust=new Map();
+ let ratCheck=null,guCheck=null;const lockedDust=new Map();
  assert.equal(zone.size,48);
  let budget=null,active=null,winner=null;
  for(const [index,e] of trace.entries()){
@@ -79,7 +80,19 @@ function auditTrace(trace,seats,outcome,decksForMatch){
    if(e.name==='transform-woodland'){
      assert.equal(printedType.get(e.id),'信徒');assert.equal(zone.get(e.id).zone,'field');transformed.add(e.id);
    }
-   if(e.name==='stardust-lock'&&e.id.endsWith(':vir24'))lockedDust.set(e.id,e);
+   if(e.name==='stardust-lock'&&/:(vir24|cen24)$/.test(e.id))lockedDust.set(e.id,e);
+   if(e.name==='ascend-payment'){
+     assert.equal(zone.get(e.material)?.zone,'exile');assert.equal(zone.get(e.material)?.seat,active);
+     assert.ok(['hand','plot'].includes(zone.get(e.id)?.zone));assert.notEqual(printedType.get(e.material),'教主');
+   }
+   if(e.name==='gu-ancestor-check'){
+     assert.equal(lockedDust.get(e.id)?.met,true);assert.ok(e.id.endsWith(':cen24'));
+     assert.deepEqual(zone.get(e.id),{zone:'limbo',seat:e.owner});
+     const field=[...zone].filter(([,z])=>z.zone==='field');
+     const wild=field.filter(([,z])=>z.seat===e.owner).flatMap(([id])=>printedSymbols.get(id)).filter(x=>x==='野性').length;
+     const enemy=field.filter(([id,z])=>z.seat!==e.owner&&printedType.get(id)==='信徒'&&!transformed.has(id)).length;
+     assert.equal(e.wild,wild);assert.equal(e.enemy,enemy);guCheck=e;
+   }
    if(e.name==='rat-king-check'){
      assert.equal(lockedDust.get(e.id)?.met,true);
      assert.equal(printedType.get(e.id),'魔法');assert.ok(e.id.endsWith(':vir24'));
@@ -109,6 +122,8 @@ function auditTrace(trace,seats,outcome,decksForMatch){
        assert.ok(![...zone.values()].some(z=>z.seat===active&&z.zone==='deck'));
      }else if(e.reason==='rat-king'){
        assert.equal(ratCheck?.seq,index-1);assert.equal(ratCheck.owner,winner);assert.ok(ratCheck.exile>ratCheck.remaining);
+     }else if(e.reason==='gu-ancestor'){
+       assert.equal(guCheck?.seq,index-1);assert.equal(guCheck.owner,winner);assert.ok(guCheck.wild>guCheck.enemy);
      }else assert.fail('Unknown terminal reason '+e.reason);
    }
  }
@@ -131,7 +146,7 @@ function variantDeck(swaps) {
 function replay(seed,customFirst,{withTrace=false,moveLimit=340,swaps=[],pilot=policy,opponent='white-fox',challenger='custom'}={}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid uint32 seed');
  const seats=customFirst?['custom','original']:['original','custom'];
- const prebuilt={'white-fox':catalogs.fox,crow:catalogs.cro,gate:catalogs.dor,asylum:catalogs.asy,moth:catalogs.mot,kitchen:catalogs.kit,virus:catalogs.vir};
+ const prebuilt={'white-fox':catalogs.fox,crow:catalogs.cro,gate:catalogs.dor,asylum:catalogs.asy,moth:catalogs.mot,kitchen:catalogs.kit,virus:catalogs.vir,cinnabar:catalogs.cen};
  assert.ok(Object.hasOwn(prebuilt,opponent),'Unknown opponent prebuilt');
  assert.ok(challenger==='custom'||Object.hasOwn(prebuilt,challenger)||Object.hasOwn(variants,challenger),'Unknown challenger');
  assert.ok(challenger==='custom'||!swaps.length,'Swaps are only supported for the archived custom list');

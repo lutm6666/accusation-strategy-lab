@@ -183,9 +183,9 @@ class Game {
   }
   fire(name,event,onlySeat=null){return this.fireTogether([{name,event,onlySeat}]);}
   fireTogether(events){
-    const callbacks=events.flatMap(({name,event,onlySeat=null})=>
-      this.cardsIn(onlySeat,'field',c=>this.active(c)).flatMap(c=>{
-        const f=this.spec(c.id).triggers?.[name];
+    const callbacks=events.flatMap(({name,event,onlySeat=null,handSource})=>
+      (handSource?[this.card(handSource)]:this.cardsIn(onlySeat,'field',c=>this.active(c))).flatMap(c=>{
+        const f=handSource?this.spec(c.id).castFromHand:this.spec(c.id).triggers?.[name];
         return f?[{c,f,name,event}]:[];
       }));
     for(const owner of [this.turn,1-this.turn]){
@@ -227,6 +227,9 @@ class Game {
     const c=this.card(id);requireMove(c.type==='location'&&c.zone==='field','No field location: '+id);
     return (c.guard??0)+this.cardsIn(c.owner,'field',x=>x.guardTarget===id&&!x.sin).reduce((n,x)=>n+x.guardAmount,0)
       +this.passive('guard',c,c.owner,'normal');
+  }
+  stardustCost(id){
+    const c=this.card(id);return integer(c.stardust,0)?Math.max(0,c.stardust-this.passive('stardustReduction',c,c.owner,'play')):null;
   }
   stardust(seat){return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin).length;}
   calamity(id){
@@ -314,6 +317,15 @@ class Game {
     if(ids.length<n)this.event('draw-shortfall',{seat,requested:n,drawn:ids.length});
     return ids.length===n;
   }
+  discardSacrifice(id){
+    const c=this.card(id);requireMove(c.zone==='sacrifice','Must discard a sacrificed card');
+    c.sacrificedTo=null;this.move(id,'discard');
+    this.event('discard-sacrifice',{id,owner:c.owner});return true;
+  }
+  enter(id,mode){
+    const c=this.card(id);this.event('enter',{id,mode});
+    if(!this.result&&c.zone==='field')this.fire('entered',{id,owner:c.owner,type:c.type,printedVoice:c.volume,mode},c.owner);
+  }
   discard(id){
     const c=this.card(id);requireMove(c.zone==='hand','Must discard hand card');
     this.move(id,'discard');this.event('discard',{id,owner:c.owner});return true;
@@ -336,7 +348,14 @@ class Game {
   exile(id){
     const c=this.card(id);requireMove(c.zone==='field','Must exile field card');
     if(c.type==='leader'||this.passive('preventExile',c,c.owner,'normal')>0){this.event('exile-prevented',{id});return false;}
-    this.move(id,'exile');this.event('exile',{id,owner:c.owner});return true;
+    const owner=c.owner,type=c.type;
+    this.move(id,'exile');this.event('exile',{id,owner});
+    if(!this.result)this.fire('exiled',{id,owner,type},owner);
+    return true;
+  }
+  exileFromOwnHand(seat,id){
+    const c=this.card(id);requireMove(c.owner===seat&&c.zone==='hand','Must exile own hand card');
+    this.move(id,'exile');this.event('exile',{id,owner:seat});return true;
   }
   exileOutOfField(id){
     const c=this.card(id);requireMove(['deck','discard'].includes(c.zone),'Invalid off-field exile zone');
@@ -353,7 +372,7 @@ class Game {
     const c=this.card(id);this.spec(id);
     requireMove(!['field','exile','score','sacrifice'].includes(c.zone),'Illegal effect placement');
     if(c.type==='leader'||this.condition(id,'ascension'))this.fail('Special card cannot be effect-placed in pilot',{id});
-    this.move(id,'field');this.event('enter',{id,mode:'effect'});
+    this.move(id,'field');this.enter(id,'effect');
     if(chant)this.triggerChant(id);return true;
   }
   triggerChant(id){
@@ -408,8 +427,8 @@ class Game {
   }
   attach(id,target){
     const c=this.card(id),t=this.card(target);
-    requireMove(c.type==='spell'&&['limbo','field'].includes(c.zone)&&t.zone==='field'&&['follower','location'].includes(t.type),'Invalid attachment');
-    if(c.zone==='limbo')this.move(id,'field');
+    requireMove(c.type==='spell'&&(['limbo','field'].includes(c.zone)||c.zone==='discard'&&this.stack.some(x=>x.id===id&&x.handler==='directDiscardSpell'))&&t.zone==='field'&&['follower','location'].includes(t.type),'Invalid attachment');
+    if(c.zone!=='field')this.move(id,'field');
     c.attachedTo=target;this.hasHostedEffects=true;this.event('attach',{id,target,controller:c.owner});return true;
   }
   ritualDeficit(id,requirements=this.spec(id).symbolNeeds){
@@ -462,7 +481,7 @@ class Game {
         this.event('counter-reveal',{seat:op,id:response,against:id});this.event('effect-nullified',{id,kind,by:response});
         this.run(response,'accused',{against:id,kind,doom});
         if(!this.result&&this.card(response).zone==='hand'){
-          this.move(response,'field');this.event('enter',{id:response,mode:'accuse'});
+          this.move(response,'field');this.enter(response,'accuse');
           if(this.passive('preventAccuseSin',this.card(response),op,'accuse')<=0)this.sin(response);
           else this.event('accuse-sin-prevented',{id:response});
           if(!this.result)this.fire('afterAccusation',{response,against:id,kind});
@@ -508,16 +527,32 @@ class Game {
     this.event('play',{id,type:c.type});
     return this.withOrigin({id,printedId:c.printedId,handler:'castSpell'},()=>this.castSpell(id,c,s));
   }
+  directDiscardSpell(id){
+    const c=this.card(id);requireMove(c.type==='spell'&&c.owner===this.turn&&c.zone==='discard','Must directly trigger own discarded spell');
+    const rule=this.spec(id);
+    if(typeof rule.spell!=='function')this.fail('Missing spell executor',{id});
+    if(this.stack.filter(o=>o.handler==='directDiscardSpell').length>=24)this.fail('Direct spell recursion exceeds verified boundary',{id});
+    return this.withOrigin({id,printedId:c.printedId,handler:'directDiscardSpell'},()=>{
+      this.event('spell-direct',{id,source:'discard'});
+      // Leave an ordinary spell in discard while resolving its basic effect. If it
+      // attaches, attach() moves it from discard to field, so it cannot be exiled there.
+      return this.run(id,'spell',{star:false,directFromDiscard:true});
+    });
+  }
   castSpell(id,c,s){
     if(this.stack.filter(o=>o.handler==='castSpell').length>=24)this.fail('Recursive spell play exceeded resolution boundary',{id});
     this.spellsPlayed.add(c.owner);
     this.move(id,'limbo');
-    const dust=this.stardust(c.owner),star=integer(c.stardust,0)&&dust>=c.stardust&&this.passive('preventStardust',c,c.owner,'play')<=0;
-    this.event('stardust-lock',{id,dust,cost:c.stardust??null,met:star});
+    const dust=this.stardust(c.owner),cost=this.stardustCost(id),star=cost!==null&&dust>=cost&&this.passive('preventStardust',c,c.owner,'play')<=0;
+    this.event('stardust-lock',{id,dust,cost,met:star});
     const boost=star&&s.starCalamity!==undefined?this.run(id,'starCalamity',{star,dust}):0;
     if(!Number.isInteger(boost)||boost<0)this.fail('Stardust calamity adjustment invalid',{id,boost});
     const doom=this.calamity(id)+boost;
-    this.fire('spellPlayed',{id,doom,star},c.owner);
+    this.fireTogether([
+      {name:'spellPlayed',event:{id,doom,star},onlySeat:c.owner},
+      ...this.cardsIn(c.owner,'hand',x=>this.spec(x.id).castFromHand)
+        .map(x=>({name:'castFromHand',event:{id,doom,star},onlySeat:c.owner,handSource:x.id}))
+    ]);
     if(this.result)return {cancelled:false,value:false};
     const r=this.resolveCountered('spell',id,()=>{
       const value=this.run(id,star&&s.starReplace?'starReplace':'spell',{star,dust});
@@ -548,8 +583,8 @@ class Game {
     }
     this.event('play',{id,type:c.type});
     if(c.type==='spell')return this.castSpell(id,c,s);
-    this.move(id,'field');this.event('enter',{id,mode:'play'});
-    if(c.type!=='follower')return {cancelled:false};
+    this.move(id,'field');this.enter(id,'play');
+    if(this.result||c.type!=='follower')return {cancelled:false};
     const chant=()=>s.chant?this.resolveCountered('chant',id,()=>this.resolveChant(id,false)):null;
     const support=s.guardValue?'guard':s.deconstructValue?'deconstruct':null;
     if(s.guardValue&&s.deconstructValue)this.fail('Multiple simultaneous support abilities are outside this pilot',{id});
@@ -638,7 +673,11 @@ class Game {
       payments.length===slots.length&&distinct(payments.map(p=>p.id))&&
       slots.every(symbol=>slots.filter(x=>x===symbol).length===payments.filter(p=>p.symbol===symbol).length),'Invalid ascension slots');
     if(payments.length&&this.cardsIn(c.owner,'field',x=>this.active(x)&&
-      (this.spec(x.id).triggers?.fieldLeft||this.spec(x.id).triggers?.exiled)).length)
+      (this.spec(x.id).triggers?.fieldLeft||this.spec(x.id).triggers?.exiled&&
+       payments.some(a=>this.card(a.id).type==='follower')&&
+       // While the Bridge remains, it only recovers an existing discard card.
+       // Paid materials enter exile, so their order does not alter that discard pool.
+       !(x.printedId==='cen17'&&!payments.some(a=>a.id===x.id)))).length)
       this.fail('Ascension payment with a pending leave/exile trigger needs a ruling',{id});
     for(const p of payments){
       requireMove(this.ascensionMaterials(c.owner,p.symbol).some(m=>m.id===p.id),'Invalid ascension material');
@@ -715,8 +754,12 @@ class Game {
     if(holyWar)event.holyWar=true;
     this.event('attack',event);
     this.fire('raidDeclared',event,seat);
+    let exileInstead=false;
+    for(const id of ids){
+      if(!this.result&&this.card(id).zone==='field'&&this.run(id,'raidExileReplacement',event))exileInstead=true;
+    }
     for(const id of ids)if(this.card(id).zone==='field')this.sin(id);
-    if(!this.result&&this.card(target).zone==='field')this.destroy(target);
+    if(!this.result&&this.card(target).zone==='field'){if(exileInstead)this.exile(target);else this.destroy(target);}
     for(const [id,fn] of after)if(!this.result)this.withOrigin({id,handler:'afterOwnRaid'},()=>fn(this,id,seat,event));
     return true;
   }

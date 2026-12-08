@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit','vir'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit','vir','cen'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
 const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
 function build(main,sub,mainIds,subIds){
   assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
@@ -16,6 +16,15 @@ function build(main,sub,mainIds,subIds){
   return [...fixed.map(id=>cards.get(id)),...resolve(mainIds,main,12),...resolve(subIds,sub,8)];
 }
 const variants={
+ 'cinnabar-gate':build('cen','dor',
+  ['cen05','cen06','cen07','cen08','cen09','cen10','cen11','cen12','cen17','cen18','cen19','cen22'],
+  ['dor05','dor06','dor09','dor11','dor15','dor19','dor23','dor24']),
+ 'cinnabar-gate-ascension':build('cen','dor',
+  ['cen05','cen06','cen07','cen08','cen09','cen10','cen11','cen12','cen14','cen17','cen19','cen22'],
+  ['dor05','dor06','dor09','dor11','dor15','dor19','dor23','dor24']),
+ 'cinnabar-virus':build('cen','vir',
+  ['cen05','cen06','cen07','cen08','cen09','cen10','cen12','cen13','cen17','cen19','cen23','cen24'],
+  ['vir07','vir08','vir09','vir12','vir16','vir17','vir19','vir21']),
  'virus-moth':build('vir','mot',
   ['vir05','vir06','vir08','vir10','vir11','vir13','vir14','vir15','vir16','vir17','vir19','vir21'],
   ['mot05','mot06','mot09','mot13','mot17','mot18','mot20','mot23']),
