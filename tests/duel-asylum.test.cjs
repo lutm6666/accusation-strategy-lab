@@ -150,6 +150,16 @@ test('asy24 sacrifices exactly two non-sinful on each side, then star destroys e
  assert.equal(g.cardsIn(0,'sacrifice').length,2);assert.equal(g.card(f('02')).zone,'discard');
  assert.equal(g.cardsIn(1,'sacrifice').length,0);g.invariant();
 });
+test('asy24 player orders destruction of multiple qualifying rituals',()=>{
+ const g=setup({'asylum-therapy-destroy-order':({options})=>options.reverse()});
+ to(g,'field',f('02'),f('03'));
+ for(const [ritual,ids] of [[f('02'),['05','06','07']],[f('03'),['08','09','10']]]){
+  to(g,'hand',...ids.map(f));for(const id of ids)g.sacrifice(f(id),ritual);
+ }
+ g.run(a('24'),'starExtra');
+ assert.deepEqual(g.trace.filter(e=>e.name==='destroy').map(e=>e.id),[f('03'),f('02')]);
+ assert.equal(g.cardsIn(1,'sacrifice').length,0);
+});
 test('new Asylum mixes remain legal and audited probe runs are deterministic',()=>{
  for(const name of ['asylum-gate','asylum-crow'])assert.equal(new Set(variants[name].map(c=>c.id)).size,24);
  const opts={challenger:'asylum',opponent:'white-fox'};

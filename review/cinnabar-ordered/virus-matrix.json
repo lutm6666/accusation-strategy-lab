@@ -1,0 +1,667 @@
+{
+  "start": 4500,
+  "seedCount": 50,
+  "coverage": [
+    {
+      "id": "vir01",
+      "source": "https://accusation-card-tool.pages.dev/card/vir01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir02",
+      "source": "https://accusation-card-tool.pages.dev/card/vir02/",
+      "hooks": [
+        "ritualReady",
+        "passive"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir03",
+      "source": "https://accusation-card-tool.pages.dev/card/vir03/",
+      "hooks": [
+        "symbolNeeds",
+        "ritualReady"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir04",
+      "source": "https://accusation-card-tool.pages.dev/card/vir04/",
+      "hooks": [
+        "ritualReady"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir05",
+      "source": "https://accusation-card-tool.pages.dev/card/vir05/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir06",
+      "source": "https://accusation-card-tool.pages.dev/card/vir06/",
+      "hooks": [
+        "accused"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir07",
+      "source": "https://accusation-card-tool.pages.dev/card/vir07/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir08",
+      "source": "https://accusation-card-tool.pages.dev/card/vir08/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir09",
+      "source": "https://accusation-card-tool.pages.dev/card/vir09/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir10",
+      "source": "https://accusation-card-tool.pages.dev/card/vir10/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir11",
+      "source": "https://accusation-card-tool.pages.dev/card/vir11/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir12",
+      "source": "https://accusation-card-tool.pages.dev/card/vir12/",
+      "hooks": [
+        "chant",
+        "triggers"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir13",
+      "source": "https://accusation-card-tool.pages.dev/card/vir13/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir14",
+      "source": "https://accusation-card-tool.pages.dev/card/vir14/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir15",
+      "source": "https://accusation-card-tool.pages.dev/card/vir15/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir16",
+      "source": "https://accusation-card-tool.pages.dev/card/vir16/",
+      "hooks": [],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir17",
+      "source": "https://accusation-card-tool.pages.dev/card/vir17/",
+      "hooks": [],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir18",
+      "source": "https://accusation-card-tool.pages.dev/card/vir18/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir19",
+      "source": "https://accusation-card-tool.pages.dev/card/vir19/",
+      "hooks": [
+        "attachmentSpell",
+        "passive",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir20",
+      "source": "https://accusation-card-tool.pages.dev/card/vir20/",
+      "hooks": [
+        "attachmentSpell",
+        "preventHostSin",
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir21",
+      "source": "https://accusation-card-tool.pages.dev/card/vir21/",
+      "hooks": [
+        "attachmentSpell",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir22",
+      "source": "https://accusation-card-tool.pages.dev/card/vir22/",
+      "hooks": [
+        "attachmentSpell",
+        "passive",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir23",
+      "source": "https://accusation-card-tool.pages.dev/card/vir23/",
+      "hooks": [
+        "attachmentSpell",
+        "passive",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    },
+    {
+      "id": "vir24",
+      "source": "https://accusation-card-tool.pages.dev/card/vir24/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-virus.test.cjs"
+    }
+  ],
+  "variants": {
+    "virus-moth": [
+      "vir01",
+      "vir02",
+      "vir03",
+      "vir04",
+      "vir05",
+      "vir06",
+      "vir08",
+      "vir10",
+      "vir11",
+      "vir13",
+      "vir14",
+      "vir15",
+      "vir16",
+      "vir17",
+      "vir19",
+      "vir21",
+      "mot05",
+      "mot06",
+      "mot09",
+      "mot13",
+      "mot17",
+      "mot18",
+      "mot20",
+      "mot23"
+    ],
+    "virus-asylum": [
+      "vir01",
+      "vir02",
+      "vir03",
+      "vir04",
+      "vir05",
+      "vir07",
+      "vir08",
+      "vir09",
+      "vir12",
+      "vir14",
+      "vir16",
+      "vir17",
+      "vir19",
+      "vir20",
+      "vir21",
+      "vir24",
+      "asy07",
+      "asy09",
+      "asy12",
+      "asy13",
+      "asy15",
+      "asy16",
+      "asy22",
+      "asy23"
+    ],
+    "virus-asylum-draw": [
+      "vir01",
+      "vir02",
+      "vir03",
+      "vir04",
+      "vir05",
+      "vir07",
+      "vir08",
+      "vir09",
+      "vir12",
+      "vir14",
+      "vir16",
+      "vir17",
+      "vir18",
+      "vir19",
+      "vir21",
+      "vir24",
+      "asy07",
+      "asy09",
+      "asy12",
+      "asy13",
+      "asy15",
+      "asy16",
+      "asy22",
+      "asy23"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/virus/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 5,
+      "opponentWins": 95,
+      "winRate": 0.05,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/virus/crow": {
+      "valid": 99,
+      "unresolved": 1,
+      "challengerWins": 40,
+      "opponentWins": 59,
+      "winRate": null,
+      "issues": {
+        "0:vir24 Rat King matching set changes after the first exile; snapshot timing needs a ruling": {
+          "count": 1,
+          "seed": 4546,
+          "first": true,
+          "turn": 17,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Rat King matching set changes after the first exile; snapshot timing needs a ruling",
+            "context": {
+              "turn": 17,
+              "seat": 0,
+              "origin": {
+                "id": "0:vir24",
+                "printedId": "vir24",
+                "handler": "spell"
+              },
+              "id": "0:vir24",
+              "first": "0:vir05",
+              "voice": 2,
+              "before": [
+                "0:vir08",
+                "1:cro07",
+                "1:cro08",
+                "1:cro06",
+                "1:cro15"
+              ],
+              "after": [
+                "0:vir08",
+                "1:cro14"
+              ]
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 53,
+      "opponentWins": 47,
+      "winRate": 0.53,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 12,
+      "opponentWins": 88,
+      "winRate": 0.12,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/virus-moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 90,
+      "opponentWins": 10,
+      "winRate": 0.9,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus-moth/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 77,
+      "opponentWins": 23,
+      "winRate": 0.77,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus-asylum/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 15,
+      "opponentWins": 85,
+      "winRate": 0.15,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/virus-asylum/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 65,
+      "opponentWins": 35,
+      "winRate": 0.65,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus-asylum/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 52,
+      "opponentWins": 48,
+      "winRate": 0.52,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus-asylum-draw/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 12,
+      "opponentWins": 88,
+      "winRate": 0.12,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/virus-asylum-draw/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 62,
+      "opponentWins": 38,
+      "winRate": 0.62,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/virus-asylum-draw/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 51,
+      "opponentWins": 49,
+      "winRate": 0.51,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 8,
+      "opponentWins": 92,
+      "winRate": 0.08,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-virus-ritual-v1/virus/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 39,
+      "opponentWins": 61,
+      "winRate": 0.39,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 53,
+      "opponentWins": 47,
+      "winRate": 0.53,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 18,
+      "opponentWins": 82,
+      "winRate": 0.18,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-virus-ritual-v1/virus-moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 83,
+      "opponentWins": 17,
+      "winRate": 0.83,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus-moth/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 80,
+      "opponentWins": 20,
+      "winRate": 0.8,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus-asylum/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 14,
+      "opponentWins": 86,
+      "winRate": 0.14,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-virus-ritual-v1/virus-asylum/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 63,
+      "opponentWins": 37,
+      "winRate": 0.63,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus-asylum/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 53,
+      "opponentWins": 47,
+      "winRate": 0.53,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus-asylum-draw/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 11,
+      "opponentWins": 89,
+      "winRate": 0.11,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-virus-ritual-v1/virus-asylum-draw/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 62,
+      "opponentWins": 38,
+      "winRate": 0.62,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-virus-ritual-v1/virus-asylum-draw/kitchen": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 53,
+      "opponentWins": 47,
+      "winRate": 0.53,
+      "issues": {},
+      "example": {
+        "seed": 4500,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    }
+  }
+}

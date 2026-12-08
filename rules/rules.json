@@ -423,6 +423,11 @@
       "canAccuse": false,
       "otherEffectEntryAllowed": false,
       "paymentTiming": "before_play",
+      "multiplePaymentOrder": {
+        "chooser": "paying_player",
+        "resolution": "one_material_and_its_triggers_before_next",
+        "source": "player_confirmed_see_rules/RULINGS.md"
+      },
       "materialOwner": "self",
       "materialZone": "field",
       "excludedMaterialTypes": [
@@ -446,7 +451,7 @@
         "reduction_floor",
         "reduction_allocation_order",
         "replacement_symbol_interactions",
-        "payment_trigger_interleaving"
+        "other_unconfirmed_payment_trigger_interactions"
       ],
       "source": "P13"
     }

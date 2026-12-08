@@ -138,7 +138,7 @@ module.exports={
    if(!g.exile(first)||g.result)return false;
    const rest=matches();
    if(before.length!==rest.length||before.some(i=>!rest.includes(i)))g.fail('Rat King matching set changes after the first exile; snapshot timing needs a ruling',{id,first,voice,before,after:rest});
-   for(const target of rest)if(!g.result&&g.card(target).zone==='field')g.exile(target);
+   for(const target of g.orderTargets(s,'virus-rat-exile-order',rest))if(!g.result&&g.card(target).zone==='field')g.exile(target);
    return true;
   },
   starExtra(g,id,s){

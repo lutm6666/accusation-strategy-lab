@@ -198,11 +198,14 @@ test('vir23 compares against already-reduced host voice, strict inequality, and 
  const h=setup();field(h,f('05'));bind(h,v('19'),f('05'));h.seize(f('05'),0);assert.equal(h.card(v('19')).owner,0);h.destroy(f('05'));assert.equal(h.card(v('19')).zone,'discard');
 });
 test('vir24 matches both fields and special win uses strict comparison after base resolution',()=>{
- const g=setup({'virus-rat-first':picked(v('05'))});field(g,...['05','06','07','08','09','10'].map(v),f('05'));
+ const g=setup({'virus-rat-first':picked(v('05')),'virus-rat-exile-order':({options})=>options.reverse()});field(g,...['05','06','07','08','09','10'].map(v),f('05'));
  g.mod(f('05'),'voice',2-g.card(f('05')).volume);
  for(const id of ['06','07','10'])g.mod(v(id),'voice',2-g.card(v(id)).volume);
  hand(g,v('24'));g.play(v('24'));assert.equal(g.result.reason,'rat-king');
  assert.equal(g.card(f('05')).zone,'exile');assert.equal(g.card(v('09')).zone,'field');
+ const order=g.trace.find(e=>e.label==='virus-rat-exile-order');
+ assert.deepEqual(order.selected,[...order.options].reverse());
+ assert.deepEqual(g.trace.filter(e=>e.name==='exile').map(e=>e.id),[v('05'),...order.selected]);
  const h=setup();field(h,v('05'),f('05'));h.exile(v('05'));
  assert.equal(h.run(v('24'),'starExtra'),false);assert.equal(h.result,null);
 });

@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {Game,UnsupportedRule}=require('../duel/state.cjs'),{catalogs,variants}=require('../duel/decks.cjs'),{replay}=require('../duel/match.cjs');
+const {Game}=require('../duel/state.cjs'),{catalogs,variants}=require('../duel/decks.cjs'),{replay}=require('../duel/match.cjs');
 const handlers=Object.assign({},...['cinnabar','virus','kitchen','moth','asylum','gate','fox-fixed','fox-followers','fox-sites-spells','crow','crow-prebuilt'].map(s=>require('../duel/'+s+'.cjs')));
 const c=n=>'0:cen'+n,f=n=>'1:fox'+n;
 const field=(g,...ids)=>ids.forEach(id=>g.move(id,'field'));
@@ -105,7 +105,7 @@ test('cen16 spends exactly two offerings to replace attack destruction with exil
  assert.equal(g.card(c('16')).sin,false);assert.equal(g.card(f('17')).zone,'exile');assert.equal(g.card(c('06')).zone,'discard');
  assert.equal(g.card(c('07')).zone,'discard');assert.ok(!ev(g,'destroy',f('17')));
 });
-test('cen17 recovers per unlinked follower paid, but Bridge payment with a possible recovery remains unresolved',()=>{
+test('cen17 recovers per unlinked follower paid while it stays in play',()=>{
  const g=setup();field(g,c('17'),c('06'));bin(g,c('05'));hand(g,c('13'));
  g.play(c('13'),[{id:c('06'),symbol:'知識'}]);assert.equal(g.card(c('05')).zone,'hand');
  assert.ok(ev(g,'zone',c('05')).seq<ev(g,'enter',c('13')).seq);
@@ -113,9 +113,26 @@ test('cen17 recovers per unlinked follower paid, but Bridge payment with a possi
  m.play(c('15'),[{id:c('06'),symbol:'知識'},{id:c('05'),symbol:'醫藥'}]);
  assert.equal(m.card(c('07')).zone,'hand');assert.equal(m.card(c('10')).zone,'hand');
  assert.ok(ev(m,'zone',c('10')).seq<ev(m,'enter',c('15')).seq);
- const h=setup();field(h,c('17'),c('06'),c('14'));bin(h,c('05'));hand(h,c('16'));
- assert.throws(()=>h.play(c('16'),[{id:c('14'),symbol:'野性'},{id:c('06'),symbol:'知識'},{id:c('17'),symbol:'煉金'}]),UnsupportedRule);
- assert.equal(h.actions,1);assert.equal(h.card(c('06')).zone,'field');
+});
+test('cen17 paid with Spider Monk: both legal orders are offered, and only follower-first recovers',()=>{
+ for(const bridgeFirst of [false,true]){
+  const g=setup();field(g,c('17'),c('15'));bin(g,c('07'));hand(g,c('14'));
+  const plans=g.legalActions(0).filter(a=>a.id===c('14')&&a.payments?.length);
+  assert.deepEqual(plans.map(a=>a.payments.map(p=>p.id)),[[c('15'),c('17')],[c('17'),c('15')]]);
+  g.play(c('14'),plans[Number(bridgeFirst)].payments);
+  assert.equal(g.card(c('07')).zone,bridgeFirst?'discard':'hand');
+  assert.deepEqual(g.trace.filter(e=>e.name==='exile').map(e=>e.id),plans[Number(bridgeFirst)].payments.map(p=>p.id));
+  if(!bridgeFirst)assert.ok(ev(g,'exile',c('15')).seq<ev(g,'zone',c('07')).seq&&ev(g,'zone',c('07')).seq<ev(g,'exile',c('17')).seq);
+  assert.ok(ev(g,'exile',c('17')).seq<ev(g,'enter',c('14')).seq);
+ }
+});
+test('cen17 pays between two followers, recovers only for the follower paid before it',()=>{
+ const g=setup();field(g,c('17'),c('06'),c('14'));bin(g,c('05'),c('07'));hand(g,c('16'));
+ g.play(c('16'),[{id:c('14'),symbol:'野性'},{id:c('17'),symbol:'煉金'},{id:c('06'),symbol:'知識'}]);
+ const picked=g.trace.filter(e=>e.label==='cinnabar-recover');
+ assert.equal(picked.length,1);assert.equal(picked[0].selected.length,1);
+ assert.equal(g.cardsIn(0,'discard').length,1);
+ assert.ok(ev(g,'exile',c('14')).seq<picked[0].seq&&picked[0].seq<ev(g,'exile',c('17')).seq);
 });
 test('cen17 with empty discard and unlinked materials can be paid in either order without recovery',()=>{
  for(const bridgeFirst of [false,true]){

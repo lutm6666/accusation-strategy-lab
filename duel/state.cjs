@@ -148,6 +148,9 @@ class Game {
     requireMove(Array.isArray(answer)&&answer.length>=min&&answer.length<=max&&distinct(answer)&&answer.every(id=>options.includes(id)),'Invalid chooser response: '+label);
     this.event('choice',{seat,label,options,selected:[...answer]});return [...answer];
   }
+  orderTargets(seat,label,ids){
+    return ids.length>1?this.choose(seat,label,ids,{min:ids.length,max:ids.length}):[...ids];
+  }
   randomPick(ids,seat=this.turn){
     if(!ids.length)return null;
     if(typeof this.random!=='function')this.fail('Random choice needs injected random(seat)',{seat});
@@ -676,7 +679,22 @@ class Game {
     const visit=(index,used)=>{
       if(index===slots.length){
         const key=JSON.stringify([...used].map(p=>p.id).sort());
-        if(!visited.has(key)){visited.add(key);out.push({kind:'play',id,payments:used});}
+        if(visited.has(key))return;
+        visited.add(key);
+        const hasBridge=used.some(p=>this.card(p.id).printedId==='cen17'&&this.active(this.card(p.id)));
+        const orderMatters=hasBridge&&used.some(p=>this.card(p.id).type==='follower')&&
+          this.cardsIn(c.owner,'discard').length>0;
+        const add=payments=>out.push({kind:'play',id,payments});
+        if(!orderMatters){add(used);return;}
+        // Include every order for the same set of materials when the ordering can
+        // affect recovery. Try followers before the Bridge in stable policy ties.
+        const bridgeLast=[...used].sort((a,b)=>Number(this.card(a.id).printedId==='cen17')-
+          Number(this.card(b.id).printedId==='cen17'));
+        const order=(pending,prefix)=>{
+          if(!pending.length){add(prefix);return;}
+          for(const p of pending)order(pending.filter(q=>q!==p),[...prefix,p]);
+        };
+        order(bridgeLast,[]);
         return;
       }
       const symbol=slots[index];
@@ -693,14 +711,11 @@ class Game {
     requireMove(c.type==='follower'&&Array.isArray(payments)&&payments.every(p=>p&&typeof p.id==='string'&&typeof p.symbol==='string')&&
       payments.length===slots.length&&distinct(payments.map(p=>p.id))&&
       slots.every(symbol=>slots.filter(x=>x===symbol).length===payments.filter(p=>p.symbol===symbol).length),'Invalid ascension slots');
+    // Player-confirmed: exile and fully settle each chosen material in order.
+    // The Bridge listens only while active. Do not assume timings for other hooks.
     if(payments.length&&this.cardsIn(c.owner,'field',x=>this.active(x)&&
-      (this.spec(x.id).triggers?.fieldLeft||this.spec(x.id).triggers?.exiled&&
-       payments.some(a=>this.card(a.id).type==='follower')&&
-       // Bridge order can change recovery only when the Bridge is paid and
-       // its controller has a discard to recover. Linked payments still stop below:
-       // attachments or offerings could otherwise fill an initially empty discard.
-       !(x.printedId==='cen17'&&(!payments.some(a=>a.id===x.id)||
-         !this.cardsIn(c.owner,'discard').length)))).length)
+      (this.spec(x.id).triggers?.fieldLeft||x.printedId!=='cen17'&&
+       this.spec(x.id).triggers?.exiled&&payments.some(a=>this.card(a.id).type==='follower'))).length)
       this.fail('Ascension payment with a pending leave/exile trigger needs a ruling',{id});
     for(const p of payments){
       requireMove(this.ascensionMaterials(c.owner,p.symbol).some(m=>m.id===p.id),'Invalid ascension material');

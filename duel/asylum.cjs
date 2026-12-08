@@ -113,7 +113,9 @@ module.exports={
   for(const item of plans)if(item)for(const id of item[1])g.sacrifice(id,item[0]);
   return true;
  },starExtra(g,_id,seat){
-  for(const r of field(g,1-seat,'ritual',c=>g.cardsIn(1-seat,'sacrifice',x=>x.sacrificedTo===c.id).length>=3))g.destroy(r.id);
+  const ids=field(g,1-seat,'ritual',c=>g.cardsIn(1-seat,'sacrifice',x=>x.sacrificedTo===c.id).length>=3).map(c=>c.id);
+  for(const id of g.orderTargets(seat,'asylum-therapy-destroy-order',ids))
+   if(!g.result&&g.card(id).zone==='field')g.destroy(id);
   return true;
  }}
 };
