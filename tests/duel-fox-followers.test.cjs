@@ -126,16 +126,15 @@ test('FOX-07 targets up to two; fails to advance when the chosen 荒野 was not 
   assert.deepEqual(h.steps.map((x) => x.action), ['choose','destroy']);
 });
 
-test('FOX-07 blocks modified-guard timing before destroying when enemy followers exist', () => {
+test('FOX-07 snapshots total guard immediately before destroying the wilderness', () => {
   const land = site('mine','荒野',{guard:3});
-  const g = mock([land, follower('enemy',{owner:1,volume:4})], {modifiedGuard:{mine:5}});
-  assert.throws(() => fox.fox07.chant(g, 'fox07', 0), /fox07:.*guard timing/);
-  assert.equal(g.card('mine').zone, 'field');
-  assert.equal(g.card('enemy').zone, 'field');
-  assert.deepEqual(g.steps.map((x) => x.action), ['choose']);
-  const h = mock([land], {modifiedGuard:{mine:5}});
-  assert.equal(fox.fox07.chant(h, 'fox07', 0), true);
-  assert.equal(h.card('mine').zone, 'discard');
+  const g = mock([land, follower('enemy',{owner:1,volume:4})], {
+    modifiedGuard:{mine:5}, select:(_label,ids)=>ids.slice(0,1),
+  });
+  assert.equal(fox.fox07.chant(g, 'fox07', 0), true);
+  assert.equal(g.card('mine').zone, 'discard');
+  assert.equal(g.card('enemy').zone, 'discard');
+  assert.deepEqual(g.steps.map((x) => x.action), ['choose','destroy','choose','destroy']);
 });
 
 test('FOX-08 guard 3; protects only its owner’s active 荒野 from assault, and loses that trait when sinful', () => {

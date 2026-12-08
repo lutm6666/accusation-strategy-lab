@@ -2,8 +2,7 @@
   "policy": "public-board-heuristic-v1",
   "reasons": [
     "ritual-count",
-    "empty-deck-ritual-not-executed",
-    "fox07: destroyed wilderness guard timing is unverified when guard differs from printed"
+    "empty-deck-ritual-not-executed"
   ],
   "columns": [
     "seed",
@@ -61,7 +60,7 @@
     [27,true,"original_win",1,17,"c480d388e4f509315859162ef39f300917026d4e2bdc8d99174ad625786595b3",null],
     [28,false,"original_win",0,19,"fc8d3043b589b4b7f2b86ff0e5c539a52e959a78b7a6674629bd4714f5a0ab32",null],
     [28,true,"custom_win",0,19,"bc8462bee0416871d086e5f0c1de7242a06d08484557bbabc6e3917e227ceaeb",null],
-    [29,false,"unresolved",2,13,"a779119c4fb5ca037a1e327877583f5b370e95133c2651d483f4546f446beabd","fox07"],
+    [29,false,"original_win",0,15,"4e89ebecf2b6eccf0b22e0217b2c485fa9b2c78c0ad92e5bcc3c9236f0d9107f",null],
     [29,true,"original_win",0,14,"cd34ae7ab5bf8e2d508dc6f7cf4af8b7575e0c7d9b6f29273a9e8b120e958904",null],
     [30,false,"custom_win",0,10,"4b3358f56e428a1777a3c2993560a5e982a1d4827a794a13248fe18e6accf2e9",null],
     [30,true,"original_win",0,10,"0022ba975da3c839b8608d38cb97a78d3ca41259b568124f1bb71d692a2b3404",null],
@@ -91,7 +90,7 @@
     [42,true,"original_win",0,14,"cd0a8b2950644bb89ebd24472a52f1c1c0186f4d224c40acf406b3310ef9348c",null],
     [43,false,"original_win",0,15,"c62212d7054a7f26fa344300d8d7d911b96c69af2d8950993202fb705f2c2c01",null],
     [43,true,"original_win",0,14,"f310319f62400102fbdea71814cdf81011c534d12519a38d787ec7927b273a54",null],
-    [44,false,"unresolved",2,7,"3f901103e493ba87c1d93149581506cf9a864d9d952966965188a17cb1894ead","fox07"],
+    [44,false,"original_win",0,11,"3bb76657764f4442fc275d00427bb1aaa4d2bf8eab525bc91fc1b48d6f138de0",null],
     [44,true,"original_win",0,12,"512d0fe11b9b9f65021b5682d2acb0eb771d2324a3760bc7edc5f9d3b0e07762",null],
     [45,false,"custom_win",0,14,"717931588d39e0fd8a52e7b22477e18cf98f328ad979e6faddc27567dae90349",null],
     [45,true,"original_win",0,14,"a64f8a4c55e07235e0d8a768aaace6e540a2e03185659820b3086ff19e21898a",null],
@@ -104,7 +103,7 @@
     [49,false,"custom_win",0,18,"0bf6978da700d8e321848802778b68c754cc6254460bc00cd419abcc732991df",null],
     [49,true,"custom_win",0,17,"b7b7ea81337d4f051898b6c474d9890d5e67ef782f88d286fc97c3108fe12e2c",null],
     [50,false,"custom_win",1,17,"82b6e801f6156946cf025d030d3095b3d3f02ad8f7426c4f3e0b52645c85ff1a",null],
-    [50,true,"unresolved",2,6,"d6f40d47dbee5d19726074216fd76c695622bc38d6bd52c344bd5317e298162e","fox07"],
+    [50,true,"custom_win",0,19,"8080a580d0d96c62bccc312d1714492068512e06703264e58f0839e29140d733",null],
     [51,false,"original_win",0,13,"13a0d7f8bbf173743f64ac90b1d1735f160a2829dabb8765c4e3a9f0ef1acdc0",null],
     [51,true,"original_win",0,14,"a0f93c99d78f8de1b1916e5c1ace1166f06558678f3e57f4dfe1d01e1e788227",null],
     [52,false,"original_win",0,19,"d00232efe1f5954f0b6a7ca70b7135ccb69b28d94876a531d45871f278ec1cf4",null],

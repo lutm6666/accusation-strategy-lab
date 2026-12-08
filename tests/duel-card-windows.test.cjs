@@ -34,3 +34,21 @@ for(const [printedId,spec] of windows)test(printedId+' opens one real accusation
  A.deepEqual(g.trace.filter(e=>e.name==='effect-nullified').map(e=>e.id),[id]);
  A.equal(g.actions,0);
 });
+test('fox07 uses real pre-destruction total guard after the guarding follower detaches',()=>{
+ const planned={
+  'fox07-destroy-woodland':'0:fox17',
+  'fox07-destroy-first':'1:cro05',
+  'fox07-destroy-second':'1:cro10',
+ };
+ const g=new Game({decks:[fox,selected],handlers,shuffle:a=>a,random:()=>0,
+   choose:({label,options,min})=>planned[label]?[planned[label]]:options.slice(0,min)});
+ g.mulligan(0,[]);g.mulligan(1,[]);
+ for(const id of ['0:fox17','0:fox08','1:cro05','1:cro10'])g.move(id,'field');
+ if(g.card('0:fox07').zone!=='hand')g.move('0:fox07','hand');
+ g.guardTo('0:fox08','0:fox17',3);
+ A.equal(g.guard('0:fox17'),6);
+ g.act({kind:'play',id:'0:fox07'});
+ for(const id of ['0:fox17','1:cro05','1:cro10'])A.equal(g.card(id).zone,'discard');
+ A.equal(g.card('0:fox08').zone,'field');
+ A.equal(g.card('0:fox08').guardTarget,null);
+});

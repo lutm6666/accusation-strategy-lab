@@ -54,19 +54,12 @@ module.exports = {
       const land = choose(g, seat, 'fox07-destroy-woodland', lands);
       const foes = new Set(hostileSeats(g, seat));
       const hostileFollower = (c) => c.type === 'follower' && foes.has(c.owner);
+      // Player-confirmed ruling: snapshot total guard before the woodland
+      // and its guarding relation leave the field.
       const budget = g.guard(land);
-      const modified = budget !== g.card(land).guard;
-      // The source gives no ordering ruling for losing guarding bonuses when
-      // the wilderness leaves. Do not silently choose one of the two budgets.
-      if (modified && field(g, null, hostileFollower).length) {
-        return g.unsupported('fox07: destroyed wilderness guard timing is unverified when guard differs from printed');
-      }
       if (g.destroy(land) === false || g.card(land).zone === 'field') return false;
       if (g.result) return true;
       const followers = field(g, null, hostileFollower);
-      if (modified && followers.length) {
-        return g.unsupported('fox07: follower appeared during wilderness removal and guard timing is unverified');
-      }
       const volume = (c) => g.voice(c.id, 'normal');
       // Pick both targets before applying either destruction. A first target that
       // needs a second target to satisfy the shared bound cannot be chosen alone.

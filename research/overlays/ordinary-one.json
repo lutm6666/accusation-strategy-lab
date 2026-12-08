@@ -786,7 +786,11 @@
               "relation": "lte",
               "value": {
                 "metric": "guard",
-                "target": "destroyed_woodland"
+                "target": "destroyed_woodland",
+                "valueType": "total",
+                "snapshot": "immediately_before_destruction",
+                "evidence": "project_user_confirmed",
+                "reference": "rules/RULINGS.md"
               }
             }
           }
