@@ -1,0 +1,136 @@
+{
+  "policy": "public-gate-virus-reuse-v1",
+  "challenger": "gate-virus",
+  "opponent": "crow",
+  "seed": 5403,
+  "customFirst": false,
+  "traceSha256": "90b6504f1478b874ea4aa38f6183fdf0211d01a67c7aa8c933687f798a6fd6e2",
+  "outcome": "original_win",
+  "traceExcerpt": [
+    {
+      "seq": 421,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "source": "1:vir14",
+      "from": "discard",
+      "name": "effect-play"
+    },
+    {
+      "seq": 422,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "type": "spell",
+      "name": "play"
+    },
+    {
+      "seq": 423,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "from": "discard",
+      "to": "limbo",
+      "fromOwner": 1,
+      "owner": 1,
+      "name": "zone"
+    },
+    {
+      "seq": 424,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "dust": 2,
+      "cost": 2,
+      "met": true,
+      "name": "stardust-lock"
+    },
+    {
+      "seq": 425,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "kind": "spell",
+      "doom": 5,
+      "name": "execute"
+    },
+    {
+      "seq": 426,
+      "turn": 20,
+      "seat": 0,
+      "id": "1:vir20",
+      "kind": "spell",
+      "doom": 5,
+      "name": "counter-window"
+    },
+    {
+      "seq": 427,
+      "turn": 20,
+      "seat": 0,
+      "label": "accuse",
+      "options": [],
+      "selected": [],
+      "name": "choice"
+    },
+    {
+      "seq": 428,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "kind": "spell",
+      "name": "trigger"
+    },
+    {
+      "seq": 429,
+      "turn": 20,
+      "seat": 1,
+      "label": "virus-attach-vir20",
+      "options": [
+        "1:vir09",
+        "0:cro09",
+        "0:cro06",
+        "1:dor11",
+        "1:dor08",
+        "0:cro11",
+        "1:vir11",
+        "0:cro15",
+        "1:dor06",
+        "0:cro10",
+        "0:cro14",
+        "1:dor07",
+        "0:cro05",
+        "1:dor05",
+        "0:cro12",
+        "1:dor09",
+        "1:dor10",
+        "0:cro08",
+        "1:vir08",
+        "0:cro13"
+      ],
+      "selected": [
+        "1:dor05"
+      ],
+      "name": "choice"
+    },
+    {
+      "seq": 430,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "from": "limbo",
+      "to": "field",
+      "fromOwner": 1,
+      "owner": 1,
+      "name": "zone"
+    },
+    {
+      "seq": 431,
+      "turn": 20,
+      "seat": 1,
+      "id": "1:vir20",
+      "target": "1:dor05",
+      "controller": 1,
+      "name": "attach"
+    }
+  ]
+}

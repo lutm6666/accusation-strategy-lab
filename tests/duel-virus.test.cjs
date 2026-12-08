@@ -244,6 +244,34 @@ test('supported seizure and detached parasite stop rather than inventing link/re
  const h=setup();field(h,f('05'));h.sin(f('05'));bind(h,v('21'),f('05'));h.transformWoodland(f('05'),v('21'));
  assert.throws(()=>h.destroy(v('21')),/Removing Parasite/);assert.equal(h.result,null);
 });
+test('Gate/Virus factory recasts an attachment from discard, with star lock and an independent accusation window',()=>{
+ for(const accused of [false,true]){
+  const spell='0:vir19',factory='0:vir14',host='1:cro05';
+  const g=setup({'virus-cast':picked(spell),'virus-attach-vir19':picked(host),
+   accuse:({game,options})=>accused&&game.trace.findLast(e=>e.name==='counter-window').id===spell?options.slice(0,1):[]},
+   variants['gate-virus'],catalogs.cro);
+  field(g,factory,'0:vir17','0:dor05','0:dor06','0:dor07','0:dor08',host);
+  bin(g,spell);hand(g,'1:cro13');
+  g.locationAction(factory);
+  assert.equal(event(g,'effect-play',spell).from,'discard');
+  assert.equal(event(g,'effect-play',spell).source,factory);
+  assert.equal(event(g,'stardust-lock',spell).met,true);
+  assert.ok(event(g,'counter-window',spell));
+  assert.equal(g.card(spell).attachedTo,accused?null:host);
+  assert.equal(g.card(spell).zone,accused?'discard':'field');
+  assert.equal(Boolean(event(g,'stardust-extra',spell)),!accused);
+  assert.equal(g.trace.filter(e=>e.name==='spend').length,1);g.invariant();
+ }
+});
+test('vir23 against an already guarding follower fails closed at the real stardust seizure',()=>{
+ const victim=f('11'),old=f('17');
+ const g=setup({'virus-attach-vir23':picked(v('07')),'virus-seize':picked(victim)});
+ field(g,v('07'),v('05'),v('11'),victim,old);g.guardTo(victim,old,1);
+ g.mod(victim,'voice',1-g.card(victim).volume);hand(g,v('23'));
+ assert.throws(()=>g.play(v('23')),/Control transfer of a supported follower needs a ruling/);
+ assert.equal(g.result,null);assert.equal(g.card(victim).owner,1);assert.equal(g.card(victim).guardTarget,old);
+ assert.ok(event(g,'stardust-extra',v('23')));assert.equal(event(g,'unguard',victim),undefined);
+});
 test('Virus paired deck replay is deterministic and conserves 24 unique cards per deck',()=>{
  for(const k of ['virus-moth','virus-asylum','virus-asylum-draw'])assert.equal(new Set(variants[k].map(c=>c.id)).size,24);
  for(const first of [false,true]){

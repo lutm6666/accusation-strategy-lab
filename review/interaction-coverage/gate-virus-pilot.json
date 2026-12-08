@@ -1,0 +1,182 @@
+{
+  "seedStart": 5400,
+  "seedEnd": 5449,
+  "swapSeats": true,
+  "lists": {
+    "gate-virus": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor07",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor23",
+      "dor24",
+      "vir08",
+      "vir09",
+      "vir11",
+      "vir14",
+      "vir17",
+      "vir19",
+      "vir20",
+      "vir23"
+    ],
+    "gate-virus-library": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor07",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor23",
+      "dor24",
+      "vir08",
+      "vir09",
+      "vir11",
+      "vir13",
+      "vir17",
+      "vir19",
+      "vir20",
+      "vir23"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/white-fox": {
+      "gamesPerList": 100,
+      "factoryWins": 36,
+      "libraryWins": 41,
+      "factoryOnlyWins": 4,
+      "libraryOnlyWins": 9,
+      "stoppedPairs": 0
+    },
+    "public-board-heuristic-v1/crow": {
+      "gamesPerList": 100,
+      "factoryWins": 69,
+      "libraryWins": 75,
+      "factoryOnlyWins": 6,
+      "libraryOnlyWins": 12,
+      "stoppedPairs": 0
+    },
+    "public-board-heuristic-v1/virus": {
+      "gamesPerList": 100,
+      "factoryWins": 86,
+      "libraryWins": 88,
+      "factoryOnlyWins": 3,
+      "libraryOnlyWins": 5,
+      "stoppedPairs": 0
+    },
+    "public-gate-resource-v1/white-fox": {
+      "gamesPerList": 100,
+      "factoryWins": 42,
+      "libraryWins": 42,
+      "factoryOnlyWins": 4,
+      "libraryOnlyWins": 4,
+      "stoppedPairs": 0
+    },
+    "public-gate-resource-v1/crow": {
+      "gamesPerList": 100,
+      "factoryWins": 47,
+      "libraryWins": 59,
+      "factoryOnlyWins": 5,
+      "libraryOnlyWins": 17,
+      "stoppedPairs": 0
+    },
+    "public-gate-resource-v1/virus": {
+      "gamesPerList": 100,
+      "factoryWins": 87,
+      "libraryWins": 88,
+      "factoryOnlyWins": 3,
+      "libraryOnlyWins": 4,
+      "stoppedPairs": 0
+    },
+    "public-gate-virus-reuse-v1/white-fox": {
+      "gamesPerList": 100,
+      "factoryWins": 41,
+      "libraryWins": 42,
+      "factoryOnlyWins": 6,
+      "libraryOnlyWins": 7,
+      "stoppedPairs": 0
+    },
+    "public-gate-virus-reuse-v1/crow": {
+      "gamesPerList": 100,
+      "factoryWins": 44,
+      "libraryWins": 58,
+      "factoryOnlyWins": 4,
+      "libraryOnlyWins": 18,
+      "stoppedPairs": 0
+    },
+    "public-gate-virus-reuse-v1/virus": {
+      "gamesPerList": 100,
+      "factoryWins": 93,
+      "libraryWins": 89,
+      "factoryOnlyWins": 4,
+      "libraryOnlyWins": 0,
+      "stoppedPairs": 0
+    }
+  },
+  "interactions": {
+    "public-board-heuristic-v1": {
+      "gate-virus": {
+        "validGames": 300,
+        "stoppedGames": 0,
+        "factoryRecastGames": 0,
+        "example": null
+      },
+      "gate-virus-library": {
+        "validGames": 300,
+        "stoppedGames": 0,
+        "factoryRecastGames": 0,
+        "example": null
+      }
+    },
+    "public-gate-resource-v1": {
+      "gate-virus": {
+        "validGames": 300,
+        "stoppedGames": 0,
+        "factoryRecastGames": 0,
+        "example": null
+      },
+      "gate-virus-library": {
+        "validGames": 300,
+        "stoppedGames": 0,
+        "factoryRecastGames": 0,
+        "example": null
+      }
+    },
+    "public-gate-virus-reuse-v1": {
+      "gate-virus": {
+        "validGames": 300,
+        "stoppedGames": 0,
+        "factoryRecastGames": 31,
+        "example": {
+          "file": "public-gate-virus-reuse-v1-gate-virus-crow-5403-0.json",
+          "seed": 5403,
+          "first": false,
+          "traceSha256": "90b6504f1478b874ea4aa38f6183fdf0211d01a67c7aa8c933687f798a6fd6e2"
+        }
+      },
+      "gate-virus-library": {
+        "validGames": 300,
+        "stoppedGames": 0,
+        "factoryRecastGames": 0,
+        "example": null
+      }
+    }
+  }
+}
