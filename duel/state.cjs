@@ -284,12 +284,13 @@ class Game {
   move(id,zone,owner,{deferFieldLeft=false}={}){
     const c=this.card(id),from=c.zone,fromOwner=c.owner;
     const fieldLeft=from==='field'&&zone!=='field'?{id,owner:fromOwner,type:c.type,locationType:c.locationType}:null;
+    let restoredHost=null;
     requireMove(zones.has(zone)&&(owner===undefined||[0,1].includes(owner)),'Unknown zone/controller');
     if(from==='exile')this.fail('Cannot move an exiled card',{id,zone});
     if(from==='field'&&zone!=='field'){
       if(c.attachedTo){
         const host=this.card(c.attachedTo);
-        if(host.zone==='field'&&host.parasite===id)this.fail('Removing Parasite separately while its transformed host remains needs a ruling',{id,host:host.id});
+        if(host.zone==='field'&&host.parasite===id)restoredHost=host;
       }
       if(c.type==='leader')this.fail('Leader cannot leave field',{id,zone});
       if(c.attachedTo){c.attachedTo=null;zone='discard';owner=fromOwner;}
@@ -304,6 +305,14 @@ class Game {
     if(zone!=='field')c.sin=false;
     this.registry.delete(id);this.registry.set(id,c);
     this.event('zone',{id,from,to:zone,fromOwner,owner:c.owner});
+    if(restoredHost){
+      // Ending this attachment restores the previous sinful follower in place.
+      // The already resolved stardust control transfer is independent.
+      for(const guard of this.cardsIn(null,'field',x=>x.guardTarget===restoredHost.id))this.unguard(guard.id);
+      delete restoredHost.parasite;delete restoredHost.guard;delete restoredHost.locationType;
+      restoredHost.type='follower';restoredHost.sin=true;
+      this.event('restore-parasite-host',{id:restoredHost.id,attachment:id,owner:restoredHost.owner,sin:true});
+    }
     if(from==='field'&&zone!=='field'){
       for(const x of this.cardsIn(null,'field',a=>a.attachedTo===id)){this.move(x.id,'discard',x.owner);}
       for(const x of this.cardsIn(null,'sacrifice',a=>a.sacrificedTo===id)){x.sacrificedTo=null;this.move(x.id,'discard');}

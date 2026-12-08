@@ -91,6 +91,11 @@ function auditTrace(trace,seats,outcome,decksForMatch){
    if(e.name==='transform-woodland'){
      assert.equal(printedType.get(e.id),'信徒');assert.equal(zone.get(e.id).zone,'field');transformed.add(e.id);
    }
+   if(e.name==='restore-parasite-host'){
+     assert.ok(transformed.delete(e.id));assert.equal(printedType.get(e.id),'信徒');
+     assert.deepEqual(zone.get(e.id),{zone:'field',seat:e.owner});
+     assert.equal(zone.get(e.attachment)?.zone,'discard');assert.equal(e.sin,true);
+   }
    if(e.name==='stardust-lock'&&/:(vir24|cen24)$/.test(e.id))lockedDust.set(e.id,e);
    if(e.name==='ascend-payment'){
      assert.equal(zone.get(e.material)?.zone,'exile');assert.equal(zone.get(e.material)?.seat,active);

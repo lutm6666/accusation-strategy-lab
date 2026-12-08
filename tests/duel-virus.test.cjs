@@ -1,8 +1,8 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {Game,UnsupportedRule}=require('../duel/state.cjs');
-const {catalogs,variants}=require('../duel/decks.cjs');
+const {Game}=require('../duel/state.cjs');
+const {catalogs,variants,build}=require('../duel/decks.cjs');
 const {replay}=require('../duel/match.cjs');
 const handlers=Object.assign({},...['virus','kitchen','moth','asylum','gate','fox-fixed','fox-followers','fox-sites-spells','crow','crow-prebuilt'].map(s=>require('../duel/'+s+'.cjs')));
 const v=n=>'0:vir'+n,f=n=>'1:fox'+n;
@@ -96,12 +96,19 @@ test('a taken Concept Occultist cannot use entry deconstruction but can activate
   assert.equal(g.card(occultist).deconstructAmount,1);
  }
 });
-test('vir07 exiles chosen follower then places exactly two woodlands from discard',()=>{
- const g=setup({'virus-exile-up-to-two':picked(v('05'))});field(g,v('07'),v('05'));bin(g,v('16'),v('17'));
- g.triggerChant(v('07'));assert.equal(g.card(v('05')).zone,'exile');
- assert.ok(['16','17'].every(x=>g.card(v(x)).zone==='field'));
- const h=setup({'virus-exile-up-to-two':picked(v('05'))});field(h,v('07'),v('05'));bin(h,v('16'));
- assert.throws(()=>h.triggerChant(v('07')),UnsupportedRule);assert.equal(h.result,null);
+test('vir07 places up to two available woodlands independently for each selected exile',()=>{
+ for(const available of [0,1,2]){
+  const a=v('05'),b=v('06'),lands=[v('16'),v('17')].slice(0,available);
+  const g=setup({'virus-exile-up-to-two':()=>[a,b]});field(g,v('07'),a,b);bin(g,...lands);
+  g.triggerChant(v('07'));
+  assert.equal(g.card(a).zone,'exile');assert.equal(g.card(b).zone,'exile');
+  assert.ok(lands.every(id=>g.card(id).zone==='field'));
+  const moves=g.trace.filter(e=>e.name==='zone'&&lands.includes(e.id)&&e.to==='field');
+  assert.equal(moves.length,available);
+  assert.ok(moves.every(e=>event(g,'exile',a).seq<e.seq&&e.seq<event(g,'exile',b).seq));
+  if(available===1)assert.equal(g.trace.find(e=>e.label==='virus-place-woodlands').selected.length,1);
+  assert.equal(g.result,null);g.invariant();
+ }
 });
 test('vir08 sees the exact cast doom before accusation and recovers only from discard',()=>{
  const g=setup({'virus-exile-own':picked(v('05'))});field(g,v('08'),v('05'));bin(g,v('17'));hand(g,v('19'));
@@ -238,11 +245,30 @@ test('vir24 matches printed voice on both fields and checks strict victory after
  const h=setup();field(h,v('05'),f('05'));h.exile(v('05'));
  assert.equal(h.run(v('24'),'starExtra'),false);assert.equal(h.result,null);
 });
-test('supported seizure and detached parasite stop rather than inventing link/return behavior',()=>{
+test('an unconfirmed generic seizure of an already guarding follower still fails closed',()=>{
  const g=setup();field(g,v('12'),v('16'),f('05'),f('17'));
  g.guardTo(f('05'),f('17'),1);assert.throws(()=>g.seize(f('05'),0),/supported follower/);
- const h=setup();field(h,f('05'));h.sin(f('05'));bind(h,v('21'),f('05'));h.transformWoodland(f('05'),v('21'));
- assert.throws(()=>h.destroy(v('21')),/Removing Parasite/);assert.equal(h.result,null);
+});
+test('destroying vir21 alone restores its still-present sinful host with no entry or new sin trigger',()=>{
+ const host='1:cro10',guardian='0:fox14',other=v('19'),removed=v('21');
+ const left=build('vir','fox',
+  ['vir05','vir06','vir07','vir08','vir09','vir10','vir11','vir13','vir14','vir17','vir19','vir21'],
+  ['fox05','fox06','fox08','fox10','fox11','fox14','fox17','fox18']);
+ const g=setup({'virus-attach-vir21':picked(host),'crow-destroy':picked(removed)},left,catalogs.cro);
+ field(g,host,v('05'),v('06'),guardian);g.sin(host);bind(g,other,host);hand(g,removed);
+ g.play(removed);assert.equal(g.card(host).type,'location');assert.equal(g.card(host).owner,0);
+ g.guardTo(guardian,host,1);
+ g.end();hand(g,'1:cro21');
+ const before=g.trace.length;g.play('1:cro21');
+ assert.equal(g.card(removed).zone,'discard');assert.equal(g.card(removed).owner,0);
+ assert.equal(g.card(host).type,'follower');assert.equal(g.card(host).sin,true);
+ assert.equal(g.card(host).zone,'field');assert.equal(g.card(host).owner,0);
+ assert.equal(g.card(host).guard,undefined);
+ assert.equal(g.card(guardian).guardTarget,null);
+ assert.equal(g.card(other).attachedTo,host);
+ assert.ok(event(g,'restore-parasite-host',host));
+ assert.ok(!g.trace.slice(before).some(e=>['enter','sin','zone','chant-direct'].includes(e.name)&&e.id===host));
+ g.invariant();
 });
 test('Gate/Virus factory recasts an attachment from discard, with star lock and an independent accusation window',()=>{
  for(const accused of [false,true]){
@@ -263,14 +289,16 @@ test('Gate/Virus factory recasts an attachment from discard, with star lock and 
   assert.equal(g.trace.filter(e=>e.name==='spend').length,1);g.invariant();
  }
 });
-test('vir23 against an already guarding follower fails closed at the real stardust seizure',()=>{
- const victim=f('11'),old=f('17');
+test('vir23 star seizure releases existing guard without replacing attached spells or making the follower sinful',()=>{
+ const victim=f('11'),old=f('17'),other=v('19');
  const g=setup({'virus-attach-vir23':picked(v('07')),'virus-seize':picked(victim)});
- field(g,v('07'),v('05'),v('11'),victim,old);g.guardTo(victim,old,1);
- g.mod(victim,'voice',1-g.card(victim).volume);hand(g,v('23'));
- assert.throws(()=>g.play(v('23')),/Control transfer of a supported follower needs a ruling/);
- assert.equal(g.result,null);assert.equal(g.card(victim).owner,1);assert.equal(g.card(victim).guardTarget,old);
- assert.ok(event(g,'stardust-extra',v('23')));assert.equal(event(g,'unguard',victim),undefined);
+ field(g,v('07'),v('05'),v('11'),victim,old);g.guardTo(victim,old,1);bind(g,other,victim);
+ hand(g,v('23'));g.play(v('23'));
+ assert.equal(g.card(victim).owner,0);assert.equal(g.card(victim).guardTarget,null);
+ assert.equal(g.card(victim).sin,false);assert.equal(g.card(old).owner,1);
+ assert.equal(g.card(other).attachedTo,victim);assert.equal(g.card(other).owner,0);
+ assert.equal(g.guard(old),g.card(old).guard);
+ assert.ok(event(g,'unguard',victim).seq<event(g,'zone',victim).seq);g.invariant();
 });
 test('Virus paired deck replay is deterministic and conserves 24 unique cards per deck',()=>{
  for(const k of ['virus-moth','virus-asylum','virus-asylum-draw'])assert.equal(new Set(variants[k].map(c=>c.id)).size,24);

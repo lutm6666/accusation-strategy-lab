@@ -507,6 +507,22 @@
       "P03"
     ]
   },
+  "cardSpecificRulings": {
+    "vir07": {
+      "perSuccessfulExile": "place_up_to_two_available_own_discard_woodlands",
+      "resolveEachExileSeparately": true
+    },
+    "vir21": {
+      "attachmentLeavesWhileHostRemains": "restore_original_sinful_follower_in_place",
+      "triggersEntryOrNewSin": false,
+      "retainResolvedControlTransfer": true,
+      "releaseGuardsOfFormerWoodland": true
+    },
+    "vir23": {
+      "releaseExistingGuardOrDeconstructionBeforeStardustSeizure": true,
+      "retainsAttachmentControllers": true
+    }
+  },
   "symbols": {
     "paper": [
       "夜幕",

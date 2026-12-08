@@ -1,0 +1,30 @@
+{
+  "sweep": {
+    "previous": {
+      "valid": 11520,
+      "stopped": 0
+    },
+    "current": {
+      "valid": 11520,
+      "stopped": 0
+    },
+    "sameTrace": 11520,
+    "outcomeChanged": 0,
+    "changed": [],
+    "observed": {}
+  },
+  "virus": {
+    "previous": {
+      "valid": 2400,
+      "stopped": 0
+    },
+    "current": {
+      "valid": 2400,
+      "stopped": 0
+    },
+    "sameTrace": 2400,
+    "outcomeChanged": 0,
+    "changed": [],
+    "observed": {}
+  }
+}

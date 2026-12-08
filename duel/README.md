@@ -36,4 +36,6 @@ node duel/report.cjs /tmp/white-fox-report
 
 每個教團的卡牌覆蓋表與固定種子試驗另存於 `review/`。依序見[疫病中心](../review/virus-pilot/lantern/RESULTS.md)與[紫靈山](../review/cinnabar-pilot/RESULTS.md)。其後接入[放逐者 21 張](../review/exiles-pilot/RESULTS.md)，合計 213 張。放逐者只占自訂牌組的普通卡格，不存在放逐者原裝牌組。
 
-紫靈山：1v1 引擎已有可驗證的[飛升基礎支付與禁止控訴／效果進場測試](../tests/duel-ascension.test.cjs)。飛升減免、涉及連結與離場觸發的例外仍停在未決；使用紫靈山牌組試跑時，遇到這些分支會記下原因，不計入勝負。
+紫靈山：1v1 引擎已有可驗證的[飛升基礎支付與禁止控訴／效果進場測試](../tests/duel-ascension.test.cjs)。已核實的飛升減免、素材連結和離場順序見[紫靈山裁定](../rules/RULINGS.md#紫靈山紙本優先核對)；其他未確認個案仍明確停止，不納入勝負。
+
+最新疫病中心補充：感染的聖女、寄生及救贖三項已確認；見[裁定與回歸](../review/virus-confirmations/RESULTS.md)。

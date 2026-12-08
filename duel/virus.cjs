@@ -7,12 +7,11 @@ const exiled=(g,s)=>g.cardsIn(s,'exile',c=>c.type==='follower');
 const attached=(g,id)=>g.cardsIn(null,'field',c=>c.type==='spell'&&c.attachedTo&&(id===undefined||c.attachedTo===id));
 const threshold=(g,s,cap)=>followers(g,1-s).filter(c=>g.voice(c.id)<cap);
 const one=(g,s,label,pool,opt=false)=>pool.length?g.choose(s,label,pool.map(c=>c.id),{min:opt?0:1,max:1})[0]:undefined;
-const take=(g,s,cap,{unlinkConfirmed=false,unlinkDeconstructionConfirmed=false}={})=>{
+const take=(g,s,cap,{unlinkConfirmed=false}={})=>{
  const target=one(g,s,'virus-seize',threshold(g,s,cap));
  if(!target)return false;
  // This option is enabled only where the player confirmed existing support is removed.
- const c=g.card(target);
- if(unlinkConfirmed||unlinkDeconstructionConfirmed&&c.deconstructTarget&&!c.guardTarget)g.unlinkSupport(target);
+ if(unlinkConfirmed)g.unlinkSupport(target);
  return g.seize(target,s);
 };
 const searched=(g,s,zones)=>{
@@ -61,15 +60,16 @@ module.exports={
   const c=g.card(against);
   return c.type==='follower'&&c.zone==='field'&&c.owner!==s&&g.voice(c.id)<field(g,s,'location',x=>x.locationType==='聖地').length?g.seize(c.id,s):false;
  }},
- vir07:{chant(g,id,s){
+ vir07:{chant(g,_id,s){
   const picks=g.choose(s,'virus-exile-up-to-two',followers(g,s).map(c=>c.id),{min:0,max:2});
   for(const pick of picks){
    if(g.result)return true;
    if(g.card(pick).zone!=='field'||!g.exile(pick))continue;
    const pool=woods(g,s,'discard');
-   if(pool.length===1)g.fail('Infected Saint exact two woodlands with one in discard needs a ruling',{id,pick});
-   if(!pool.length)return false;
-   for(const w of g.choose(s,'virus-place-woodlands',pool.map(c=>c.id),{min:2,max:2}))g.place(w);
+   // Independently place as many as possible for each successful exile.
+   const n=Math.min(2,pool.length);
+   if(!n)continue;
+   for(const w of g.choose(s,'virus-place-woodlands',pool.map(c=>c.id),{min:n,max:n}))g.place(w);
   }
   return picks.length>0;
  }},
@@ -129,7 +129,7 @@ module.exports={
   }
  },
  vir23:{attachmentSpell:true,passive:reduce,spell(g,id,s){return attach(g,id,s);},
-  starExtra(g,_id,s,{baseResult}){return baseResult?take(g,s,g.voice(baseResult),{unlinkDeconstructionConfirmed:true}):false;}
+  starExtra(g,_id,s,{baseResult}){return baseResult?take(g,s,g.voice(baseResult),{unlinkConfirmed:true}):false;}
  },
  vir24:{
   spell(g,_id,s){

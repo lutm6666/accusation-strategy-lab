@@ -17,9 +17,9 @@ const caseList=[
  ['gu-ancestor-win','resolved','duel-cinnabar.test.cjs'],
  ['oven-nested-destruction-shortfall','resolved','duel-kitchen.test.cjs'],
  ['organize-shortfall-with-stardust','resolved','duel-gate.test.cjs'],
- ['infected-saint-one-woodland','stop_only','duel-virus.test.cjs'],
- ['parasite-removed-alone','stop_only','duel-virus.test.cjs'],
- ['rescue-guard','stop_only','duel-virus.test.cjs'],
+ ['infected-saint-one-woodland','resolved','duel-virus.test.cjs'],
+ ['parasite-removed-alone','resolved','duel-virus.test.cjs'],
+ ['rescue-guard','resolved','duel-virus.test.cjs'],
  ['team-two-versus-two-full-game','not_tested',null]
 ];
 const card=(key,id)=>id?.endsWith(':'+key);
@@ -52,6 +52,15 @@ function marks(r){
    const id=next.selected[0], unlink=tr[i+2], transfer=tr[i+3];
    if(id&&unlink?.name==='unlink-deconstruction'&&unlink.id===id&&transfer?.name==='zone'&&transfer.id===id
     &&transfer.from==='field'&&transfer.to==='field'&&transfer.fromOwner!==transfer.owner)result.add('rescue-deconstruction');
+  }
+  if(e.name==='choice'&&e.label==='virus-place-woodlands'&&e.options.length===1&&e.selected[0]&&
+   next?.name==='zone'&&next.id===e.selected[0]&&next.from==='discard'&&next.to==='field')
+   result.add('infected-saint-one-woodland');
+  if(e.name==='restore-parasite-host'&&card('vir21',e.attachment)&&e.sin)result.add('parasite-removed-alone');
+  if(e.name==='stardust-extra'&&card('vir23',e.id)&&next?.name==='choice'&&next.label==='virus-seize'){
+   const id=next.selected[0],unlink=tr[i+2],transfer=tr[i+3];
+   if(id&&unlink?.name==='unguard'&&unlink.id===id&&transfer?.name==='zone'&&transfer.id===id
+    &&transfer.from==='field'&&transfer.to==='field'&&transfer.fromOwner!==transfer.owner)result.add('rescue-guard');
   }
   if(e.name==='oven-incomplete')result.add('oven-nested-destruction-shortfall');
   if(win(r,e)&&e.reason==='rat-king')result.add('rat-king-win');
