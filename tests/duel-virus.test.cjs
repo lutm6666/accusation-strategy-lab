@@ -197,15 +197,20 @@ test('vir23 compares against already-reduced host voice, strict inequality, and 
  hand(g,v('23'));g.play(v('23'));assert.equal(g.voice(v('07')),2);assert.equal(g.card(f('05')).owner,0);assert.equal(g.card(f('06')).owner,1);
  const h=setup();field(h,f('05'));bind(h,v('19'),f('05'));h.seize(f('05'),0);assert.equal(h.card(v('19')).owner,0);h.destroy(f('05'));assert.equal(h.card(v('19')).zone,'discard');
 });
-test('vir24 matches both fields and special win uses strict comparison after base resolution',()=>{
- const g=setup({'virus-rat-first':picked(v('05')),'virus-rat-exile-order':({options})=>options.reverse()});field(g,...['05','06','07','08','09','10'].map(v),f('05'));
- g.mod(f('05'),'voice',2-g.card(f('05')).volume);
- for(const id of ['06','07','10'])g.mod(v(id),'voice',2-g.card(v(id)).volume);
+test('vir24 matches printed voice on both fields and checks strict victory after the base',()=>{
+ const g=setup({'virus-rat-first':picked(v('05')),'virus-rat-exile-order':({options})=>options.reverse()});
+ field(g,...['05','06','07','08','09','10','11','12'].map(v),f('05'),f('08'));
+ for(const id of ['07','09','11'])g.exile(v(id));
+ // Effective voice diverges from print for the first follower and one real match;
+ // f05 has the same effective voice but does not have printed 2.
+ g.mod(v('05'),'voice',3);g.mod(f('08'),'voice',-1);g.mod(f('05'),'voice',4);
+ const start=g.trace.length;
  hand(g,v('24'));g.play(v('24'));assert.equal(g.result.reason,'rat-king');
- assert.equal(g.card(f('05')).zone,'exile');assert.equal(g.card(v('09')).zone,'field');
+ assert.equal(g.card(f('05')).zone,'field');assert.equal(g.card(f('08')).zone,'exile');assert.equal(g.card(v('08')).zone,'exile');
  const order=g.trace.find(e=>e.label==='virus-rat-exile-order');
+ assert.deepEqual(new Set(order.options),new Set([v('08'),f('08')]));
  assert.deepEqual(order.selected,[...order.options].reverse());
- assert.deepEqual(g.trace.filter(e=>e.name==='exile').map(e=>e.id),[v('05'),...order.selected]);
+ assert.deepEqual(g.trace.slice(start).filter(e=>e.name==='exile').map(e=>e.id),[v('05'),...order.selected]);
  const h=setup();field(h,v('05'),f('05'));h.exile(v('05'));
  assert.equal(h.run(v('24'),'starExtra'),false);assert.equal(h.result,null);
 });

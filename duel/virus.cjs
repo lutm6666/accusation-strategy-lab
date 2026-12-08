@@ -131,13 +131,12 @@ module.exports={
   starExtra(g,_id,s,{baseResult}){return baseResult?take(g,s,g.voice(baseResult)):false;}
  },
  vir24:{
-  spell(g,id,s){
+  spell(g,_id,s){
    const first=one(g,s,'virus-rat-first',followers(g,s));if(!first)return false;
-   const voice=g.voice(first),matches=()=>followers(g,null).filter(c=>c.id!==first&&g.voice(c.id)===voice).map(c=>c.id);
-   const before=matches();
+   // Player-confirmed: Rat King compares printed volume, not combat voice.
+   const printed=g.card(first).volume;
    if(!g.exile(first)||g.result)return false;
-   const rest=matches();
-   if(before.length!==rest.length||before.some(i=>!rest.includes(i)))g.fail('Rat King matching set changes after the first exile; snapshot timing needs a ruling',{id,first,voice,before,after:rest});
+   const rest=followers(g,null).filter(c=>c.volume===printed).map(c=>c.id);
    for(const target of g.orderTargets(s,'virus-rat-exile-order',rest))if(!g.result&&g.card(target).zone==='field')g.exile(target);
    return true;
   },

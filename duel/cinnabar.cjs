@@ -16,12 +16,11 @@ function recover(g,s,pool){
  g.move(id,'hand');return true;
 }
 function repeat(n,fn){for(let i=0;i<n;i++)if(fn()===false)return false;return n>0;}
-function discardHand(g,s,n,source){
- const list=zone(g,s,'hand');
- if(!list.length)return false;
- if(list.length<n)g.fail('Cinnabar exact discard shortage requires a ruling',{id:source,amount:n,available:list.length});
- for(const id of g.choose(s,'cinnabar-discard',list.map(c=>c.id),{min:n,max:n}))g.discard(id);
- return true;
+function discardHandUpToAvailable(g,s,n){
+ const list=zone(g,s,'hand'),count=Math.min(n,list.length);
+ if(!count)return false;
+ for(const id of g.choose(s,'cinnabar-discard',list.map(c=>c.id),{min:count,max:count}))g.discard(id);
+ return count===n;
 }
 function starredOnly(g,s){
  const dust=g.stardust(s);
@@ -163,7 +162,7 @@ module.exports={
   starCalamity(g,_id,s){return g.symbols(s,'知識');}
  },
  cen24:{
-  spell(g,id,s){return g.draw(s,1)&&discardHand(g,s,2,id);},
+  spell(g,_id,s){return g.draw(s,1)&&discardHandUpToAvailable(g,s,2);},
   starExtra(g,id,s){
    const wild=g.symbols(s,'野性'),enemy=fol(g,1-s).length;
    g.event('gu-ancestor-check',{id,owner:s,wild,enemy});

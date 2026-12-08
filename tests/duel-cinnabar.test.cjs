@@ -251,6 +251,19 @@ test('cen24 locks high dust; strict wild versus enemy count checked after draw a
  assert.ok(ev(g,'discard').seq<check.seq);
  const h=setup();field(h,c('19'),f('05'));assert.equal(h.run(c('24'),'starExtra'),false);assert.equal(h.result,null);
 });
+test('cen24 discards the only available card and still resolves the separate Stardust check',()=>{
+ const g=setup();field(g,c('01'),c('19'),...['05','06','07','08','09','10','12'].map(c),f('05'));hand(g,c('24'));
+ for(const remaining of g.cardsIn(0,'hand',c=>c.printedId!=='cen24'))g.move(remaining.id,'deck');
+ assert.equal(g.cardsIn(0,'hand').length,1);g.play(c('24'));
+ const check=ev(g,'gu-ancestor-check',c('24'));
+ assert.equal(g.cardsIn(0,'hand').length,0);
+ assert.equal(g.trace.filter(e=>e.name==='discard').length,1);
+ assert.ok(ev(g,'discard').seq<check.seq);assert.equal(g.result.reason,'gu-ancestor');
+});
+test('cen24 when its first draw fails the following discard is not reached',()=>{
+ const g=setup();hand(g,c('24'),c('18'));for(const q of g.cardsIn(0,'deck'))g.move(q.id,'discard');
+ g.play(c('24'));assert.ok(ev(g,'draw-empty'));assert.equal(g.card(c('18')).zone,'hand');assert.ok(!ev(g,'discard'));
+});
 test('Cinnabar alternate decks contain 24 legal cards and seed replay is repeatable in either seat',()=>{
  for(const key of ['cinnabar-gate','cinnabar-gate-ascension','cinnabar-virus'])assert.equal(new Set(variants[key].map(c=>c.id)).size,24);
  for(const first of [true,false]){
