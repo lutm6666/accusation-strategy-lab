@@ -1,0 +1,211 @@
+{
+  "policyId": "public-board-heuristic-v1",
+  "seedFirst": 2756,
+  "seedCount": 100,
+  "results": {
+    "whiteFox": {
+      "complete": 149,
+      "unresolved": 51,
+      "stops": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": 49,
+        "Raid with a follower that cannot become sinful needs a specific ruling": 2
+      },
+      "examples": {
+        "complete": {
+          "seed": 2756,
+          "challengerFirst": false,
+          "turn": 17,
+          "reason": "empty-deck-ritual-not-executed"
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "seed": 2758,
+          "challengerFirst": false,
+          "turn": 11,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 11,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:cro03"
+                },
+                "seat": 0
+              },
+              "id": "1:fox14",
+              "against": "0:cro03"
+            }
+          }
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "seed": 2771,
+          "challengerFirst": false,
+          "turn": 7,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 7,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "0:cro14",
+                    "0:cro09"
+                  ],
+                  "target": "1:fox19",
+                  "uncertain": true
+                },
+                "seat": 0
+              },
+              "ids": [
+                "0:cro14",
+                "0:cro09"
+              ],
+              "target": "1:fox19"
+            }
+          }
+        }
+      }
+    },
+    "custom": {
+      "complete": 135,
+      "unresolved": 65,
+      "stops": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": 62,
+        "Raid with a follower that cannot become sinful needs a specific ruling": 3
+      },
+      "examples": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "seed": 2756,
+          "challengerFirst": false,
+          "turn": 10,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 10,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:cro14",
+              "against": "1:fox11"
+            }
+          }
+        },
+        "complete": {
+          "seed": 2756,
+          "challengerFirst": true,
+          "turn": 21,
+          "reason": "empty-deck-ritual-not-executed"
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "seed": 2774,
+          "challengerFirst": true,
+          "turn": 12,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 12,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "1:cro14",
+                    "1:cro11",
+                    "1:cro08"
+                  ],
+                  "target": "0:fox20",
+                  "uncertain": true
+                },
+                "seat": 1
+              },
+              "ids": [
+                "1:cro14",
+                "1:cro11",
+                "1:cro08"
+              ],
+              "target": "0:fox20"
+            }
+          }
+        }
+      }
+    },
+    "bridge": {
+      "complete": 152,
+      "unresolved": 48,
+      "stops": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": 45,
+        "Raid with a follower that cannot become sinful needs a specific ruling": 3
+      },
+      "examples": {
+        "complete": {
+          "seed": 2756,
+          "challengerFirst": false,
+          "turn": 20,
+          "reason": "empty-deck-ritual-not-executed"
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "seed": 2756,
+          "challengerFirst": true,
+          "turn": 11,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 11,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:fox03"
+                },
+                "seat": 0
+              },
+              "id": "1:cro14",
+              "against": "0:fox03"
+            }
+          }
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "seed": 2760,
+          "challengerFirst": false,
+          "turn": 19,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 19,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "0:cro14"
+                  ],
+                  "target": "1:fox18",
+                  "uncertain": true
+                },
+                "seat": 0
+              },
+              "ids": [
+                "0:cro14"
+              ],
+              "target": "1:fox18"
+            }
+          }
+        }
+      }
+    }
+  }
+}

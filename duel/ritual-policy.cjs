@@ -6,11 +6,8 @@ function selectAction(g, seat, legal, played) {
   const baseChoice = base.selectAction(g, seat, legal, played);
   const ready = legal.filter(a=>a.kind==='end' && a.ritual);
   const score = g.cardsIn(seat,'score').length;
-  const enemyScore = g.cardsIn(1-seat,'score').length;
   const strongest = ready.sort((a,b)=>g.calamity(b.ritual)-g.calamity(a.ritual)||a.ritual.localeCompare(b.ritual))[0];
   if (strongest && (score===1 || g.actions===0)) return strongest;
-  const chooseThreat = legal.filter(a=>a.kind==='attack' && g.card(a.target).type==='ritual' && g.ritualReady(a.target));
-  if (!strongest && enemyScore===1 && chooseThreat.length) return base.selectAction(g,seat,chooseThreat,played);
   // Ritual support: if lacking a ready ritual, favor persistent sources that
   // actually close a present requirement's gap over other routine development.
   const own = g.cardsIn(seat,'field');

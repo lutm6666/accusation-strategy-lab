@@ -1,0 +1,283 @@
+{
+  "seedFirst": 2256,
+  "seedCount": 500,
+  "builds": {
+    "original": [],
+    "crossing": [
+      [
+        "fox05",
+        "fox13"
+      ]
+    ],
+    "swordsman": [
+      [
+        "fox11",
+        "fox09"
+      ]
+    ],
+    "bridge": [
+      [
+        "fox05",
+        "fox13"
+      ],
+      [
+        "fox11",
+        "fox09"
+      ]
+    ]
+  },
+  "results": {
+    "public-board-heuristic-v1": {
+      "original": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 442,
+        "variantWins": 442,
+        "gain": 0,
+        "loss": 0,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 221
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 221
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2453,
+          "foxCrossingAccusations": 0,
+          "foxCrossingWithBridgeInPlay": 0,
+          "ritualDanceDeclared": 3,
+          "ritualDanceCompleted": 3,
+          "swordsmanStationed": 0
+        }
+      },
+      "crossing": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 442,
+        "variantWins": 484,
+        "gain": 111,
+        "loss": 69,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 241
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 243
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2849,
+          "foxCrossingAccusations": 368,
+          "foxCrossingWithBridgeInPlay": 320,
+          "ritualDanceDeclared": 4,
+          "ritualDanceCompleted": 4,
+          "swordsmanStationed": 0
+        }
+      },
+      "swordsman": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 442,
+        "variantWins": 479,
+        "gain": 93,
+        "loss": 56,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 244
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 235
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2370,
+          "foxCrossingAccusations": 0,
+          "foxCrossingWithBridgeInPlay": 0,
+          "ritualDanceDeclared": 2,
+          "ritualDanceCompleted": 2,
+          "swordsmanStationed": 405
+        }
+      },
+      "bridge": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 442,
+        "variantWins": 511,
+        "gain": 163,
+        "loss": 94,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 247
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 221,
+            "variantWins": 264
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2720,
+          "foxCrossingAccusations": 344,
+          "foxCrossingWithBridgeInPlay": 299,
+          "ritualDanceDeclared": 3,
+          "ritualDanceCompleted": 3,
+          "swordsmanStationed": 351
+        }
+      }
+    },
+    "public-ritual-priority-v1": {
+      "original": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 463,
+        "variantWins": 463,
+        "gain": 0,
+        "loss": 0,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 239,
+            "variantWins": 239
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 224,
+            "variantWins": 224
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2455,
+          "foxCrossingAccusations": 0,
+          "foxCrossingWithBridgeInPlay": 0,
+          "ritualDanceDeclared": 3,
+          "ritualDanceCompleted": 3,
+          "swordsmanStationed": 0
+        }
+      },
+      "crossing": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 463,
+        "variantWins": 529,
+        "gain": 106,
+        "loss": 40,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 239,
+            "variantWins": 272
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 224,
+            "variantWins": 257
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2829,
+          "foxCrossingAccusations": 347,
+          "foxCrossingWithBridgeInPlay": 301,
+          "ritualDanceDeclared": 2,
+          "ritualDanceCompleted": 2,
+          "swordsmanStationed": 0
+        }
+      },
+      "swordsman": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 463,
+        "variantWins": 497,
+        "gain": 92,
+        "loss": 58,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 239,
+            "variantWins": 266
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 224,
+            "variantWins": 231
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2352,
+          "foxCrossingAccusations": 0,
+          "foxCrossingWithBridgeInPlay": 0,
+          "ritualDanceDeclared": 1,
+          "ritualDanceCompleted": 1,
+          "swordsmanStationed": 379
+        }
+      },
+      "bridge": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 463,
+        "variantWins": 552,
+        "gain": 158,
+        "loss": 69,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 239,
+            "variantWins": 288
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 224,
+            "variantWins": 264
+          }
+        },
+        "commonValid": 1000,
+        "metrics": {
+          "successfulAccusations": 2674,
+          "foxCrossingAccusations": 323,
+          "foxCrossingWithBridgeInPlay": 278,
+          "ritualDanceDeclared": 1,
+          "ritualDanceCompleted": 1,
+          "swordsmanStationed": 346
+        }
+      }
+    }
+  }
+}

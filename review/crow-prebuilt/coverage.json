@@ -1,0 +1,278 @@
+[
+  {
+    "id": "cro01",
+    "name": "第十三夜",
+    "type": "教主",
+    "source": "https://accusation-card-tool.pages.dev/card/cro01/",
+    "handlers": [
+      "chantDraw",
+      "canQuick",
+      "quick"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro02",
+    "name": "黑色葬禮",
+    "type": "儀式",
+    "source": "https://accusation-card-tool.pages.dev/card/cro02/",
+    "handlers": [
+      "symbolNeeds",
+      "ritualReady"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro03",
+    "name": "群鴉風暴",
+    "type": "儀式",
+    "source": "https://accusation-card-tool.pages.dev/card/cro03/",
+    "handlers": [
+      "ritualReady"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro04",
+    "name": "無聲奉獻",
+    "type": "儀式",
+    "source": "https://accusation-card-tool.pages.dev/card/cro04/",
+    "handlers": [
+      "ritualReady"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro05",
+    "name": "鴉仕女",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro05/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro06",
+    "name": "鴉司祭",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro06/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro07",
+    "name": "信使",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro07/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro08",
+    "name": "烏血醫生",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro08/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro09",
+    "name": "失眠掘墓人",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro09/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro10",
+    "name": "迷路的亡魂",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro10/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro11",
+    "name": "割舌的僧侶",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro11/",
+    "handlers": [
+      "cannotAccuse",
+      "passive"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro12",
+    "name": "鐘塔守衛",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro12/",
+    "handlers": [
+      "accused"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro13",
+    "name": "灰眼童",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro13/",
+    "handlers": [
+      "accused"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro14",
+    "name": "鴉雛",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro14/",
+    "handlers": [
+      "chant",
+      "immuneSin"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": [
+      "participation in raid without becoming sinful",
+      "using as accuser without becoming sinful"
+    ]
+  },
+  {
+    "id": "cro15",
+    "name": "黑夫人",
+    "type": "信徒",
+    "source": "https://accusation-card-tool.pages.dev/card/cro15/",
+    "handlers": [
+      "chant"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro16",
+    "name": "夜渡橋",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/cro16/",
+    "handlers": [
+      "location"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro17",
+    "name": "鐘塔",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/cro17/",
+    "handlers": [
+      "triggers"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro18",
+    "name": "巢修道院",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/cro18/",
+    "handlers": [
+      "monastery"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro19",
+    "name": "羽墓園",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/cro19/",
+    "handlers": [
+      "location"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro20",
+    "name": "湖畔墓園",
+    "type": "地點",
+    "source": "https://accusation-card-tool.pages.dev/card/cro20/",
+    "handlers": [
+      "location"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro21",
+    "name": "黯燭",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/cro21/",
+    "handlers": [
+      "spell",
+      "starCalamity"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro22",
+    "name": "烏骨療法",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/cro22/",
+    "handlers": [
+      "spell",
+      "starExtra"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro23",
+    "name": "失聲詛咒",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/cro23/",
+    "handlers": [
+      "spell",
+      "starReplace"
+    ],
+    "tests": "tests/duel-crow.test.cjs",
+    "unknown": []
+  },
+  {
+    "id": "cro24",
+    "name": "鳴災",
+    "type": "魔法",
+    "source": "https://accusation-card-tool.pages.dev/card/cro24/",
+    "handlers": [
+      "spell",
+      "starReplace"
+    ],
+    "tests": "tests/duel-crow-prebuilt.test.cjs",
+    "unknown": []
+  }
+]

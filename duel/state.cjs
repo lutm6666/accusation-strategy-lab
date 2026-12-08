@@ -24,7 +24,7 @@ class Game {
     this.teams=Object.freeze([0,1]);this.first=first;this.turn=first;this.turnNumber=1;this.actions=1;this.phase='mulligan';
     this.mulliganSeat=first;this.mulliganCount=0;this.result=null;this.trace=[];this.registry=new Map();
     this.quickUsed=new Set();this.attackLocks=new Map();this.attackBonuses=new Map();this.accusationLocks=new Map();this.modifiers=[];
-    this.stack=[];this.reason=null;this.stopped=null;
+    this.chantDepth=new Map();this.chantsSeen=new Set();this.stack=[];this.reason=null;this.stopped=null;
     for(let seat=0;seat<2;seat++){
       const list=decks[seat];
       requireMove(Array.isArray(list)&&list.length===24&&distinct(list.map(x=>x.id)),'Deck needs 24 unique printed IDs per seat');
@@ -251,7 +251,34 @@ class Game {
     const c=this.card(id);requireMove(c.type==='follower'&&['field','hand'].includes(c.zone),'Invalid direct chant source');
     if(c.zone==='field'&&c.sin)return false;
     if(!this.spec(id).chant)return false;
-    this.event('chant-direct',{id});return this.run(id,'chant',{direct:true});
+    this.event('chant-direct',{id});return this.resolveChant(id,true);
+  }
+  resolveChant(id,direct){
+    const c=this.card(id), seat=c.owner, depth=this.chantDepth.get(seat)??0;
+    const first=depth===0&&!this.chantsSeen.has(seat);
+    this.chantsSeen.add(seat);
+    this.chantDepth.set(seat,depth+1);
+    try {
+      const lights=this.cardsIn(seat,'field',x=>this.active(x)&&this.spec(x.id).chantDraw);
+      if(lights.length>1)this.fail('Multiple leader chant-draw effects require a specific ordering',{id});
+      const chant=()=>this.run(id,'chant',{direct});
+      let value;
+      if(lights.length){
+        const [order]=this.choose(seat,'chant-and-leader-order',['chant','leader'],{min:1,max:1});
+        if(order==='leader'){this.run(lights[0].id,'chantDraw');if(!this.result)value=chant();}
+        else {value=chant();if(!this.result&&this.active(lights[0]))this.run(lights[0].id,'chantDraw');}
+      }else value=chant();
+      if(first&&!this.result){
+        const monasteries=this.cardsIn(seat,'field',x=>this.active(x)&&this.spec(x.id).monastery&&this.run(x.id,'monastery'));
+        if(monasteries.length>1)this.fail('Multiple Monasteries need a specific repetition ruling',{id});
+        if(monasteries.length){
+          if(!['field','hand'].includes(c.zone)||c.sin)this.fail('Monastery replay of a moved or sinful chant source needs a specific ruling',{id});
+          this.event('monastery-repeat',{id,site:monasteries[0].id});
+          this.triggerChant(id);
+        }
+      }
+      return value;
+    } finally {this.chantDepth.set(seat,depth);}
   }
   sin(id,value=true){
     const c=this.card(id);requireMove(c.zone==='field'&&c.type==='follower'&&typeof value==='boolean','Must change sin of a field follower');
@@ -316,6 +343,7 @@ class Game {
         this.run(response,'accused',{against:id,kind,doom});
         if(!this.result){
           this.move(response,'field');this.event('enter',{id:response,mode:'accuse'});this.sin(response);
+          if(!this.result)this.fire('afterAccusation',{response,against:id,kind});
         }
         return {cancelled:true,value:false};
       }
@@ -371,7 +399,7 @@ class Game {
     }
     this.move(id,'field');this.event('enter',{id,mode:'play'});
     if(c.type!=='follower')return {cancelled:false};
-    const chant=()=>s.chant?this.resolveCountered('chant',id,()=>this.run(id,'chant',{direct:false})):null;
+    const chant=()=>s.chant?this.resolveCountered('chant',id,()=>this.resolveChant(id,false)):null;
     const support=s.guardValue?'guard':s.deconstructValue?'deconstruct':null;
     if(s.guardValue&&s.deconstructValue)this.fail('Multiple simultaneous support abilities are outside this pilot',{id});
     const applySupport=()=>support==='guard'?this.guarded(id):support==='deconstruct'?this.deconstruct(id):false;
@@ -382,7 +410,7 @@ class Game {
       // User-confirmed: an accusation only cancels the Calamity effect, not normal-entry support.
       r=this.resolveCountered('chant',id,()=>{
         const [first]=this.choose(c.owner,'chant-or-'+support,['chant',support]);
-        const triggerChant=()=>{this.event('trigger',{id,kind:'chant'});return this.run(id,'chant',{direct:false});};
+        const triggerChant=()=>{this.event('trigger',{id,kind:'chant'});return this.resolveChant(id,false);};
         let value;
         if(first===support){applySupport();if(!this.result)value=triggerChant();}
         else{value=triggerChant();if(!this.result)applySupport();}
@@ -400,7 +428,7 @@ class Game {
     return this.resolveCountered('location',id,()=>this.run(id,'location'));
   }
   quick(id){
-    const c=this.card(id);requireMove(c.owner===this.turn&&this.active(c)&&typeof this.spec(id).quick==='function'&&!this.quickUsed.has(id),'Quick action unavailable');
+    const c=this.card(id);requireMove(c.owner===this.turn&&this.active(c)&&typeof this.spec(id).quick==='function'&&!this.quickUsed.has(id)&&(!this.spec(id).canQuick||this.run(id,'canQuick')),'Quick action unavailable');
     this.quickUsed.add(id);this.event('quick',{id});return this.run(id,'quick');
   }
   rebuild(id){
@@ -462,7 +490,7 @@ class Game {
     const out=[];
     for(const c of this.cardsIn(seat,'field')){
       const s=this.spec(c.id);
-      if(this.active(c)&&s.quick&&!this.quickUsed.has(c.id))out.push({kind:'quick',id:c.id});
+      if(this.active(c)&&s.quick&&!this.quickUsed.has(c.id)&&(!s.canQuick||this.run(c.id,'canQuick')))out.push({kind:'quick',id:c.id});
       if(this.actions>0&&c.type==='location'&&s.location)out.push({kind:'location',id:c.id});
       if(c.type==='ritual'&&this.ritualReady(c.id))out.push({kind:'end',ritual:c.id});
     }
@@ -489,7 +517,7 @@ class Game {
     this.draw(seat,2,{upTo:true});
     this.event('turn-end',{seat,remainingActions:this.actions});
     this.attackLocks.forEach((until,owner)=>{if(until<=this.turnNumber)this.attackLocks.delete(owner);});
-    this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();
+    this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();this.chantsSeen.clear();
     this.turn=1-seat;this.turnNumber++;this.actions=2;this.event('turn-start',{actions:this.actions});
   }
   act(action){

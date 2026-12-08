@@ -24,7 +24,8 @@ const handlers={
  ...require('./fox-fixed.cjs'),
  ...require('./fox-followers.cjs'),
  ...require('./fox-sites-spells.cjs'),
- ...require('./crow.cjs')
+ ...require('./crow.cjs'),
+ ...require('./crow-prebuilt.cjs')
 };
 const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
   +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
@@ -101,10 +102,12 @@ function variantDeck(swaps) {
  }
  return list;
 }
-function replay(seed,customFirst,{withTrace=false,moveLimit=340,swaps=[],pilot=policy}={}){
+function replay(seed,customFirst,{withTrace=false,moveLimit=340,swaps=[],pilot=policy,opponent='white-fox',challenger='custom'}={}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid uint32 seed');
  const seats=customFirst?['custom','original']:['original','custom'];
- const decksForMatch=swaps.length?{original,custom:variantDeck(swaps)}:cardSets;
+ assert.ok(['white-fox','crow'].includes(opponent),'Unknown opponent prebuilt');
+ assert.ok(['custom','white-fox'].includes(challenger)&&!(challenger==='white-fox'&&swaps.length),'Unknown or incompatible challenger');
+ const decksForMatch={original:opponent==='crow'?datasets[1]:original,custom:challenger==='white-fox'?original:swaps.length?variantDeck(swaps):mixed};
  const randomFor=Object.fromEntries(Object.entries({original:0x429b21,custom:0xe04a91}).map(([k,s])=>[k,seeded(seed,s)]));
  const random=seat=>randomFor[seats[seat]]();
  const shuffle=(ids,seat)=>{

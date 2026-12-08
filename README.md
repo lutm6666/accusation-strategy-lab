@@ -22,3 +22,5 @@
 [逐卡執行器、重跑方式與分階段結果](duel/README.md)。只計合法結算的終局；待確認裁定會停止並留下紀錄。
 
 [白狐＋鴉儀式差距與兩種自動策略的換牌驗證](review/white-fox-diagnostics/RESULTS.md)。
+
+進一步研究：[狐渡與白衣武士單卡拆解](review/white-fox-ablation/RESULTS.md)｜[鴉教團預組試跑、逐卡覆蓋與待確認裁定](review/crow-prebuilt/RESULTS.md)。
