@@ -34,3 +34,5 @@
 [門教團 24 張執行器、兩副新自訂牌表與 1,200 場試跑](review/gate-pilot/RESULTS.md)。
 
 [門教團裁定確認後的 1,200 場重跑](review/gate-pilot/resolved/RESULTS.md)｜[瘋人院執行器與首輪配對](review/asylum-pilot/RESULTS.md)。
+
+[瘋人院裁定更新：1,194 場完局、6 場未決](review/asylum-pilot/confirmed/RESULTS.md)。

@@ -164,3 +164,22 @@ test('Bell Towers on both sides resolve in turn order and destroy the accuser on
  assert.equal(g.play(a('21')).cancelled,true);
  assert.deepEqual(g.trace.filter(e=>e.name==='destroy').map(e=>e.id),[c('05')]);
 });
+
+test('asy10 can accuse with sufficient voice but does not become sinful or become eligible to raid',()=>{
+ const g=setup({accuse:first},'cro');
+ to(g,'hand',a('10'),c('21'));g.turn=1;
+ assert.equal(g.play(c('21')).cancelled,true);
+ assert.equal(g.card(a('10')).zone,'field');assert.equal(g.card(a('10')).sin,false);
+ assert.ok(event(g,'sin-prevented',a('10')));assert.equal(g.eligibleAttackers(0).includes(a('10')),false);
+ const h=setup({accuse:first});to(h,'hand',a('10'),f('21'));h.turn=1;
+ assert.equal(h.play(f('21')).cancelled,false);assert.equal(h.card(a('10')).zone,'hand');
+});
+
+test('asy24 sacrifices one when that side has only one eligible follower and preserves the other sides own count',()=>{
+ const g=setup();
+ to(g,'field',a('02'),a('05'),a('06'),f('02'),f('05'),f('06'));
+ g.sin(a('06'));to(g,'hand',a('24'));g.play(a('24'));
+ assert.deepEqual(g.cardsIn(0,'sacrifice').map(c=>c.id),[a('05')]);
+ assert.deepEqual(g.cardsIn(1,'sacrifice').map(c=>c.id),[f('05'),f('06')]);
+ assert.equal(g.card(a('06')).zone,'field');g.invariant();
+});

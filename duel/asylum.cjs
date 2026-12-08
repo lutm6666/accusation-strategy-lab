@@ -52,7 +52,7 @@ module.exports={
   return destroy(g,seat,follows(g,null,c=>g.voice(c.id)<=n));
  }},
  asy09:{accused(g,id){return g.exileDuringAccusation(id);},becameSinful(g,id){return g.exile(id);}},
- asy10:{cannotAttack:true,immuneSin:true,triggers:{locationTriggered(g,id){g.move(id,'hand');}}},
+ asy10:{cannotAttack:true,immuneSin:true,mayAccuseWhileImmune:true,triggers:{locationTriggered(g,id){g.move(id,'hand');}}},
  asy11:{
   deconstructValue:1,
   passive(g,id,{stat,mode,target,seat}){
@@ -106,7 +106,9 @@ module.exports={
  },
  asy24:{spell(g){
   const plans=[g.turn,1-g.turn].map(s=>{
-   const r=ownRitual(g,s);return r?[r,pickOwn(g,s,2,'asylum-offer',follows(g,s,c=>!c.sin))]:null;
+   const r=ownRitual(g,s),eligible=follows(g,s,c=>!c.sin);
+   // Special Therapy is individually confirmed to sacrifice the sole eligible follower.
+   return r?[r,pickOwn(g,s,Math.min(2,eligible.length),'asylum-offer',eligible)]:null;
   });
   for(const item of plans)if(item)for(const id of item[1])g.sacrifice(id,item[0]);
   return true;
