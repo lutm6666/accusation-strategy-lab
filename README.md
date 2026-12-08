@@ -44,3 +44,5 @@
 [禁忌廚房 24 張與 1,600 場首次配對](review/kitchen-pilot/RESULTS.md)。
 
 [禁忌廚房抽牌裁定：1,591 場完局、9 場未決](review/kitchen-pilot/confirmed/RESULTS.md)。
+
+[禁忌廚房全數完局與岩鹽排序對照](review/kitchen-pilot/oven/RESULTS.md)。

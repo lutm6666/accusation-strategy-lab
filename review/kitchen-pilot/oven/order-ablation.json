@@ -1,0 +1,85 @@
+{
+  "policy": "public-kitchen-oven-salt-last-v1",
+  "batches": {
+    "kitchen/white-fox": {
+      "pairedValid": 100,
+      "baselineWins": 34,
+      "saltLastWins": 34,
+      "lossToWin": 0,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 3
+    },
+    "kitchen/crow": {
+      "pairedValid": 100,
+      "baselineWins": 58,
+      "saltLastWins": 58,
+      "lossToWin": 0,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 0
+    },
+    "kitchen-moth/white-fox": {
+      "pairedValid": 100,
+      "baselineWins": 37,
+      "saltLastWins": 37,
+      "lossToWin": 0,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 2
+    },
+    "kitchen-moth/crow": {
+      "pairedValid": 100,
+      "baselineWins": 52,
+      "saltLastWins": 52,
+      "lossToWin": 0,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 1
+    },
+    "kitchen-crow/white-fox": {
+      "pairedValid": 100,
+      "baselineWins": 28,
+      "saltLastWins": 29,
+      "lossToWin": 1,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 2
+    },
+    "kitchen-crow/crow": {
+      "pairedValid": 100,
+      "baselineWins": 57,
+      "saltLastWins": 58,
+      "lossToWin": 1,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 1
+    },
+    "moth-kitchen/white-fox": {
+      "pairedValid": 100,
+      "baselineWins": 19,
+      "saltLastWins": 19,
+      "lossToWin": 0,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 0
+    },
+    "moth-kitchen/crow": {
+      "pairedValid": 100,
+      "baselineWins": 55,
+      "saltLastWins": 55,
+      "lossToWin": 0,
+      "winToLoss": 0,
+      "unresolved": [],
+      "ovenIncomplete": 0,
+      "traceChanged": 0
+    }
+  }
+}

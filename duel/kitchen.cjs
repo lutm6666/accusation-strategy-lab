@@ -102,10 +102,16 @@ module.exports={
   if(!pool.length)return false;
   if(pool.length<3)g.fail('Demon Oven exact three destructions with too few followers needs a ruling',{id,available:pool.length});
   const targets=g.choose(seat,'kitchen-oven-three',pool.map(c=>c.id),{min:3,max:3});
+  let directlyDestroyed=0;
   for(const target of targets){
    if(g.result)return false;
-   if(g.card(target).zone!=='field')g.fail('Demon Oven selected follower already left during a destruction trigger',{id,target});
-   if(!g.destroy(target))return false;
+   // A nested "when destroyed" effect may remove another selected target.
+   // Its destruction is a separate effect and does not count toward the Oven.
+   if(g.card(target).zone==='field'&&g.destroy(target))directlyDestroyed++;
+  }
+  if(directlyDestroyed<3){
+   g.event('oven-incomplete',{id,selected:targets,directlyDestroyed});
+   return false;
   }
   if(!g.result&&!getRitual(g,seat,rituals(g,seat)))return false;
   if(!g.result&&g.card(id).zone==='field')g.destroy(id);

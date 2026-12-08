@@ -186,12 +186,22 @@ test('Kitchen FAQ: sinful offering cannot be raided normally but can be a Holy W
  assert.equal(g.cardsIn(1,'deck').length,n); // Its own card abilities were disabled by sin.
 });
 
-test('oven does not silently count a follower that left through a different queued effect',()=>{
+test('oven does not count a selected follower destroyed by salt; unrelated selected destruction still resolves',()=>{
  const g=setup({'kitchen-oven-three':()=>[k('07'),k('06'),k('13')],
   'kitchen-destroy':({options})=>options.filter(id=>id===k('06'))});
  to(g,'field',k('18'),k('07'),k('06'),k('13'),k('16'),k('02'));
- assert.throws(()=>g.locationAction(k('18')),/already left during/);
- assert.equal(g.card(k('02')).zone,'field');
+ g.locationAction(k('18'));
+ assert.deepEqual(g.trace.filter(e=>e.name==='destroy').map(e=>e.id),[k('07'),k('06'),k('13')]);
+ assert.equal(ev(g,'oven-incomplete').directlyDestroyed,2);
+ assert.equal(g.card(k('02')).zone,'field');assert.equal(g.card(k('18')).zone,'field');
+});
+test('oven completes the ritual when the same selected targets put rock salt last',()=>{
+ const g=setup({'kitchen-oven-three':()=>[k('06'),k('13'),k('07')],'kitchen-destroy':first});
+ to(g,'field',k('18'),k('07'),k('06'),k('13'),k('16'),k('02'));
+ g.locationAction(k('18'));
+ assert.deepEqual(g.trace.filter(e=>e.name==='destroy').map(e=>e.id),[k('06'),k('13'),k('07'),k('16'),k('18')]);
+ assert.equal(ev(g,'oven-incomplete'),undefined);
+ assert.equal(g.card(k('02')).zone,'score');assert.equal(g.card(k('18')).zone,'discard');
 });
 
 test('kit01 fast draw of two takes the final card but does not end the game',()=>{
@@ -212,4 +222,13 @@ test('kit22 both base and optional stardust draw take the final card; discard mo
   assert.equal(g.card(last.id).zone,'hand');assert.equal(ev(g,'stardust-lock',k('22')).met,enhanced);
   assert.equal(ev(g,'draw-shortfall').drawn,1);assert.equal(g.result,null);
  }
+});
+
+test('salt-last pilot reorders the same selected targets without selecting replacements',()=>{
+ const p=require('../duel/kitchen-oven-ablation.cjs');
+ const base=require('../duel/kitchen-policy.cjs');
+ const g=setup();to(g,'field',k('07'),k('06'),k('08'),k('13'));
+ const q={game:g,seat:0,label:'kitchen-oven-three',options:[k('07'),k('06'),k('08'),k('13')],min:3,max:3};
+ const originally=base.pick(q),ordered=p.saltLast(q);
+ assert.deepEqual([...ordered].sort(),[...originally].sort());assert.equal(ordered.at(-1),k('07'));
 });
