@@ -11,3 +11,6 @@
 
 .study-hero{min-height:320px}.study-columns{grid-template-columns:.85fr 1.45fr}.study-list{display:grid;gap:.4rem;align-content:start}.study-list button{text-align:left}.study-list button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.study-subheading{margin-top:1.4rem}.rule-json{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);background:var(--bg);padding:.75rem;border-radius:.5rem;font-size:.84rem}.study-table{overflow:auto;border:1px solid var(--line);border-radius:.6rem;margin:1rem 0}.study-table table{width:100%;border-collapse:collapse;text-align:left}.study-table :is(th,td,caption){padding:.55rem .75rem;border-bottom:1px solid var(--line)}.study-table :is(td,thead th){white-space:nowrap}.study-table caption{text-align:left;color:var(--gold)}#study-pairs .actions{margin:.65rem 0}
 @media(max-width:630px){.study-columns{grid-template-columns:1fr}.study-columns .study-list{max-height:260px;overflow:auto}}
+.faction-plan{margin:.24rem 0 .95rem;padding:.65rem .78rem;background:#2b222d;border-inline-start:3px solid var(--gold);border-radius:.28rem}
+.faction-plan h4{margin:0 0 .15rem;color:var(--gold);font-size:.91rem}
+.faction-plan p{margin:0;line-height:1.55}

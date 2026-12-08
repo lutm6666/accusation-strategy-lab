@@ -25,13 +25,13 @@ function renderCards(){
 }
 [f,type].forEach(n=>n.addEventListener('change',renderCards));search.addEventListener('input',renderCards);renderCards();
 function filterCards(faction,searchTerm=''){f.value=faction;type.value='';search.value=searchTerm;renderCards();location.hash='cards';go('cards');}
-guides.forEach(([name,box,role,opening,mid,pit,key,pace],i)=>{
+guides.forEach(([name,box,role,opening,mid,pit,key,pace,gamePlan],i)=>{
  const a=element('article',undefined,'faction');
  const linkList=element('div',undefined,'actions key-links');
  for(const id of key){const b=element('button',byId.get(id).name,'chip');b.addEventListener('click',()=>filterCards(name,id));linkList.append(b);}
  const all=element('button','看教團 24 張 →','ghost');all.addEventListener('click',()=>filterCards(name));
  const desc=(label,str)=>append(element('p'),element('strong',label+'｜'),document.createTextNode(str));
- append(a,element('small',String(i+1).padStart(2,'0')+' / '+box),element('h3',name),element('span',pace+' · '+role,'badge'),desc('開局',opening),desc('轉線',mid),desc('陷阱',pit),linkList,all);
+ append(a,element('small',String(i+1).padStart(2,'0')+' / '+box),element('h3',name),element('span',pace+' · '+role,'badge'),append(element('div',undefined,'faction-plan'),element('h4','主要遊戲方向'),element('p',gamePlan)),desc('開局',opening),desc('轉線',mid),desc('陷阱',pit),linkList,all);
  $('#faction-list').append(a);
 });
 

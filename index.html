@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><meta name="description" content="台灣卡牌遊戲《控訴》的非官方繁中攻略：新手教學、八教團打法、查卡與組牌。"><title>控訴研究所｜繁中策略攻略</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><meta name="description" content="台灣卡牌遊戲《控訴》的非官方繁中攻略：新手教學、八教團打法、查卡與組牌。"><title>控訴研究所｜繁中策略攻略</title><link rel="stylesheet" href="styles.css?v=faction-plan"></head>
 <body><header class="top"><div class="wrap bar"><a href="#home" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="#learn">新手教學</a><a href="#factions">八教團</a><a href="#cards">查卡</a><a href="#deck">組牌</a><a href="research.html">研究資料</a><a href="battle.html">電腦對戰</a></nav></div></header>
 <main class="wrap">
 <section id="home" class="hero"><div><p class="eyebrow">非官方攻略 · 四盒全陣營</p><h1>第一個儀式，<br><em>只是開始。</em></h1><p class="lede">第一次開盒就能照著打。熟悉基本流程後，再從八個教團挑出適合你的勝利路線。</p><div class="actions"><a class="primary" href="#learn">開始第一局 →</a><a class="ghost" href="battle.html">跟電腦打一局 →</a></div></div><div class="sigil" aria-hidden="true"><span>控</span><i>Ⅷ</i></div></section>
@@ -15,7 +15,7 @@
 <details><summary>牌庫見底、2v2 與擴充例外</summary><p>回合結束時若牌庫已空，必須執行儀式；無法執行或選擇不執行才敗北，執行後遭控訴則繼續遊戲。2v2 同隊主要教團不得相同，敵我交錯進行；同隊完成 4 張儀式獲勝。某些擴充卡另有勝利條文，不能把兩儀式視為唯一可能方式。</p></details>
 </article><article class="panel quiz"><span class="badge">情境練習</span><h3>要不要在這裡控訴？</h3><p>對手正要靠災厄 5 的儀式取得第二分。你手上只有聲量 2、3、5 的三名信徒，沒有其他修正。</p><div class="quiz-options"><button data-answer="wrong">用聲量 2 ＋ 3</button><button data-answer="right">用一張聲量 5</button><button data-answer="pass">先不控訴</button></div><p id="quiz-result" class="feedback" aria-live="polite">選一個作法，看看會發生什麼。</p></article></div></section>
 
-<section id="factions"><p class="eyebrow">02 / FACTIONS</p><h2>八教團打法</h2><p class="intro">每個教團都有開局路線、轉線時機和常見陷阱。以下是依卡牌條件推導的策略，不是實測勝率或官方分級。</p><div id="faction-list" class="faction-grid"></div></section>
+<section id="factions"><p class="eyebrow">02 / FACTIONS</p><h2>八教團打法</h2><p class="intro">先看每個教團的主要遊戲方向，再找開局路線、轉線時機和常見陷阱。以下是依卡牌條件推導的策略，不是實測勝率或官方分級。</p><div id="faction-list" class="faction-grid"></div></section>
 
 <section id="cards"><p class="eyebrow">03 / CARD INDEX</p><h2>查卡索引</h2><p class="intro">八教團 192 張，另列 21 張「放逐者」積分兌換牌。卡片下方可直接看效果摘要，並可搜尋地點類型或效果關鍵詞。每張卡都能直達原卡頁；完整條件、結算順序、裁定與卡圖以<a href="https://accusation-card-tool.pages.dev/">原查卡工具</a>為準。</p><div class="filters"><label>搜尋 <input id="search" type="search" placeholder="卡名、效果、地點類型、卡號"></label><label>教團 <select id="faction-filter"></select></label><label>類型 <select id="type-filter"><option value="">不限</option><option>信徒</option><option>地點</option><option>魔法</option><option>儀式</option><option>教主</option></select></label></div><p id="card-count" aria-live="polite"></p><div id="card-list" class="card-grid"></div></section>
 
@@ -26,4 +26,4 @@
 </section>
 <section id="sources"><p class="eyebrow">05 / SOURCES</p><h2>來源與版本</h2><p>規則摘要取自紙本規則整理，與正式版本有差異時以手上規則書、卡片及發行方裁定為準。卡牌索引以查卡工具 2026-12-07 的資料為底；效果為本站摘要，原始卡圖與完整卡文未轉載。「八教團打法」及範例牌組均為策略推論，未宣稱經實戰證實。</p><div class="actions"><a class="ghost" href="https://www.zeczec.com/projects/accusation-a-cardgame">發行方專案 ↗</a><a class="ghost" href="https://accusation-card-tool.pages.dev/">查卡與裁定 ↗</a><a class="ghost" href="https://github.com/lutm6666/accusation-strategy-lab">GitHub ↗</a></div></section>
 </main><footer class="wrap">控訴研究所 · 獨立玩家攻略 · 非發行方網站</footer>
-<script src="data/catalog.js"></script><script src="data/effects.js"></script><script src="strategy.js"></script><script src="data/research-presets.js"></script><script src="app.js"></script></body></html>
+<script src="data/catalog.js"></script><script src="data/effects.js"></script><script src="strategy.js?v=faction-plan"></script><script src="data/research-presets.js"></script><script src="app.js?v=faction-plan"></script></body></html>
