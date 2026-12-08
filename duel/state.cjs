@@ -467,7 +467,7 @@ class Game {
           else this.event('accuse-sin-prevented',{id:response});
           if(!this.result)this.fire('afterAccusation',{response,against:id,kind});
         }
-        return {cancelled:true,value:false};
+        return {cancelled:true,value:false,by:response};
       }
     }else this.event('counter-suppressed',{id,kind,by:lock});
     if(!stagedTrigger)this.event('trigger',{id,kind});return {cancelled:false,value:resolve()};
@@ -554,7 +554,14 @@ class Game {
     const support=s.guardValue?'guard':s.deconstructValue?'deconstruct':null;
     if(s.guardValue&&s.deconstructValue)this.fail('Multiple simultaneous support abilities are outside this pilot',{id});
     const initialOwner=c.owner;
-    const applySupport=()=>{
+    const applySupport=(by)=>{
+      // P04: entry guard is an option of the player who spent the turn action.
+      // The newly controlling player did not play Lantern Procession, and the original
+      // player no longer controls it. A subsequent explicit activation is unaffected.
+      if(support==='guard'&&c.printedId==='fox11'&&c.owner!==initialOwner&&by&&this.card(by).printedId==='vir06'){
+        this.event('entry-guard-unavailable',{id,by,initialOwner,owner:c.owner});
+        return false;
+      }
       if(support&&c.zone==='field'&&c.owner!==initialOwner&&
         this.cardsIn(null,'field',x=>x.type===(support==='guard'?'location':'ritual')).length)
         this.fail('Accused chant transferred before support; support controller needs a ruling',{id,initialOwner,newOwner:c.owner,support});
@@ -573,9 +580,9 @@ class Game {
         else{value=triggerChant();if(!this.result)applySupport();}
         return value;
       },this.calamity(id),{stagedTrigger:true});
-      if(r.cancelled&&!this.result)applySupport();
+      if(r.cancelled&&!this.result)applySupport(r.by);
     }else{
-      r=chant();if(!this.result)applySupport();
+      r=chant();if(!this.result)applySupport(r?.by);
     }
     return r??{cancelled:false};
   }

@@ -70,6 +70,18 @@ test('vir06 seizes an accused follower below holy-site count; accusation still n
  const h=setup();field(h,v('14'),f('05'));h.mod(f('05'),'voice',1-h.card(f('05')).volume);
  assert.equal(h.run(v('06'),'accused',{against:f('05')}),false);
 });
+test('Lantern Procession taken by Compassion did not enter via the new controller’s action',()=>{
+ for(const originalSite of [false,true]){
+  const g=setup({accuse:picked(v('06')),guard:one});
+  g.turn=1;field(g,v('14'),v('15'));if(originalSite)field(g,f('17'));
+  hand(g,v('06'),f('11'));g.mod(f('11'),'voice',1-g.voice(f('11')));g.mod(v('06'),'voice',6);
+  const res=g.act({kind:'play',id:f('11')});
+  assert.equal(res.cancelled,true);assert.equal(g.card(f('11')).owner,0);assert.equal(g.card(f('11')).guardTarget,null);
+  assert.ok(event(g,'entry-guard-unavailable',f('11')));
+  assert.ok(!g.trace.some(e=>e.label==='guard'));
+  assert.equal(g.guarded(f('11')),true); // A separate effect that explicitly activates guard still works.
+ }
+});
 test('vir07 exiles chosen follower then places exactly two woodlands from discard',()=>{
  const g=setup({'virus-exile-up-to-two':picked(v('05'))});field(g,v('07'),v('05'));bin(g,v('16'),v('17'));
  g.triggerChant(v('07'));assert.equal(g.card(v('05')).zone,'exile');
