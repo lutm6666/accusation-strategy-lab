@@ -134,15 +134,24 @@ test('seed-controlled random and search before reshuffle expose their trace',()=
  assert.equal(g.card('0:l2').zone,'field');
  assert.deepEqual(g.trace.slice(before).map(e=>e.name),['search-reveal','zone','enter','shuffle']);
 });
-test('missing real handler and one-card two-draw are terminal unresolved with null result',()=>{
+test('missing real handler is terminal unresolved with null result',()=>{
  const g=seated(game());
  delete g.handlers.f0;
  assert.throws(()=>g.act({kind:'play',id:'0:f0'}),err=>err instanceof UnsupportedRule&&err.context.printedId==='f0');
  assert.equal(g.result,null);assert.equal(g.card('0:f0').zone,'hand');
+});
+test('round-end draw takes the remaining card, and only checks empty deck at the next ritual opportunity',()=>{
  const q=seated(game());
- q.cardsIn(0,'deck').slice(1).forEach(c=>q.move(c.id,'discard'));
- assert.throws(()=>q.act({kind:'end'}),err=>err instanceof UnsupportedRule&&err.context.remaining===1);
- assert.equal(q.result,null);assert.equal(q.cardsIn(0,'deck').length,1);
+ const [lastCard,...remove]=q.cardsIn(0,'deck');
+ remove.forEach(c=>q.move(c.id,'discard'));
+ q.act({kind:'end'});
+ assert.equal(q.result,null);
+ assert.equal(q.card(lastCard.id).zone,'hand');assert.equal(q.cardsIn(0,'deck').length,0);
+ assert.equal(q.turn,1);
+ assert.equal(search(q,'draw-shortfall').at(-1).requested,2);
+ assert.equal(search(q,'draw-shortfall').at(-1).drawn,1);
+ q.act({kind:'end'});assert.equal(q.turn,0);assert.equal(q.result,null);
+ q.act({kind:'end'});assert.deepEqual(q.result,{winner:1,reason:'empty-deck-ritual-not-executed'});
 });
 
 test('guard target selected only after passing accusation; chooser may put guard first',()=>{

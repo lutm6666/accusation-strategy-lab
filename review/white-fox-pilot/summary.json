@@ -37,35 +37,32 @@
       "count": 10,
       "seedFirst": 1,
       "seedLast": 5,
-      "valid": 6,
-      "custom_win": 1,
-      "original_win": 5,
-      "unresolved": 4,
-      "customWinRate": null,
+      "valid": 10,
+      "custom_win": 2,
+      "original_win": 8,
+      "unresolved": 0,
+      "customWinRate": 0.2,
       "unresolvedOutcomeBounds": [
-        0.1,
-        0.5
+        0.2,
+        0.2
       ],
-      "unresolvedReasons": {
-        "Partial multi-draw requires a case-specific ruling": 4
-      }
+      "unresolvedReasons": {}
     },
     {
       "policy": "public-board-heuristic-v1",
       "count": 100,
       "seedFirst": 6,
       "seedLast": 55,
-      "valid": 74,
-      "custom_win": 31,
-      "original_win": 43,
-      "unresolved": 26,
+      "valid": 97,
+      "custom_win": 39,
+      "original_win": 58,
+      "unresolved": 3,
       "customWinRate": null,
       "unresolvedOutcomeBounds": [
-        0.31,
-        0.57
+        0.39,
+        0.42
       ],
       "unresolvedReasons": {
-        "Partial multi-draw requires a case-specific ruling": 23,
         "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 3
       }
     },
@@ -74,18 +71,17 @@
       "count": 1000,
       "seedFirst": 56,
       "seedLast": 555,
-      "valid": 718,
-      "custom_win": 294,
-      "original_win": 424,
-      "unresolved": 282,
+      "valid": 945,
+      "custom_win": 402,
+      "original_win": 543,
+      "unresolved": 55,
       "customWinRate": null,
       "unresolvedOutcomeBounds": [
-        0.294,
-        0.576
+        0.402,
+        0.457
       ],
       "unresolvedReasons": {
         "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 51,
-        "Partial multi-draw requires a case-specific ruling": 227,
         "fox24: selected Stardust raid has an unresolved ruling": 3,
         "Raid with a follower that cannot become sinful needs a specific ruling": 1
       }
@@ -95,18 +91,17 @@
       "count": 1000,
       "seedFirst": 556,
       "seedLast": 1055,
-      "valid": 726,
-      "custom_win": 323,
-      "original_win": 403,
-      "unresolved": 274,
+      "valid": 956,
+      "custom_win": 443,
+      "original_win": 513,
+      "unresolved": 44,
       "customWinRate": null,
       "unresolvedOutcomeBounds": [
-        0.323,
-        0.597
+        0.443,
+        0.487
       ],
       "unresolvedReasons": {
-        "Partial multi-draw requires a case-specific ruling": 231,
-        "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 43
+        "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 44
       }
     },
     {
@@ -114,17 +109,16 @@
       "count": 1000,
       "seedFirst": 1056,
       "seedLast": 1555,
-      "valid": 732,
-      "custom_win": 301,
-      "original_win": 431,
-      "unresolved": 268,
+      "valid": 955,
+      "custom_win": 432,
+      "original_win": 523,
+      "unresolved": 45,
       "customWinRate": null,
       "unresolvedOutcomeBounds": [
-        0.301,
-        0.569
+        0.432,
+        0.477
       ],
       "unresolvedReasons": {
-        "Partial multi-draw requires a case-specific ruling": 223,
         "fox07: destroyed wilderness guard timing is unverified when guard differs from printed": 43,
         "fox24: selected Stardust raid has an unresolved ruling": 2
       }

@@ -205,15 +205,17 @@ class Game {
     }
     return c;
   }
-  draw(seat,n){
+  draw(seat,n,{upTo=false}={}){
     requireMove(integer(n,0),'Draw count must be a nonnegative integer');
     if(!n)return true;
     const list=this.cardsIn(seat,'deck');
-    if(list.length>0&&list.length<n)this.fail('Partial multi-draw requires a case-specific ruling',{seat,n,remaining:list.length});
+    if(!upTo&&list.length>0&&list.length<n)this.fail('Partial multi-draw requires a case-specific ruling',{seat,n,remaining:list.length});
     if(list.length===0){this.event('draw-empty',{seat,n});return false;}
     const ids=list.slice(0,n).map(c=>c.id);
     for(const id of ids)this.move(id,'hand');
-    this.event('draw',{seat,n,ids});return true;
+    this.event('draw',{seat,n:ids.length,ids});
+    if(ids.length<n)this.event('draw-shortfall',{seat,requested:n,drawn:ids.length});
+    return ids.length===n;
   }
   discard(id){
     const c=this.card(id);requireMove(c.zone==='hand','Must discard hand card');
@@ -481,7 +483,7 @@ class Game {
     if(n>0){
       for(const id of this.choose(seat,'ending-discard',hand,{min:n,max:n}))this.discard(id);
     }
-    this.draw(seat,2);
+    this.draw(seat,2,{upTo:true});
     this.event('turn-end',{seat,remainingActions:this.actions});
     this.attackLocks.forEach((until,owner)=>{if(until<=this.turnNumber)this.attackLocks.delete(owner);});
     this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();

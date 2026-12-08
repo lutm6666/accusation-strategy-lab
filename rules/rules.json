@@ -114,6 +114,12 @@
     },
     "handLimitAtDiscardStep": 6,
     "drawAfterDiscard": 2,
+    "insufficientEndDraw": {
+      "takeRemainingCards": true,
+      "defeatCheck": "only_at_ritual_opportunity_not_during_draw",
+      "evidence": "project_user_confirmed",
+      "reference": "RULINGS.md"
+    },
     "continuousHandLimit": false,
     "source": "P07"
   },

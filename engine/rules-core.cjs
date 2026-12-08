@@ -332,9 +332,11 @@ class Engine extends State{
    const seat=this.turn,hand=this.list(seat,'hand');
    need(discards.length===Math.max(0,hand.length-6),'Wrong ending discard count');
    const n=this.list(seat,'deck').length;
-   if(n===1)unverified('End draw of two with only one card remaining');
    if(discards.length)this.drop(seat,discards);
-   if(n>=2)this.draw(seat,2);
+   if(n>0){
+     this.draw(seat,Math.min(2,n));
+     if(n<2)this.event('draw-shortfall',{seat,requested:2,drawn:n});
+   }
    else this.event('end-draw-empty',{seat});
    this.next();
  }
