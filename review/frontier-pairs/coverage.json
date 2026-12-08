@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "validGames": 13400,
+  "stoppedGames": 0,
+  "bundles": {
+    "acc-take-asylum-events": {
+      "validGames": 1200,
+      "stoppedGames": 0
+    },
+    "acc-take-cinnabar-events": {
+      "validGames": 1200,
+      "stoppedGames": 0
+    },
+    "acc-take-exiles-events": {
+      "validGames": 1600,
+      "stoppedGames": 0
+    },
+    "acc-take-virus-events": {
+      "validGames": 2400,
+      "stoppedGames": 0
+    },
+    "acc-organize-events": {
+      "validGames": 1200,
+      "stoppedGames": 0
+    },
+    "acc-oven-cost-events": {
+      "validGames": 1600,
+      "stoppedGames": 0
+    },
+    "acc-inter-new-events": {
+      "validGames": 1800,
+      "stoppedGames": 0
+    },
+    "acc-next-events": {
+      "validGames": 2400,
+      "stoppedGames": 0
+    }
+  },
+  "cases": {
+    "rescue-deconstruction": {
+      "directedTest": "resolved",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 1,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-cinnabar-events",
+          "file": "public-board-heuristic-v1-cinnabar-gate-virus-4802-1.json",
+          "seed": 4802,
+          "first": true,
+          "challenger": "cinnabar-gate",
+          "opponent": "virus",
+          "policy": "public-board-heuristic-v1",
+          "traceSha256": "0dcda6686f002710940e4cf732ee2c6d765f3da0f7a127c724f658bc98304123"
+        }
+      }
+    },
+    "accusation-entry-deconstruction": {
+      "directedTest": "resolved",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 8,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-cinnabar-events",
+          "file": "public-board-heuristic-v1-cinnabar-gate-virus-4812-0.json",
+          "seed": 4812,
+          "first": false,
+          "challenger": "cinnabar-gate",
+          "opponent": "virus",
+          "policy": "public-board-heuristic-v1",
+          "traceSha256": "8858c571d5d9e30f97a5c2c5ed5e75cdc0ebdb4fd19bac644666083eed29e6a7"
+        }
+      }
+    },
+    "accusation-entry-guard": {
+      "directedTest": "resolved",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 3,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-virus-events",
+          "file": "public-board-heuristic-v1-virus-moth-white-fox-4534-0.json",
+          "seed": 4534,
+          "first": false,
+          "challenger": "virus-moth",
+          "opponent": "white-fox",
+          "policy": "public-board-heuristic-v1",
+          "traceSha256": "6d57850c2c6227993e8b32a37ed71a2287eac21b3ac489ffca024ea97452ad55"
+        }
+      }
+    },
+    "factory-recast-discard": {
+      "directedTest": "resolved",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 117,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-virus-events",
+          "file": "public-virus-ritual-v1-virus-asylum-crow-4509-1.json",
+          "seed": 4509,
+          "first": true,
+          "challenger": "virus-asylum",
+          "opponent": "crow",
+          "policy": "public-virus-ritual-v1",
+          "traceSha256": "e5a5652f80f0e4db835ffbff0de6d1e7a1cef3400c065891ab3f8caddf3345b1"
+        }
+      }
+    },
+    "parasite-host-leaves": {
+      "directedTest": "resolved",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 62,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-cinnabar-events",
+          "file": "public-board-heuristic-v1-cinnabar-gate-ascension-virus-4824-1.json",
+          "seed": 4824,
+          "first": true,
+          "challenger": "cinnabar-gate-ascension",
+          "opponent": "virus",
+          "policy": "public-board-heuristic-v1",
+          "traceSha256": "95781ebfcdca605c7c273ea981d9f6b3f91b744fbb27f433a000342c6c4a5168"
+        }
+      }
+    },
+    "rat-king-win": {
+      "directedTest": "resolved",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 2,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-virus-events",
+          "file": "public-virus-ritual-v1-virus-asylum-draw-white-fox-4546-1.json",
+          "seed": 4546,
+          "first": true,
+          "challenger": "virus-asylum-draw",
+          "opponent": "white-fox",
+          "policy": "public-virus-ritual-v1",
+          "traceSha256": "aaf96bc715084b62bef942f1fbdd0a07d9da224c5e8bf8e67cc6f5386458cc1d"
+        }
+      }
+    },
+    "gu-ancestor-win": {
+      "directedTest": "resolved",
+      "testFile": "duel-cinnabar.test.cjs",
+      "validGames": 34,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-cinnabar-events",
+          "file": "public-cinnabar-ritual-v1-cinnabar-crow-4816-0.json",
+          "seed": 4816,
+          "first": false,
+          "challenger": "cinnabar",
+          "opponent": "crow",
+          "policy": "public-cinnabar-ritual-v1",
+          "traceSha256": "9b222314efc6f3074ddb1f22d984f5a1df8b474bfcc816cc9485cc686a16e6b0"
+        }
+      }
+    },
+    "oven-nested-destruction-shortfall": {
+      "directedTest": "resolved",
+      "testFile": "duel-kitchen.test.cjs",
+      "validGames": 9,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-oven-cost-events",
+          "file": "public-kitchen-offering-v1-kitchen-crow-crow-4028-1.json",
+          "seed": 4028,
+          "first": true,
+          "challenger": "kitchen-crow",
+          "opponent": "crow",
+          "policy": "public-kitchen-offering-v1",
+          "traceSha256": "caa7da38422e3e583ae6c477d230e509889355cdde7ecb73e103deeef9a361e3"
+        }
+      }
+    },
+    "organize-shortfall-with-stardust": {
+      "directedTest": "resolved",
+      "testFile": "duel-gate.test.cjs",
+      "validGames": 5,
+      "stoppedGames": 0,
+      "examples": {
+        "validGames": {
+          "bundle": "acc-take-cinnabar-events",
+          "file": "public-board-heuristic-v1-cinnabar-gate-ascension-white-fox-4807-1.json",
+          "seed": 4807,
+          "first": true,
+          "challenger": "cinnabar-gate-ascension",
+          "opponent": "white-fox",
+          "policy": "public-board-heuristic-v1",
+          "traceSha256": "00e8490dbf9be916c3ee6eec6120c53a040ab89623d2b3bdac835b8f7f3257dd"
+        }
+      }
+    },
+    "infected-saint-one-woodland": {
+      "directedTest": "stop_only",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 0,
+      "stoppedGames": 0,
+      "examples": {}
+    },
+    "parasite-removed-alone": {
+      "directedTest": "stop_only",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 0,
+      "stoppedGames": 0,
+      "examples": {}
+    },
+    "rescue-guard": {
+      "directedTest": "stop_only",
+      "testFile": "duel-virus.test.cjs",
+      "validGames": 0,
+      "stoppedGames": 0,
+      "examples": {}
+    },
+    "team-two-versus-two-full-game": {
+      "directedTest": "not_tested",
+      "testFile": null,
+      "validGames": 0,
+      "stoppedGames": 0,
+      "examples": {}
+    }
+  },
+  "directions": {
+    "cro:fox": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cro:dor": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cro:asy": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cro:mot": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cro:kit": {
+      "lists": [
+        "crow-kitchen"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "cro:vir": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cro:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "fox:cro": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "fox:dor": {
+      "lists": [
+        "fox-exiles"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "fox:asy": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "fox:mot": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "fox:kit": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "fox:vir": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "fox:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "dor:cro": {
+      "lists": [
+        "gate-crow"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "dor:fox": {
+      "lists": [
+        "gate-fox"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "dor:asy": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "dor:mot": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "dor:kit": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "dor:vir": {
+      "lists": [
+        "gate-virus",
+        "gate-virus-library"
+      ],
+      "validGames": 1800,
+      "stoppedGames": 0
+    },
+    "dor:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "asy:cro": {
+      "lists": [
+        "asylum-crow"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "asy:fox": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "asy:dor": {
+      "lists": [
+        "asylum-gate"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "asy:mot": {
+      "lists": [
+        "asylum-moth"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "asy:kit": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "asy:vir": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "asy:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "mot:cro": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "mot:fox": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "mot:dor": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "mot:asy": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "mot:kit": {
+      "lists": [
+        "moth-kitchen"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "mot:vir": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "mot:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "kit:cro": {
+      "lists": [
+        "kitchen-crow"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "kit:fox": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "kit:dor": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "kit:asy": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "kit:mot": {
+      "lists": [
+        "kitchen-exiles",
+        "kitchen-exiles-no-dog",
+        "kitchen-moth"
+      ],
+      "validGames": 1200,
+      "stoppedGames": 0
+    },
+    "kit:vir": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "kit:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "vir:cro": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "vir:fox": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "vir:dor": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "vir:asy": {
+      "lists": [
+        "virus-asylum",
+        "virus-asylum-draw"
+      ],
+      "validGames": 1200,
+      "stoppedGames": 0
+    },
+    "vir:mot": {
+      "lists": [
+        "virus-moth"
+      ],
+      "validGames": 600,
+      "stoppedGames": 0
+    },
+    "vir:kit": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "vir:cen": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cen:cro": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cen:fox": {
+      "lists": [
+        "cinnabar-fox"
+      ],
+      "validGames": 400,
+      "stoppedGames": 0
+    },
+    "cen:dor": {
+      "lists": [
+        "cinnabar-gate",
+        "cinnabar-gate-ascension"
+      ],
+      "validGames": 600,
+      "stoppedGames": 0
+    },
+    "cen:asy": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cen:mot": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cen:kit": {
+      "lists": [],
+      "validGames": 0,
+      "stoppedGames": 0
+    },
+    "cen:vir": {
+      "lists": [
+        "cinnabar-exiles",
+        "cinnabar-virus"
+      ],
+      "validGames": 700,
+      "stoppedGames": 0
+    }
+  }
+}

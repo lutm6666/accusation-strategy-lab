@@ -18,6 +18,15 @@ function build(main,sub,mainIds,subIds){
   return list;
 }
 const variants={
+ 'crow-kitchen':build('cro','kit',
+  ['cro05','cro06','cro07','cro09','cro10','cro13','cro15','cro16','cro18','cro19','cro21','cro23'],
+  ['kit06','kit08','kit10','kit12','kit14','kit15','kit19','kit22']),
+ 'asylum-moth':build('asy','mot',
+  ['asy05','asy07','asy09','asy10','asy11','asy12','asy13','asy14','asy15','asy16','asy17','asy23'],
+  ['mot05','mot06','mot09','mot11','mot13','mot17','mot19','mot20']),
+ 'cinnabar-fox':build('cen','fox',
+  ['cen05','cen06','cen07','cen09','cen10','cen11','cen12','cen15','cen19','cen20','cen22','cen24'],
+  ['fox05','fox06','fox08','fox10','fox14','fox15','fox17','fox18']),
  'fox-exiles':build('fox','dor',
   ['fox05','fox06','fox07','fox08','fox11','fox15','fox18','fox20','exi03','exi04','exi11','exi32'],
   ['dor05','dor06','dor09','dor15','dor19','exi01','exi16','exi18']),

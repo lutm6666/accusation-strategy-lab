@@ -1,0 +1,377 @@
+{
+  "seedStart": 5700,
+  "seedCount": 50,
+  "opponents": [
+    "white-fox",
+    "crow"
+  ],
+  "swapSeats": true,
+  "lists": {
+    "crow-kitchen": [
+      "cro01",
+      "cro02",
+      "cro03",
+      "cro04",
+      "cro05",
+      "cro06",
+      "cro07",
+      "cro09",
+      "cro10",
+      "cro13",
+      "cro15",
+      "cro16",
+      "cro18",
+      "cro19",
+      "cro21",
+      "cro23",
+      "kit06",
+      "kit08",
+      "kit10",
+      "kit12",
+      "kit14",
+      "kit15",
+      "kit19",
+      "kit22"
+    ],
+    "asylum-moth": [
+      "asy01",
+      "asy02",
+      "asy03",
+      "asy04",
+      "asy05",
+      "asy07",
+      "asy09",
+      "asy10",
+      "asy11",
+      "asy12",
+      "asy13",
+      "asy14",
+      "asy15",
+      "asy16",
+      "asy17",
+      "asy23",
+      "mot05",
+      "mot06",
+      "mot09",
+      "mot11",
+      "mot13",
+      "mot17",
+      "mot19",
+      "mot20"
+    ],
+    "cinnabar-fox": [
+      "cen01",
+      "cen02",
+      "cen03",
+      "cen04",
+      "cen05",
+      "cen06",
+      "cen07",
+      "cen09",
+      "cen10",
+      "cen11",
+      "cen12",
+      "cen15",
+      "cen19",
+      "cen20",
+      "cen22",
+      "cen24",
+      "fox05",
+      "fox06",
+      "fox08",
+      "fox10",
+      "fox14",
+      "fox15",
+      "fox17",
+      "fox18"
+    ]
+  },
+  "batches": {
+    "cro:kit/public-board-heuristic-v1/white-fox": {
+      "custom": {
+        "wins": 9,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 19,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 6,
+      "prebuiltOnlyWins": 16,
+      "examples": {
+        "apprentice_places_crow": {
+          "file": "public-board-heuristic-v1-crow-kitchen-white-fox-5700-1.json",
+          "seed": 5700,
+          "first": true,
+          "seq": 268,
+          "traceSha256": "5d7e0b6b4ca3004f39f3c4e20ad4f49b371c74b661edaf5f715ff953cd26776b"
+        }
+      },
+      "witnessGames": {
+        "apprentice_places_crow": 46
+      },
+      "stops": []
+    },
+    "cro:kit/public-board-heuristic-v1/crow": {
+      "custom": {
+        "wins": 71,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 51,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 31,
+      "prebuiltOnlyWins": 11,
+      "examples": {
+        "apprentice_places_crow": {
+          "file": "public-board-heuristic-v1-crow-kitchen-crow-5712-1.json",
+          "seed": 5712,
+          "first": true,
+          "seq": 247,
+          "traceSha256": "b034422d6de6d9dbef78267b39b6ae3eb23bd27f30029827f4decd50b5997df9"
+        }
+      },
+      "witnessGames": {
+        "apprentice_places_crow": 11
+      },
+      "stops": []
+    },
+    "cro:kit/public-frontier-ritual-v1/white-fox": {
+      "custom": {
+        "wins": 24,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 27,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 18,
+      "prebuiltOnlyWins": 21,
+      "examples": {
+        "apprentice_places_crow": {
+          "file": "public-frontier-ritual-v1-crow-kitchen-white-fox-5700-1.json",
+          "seed": 5700,
+          "first": true,
+          "seq": 268,
+          "traceSha256": "51ec13e9e2caf908cf1f8ff79a57aef4979762460eafd6a9c83c10b4369b7aeb"
+        }
+      },
+      "witnessGames": {
+        "apprentice_places_crow": 37
+      },
+      "stops": []
+    },
+    "cro:kit/public-frontier-ritual-v1/crow": {
+      "custom": {
+        "wins": 61,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 46,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 33,
+      "prebuiltOnlyWins": 18,
+      "examples": {
+        "apprentice_places_crow": {
+          "file": "public-frontier-ritual-v1-crow-kitchen-crow-5722-1.json",
+          "seed": 5722,
+          "first": true,
+          "seq": 284,
+          "traceSha256": "79ca7430e3806dd7b569e2d0b14c2aa67f377d731708ce679899627cf4f95cda"
+        }
+      },
+      "witnessGames": {
+        "apprentice_places_crow": 7
+      },
+      "stops": []
+    },
+    "asy:mot/public-board-heuristic-v1/white-fox": {
+      "custom": {
+        "wins": 51,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 39,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 30,
+      "prebuiltOnlyWins": 18,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "asy:mot/public-board-heuristic-v1/crow": {
+      "custom": {
+        "wins": 85,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 75,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 17,
+      "prebuiltOnlyWins": 7,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "asy:mot/public-frontier-ritual-v1/white-fox": {
+      "custom": {
+        "wins": 41,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 39,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 22,
+      "prebuiltOnlyWins": 20,
+      "examples": {
+        "deer_target_holy_war": {
+          "file": "public-frontier-ritual-v1-asylum-moth-white-fox-5702-0.json",
+          "seed": 5702,
+          "first": false,
+          "seq": 197,
+          "traceSha256": "cf444a41a2b9f7ed6cbafd077d279fa0e018246d1811fa6e270eaeeeb88f16c8"
+        }
+      },
+      "witnessGames": {
+        "deer_target_holy_war": 12
+      },
+      "stops": []
+    },
+    "asy:mot/public-frontier-ritual-v1/crow": {
+      "custom": {
+        "wins": 66,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 50,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 35,
+      "prebuiltOnlyWins": 19,
+      "examples": {
+        "deer_target_holy_war": {
+          "file": "public-frontier-ritual-v1-asylum-moth-crow-5702-1.json",
+          "seed": 5702,
+          "first": true,
+          "seq": 166,
+          "traceSha256": "8ba384071f3dc09733b00f18f2d565e9caebe04224f223f075a943c431d164c7"
+        }
+      },
+      "witnessGames": {
+        "deer_target_holy_war": 7
+      },
+      "stops": []
+    },
+    "cen:fox/public-board-heuristic-v1/white-fox": {
+      "custom": {
+        "wins": 14,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 16,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 10,
+      "prebuiltOnlyWins": 12,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "cen:fox/public-board-heuristic-v1/crow": {
+      "custom": {
+        "wins": 83,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 69,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 23,
+      "prebuiltOnlyWins": 9,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "cen:fox/public-frontier-ritual-v1/white-fox": {
+      "custom": {
+        "wins": 36,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 38,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 19,
+      "prebuiltOnlyWins": 21,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "cen:fox/public-frontier-ritual-v1/crow": {
+      "custom": {
+        "wins": 30,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 56,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 15,
+      "prebuiltOnlyWins": 41,
+      "examples": {
+        "sakura_raids_again_without_sin": {
+          "file": "public-frontier-ritual-v1-cinnabar-fox-crow-5746-1.json",
+          "seed": 5746,
+          "first": true,
+          "seq": 287,
+          "traceSha256": "4a085b844f3c379dfc3cae852d118b87d1e30b3b0e6fda716f6f0198e12d2c95"
+        }
+      },
+      "witnessGames": {
+        "sakura_raids_again_without_sin": 1
+      },
+      "stops": []
+    }
+  }
+}

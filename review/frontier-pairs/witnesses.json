@@ -1,0 +1,248 @@
+{
+  "apprentice_places_crow": {
+    "row": "cro:kit/public-board-heuristic-v1/white-fox",
+    "file": "public-board-heuristic-v1-crow-kitchen-white-fox-5700-1.json",
+    "seed": 5700,
+    "first": true,
+    "seq": 268,
+    "traceSha256": "5d7e0b6b4ca3004f39f3c4e20ad4f49b371c74b661edaf5f715ff953cd26776b",
+    "outcome": "original_win",
+    "excerpt": [
+      {
+        "seq": 268,
+        "turn": 11,
+        "seat": 0,
+        "label": "kitchen-search-follower",
+        "options": [
+          "0:cro06"
+        ],
+        "selected": [
+          "0:cro06"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 269,
+        "turn": 11,
+        "seat": 0,
+        "id": "0:cro06",
+        "source": "discard",
+        "to": "field",
+        "name": "search-reveal"
+      },
+      {
+        "seq": 270,
+        "turn": 11,
+        "seat": 0,
+        "id": "0:cro06",
+        "from": "discard",
+        "to": "field",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 271,
+        "turn": 11,
+        "seat": 0,
+        "id": "0:cro06",
+        "mode": "effect",
+        "name": "enter"
+      },
+      {
+        "seq": 272,
+        "turn": 11,
+        "seat": 0,
+        "label": "kitchen-search-zone",
+        "options": [
+          "deck"
+        ],
+        "selected": [
+          "deck"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 273,
+        "turn": 11,
+        "seat": 0,
+        "label": "kitchen-search-follower",
+        "options": [
+          "0:kit14",
+          "0:cro10",
+          "0:kit08",
+          "0:kit06"
+        ],
+        "selected": [
+          "0:kit06"
+        ],
+        "name": "choice"
+      }
+    ]
+  },
+  "deer_target_holy_war": {
+    "row": "asy:mot/public-frontier-ritual-v1/white-fox",
+    "file": "public-frontier-ritual-v1-asylum-moth-white-fox-5702-0.json",
+    "seed": 5702,
+    "first": false,
+    "seq": 197,
+    "traceSha256": "cf444a41a2b9f7ed6cbafd077d279fa0e018246d1811fa6e270eaeeeb88f16c8",
+    "outcome": "custom_win",
+    "excerpt": [
+      {
+        "seq": 197,
+        "turn": 10,
+        "seat": 1,
+        "ids": [
+          "1:mot05"
+        ],
+        "target": "0:fox08",
+        "total": 5,
+        "guard": 2,
+        "free": false,
+        "extraVoice": 0,
+        "bonus": 0,
+        "holyWar": true,
+        "name": "attack"
+      },
+      {
+        "seq": 198,
+        "turn": 10,
+        "seat": 1,
+        "id": "1:mot05",
+        "name": "sin"
+      },
+      {
+        "seq": 199,
+        "turn": 10,
+        "seat": 1,
+        "id": "0:fox08",
+        "from": "field",
+        "to": "discard",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 200,
+        "turn": 10,
+        "seat": 1,
+        "id": "0:fox08",
+        "owner": 0,
+        "name": "destroy"
+      },
+      {
+        "seq": 201,
+        "turn": 10,
+        "seat": 1,
+        "action": {
+          "kind": "end"
+        },
+        "name": "action"
+      },
+      {
+        "seq": 202,
+        "turn": 10,
+        "seat": 1,
+        "id": "1:asy13",
+        "from": "deck",
+        "to": "hand",
+        "fromOwner": 1,
+        "owner": 1,
+        "name": "zone"
+      }
+    ]
+  },
+  "sakura_raids_again_without_sin": {
+    "row": "cen:fox/public-frontier-ritual-v1/crow",
+    "file": "public-frontier-ritual-v1-cinnabar-fox-crow-5746-1.json",
+    "seed": 5746,
+    "first": true,
+    "seq": 287,
+    "traceSha256": "4a085b844f3c379dfc3cae852d118b87d1e30b3b0e6fda716f6f0198e12d2c95",
+    "outcome": "original_win",
+    "excerpt": [
+      {
+        "seq": 287,
+        "turn": 13,
+        "seat": 0,
+        "ids": [
+          "0:fox14",
+          "0:cen09",
+          "0:fox08"
+        ],
+        "target": "1:cro18",
+        "total": 5,
+        "guard": 5,
+        "free": false,
+        "extraVoice": 0,
+        "bonus": 0,
+        "name": "attack"
+      },
+      {
+        "seq": 288,
+        "turn": 13,
+        "seat": 0,
+        "id": "0:fox14",
+        "name": "sin-prevented"
+      },
+      {
+        "seq": 289,
+        "turn": 13,
+        "seat": 0,
+        "id": "0:cen09",
+        "name": "sin"
+      },
+      {
+        "seq": 290,
+        "turn": 13,
+        "seat": 0,
+        "id": "0:fox08",
+        "name": "sin"
+      },
+      {
+        "seq": 291,
+        "turn": 13,
+        "seat": 0,
+        "id": "0:fox08",
+        "target": "0:fox18",
+        "name": "unguard"
+      },
+      {
+        "seq": 292,
+        "turn": 13,
+        "seat": 0,
+        "id": "1:cro18",
+        "from": "field",
+        "to": "discard",
+        "fromOwner": 1,
+        "owner": 1,
+        "name": "zone"
+      }
+    ],
+    "earlier": [
+      {
+        "seq": 206,
+        "turn": 9,
+        "seat": 0,
+        "id": "0:fox10",
+        "target": "0:fox18",
+        "name": "unguard"
+      },
+      {
+        "seq": 207,
+        "turn": 9,
+        "seat": 0,
+        "id": "0:fox05",
+        "name": "sin"
+      },
+      {
+        "seq": 208,
+        "turn": 9,
+        "seat": 0,
+        "id": "0:fox14",
+        "name": "sin-prevented"
+      }
+    ]
+  }
+}
