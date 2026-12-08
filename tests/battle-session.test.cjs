@@ -56,3 +56,19 @@ test('human raids can include surplus voice but must obey solo and voice limits'
  assert.equal(raidFrom({target,holyWar:false,ids:['b']},plan),null);
  assert.equal(raidFrom({target,holyWar:true,ids:['a']},plan),null);
 });
+test('White Robe Warrior asks for a site after normal play and applies exactly +2 only to the chosen site',()=>{
+ const config={...standard,seed:13,first:1};
+ const history=[];
+ let current=session(config,history);
+ const send=answer=>{history.push({key:current.prompt.key,answer});current=session(config,history);};
+ const play=id=>{const i=current.prompt.options.findIndex(x=>x.kind==='play'&&x.id===id);assert.ok(i>=0);send(i);};
+ const site='0:fox17',follower='0:fox09';
+ send([]);play(site);play(follower);
+ assert.equal(current.prompt.label,'guard');assert.deepEqual(current.prompt.options,[site]);
+ assert.equal(current.game.guard(site),3);
+ const skip=session(config,[...history,{key:current.prompt.key,answer:[]}]);
+ assert.equal(skip.game.guard(site),3);assert.equal(skip.game.card(follower).guardTarget,null);
+ send([site]);
+ assert.equal(current.game.guard(site),5);assert.equal(current.game.card(follower).guardTarget,site);
+ assert.ok(current.game.trace.some(e=>e.name==='guard'&&e.id===follower&&e.target===site&&e.n===2));
+});

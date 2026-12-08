@@ -6,7 +6,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
  const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
  function renderer({types,named,describe,commit,symbols}){
-  let events=[],recent=new Set(),actions=[],source=null,lastShown=0;
+  let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[];
   function begin(g,p){
    if(g.trace.length<lastShown)lastShown=0;
    const interval=g.trace.slice(lastShown).filter(e=>changingEvents.has(e.name));
@@ -14,6 +14,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    recent=new Set((interval.length?interval:final?[final]:[]).flatMap(e=>[e.id,e.target,...(e.name==='attack'?e.ids:[])].filter(Boolean)));
    events=g.trace.filter(e=>highlightedEvents.has(e.name)).map(e=>({event:e,text:describe(g,e)})).filter(e=>e.text);
    actions=p?.kind==='action'?p.options:[];
+   guardTargets=p?.label==='guard'?p.options:[];
    source=p?.source??null;
    lastShown=g.trace.length;
   }
@@ -38,8 +39,12 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    }
    x.append(el('p',globalThis.ACC_EFFECTS?.[c.printedId]??'完整效果請見原卡面。','table-card-effect'));
    for(const [target,desc] of [[c.guardTarget,'駐守'],[c.deconstructTarget,'解構'],[c.attachedTo,'附著']])
-    if(target)x.append(el('div',desc+'：'+named(g,target),'table-link'));
+    if(target)x.append(el('div',desc+'：'+named(g,target)+(desc==='駐守'?'（守護 +'+c.guardAmount+'）':''),'table-link'));
    if(c.zone==='field'){
+    if(c.type==='location'){
+     for(const f of g.cardsIn(c.owner,'field',a=>a.guardTarget===c.id&&!a.sin))
+      x.append(el('div','駐守者：'+f.name+'（+'+f.guardAmount+'）','table-link'));
+    }
     for(const bit of g.cardsIn(null,'field',a=>a.attachedTo===c.id))
      x.append(el('div','被附著：'+bit.name,'table-link'));
     if(c.type==='ritual'){
@@ -57,6 +62,12 @@ globalThis.ACC_TABLE_DEMO=(()=>{
      if(direct.length===1&&!a.payments)commit(direct[0].i);
      else document.getElementById('battle-decision').scrollIntoView({block:'start',behavior:'smooth'});
     });x.append(button);
+   }
+   if(guardTargets.includes(c.id)){
+    x.dataset.recent='true';
+    const b=el('button','駐守此處','table-card-act');b.type='button';
+    b.setAttribute('aria-label','駐守此處：'+c.name);
+    b.addEventListener('click',()=>commit([c.id]));x.append(b);
    }
    if(c.sourceUrl?.startsWith('https://accusation-card-tool.pages.dev/')){
     const a=el('a','原卡面');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';x.append(a);
@@ -105,7 +116,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    host.append(other);
   }
   function center(g,p,host){
-   const phase=g.stopped?'已停局':g.result?'終局':p?.kind==='mulligan'?'開局調度':p?.label==='accuse'?'等你回應控訴':p?.kind==='choice'?'效果結算中':'行動階段';
+   const phase=g.stopped?'已停局':g.result?'終局':p?.kind==='mulligan'?'開局調度':p?.label==='accuse'?'等你回應控訴':p?.label==='guard'?'等你選擇駐守地點':p?.kind==='choice'?'效果結算中':'行動階段';
    const head=el('div',null,'table-center-head');head.append(el('h3','戰場動態'),el('span',phase));
    const pending=source&&g.registry.has(source)?g.card(source):null;
    const list=el('ol',null,'table-timeline'), live=el('p',null,'table-event-now');live.setAttribute('role','status');

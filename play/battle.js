@@ -105,7 +105,7 @@
    case 'destroy':return '「'+n(e.id)+'」遭到破壞。';
    case 'exile':return '「'+n(e.id)+'」被除外。';
    case 'clear-sin':return '「'+n(e.id)+'」解除罪惡。';
-   case 'guard':return '「'+n(e.id)+'」駐守「'+n(e.target)+'」。';
+   case 'guard':return '「'+n(e.id)+'」駐守「'+n(e.target)+'」，守護 +'+e.n+'。';
    case 'deconstruct':return '「'+n(e.id)+'」解構「'+n(e.target)+'」。';
    case 'quick':return p+'使用「'+n(e.id)+'」的快速效果。';
    case 'rebuild':return p+'重構「'+n(e.id)+'」。';
@@ -195,11 +195,11 @@
   }
   wrap.append(...all,configText,send);
   if(order)wrap.append(button('重新排序',()=>{selected=[];update();}));
-  if(p.min===0)wrap.append(button(p.label==='accuse'?'不控訴':p.kind==='mulligan'?'保留整手，不調度':'略過這個選擇',()=>commit([])));
+  if(p.min===0)wrap.append(button(p.label==='accuse'?'不控訴':p.label==='guard'?'不駐守':p.kind==='mulligan'?'保留整手，不調度':'略過這個選擇',()=>commit([])));
   update();host.append(wrap);
  }
  function render(focus=true){
-  const {game:g,prompt:p,stopped,labels}=last;
+  const {game:g,prompt:p,stopped,labels}=last, decision=$('decision');
   $('round').textContent=(g.phase==='mulligan'?'開局調度':'第 '+g.turnNumber+' 回合')+' · '+(g.first===0?'你先手':'電腦先手');
   $('turn').textContent=g.result?(g.result.winner===0?'你贏了':'電腦獲勝'):stopped?'對局已停止':p?.kind==='mulligan'?'選擇開局手牌':g.turn===0?'你的回合':'電腦的回合';
   $('meta').textContent='洗牌種子 '+config.seed+(g.phase==='main'&&!stopped?' · 當前玩家剩 '+g.actions+' 個一般行動':'');
@@ -210,6 +210,12 @@
    side(g,1,labels[1]);side(g,0,labels[0]);$('hand').replaceChildren(...g.cardsIn(0,'hand').map(c=>card(g,c)));
   }
   $('log').replaceChildren(...g.trace.map(e=>describe(g,e)).filter(Boolean).slice(-22).reverse().map(x=>el('li',x)));
+  const inlineGuard=Boolean(table&&['guard','chant-or-guard'].includes(p?.label));
+  if(table){
+   if(inlineGuard)$('center').append(decision);
+   else $('journal').before(decision);
+   decision.classList.toggle('table-guard-decision',inlineGuard);
+  }
   const host=$('options');host.replaceChildren();const title=$('decision-title'),sub=$('decision-text');
   if(stopped||g.result){
    title.textContent=stopped?'本局不計勝負':'對局結束';
@@ -224,11 +230,18 @@
    if(p.label==='accuse'){
     const kind={chant:'詠頌',spell:'魔法',ritual:'儀式',location:'地點行動'}[p.window?.kind]??'效果';
     sub.textContent='「'+named(g,p.source)+'」正在執行'+kind+'（災厄 '+p.window?.doom+'）。可用 1 名聲量達標的手牌信徒控訴。';
-   }else if(p.kind==='mulligan')sub.textContent='選中要換掉的牌，會抽同數量，再把換下的牌洗回牌庫。';
+   }else if(p.label==='guard'){
+    sub.textContent=(p.source?'「'+named(g,p.source)+'」現在可以駐守。':'現在可以駐守。')+
+     (table?'直接點己方地點卡上的「駐守此處」，或從下面選擇。':'選一個己方地點再確認；也可以不駐守。');
+   }else if(p.label==='chant-or-guard')sub.textContent='這張牌同時能詠頌和駐守。先選要處理哪個，這不是二選一。';
+   else if(p.kind==='mulligan')sub.textContent='選中要換掉的牌，會抽同數量，再把換下的牌洗回牌庫。';
    else sub.textContent=(p.source?'「'+named(g,p.source)+'」需要你的決定。':'請依目前效果選擇。')+' 若要求多個目標，會按點選順序處理。';
    chooseOptions(g,p,host);
   }
-  if(focus)title.focus({preventScroll:true});
+  if(focus){
+   if(inlineGuard)decision.scrollIntoView({block:'center'});
+   title.focus({preventScroll:true});
+  }
  }
  function run(focus=true){
   try{last=session(config,commands);selected=[];render(focus);}
