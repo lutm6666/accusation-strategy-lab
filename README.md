@@ -42,3 +42,5 @@
 [逐光者執行器、四副新構築及 2,000 場換邊配對](review/moth-pilot/RESULTS.md)。
 
 [禁忌廚房 24 張與 1,600 場首次配對](review/kitchen-pilot/RESULTS.md)。
+
+[禁忌廚房抽牌裁定：1,591 場完局、9 場未決](review/kitchen-pilot/confirmed/RESULTS.md)。

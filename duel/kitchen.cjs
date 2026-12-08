@@ -15,6 +15,8 @@ function discard(g,seat,amount=1){
  const ids=g.choose(seat,'kitchen-discard',pool.map(c=>c.id),{min:amount,max:amount});
  for(const id of ids)g.discard(id);return true;
 }
+// The owner confirmed the exact two-draw / one-card case for Chef and Appetizer.
+function drawChefOrAppetizer(g,seat,amount){return g.draw(seat,amount,{upTo:amount===2});}
 function repeat(n,fn){for(let i=0;i<n;i++)if(fn()===false)return false;return true;}
 function getRitual(g,seat,pool){const id=one(g,seat,'kitchen-ritual',pool);return id?g.complete(id):false;}
 function ordered(g,seat,pool,label){
@@ -29,7 +31,7 @@ module.exports={
    const distinct=new Set(g.card(id).symbols).size;
    if(!g.destroy(id)||g.result)return false;
    const [who]=g.choose(seat,'kitchen-draw-player',['self','enemy'],{min:1,max:1});
-   return g.draw(who==='self'?seat:1-seat,distinct);
+   return drawChefOrAppetizer(g,who==='self'?seat:1-seat,distinct);
   }
  },
  kit02:{symbolNeeds:{凋零:4,禁忌:4}},
@@ -132,10 +134,10 @@ module.exports={
   }
  },
  kit22:{
-  spell(g,_id,seat){return g.draw(1-seat,2);},
+  spell(g,_id,seat){return drawChefOrAppetizer(g,1-seat,2);},
   starReplace(g,_id,seat){
    const [mode]=g.choose(seat,'kitchen-appetizer-mode',['draw','discard'],{min:1,max:1});
-   return mode==='discard'?discard(g,1-seat,2):g.draw(1-seat,2);
+   return mode==='discard'?discard(g,1-seat,2):drawChefOrAppetizer(g,1-seat,2);
   }
  },
  kit23:{

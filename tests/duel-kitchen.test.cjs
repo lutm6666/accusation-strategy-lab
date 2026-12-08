@@ -193,3 +193,23 @@ test('oven does not silently count a follower that left through a different queu
  assert.throws(()=>g.locationAction(k('18')),/already left during/);
  assert.equal(g.card(k('02')).zone,'field');
 });
+
+test('kit01 fast draw of two takes the final card but does not end the game',()=>{
+ const g=setup({'kitchen-draw-player':()=>['enemy']});
+ to(g,'field',k('01'),k('06'));to(g,'discard',...g.cardsIn(1,'deck').slice(1).map(c=>c.id));
+ const [last]=g.cardsIn(1,'deck');g.quick(k('01'));
+ assert.equal(g.card(last.id).zone,'hand');
+ assert.equal(ev(g,'draw-shortfall').requested,2);assert.equal(ev(g,'draw-shortfall').drawn,1);
+ assert.equal(g.result,null);
+});
+
+test('kit22 both base and optional stardust draw take the final card; discard mode remains separate',()=>{
+ for(const enhanced of [false,true]){
+  const g=setup({'kitchen-appetizer-mode':()=>['draw']});
+  if(enhanced)to(g,'field',k('05'),k('06'),k('07'),k('08'));
+  to(g,'hand',k('22'));to(g,'discard',...g.cardsIn(1,'deck').slice(1).map(c=>c.id));
+  const [last]=g.cardsIn(1,'deck');g.play(k('22'));
+  assert.equal(g.card(last.id).zone,'hand');assert.equal(ev(g,'stardust-lock',k('22')).met,enhanced);
+  assert.equal(ev(g,'draw-shortfall').drawn,1);assert.equal(g.result,null);
+ }
+});
