@@ -153,13 +153,13 @@
     "source": "https://accusation-card-tool.pages.dev/card/cro14/",
     "handlers": [
       "chant",
-      "immuneSin"
+      "immuneSin",
+      "mayRaidWhileImmune",
+      "mayAccuseWhileImmune"
     ],
     "tests": "tests/duel-crow-prebuilt.test.cjs",
-    "unknown": [
-      "participation in raid without becoming sinful",
-      "using as accuser without becoming sinful"
-    ]
+    "unknown": [],
+    "ownerRulings": "../../rules/RULINGS.md"
   },
   {
     "id": "cro15",

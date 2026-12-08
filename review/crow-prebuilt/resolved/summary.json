@@ -1,0 +1,118 @@
+{
+  "replay": {
+    "seedFirst": 2756,
+    "seedCount": 100,
+    "policyId": "public-board-heuristic-v1",
+    "results": {
+      "whiteFox": {
+        "complete": 183,
+        "unresolved": 17,
+        "stops": {
+          "Countering with a follower that cannot become sinful needs a specific ruling": 17
+        },
+        "challengerWins": 140,
+        "crowWins": 43,
+        "challengerFirstWins": 63,
+        "challengerSecondWins": 77,
+        "challengerWinRate": null
+      },
+      "custom": {
+        "complete": 173,
+        "unresolved": 27,
+        "stops": {
+          "Countering with a follower that cannot become sinful needs a specific ruling": 27
+        },
+        "challengerWins": 116,
+        "crowWins": 57,
+        "challengerFirstWins": 46,
+        "challengerSecondWins": 70,
+        "challengerWinRate": null
+      },
+      "bridge": {
+        "complete": 179,
+        "unresolved": 21,
+        "stops": {
+          "Countering with a follower that cannot become sinful needs a specific ruling": 21
+        },
+        "challengerWins": 126,
+        "crowWins": 53,
+        "challengerFirstWins": 46,
+        "challengerSecondWins": 80,
+        "challengerWinRate": null
+      }
+    },
+    "bridgeVersusCustom": {
+      "valid": 166,
+      "lossToWin": 27,
+      "winToLoss": 19
+    }
+  },
+  "regression": {
+    "whiteFox": {
+      "originalCompleteUnchanged": 143,
+      "originalCompleteChanged": 6,
+      "originalStopsResolved": 34,
+      "stillStopped": 17
+    },
+    "custom": {
+      "originalCompleteUnchanged": 111,
+      "originalCompleteChanged": 24,
+      "originalStopsResolved": 39,
+      "stillStopped": 26
+    },
+    "bridge": {
+      "originalCompleteUnchanged": 135,
+      "originalCompleteChanged": 17,
+      "originalStopsResolved": 29,
+      "stillStopped": 19
+    }
+  },
+  "validation": {
+    "seedFirst": 2856,
+    "seedCount": 500,
+    "policyId": "public-board-heuristic-v1",
+    "results": {
+      "whiteFox": {
+        "complete": 952,
+        "unresolved": 48,
+        "stops": {
+          "Countering with a follower that cannot become sinful needs a specific ruling": 48
+        },
+        "challengerWins": 764,
+        "crowWins": 188,
+        "challengerFirstWins": 335,
+        "challengerSecondWins": 429,
+        "challengerWinRate": null
+      },
+      "custom": {
+        "complete": 831,
+        "unresolved": 169,
+        "stops": {
+          "Countering with a follower that cannot become sinful needs a specific ruling": 169
+        },
+        "challengerWins": 654,
+        "crowWins": 177,
+        "challengerFirstWins": 270,
+        "challengerSecondWins": 384,
+        "challengerWinRate": null
+      },
+      "bridge": {
+        "complete": 900,
+        "unresolved": 100,
+        "stops": {
+          "Countering with a follower that cannot become sinful needs a specific ruling": 100
+        },
+        "challengerWins": 732,
+        "crowWins": 168,
+        "challengerFirstWins": 298,
+        "challengerSecondWins": 434,
+        "challengerWinRate": null
+      }
+    },
+    "bridgeVersusCustom": {
+      "valid": 801,
+      "lossToWin": 99,
+      "winToLoss": 75
+    }
+  }
+}

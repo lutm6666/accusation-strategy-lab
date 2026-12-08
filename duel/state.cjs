@@ -338,7 +338,7 @@ class Game {
       try{[response]=this.choose(op,'accuse',ids,{min:0,max:1});}
       finally{this.counterSource=null;}
       if(response!==undefined){
-        if(this.condition(response,'immuneSin'))this.fail('Countering with a follower that cannot become sinful needs a specific ruling',{id:response,against:id});
+        if(this.condition(response,'immuneSin')&&!this.condition(response,'mayAccuseWhileImmune'))this.fail('Countering with a follower that cannot become sinful needs a specific ruling',{id:response,against:id});
         this.event('counter-reveal',{seat:op,id:response,against:id});this.event('effect-nullified',{id,kind,by:response});
         this.run(response,'accused',{against:id,kind,doom});
         if(!this.result){

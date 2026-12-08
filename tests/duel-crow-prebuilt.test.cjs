@@ -52,11 +52,34 @@ test('cro13 destroys another follower before accusation entry, never itself',()=
  assert.ok(g.trace.find(e=>e.name==='destroy').seq<g.trace.find(e=>e.name==='enter'&&e.id===c('13')).seq);
  const h=fixture({accuse:o=>o.slice(0,1)});to(h,'hand',c('13'),f('21'));h.turn=1;h.play(f('21'));assert.equal(h.card(c('13')).zone,'field');
 });
-test('cro14 recovers a different discard, cannot become sinful, unconfirmed accusation stops',()=>{
+test('cro14 recovers a different discard and prevents becoming sinful',()=>{
  const g=fixture();to(g,'hand',c('14'),c('06'),c('07'));to(g,'discard',c('08'));g.play(c('14'));
  assert.equal(g.card(c('08')).zone,'hand');assert.equal(g.card(c('14')).zone,'field');assert.equal(g.sin(c('14')),false);
- const h=fixture({accuse:o=>o.slice(0,1)});to(h,'hand',c('14'),f('11'));h.turn=1;
- assert.throws(()=>h.play(f('11')),/cannot become sinful/);assert.equal(h.card(c('14')).zone,'hand');
+});
+test('cro14 may accuse, cancels the chant and enters without sin; Bell Tower still destroys it',()=>{
+ for(const tower of [false,true]){
+  const h=fixture({accuse:o=>o.slice(0,1)});to(h,'hand',c('14'),f('11'));h.turn=1;
+  if(tower)to(h,'field',c('17'));
+  const result=h.play(f('11'));
+  assert.equal(result.cancelled,true);
+  assert.equal(h.card(c('14')).zone,tower?'discard':'field');assert.equal(h.card(c('14')).sin,false);
+  const e=h.trace.filter(e=>['effect-nullified','sin-prevented'].includes(e.name));
+  assert.deepEqual(e.map(e=>e.name),['effect-nullified','sin-prevented']);
+  assert.ok(h.trace.find(e=>e.name==='enter'&&e.id===c('14')).seq<e[1].seq);
+ }
+});
+test('cro14 can raid twice without sin; other attackers and action payment remain normal',()=>{
+ const g=fixture();to(g,'field',c('14'),c('05'),f('18'),f('17'));g.actions=2;
+ assert.ok(g.raidPlans(0).some(plan=>plan.target===f('18')&&plan.ids.includes(c('14'))&&!plan.uncertain));
+ g.attack(0,[c('14')],f('18'));
+ g.attack(0,[c('14'),c('05')],f('17'));
+ assert.equal(g.card(c('14')).sin,false);assert.equal(g.card(c('05')).sin,true);
+ assert.equal(g.actions,0);assert.equal(g.card(f('18')).zone,'discard');assert.equal(g.card(f('17')).zone,'discard');
+});
+test('cro14 ruling is card-specific: Sakurahana still needs an accusation ruling',()=>{
+ const g=fixture({accuse:o=>o.slice(0,1)});to(g,'hand',c('21'),f('14'));
+ assert.throws(()=>g.play(c('21')),/Countering with a follower that cannot become sinful/);
+ assert.equal(g.card(f('14')).zone,'hand');
 });
 test('cro15 rounds down decay count and enemy chooses their own discard',()=>{
  const g=fixture({ 'crow-discard':o=>o.slice(-1)});to(g,'field',c('09'),c('19'));to(g,'hand',c('15'),f('05'),f('06'));g.play(c('15'));
@@ -103,10 +126,12 @@ test('cro24 optional stardust chooses exile instead of destroy at resolution, ne
   assert.equal(g.card(f('07')).zone,'field');
  }
 });
-test('full Crow prebuilt reaches an audited terminal result and retains a deterministic unresolved boundary',()=>{
+test('full Crow prebuilt deterministically completes formerly blocked accusation and raid seeds',()=>{
  const swaps=[['fox05','fox13'],['fox11','fox09']];
- const valid=replay(2756,false,{opponent:'crow',swaps,withTrace:true});
- assert.equal(valid.outcome,'original_win');assert.equal(valid.trace.at(-1).name,'win');
- const stopped=replay(2756,true,{opponent:'crow',swaps});
- assert.equal(stopped.outcome,'unresolved');assert.match(stopped.reason.context.id,/cro14$/);
+ for(const [seed,first] of [[2756,false],[2756,true],[2760,false]]){
+  const opts={opponent:'crow',swaps,withTrace:true};
+  const valid=replay(seed,first,opts);
+  assert.notEqual(valid.outcome,'unresolved');assert.equal(valid.trace.at(-1).name,'win');
+  assert.equal(replay(seed,first,opts).traceSha256,valid.traceSha256);
+ }
 });
