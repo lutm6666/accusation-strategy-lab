@@ -38,6 +38,7 @@
   catch{$('setup-note').textContent='此自訂牌表不完整或不合法。請回組牌區修正，或用原裝開局。';}
  }
  const named=(g,id)=>g.registry.get(id)?.name??String(id);
+ const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols});
  const optionText=(g,id,label)=>{
   const c=g.registry.get(id);
   if(c){
@@ -103,6 +104,12 @@
    case 'ritual-complete':return players[e.owner]+'完成「'+n(e.id)+'」。';
    case 'destroy':return '「'+n(e.id)+'」遭到破壞。';
    case 'exile':return '「'+n(e.id)+'」被除外。';
+   case 'clear-sin':return '「'+n(e.id)+'」解除罪惡。';
+   case 'guard':return '「'+n(e.id)+'」駐守「'+n(e.target)+'」。';
+   case 'deconstruct':return '「'+n(e.id)+'」解構「'+n(e.target)+'」。';
+   case 'quick':return p+'使用「'+n(e.id)+'」的快速效果。';
+   case 'rebuild':return p+'重構「'+n(e.id)+'」。';
+   case 'execute':return p+'執行「'+n(e.id)+'」。';
    case 'attach':return '「'+n(e.id)+'」附著於「'+n(e.target)+'」。';
    case 'sacrifice':return '「'+n(e.ritual)+'」獲得 1 張供品。';
    case 'turn-start':return '第 '+e.turn+' 回合，'+(e.seat===0?'輪到你':'電腦行動')+'。';
@@ -196,7 +203,12 @@
   $('round').textContent=(g.phase==='mulligan'?'開局調度':'第 '+g.turnNumber+' 回合')+' · '+(g.first===0?'你先手':'電腦先手');
   $('turn').textContent=g.result?(g.result.winner===0?'你贏了':'電腦獲勝'):stopped?'對局已停止':p?.kind==='mulligan'?'選擇開局手牌':g.turn===0?'你的回合':'電腦的回合';
   $('meta').textContent='洗牌種子 '+config.seed+(g.phase==='main'&&!stopped?' · 當前玩家剩 '+g.actions+' 個一般行動':'');
-  side(g,1,labels[1]);side(g,0,labels[0]);$('hand').replaceChildren(...g.cardsIn(0,'hand').map(c=>card(g,c)));
+  if(table){
+   table.begin(g,p);table.side(g,1,labels[1],$('enemy'));table.side(g,0,labels[0],$('self'));
+   table.center(g,p,$('center'));$('hand').replaceChildren(table.row(g,g.cardsIn(0,'hand'),{hand:true}));
+  }else{
+   side(g,1,labels[1]);side(g,0,labels[0]);$('hand').replaceChildren(...g.cardsIn(0,'hand').map(c=>card(g,c)));
+  }
   $('log').replaceChildren(...g.trace.map(e=>describe(g,e)).filter(Boolean).slice(-22).reverse().map(x=>el('li',x)));
   const host=$('options');host.replaceChildren();const title=$('decision-title'),sub=$('decision-text');
   if(stopped||g.result){
@@ -233,7 +245,7 @@
   run();
  }
  function reset(){
-  active=false;config=null;last=null;commands=[];
+  active=false;config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;$('start').focus();
  }
  $('restart').addEventListener('click',()=>{

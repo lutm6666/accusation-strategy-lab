@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141218">
+<title>牌桌 Demo｜控訴研究所</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="play/battle.css">
+<link rel="stylesheet" href="play/table-demo.css">
+</head>
+<body class="table-demo">
+<header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="index.html#learn">新手教學</a><a href="index.html#deck">組牌</a><a href="research.html">研究資料</a><a href="battle.html">原對戰頁</a><a href="battle-demo.html" aria-current="page">牌桌 Demo</a></nav></div></header>
+<main class="wrap battle">
+  <div class="battle-intro"><p class="eyebrow">牌桌 Demo · 單人練習</p><h1>把牌攤開打一局</h1><p class="intro">上半桌是電腦，下半桌是你。卡面直接顯示效果，兩格儀式標記看進度，中間可翻看剛剛的結算。</p></div>
+  <form id="battle-setup" class="panel" autocomplete="off">
+    <h2>開新局</h2>
+    <div class="filters battle-form">
+      <label>你的牌組<select id="battle-player"></select></label>
+      <label>電腦牌組<select id="battle-opponent"></select></label>
+      <label>先後手<select id="battle-first"><option value="0">我先手</option><option value="1">電腦先手</option><option value="random">隨機</option></select></label>
+      <label>電腦策略<select id="battle-level"><option value="basic">通用練習</option><option value="resource">依教團調整</option></select></label>
+    </div>
+    <details><summary>固定洗牌種子（選填）</summary><label class="seed-label">0–4294967295<input id="battle-seed" type="number" min="0" max="4294967295" step="1" placeholder="隨機"></label></details>
+    <div class="actions"><button type="submit" class="primary" id="battle-start" disabled>開始對戰</button><a href="index.html#deck" class="ghost">組自己的牌</a></div>
+    <p id="battle-setup-note" role="status" class="muted">正在載入規則引擎。</p>
+  </form>
+  <div id="battle-live" hidden>
+    <div class="battle-status panel">
+      <div><p class="eyebrow" id="battle-round"></p><h2 id="battle-turn" tabindex="-1">目前對局</h2><p id="battle-meta" class="muted"></p></div>
+      <div class="table-bar-actions"><a href="#battle-decision" class="ghost">目前操作</a><button type="button" class="ghost" id="battle-restart">返回開局設定</button></div>
+    </div>
+    <div class="battle-grid">
+      <div class="battle-board">
+        <div id="battle-enemy" class="panel battle-side"></div>
+        <div id="battle-center" class="table-center" aria-label="最近結算"></div>
+        <div id="battle-self" class="panel battle-side"></div>
+        <div class="panel"><h3>你的手牌</h3><p class="muted">符合條件的牌可直接從卡面打出。</p><div id="battle-hand" class="battle-cards"></div></div>
+      </div>
+      <div class="battle-control">
+        <div class="panel decision" id="battle-decision" aria-labelledby="battle-decision-title">
+          <h3 id="battle-decision-title" tabindex="-1">你的決定</h3>
+          <p id="battle-decision-text" class="muted" role="status"></p>
+          <div id="battle-options"></div>
+        </div>
+        <details class="panel battle-journal" id="battle-journal"><summary>最近的公開事件</summary><ol id="battle-log"></ol></details>
+      </div>
+    </div>
+  </div>
+  <p class="battle-foot muted">非官方 1 對 1 練習版。遇到規則引擎尚未確認的情境會停止，不判勝負。暫不支援 2v2 或線上真人對戰。</p>
+</main>
+<script src="data/effects.js" defer></script>
+<script src="play/engine.bundle.js" defer></script>
+<script src="play/table-demo.js" defer></script>
+<script src="play/battle.js" defer></script>
+</body>
+</html>
