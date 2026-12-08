@@ -147,3 +147,16 @@
 .table-ritual-progress p{margin:.16rem 0}
 .table-ritual-progress ul{margin:.25rem 0;padding-inline-start:1.2rem}
 .table-ritual-progress .ritual-ready{color:#afeac0;font-weight:750}
+
+.table-review h3,.table-review h4,.table-review h5{margin:.4rem 0;font-size:1rem}
+.table-review ul{padding-inline-start:1.18rem;margin:.25rem 0}
+.table-review li{margin:.24rem 0;overflow-wrap:anywhere}
+.table-review details,.table-review-checkpoint:not(:empty){padding:.44rem .52rem;border:1px solid #b992a852;border-radius:.35rem;margin:.42rem 0}
+.table-review .battle-actions button{min-height:44px;text-align:start}
+.table-review select{max-inline-size:100%;min-height:42px;color:inherit;background:#332735}
+.table-review-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.42rem;margin-top:.4rem}
+.table-review-compare section{background:#342b36;border-radius:.32rem;padding:.45rem}
+.table-hints{border:1px solid #d7bb7e65;border-radius:.4rem;padding:.36rem .5rem;margin:.34rem 0 .5rem;background:#2b2527}
+.table-hints label{display:flex;gap:.42rem;align-items:center;min-height:37px;font-weight:720}
+.table-hints p{margin:.16rem 0 .32rem;font-size:.86rem;line-height:1.43}
+.table-hint-path{border-top:1px solid #cdb68c44;padding:.25rem 0 0}

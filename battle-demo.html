@@ -7,7 +7,7 @@
 <title>牌桌 Demo｜控訴研究所</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="play/battle.css">
-<link rel="stylesheet" href="play/table-demo.css?v=4">
+<link rel="stylesheet" href="play/table-demo.css?v=5">
 </head>
 <body class="table-demo">
 <header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="index.html#learn">新手教學</a><a href="index.html#deck">組牌</a><a href="research.html">研究資料</a><a href="battle.html">原對戰頁</a><a href="battle-demo.html" aria-current="page">牌桌 Demo</a></nav></div></header>
@@ -61,6 +61,10 @@
       <div class="table-dialog-bar"><strong>目前操作</strong><button type="button" id="battle-close-choice">先看牌桌</button></div>
       <div id="battle-dialog-slot"></div>
     </dialog>
+    <dialog id="battle-review-dialog" class="table-dialog" aria-labelledby="battle-review-title">
+      <div class="table-dialog-bar"><strong id="battle-review-title">對局復盤</strong><button type="button" id="battle-close-review">關閉</button></div>
+      <div id="battle-review-slot" class="table-review"></div>
+    </dialog>
     <dialog id="battle-plot-dialog" class="table-dialog" aria-labelledby="battle-plot-title">
       <div class="table-dialog-bar"><strong id="battle-plot-title">陰謀區</strong><button type="button" id="battle-close-plot">關閉</button></div>
       <p class="muted table-plot-note">雙方公開。教主須等任一方完成第一張儀式後，才能在自己的回合打出。</p>
@@ -79,6 +83,8 @@
 <script src="play/ritual-progress.js" defer></script>
 <script src="play/table-demo.js?v=4" defer></script>
 <script src="play/match-save.js" defer></script>
-<script src="play/battle.js?v=3" defer></script>
+<script src="play/tactics.js" defer></script>
+<script src="play/match-review.js" defer></script>
+<script src="play/battle.js?v=5" defer></script>
 </body>
 </html>

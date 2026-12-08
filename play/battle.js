@@ -80,6 +80,7 @@
    if(last&&!$('plot-dialog').open)$('plot-dialog').showModal();
   });
   $('close-plot').addEventListener('click',()=>closeDialog('plot-dialog'));
+  $('close-review')?.addEventListener('click',()=>closeDialog('review-dialog'));
   $('close-card').addEventListener('click',()=>closeDialog('card-dialog'));
   $('mobile-end').addEventListener('click',()=>{
    const p=last?.prompt;const i=p?.kind==='action'?p.options.findIndex(a=>a.kind==='end'&&!a.ritual):-1;
@@ -258,6 +259,98 @@
   if(p.min===0)wrap.append(button(p.label==='accuse'?'不控訴':p.label==='guard'?'不駐守':p.kind==='mulligan'?'保留整手，不調度':'略過這個選擇',()=>commit([])));
   update();host.append(wrap);
  }
+ const hintKey='accusation.tactics.enabled';
+ let hintsOn=false;try{hintsOn=local?.getItem(hintKey)==='yes';}catch{}
+ function hints(g,p,host){
+  const engine=globalThis.ACC_TACTICS;if(!engine)return;
+  const box=el('aside',null,'table-hints'),toggle=el('input');toggle.type='checkbox';toggle.checked=hintsOn;
+  const label=el('label');label.append(toggle,document.createTextNode('顯示戰術提示'));box.append(label);
+  const results=el('div');box.append(results);host.append(box);
+  function update(){
+   results.replaceChildren();if(!hintsOn)return;
+   const result=engine.suggest(g,p,{getConditions:globalThis.ACC_CARD_EFFECTS?.ritualConditions});
+   for(const x of result.paths){
+    const entry=el('div',null,'table-hint-path');entry.append(el('strong',x.title),el('p',x.why));results.append(entry);
+   }
+   for(const note of result.reminders)results.append(el('p',note,'muted'));
+   if(!result.paths.length)results.append(el('p','目前沒有可比較的提示。','muted'));
+  }
+  toggle.addEventListener('change',()=>{hintsOn=toggle.checked;try{local?.setItem(hintKey,hintsOn?'yes':'no');}catch{}update();});
+  update();
+ }
+ function openReview(){
+  const api=globalThis.ACC_MATCH_REVIEW,dialog=$('review-dialog'),slot=$('review-slot');
+  if(!api||!last||!dialog)return;
+  const g=last.game, report=api.summarize(g,commands);
+  slot.replaceChildren(el('h3',g.result?(g.result.winner===0?'你獲勝':'電腦獲勝'):'停止，未計勝負'));
+  slot.append(el('p',g.result?winReasons[g.result.reason]??g.result.reason:(last.stopped?.message??'本局未正常結束。')));
+  function panel(title,items,open=false){
+   const d=el('details');d.open=open;d.append(el('summary',title));
+   if(items.length){const ul=el('ul');for(const msg of items)ul.append(el('li',msg));d.append(ul);}
+   slot.append(d);return d;
+  }
+  const pivots=report.pivots.map(x=>'第 '+x.turn+' 回合｜'+x.line);
+  panel('關鍵轉折及儀式進度',pivots.length?pivots:['沒有記錄到完成、遭控訴的儀式或其他決勝事件。'],true);
+  panel('控訴觀察',report.accusation.length?report.accusation.map(x=>'第 '+x.turn+' 回合｜'+x.line+'。'+x.note):['沒有停下來讓你選擇是否控訴的時機。']);
+  const rounds=panel('逐回合紀錄',[]);
+  const checkpoint=el('div',null,'table-review-checkpoint');
+  const counts=seat=>g.cardsIn(seat,'score').length;
+  panel('操作還是構築？',[
+   '終局儀式 '+counts(0)+'：'+counts(1)+'。一局只能指出卡在哪裡，不能證明牌組本身有問題。',
+   '先在「逐回合紀錄」選一個決策，比較同一手牌下是否有不同做法。如果換不同種子和對手仍常卡在同一條件，再檢查符號或對應牌的配置。'
+  ]);
+  slot.append(checkpoint);
+  if(!report.turns.length)rounds.append(el('p','還沒有完整回合資料。'));
+  for(const t of report.turns){
+   const d=el('details');d.append(el('summary','第 '+t.turn+' 回合 · '+players[t.seat]+' · 一般行動 '+t.spent+'／'+t.budget));
+   const usage='抽牌 '+t.draw.join('／')+'，棄牌 '+t.discards.join('／')+'（你／電腦）';
+   d.append(el('p',usage+(t.unused===null?'。':t.unused?'。剩 '+t.unused+' 個一般行動；留資源未必是失誤。':'。行動用完不等於效率高。')));
+   if(t.events.length){const list=el('ul');for(const e of t.events)list.append(el('li',e.line));d.append(list);}
+   const buttons=el('div',null,'battle-actions');
+   for(const k of t.decisions)buttons.append(button('檢查：'+k.line,()=>reviewStep(k,checkpoint)));
+   if(buttons.childElementCount)d.append(buttons);
+   rounds.append(d);
+  }
+  if(!dialog.open)dialog.showModal();
+ }
+ function reviewStep(k,slot){
+  const api=globalThis.ACC_MATCH_REVIEW;
+  slot.replaceChildren(el('h4','重看第 '+k.turn+' 回合'));
+  const hint=el('p','用同一個種子和已發生的操作重建當時局面。');slot.append(hint);
+  try{
+   const {game:g,prompt:p}=session(config,commands.slice(0,k.i)),saved=commands[k.i];
+   if(!p||p.key!==saved.key)throw Error('無法重建這個決策。');
+   const variants=api.replaceable(p,saved.answer);
+   if(p.kind==='action'){
+    const powers=p.options.filter((a,i)=>i!==saved.answer&&['quick','location','rebuild'].includes(a.kind));
+    if(powers.length)slot.append(el('p','當時也能用：'+powers.map(a=>actionText(g,a)).join('、')+'。有選項不表示應該使用。'));
+   }
+   if(!variants.length){slot.append(el('p','這個決策點沒有其他合法選項。'));slot.scrollIntoView({block:'nearest'});return;}
+   const select=el('select');select.setAttribute('aria-label','合法替代行動');
+   select.append(new Option('選一個當時的合法替代行動',''));
+   variants.forEach((action,i)=>select.append(new Option(p.kind==='action'?actionText(g,p.options[action]):action.length?'用「'+named(g,action[0])+'」控訴':'不控訴',String(i))));
+   const result=el('div',null,'table-review-compare');result.setAttribute('aria-live','polite');
+   const launch=button('重跑比較',()=>{
+    if(select.value==='')return;
+    try{
+     const pair=api.compare(session,config,commands,k.i,variants[Number(select.value)]);
+     if(!pair)throw Error('沒有可比較的合法分支。');
+     const reportBranch=(title,x)=>{
+      const col=el('section');col.append(el('h5',title));
+      if(x.stopped)col.append(el('p','分支停止，不作勝負推論：'+x.stopped));
+      else if(x.result)col.append(el('p',(x.result.winner===0?'你獲勝：':'電腦獲勝：')+(winReasons[x.result.reason]??x.result.reason)));
+      else col.append(el('p','第 '+x.turn+' 回合 · '+players[x.active]+'剩 '+x.actions+' 行動'));
+      col.append(el('p',x.seats.map((s,i)=>players[i]+'：手牌 '+s.hand+'／場上 '+s.field+'／儀式 '+s.score+'／牌庫 '+s.deck).join('；')));
+      if(x.lines.length){const list=el('ul');for(const line of x.lines)list.append(el('li',line));col.append(list);}
+      return col;
+     };
+     result.replaceChildren(reportBranch('原本行動',pair.actual),reportBranch('替代行動',pair.variant));
+    }catch(e){result.replaceChildren(el('p','重跑停止：'+e.message));}
+   });
+   slot.append(el('p','兩邊只結算到下一次玩家選擇或終局；這不是勝率，也不是對整局的預測。'),select,launch,result);
+  }catch(e){hint.textContent=e.message;}
+  slot.scrollIntoView({block:'nearest'});
+ }
  function render(focus=true){
   const epoch=++renderEpoch;
   const {game:g,prompt:p,stopped,labels}=last, decision=$('decision');
@@ -288,9 +381,10 @@
    sub.textContent=stopped?((stopped.kind==='rule'?'規則尚未確認：':'')+stopped.message):winReasons[g.result.reason]??g.result.reason;
    const id=stopped?.context?.id??stopped?.context?.origin?.id;
    if(g.registry.has(id)&&g.card(id).zone!=='hand')host.append(el('p','涉及卡牌：'+named(g,id)));
-   host.append(button('再打一局',reset,'primary'));
+   if($('review-dialog')&&globalThis.ACC_MATCH_REVIEW)host.append(button('查看對局復盤',openReview,'primary'));
+   host.append(button('再打一局',reset));
   }else if(p.kind==='action'){
-   title.textContent='選擇行動';sub.textContent='可以查手牌及場面再決定。不用把行動全花完才結束回合。';actOptions(g,p,host);
+   title.textContent='選擇行動';sub.textContent='可以查手牌及場面再決定。不用把行動全花完才結束回合。';hints(g,p,host);actOptions(g,p,host);
   }else{
    title.textContent=choiceTitle(p.label);
    if(p.label==='accuse'){
@@ -301,6 +395,7 @@
    }else if(p.label==='chant-or-guard')sub.textContent='這張牌同時能詠頌和駐守。先選要處理哪個，這不是二選一。';
    else if(p.kind==='mulligan')sub.textContent='選中要換掉的牌，會抽同數量，再把換下的牌洗回牌庫。';
    else sub.textContent=(p.source?'「'+named(g,p.source)+'」需要你的決定。':'請依目前效果選擇。')+' 若要求多個目標，會按點選順序處理。';
+   if(p.label==='accuse')hints(g,p,host);
    chooseOptions(g,p,host);
   }
   const finish=()=>{
@@ -335,7 +430,7 @@
   run();
  }
  function reset(){
-  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');
+  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('review-dialog');
   renderEpoch++;active=false;config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }
