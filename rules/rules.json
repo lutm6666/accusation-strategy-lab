@@ -3,6 +3,14 @@
   "revision": "2026-12-08",
   "status": "paper_based_research_spec_not_executable_engine",
   "canonicalHumanReference": "rules/COMPLETE_RULEBOOK.md",
+  "sourcePolicy": {
+    "generalAuthority": "printed_rulebook_original_for_applicable_edition",
+    "canonicalSummary": "rules/COMPLETE_RULEBOOK.md",
+    "cardSpecificExceptions": "printed_card_or_verified_official_qa_with_explicit_scope",
+    "conflicts": "verify_edition_errata_and_scope_before_changing_general_rules",
+    "playerClarifications": "project_specific_only_record_in_rules/RULINGS.md",
+    "unresolved": "stop_resolution_and_exclude_from_win_loss_statistics"
+  },
   "evidence": {
     "paper_verified": {
       "photos": 13,
