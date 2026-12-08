@@ -1,0 +1,743 @@
+{
+  "start": 5100,
+  "seedCount": 25,
+  "coverage": [
+    {
+      "id": "exi01",
+      "source": "https://accusation-card-tool.pages.dev/card/exi01/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi02",
+      "source": "https://accusation-card-tool.pages.dev/card/exi02/",
+      "hooks": [
+        "accused"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi03",
+      "source": "https://accusation-card-tool.pages.dev/card/exi03/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi04",
+      "source": "https://accusation-card-tool.pages.dev/card/exi04/",
+      "hooks": [
+        "guardValue",
+        "noWoodlandGuard"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi05",
+      "source": "https://accusation-card-tool.pages.dev/card/exi05/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi06",
+      "source": "https://accusation-card-tool.pages.dev/card/exi06/",
+      "hooks": [
+        "accused",
+        "becameSinful"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi07",
+      "source": "https://accusation-card-tool.pages.dev/card/exi07/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi08",
+      "source": "https://accusation-card-tool.pages.dev/card/exi08/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi09",
+      "source": "https://accusation-card-tool.pages.dev/card/exi09/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi10",
+      "source": "https://accusation-card-tool.pages.dev/card/exi10/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi11",
+      "source": "https://accusation-card-tool.pages.dev/card/exi11/",
+      "hooks": [
+        "accusationEffectScreen"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi12",
+      "source": "https://accusation-card-tool.pages.dev/card/exi12/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi13",
+      "source": "https://accusation-card-tool.pages.dev/card/exi13/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi14",
+      "source": "https://accusation-card-tool.pages.dev/card/exi14/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi15",
+      "source": "https://accusation-card-tool.pages.dev/card/exi15/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi16",
+      "source": "https://accusation-card-tool.pages.dev/card/exi16/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi17",
+      "source": "https://accusation-card-tool.pages.dev/card/exi17/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi18",
+      "source": "https://accusation-card-tool.pages.dev/card/exi18/",
+      "hooks": [
+        "muteLeader",
+        "attachmentSpell",
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi31",
+      "source": "https://accusation-card-tool.pages.dev/card/exi31/",
+      "hooks": [
+        "offering",
+        "destroyed"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi32",
+      "source": "https://accusation-card-tool.pages.dev/card/exi32/",
+      "hooks": [
+        "accused",
+        "destroyed"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    },
+    {
+      "id": "exi33",
+      "source": "https://accusation-card-tool.pages.dev/card/exi33/",
+      "hooks": [
+        "holyWar",
+        "soloRaid",
+        "raidExileReplacement",
+        "afterOwnRaid"
+      ],
+      "tests": "tests/duel-exiles.test.cjs"
+    }
+  ],
+  "variants": {
+    "fox-exiles": [
+      "fox01",
+      "fox02",
+      "fox03",
+      "fox04",
+      "fox05",
+      "fox06",
+      "fox07",
+      "fox08",
+      "fox11",
+      "fox15",
+      "fox18",
+      "fox20",
+      "exi03",
+      "exi04",
+      "exi11",
+      "exi32",
+      "dor05",
+      "dor06",
+      "dor09",
+      "dor15",
+      "dor19",
+      "exi01",
+      "exi16",
+      "exi18"
+    ],
+    "cinnabar-exiles": [
+      "cen01",
+      "cen02",
+      "cen03",
+      "cen04",
+      "cen05",
+      "cen06",
+      "cen07",
+      "cen08",
+      "cen10",
+      "cen12",
+      "cen18",
+      "cen22",
+      "exi05",
+      "exi06",
+      "exi07",
+      "exi17",
+      "vir07",
+      "vir09",
+      "vir12",
+      "vir16",
+      "vir19",
+      "exi08",
+      "exi12",
+      "exi33"
+    ],
+    "kitchen-exiles": [
+      "kit01",
+      "kit02",
+      "kit03",
+      "kit04",
+      "kit05",
+      "kit06",
+      "kit07",
+      "kit08",
+      "kit09",
+      "kit10",
+      "kit18",
+      "kit20",
+      "exi02",
+      "exi09",
+      "exi13",
+      "exi15",
+      "mot05",
+      "mot13",
+      "mot17",
+      "mot19",
+      "mot23",
+      "exi10",
+      "exi14",
+      "exi31"
+    ],
+    "kitchen-exiles-no-dog": [
+      "kit01",
+      "kit02",
+      "kit03",
+      "kit04",
+      "kit05",
+      "kit06",
+      "kit07",
+      "kit08",
+      "kit09",
+      "kit10",
+      "kit18",
+      "kit20",
+      "exi02",
+      "exi09",
+      "exi13",
+      "exi15",
+      "mot05",
+      "mot13",
+      "mot17",
+      "mot19",
+      "mot23",
+      "exi10",
+      "exi14",
+      "mot20"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/fox-exiles/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 10,
+      "opponentWins": 40,
+      "winRate": 0.2,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 18,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/fox-exiles/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 34,
+      "opponentWins": 16,
+      "winRate": 0.68,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/fox-exiles/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 36,
+      "opponentWins": 14,
+      "winRate": 0.72,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/fox-exiles/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 19,
+      "opponentWins": 31,
+      "winRate": 0.38,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-exiles/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 10,
+      "opponentWins": 40,
+      "winRate": 0.2,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-exiles/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 29,
+      "opponentWins": 21,
+      "winRate": 0.58,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-exiles/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 26,
+      "opponentWins": 24,
+      "winRate": 0.52,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-exiles/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 14,
+      "opponentWins": 36,
+      "winRate": 0.28,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 18,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 2,
+      "opponentWins": 48,
+      "winRate": 0.04,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 36,
+      "opponentWins": 14,
+      "winRate": 0.72,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 32,
+      "opponentWins": 18,
+      "winRate": 0.64,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 14,
+      "opponentWins": 36,
+      "winRate": 0.28,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles-no-dog/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 2,
+      "opponentWins": 48,
+      "winRate": 0.04,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles-no-dog/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 33,
+      "opponentWins": 17,
+      "winRate": 0.66,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles-no-dog/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 32,
+      "opponentWins": 18,
+      "winRate": 0.64,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-exiles-no-dog/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 15,
+      "opponentWins": 35,
+      "winRate": 0.3,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/fox-exiles/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 11,
+      "opponentWins": 39,
+      "winRate": 0.22,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 18,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/fox-exiles/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 20,
+      "opponentWins": 30,
+      "winRate": 0.4,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/fox-exiles/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 22,
+      "opponentWins": 28,
+      "winRate": 0.44,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-exiles-rules-v1/fox-exiles/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 11,
+      "opponentWins": 39,
+      "winRate": 0.22,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-exiles-rules-v1/cinnabar-exiles/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 10,
+      "opponentWins": 40,
+      "winRate": 0.2,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/cinnabar-exiles/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 29,
+      "opponentWins": 21,
+      "winRate": 0.58,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/cinnabar-exiles/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 26,
+      "opponentWins": 24,
+      "winRate": 0.52,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/cinnabar-exiles/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 14,
+      "opponentWins": 36,
+      "winRate": 0.28,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 18,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 2,
+      "opponentWins": 48,
+      "winRate": 0.04,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 35,
+      "opponentWins": 15,
+      "winRate": 0.7,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 29,
+      "opponentWins": 21,
+      "winRate": 0.58,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 14,
+      "opponentWins": 36,
+      "winRate": 0.28,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles-no-dog/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 2,
+      "opponentWins": 48,
+      "winRate": 0.04,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles-no-dog/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 32,
+      "opponentWins": 18,
+      "winRate": 0.64,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles-no-dog/moth": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 26,
+      "opponentWins": 24,
+      "winRate": 0.52,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-exiles-rules-v1/kitchen-exiles-no-dog/cinnabar": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 15,
+      "opponentWins": 35,
+      "winRate": 0.3,
+      "issues": {},
+      "example": {
+        "seed": 5100,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    }
+  }
+}

@@ -105,7 +105,7 @@ module.exports={
  cen15:{ascension:true,ascensionNeeds:{知識:1,醫藥:1},passive(g,id,ctx){
   return starReduce(g,id,ctx)?2*field(g,ctx.seat,'location',c=>c.locationType==='庭院').length:0;
  }},
- cen16:{ascension:true,ascensionNeeds:{野性:1,知識:1,煉金:1},immuneSin:true,mayRaidWhileImmune:true,
+ cen16:{ascension:true,ascensionNeeds:{野性:1,知識:1,煉金:1},immuneSin:true,
   raidExileReplacement(g,id,s){
    const pool=zone(g,s,'sacrifice');
    if(!pool.length)return false;

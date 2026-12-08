@@ -166,11 +166,11 @@ test('vir19 attaches -2 and adds a turn-limited nature penalty on the same host'
  g.end();assert.equal(g.voice(f('05')),g.card(f('05')).volume-2);g.destroy(f('05'));
  assert.equal(g.card(v('19')).zone,'discard');
 });
-test('vir20 increases doom by medicine when starred, prevents new sin, and unresolved raid stops',()=>{
+test('vir20 increases doom by medicine when starred, prevents new sin, and its host still raids normally',()=>{
  const g=setup({'virus-attach-vir20':picked(v('05'))});field(g,v('05'),v('08'),v('17'),f('17'));hand(g,v('20'));
  g.play(v('20'));assert.equal(event(g,'execute',v('20')).doom,3);assert.equal(g.sin(v('05')),false);
- g.mod(v('05'),'voice',5);g.actions=1;assert.throws(()=>g.attack(0,[v('05')],f('17')),UnsupportedRule);
- assert.equal(g.result,null);
+ g.mod(v('05'),'voice',5);g.actions=1;assert.equal(g.attack(0,[v('05')],f('17')),true);
+ assert.equal(g.card(f('17')).zone,'discard');assert.equal(g.card(v('05')).sin,false);assert.equal(g.card(v('20')).attachedTo,v('05'));
 });
 test('vir21 checks current voice but uses printed guard and restores printed identity after leaving',()=>{
  const g=setup({'virus-attach-vir21':picked(f('05'))});field(g,v('05'),v('11'),f('05'));g.sin(f('05'));

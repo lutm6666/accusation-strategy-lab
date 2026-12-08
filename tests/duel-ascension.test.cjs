@@ -43,12 +43,24 @@ test('ascension-only follower does not enter by effect and cannot accuse',()=>{
  h.resolveCountered('chant',enemy,()=>true,0);
  assert.ok(!h.trace.findLast(e=>e.label==='accuse').options.includes(fly));assert.equal(h.card(fly).zone,'hand');
 });
-test('linked material stops without paying, even when one other slot is reduced',()=>{
+test('a paid guard immediately releases the protected location; it remains possible with a reduction',()=>{
+ for(const reduced of [false,true]){
+  const h=setup({vir08:{wildAscensionMaterial:true}});field(h,wild,med,know);h.guardTo(wild,know,1);
+  if(reduced)h.mod(0,'ascensionReduction',1);
+  h.play(fly,reduced?[pay(wild,'醫藥')]:[pay(wild,'知識'),pay(med,'醫藥')]);
+  const unlink=h.trace.find(e=>e.name==='unguard'&&e.id===wild),entry=h.trace.find(e=>e.name==='enter'&&e.id===fly);
+  assert.equal(h.actions,0);assert.equal(h.card(wild).zone,'exile');assert.equal(h.card(know).zone,'field');
+  assert.equal(h.card(wild).guardTarget,null);assert.ok(unlink.seq<entry.seq);
+  if(!reduced)assert.ok(unlink.seq<h.trace.find(e=>e.name==='exile'&&e.id===med).seq);
+ }
+});
+test('paying a guarded location removes the link but not the guard, and chosen order is available',()=>{
  const h=setup({vir08:{wildAscensionMaterial:true}});field(h,wild,med,know);h.guardTo(wild,know,1);
- assert.throws(()=>h.play(fly,[pay(wild,'知識'),pay(med,'醫藥')]),/linked object/);
- h.mod(0,'ascensionReduction',1);
- assert.throws(()=>h.play(fly,[pay(wild,'醫藥')]),/linked object/);
- assert.equal(h.actions,1);assert.equal(h.card(wild).zone,'field');
+ const plans=h.legalActions(0).filter(a=>a.id===fly&&a.payments.some(p=>p.id===know)&&a.payments.some(p=>p.id===med));
+ assert.equal(plans.length,2);
+ h.play(fly,[pay(know,'知識'),pay(med,'醫藥')]);
+ assert.equal(h.card(wild).zone,'field');assert.equal(h.card(wild).guardTarget,null);
+ assert.equal(h.card(know).zone,'exile');assert.equal(h.card(med).zone,'exile');
 });
 test('one reduction can remove either symbol; the remaining symbol still needs a compatible card',()=>{
  for(const chosen of [pay(know,'知識'),pay(med,'醫藥')]){

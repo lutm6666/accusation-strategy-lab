@@ -52,7 +52,7 @@ module.exports={
   cro11:{cannotAccuse:true,passive:calamityForSpells},
   cro13:{accused(g,_id,seat){return destroyOne(g,seat,cards(g,seat,'field','follower'));}},
   // This is the separate owner confirmation for Fledgling, not a universal immunity rule.
-  cro14:{chant(g,_id,seat){return exchange(g,seat);},immuneSin:true,mayRaidWhileImmune:true,mayAccuseWhileImmune:true},
+  cro14:{chant(g,_id,seat){return exchange(g,seat);},immuneSin:true,mayAccuseWhileImmune:true},
   cro15:{chant(g,_id,seat){
     const n=Math.floor(g.symbols(seat,'凋零')/3);
     for(let i=0;i<n;i++)nDiscard(g,1-seat,1);

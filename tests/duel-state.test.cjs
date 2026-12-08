@@ -89,16 +89,15 @@ test('raid consumes bonus, ungards an attacker, then destroys location and prese
  assert.equal(g.raidBonus(0),0);
  assert.ok(search(g,'sin').at(-1).seq<search(g,'destroy').at(-1).seq);
 });
-test('immune raid is unresolved before action cost, not prevented or a win',()=>{
+test('immune raider may attack, spends the action, and prevents the sin transition',()=>{
  const g=seated(game());
  g.handlers.f0={immuneSin:true};
  field(g,0,'f0');field(g,1,'l0');g.card('1:l0').guard=2;
  const plan=g.raidPlans(0).find(a=>a.target==='1:l0');
- assert.deepEqual(plan,{ids:['0:f0'],target:'1:l0',uncertain:true});
- assert.throws(()=>g.act({kind:'attack',...plan}),err=>err instanceof UnsupportedRule&&err.context.origin.action.kind==='attack');
- assert.equal(g.actions,1);assert.equal(g.card('1:l0').zone,'field');assert.equal(g.result,null);
- assert.equal(search(g,'unsupported').length,1);
- assert.throws(()=>g.legalActions(0),UnsupportedRule);
+ assert.deepEqual(plan,{ids:['0:f0'],target:'1:l0',uncertain:false});
+ assert.equal(g.act({kind:'attack',...plan}),true);
+ assert.equal(g.actions,0);assert.equal(g.card('1:l0').zone,'discard');assert.equal(g.result,null);
+ assert.equal(g.card('0:f0').sin,false);assert.equal(search(g,'sin-prevented').length,1);
 });
 test('hands can contribute their own dynamic passive only during accusation',()=>{
  const g=seated(game());

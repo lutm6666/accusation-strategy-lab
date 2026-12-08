@@ -47,7 +47,7 @@ module.exports={
   // The ritual is selected before any identities of top-deck cards are available to the chooser.
   return chooseSacrifice(g,seat,deck.slice(0,2).map(c=>c.id),target);
  }},
- dor08:{deconstructValue:1,immuneSin:true,mayRaidWhileImmune:true,mayAccuseWhileImmune:true},
+ dor08:{deconstructValue:1,immuneSin:true,mayAccuseWhileImmune:true},
  dor09:{chant(g,_id,seat){return recoverSpell(g,seat);},deconstructValue:1},
  dor10:{chant(g,_id,seat){
   return repeat(field(g,seat,'location',c=>c.locationType==='圖書館').length,()=>{

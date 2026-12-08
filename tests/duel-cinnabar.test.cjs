@@ -85,7 +85,15 @@ test('cen11 can accuse from hand if voice suffices, enters without sin, and stil
  assert.equal(result.by,c('11'));assert.equal(result.cancelled,true);assert.equal(g.card(c('11')).zone,'field');
  assert.equal(g.card(c('11')).sin,false);assert.equal(g.condition(c('11'),'wildAscensionMaterial'),true);
  assert.ok(ev(g,'sin-prevented',c('11')));
- assert.equal(g.raidNeedsRuling(c('11')),true);
+});
+test('cen11 may raid twice if actions and voice suffice, while ordinary co-raiders become sinful',()=>{
+ const g=setup();field(g,c('11'),c('05'),f('16'),f('17'));
+ g.mod(c('11'),'voice',9);g.actions=2;
+ g.attack(0,[c('11'),c('05')],f('16'));assert.equal(g.card(c('05')).sin,true);
+ assert.equal(g.card(c('11')).sin,false);assert.equal(g.card(f('16')).zone,'discard');
+ assert.ok(g.eligibleAttackers(0).includes(c('11')));
+ g.attack(0,[c('11')],f('17'));assert.equal(g.card(c('11')).sin,false);
+ assert.equal(g.card(f('17')).zone,'discard');assert.equal(g.actions,0);
 });
 test('cen12 cannot accuse; chant may exile hand or else destroy two own followers',()=>{
  const g=setup({'cinnabar-exile-hand':picked(c('05'))});field(g,c('12'));hand(g,c('05'));g.triggerChant(c('12'));assert.equal(g.card(c('05')).zone,'exile');
@@ -154,12 +162,49 @@ test('cen17 with empty discard and unlinked materials can be paid in either orde
   assert.ok(!g.trace.some(e=>e.label==='cinnabar-recover'));
  }
 });
-test('cen17 with empty discard still stops when a paid host has an attachment',()=>{
- const g=setup({},[...catalogs.cen.filter(x=>x.id!=='cen24'),catalogs.vir.find(x=>x.id==='vir19')]);
- field(g,c('17'),c('05'),'0:vir19');hand(g,c('14'));
- g.card('0:vir19').attachedTo=c('05');
- assert.throws(()=>g.play(c('14'),[{id:c('17'),symbol:'煉金'},{id:c('05'),symbol:'醫藥'}]),/linked object/);
- assert.equal(g.actions,1);assert.equal(g.card(c('17')).zone,'field');
+test('cen17 can immediately recover an attachment discarded by its paid host',()=>{
+ for(const bridgeFirst of [false,true]){
+  const g=setup({},[...catalogs.cen.filter(x=>x.id!=='cen24'),catalogs.vir.find(x=>x.id==='vir19')]);
+  field(g,c('17'),c('05'),'0:vir19');hand(g,c('14'));g.attach('0:vir19',c('05'));
+  assert.equal(g.cardsIn(0,'discard').length,0);
+  const plans=g.legalActions(0).filter(a=>a.id===c('14'));
+  assert.deepEqual(plans.map(a=>a.payments.map(p=>p.id)),[[c('05'),c('17')],[c('17'),c('05')]]);
+  g.play(c('14'),plans[Number(bridgeFirst)].payments);
+  assert.equal(g.card('0:vir19').zone,bridgeFirst?'discard':'hand');
+  assert.equal(g.card('0:vir19').attachedTo,null);
+  const drop=g.trace.find(e=>e.name==='zone'&&e.id==='0:vir19'&&e.to==='discard');
+  assert.ok(drop.seq<ev(g,'exile',c('05')).seq);
+  if(!bridgeFirst)assert.ok(ev(g,'zone','0:vir19').seq<ev(g,'exile',c('17')).seq);
+ }
+});
+test('an attached enemy spell returns to its controller and cannot feed your Bridge',()=>{
+ const g=setup({},catalogs.cen,catalogs.vir);const att='1:vir19';
+ field(g,c('17'),c('05'),att);hand(g,c('14'));g.attach(att,c('05'));
+ g.play(c('14'),[{id:c('05'),symbol:'醫藥'},{id:c('17'),symbol:'煉金'}]);
+ assert.equal(g.card(att).owner,1);assert.equal(g.card(att).zone,'discard');assert.equal(g.card(att).attachedTo,null);
+ assert.ok(!g.trace.some(e=>e.label==='cinnabar-recover'));
+});
+test('a paid ritual drops its sacrifices and releases deconstruction before the next paid follower',()=>{
+ const g=setup();field(g,c('17'),c('03'),c('05'),c('06'));hand(g,c('07'),c('15'));
+ g.sacrifice(c('07'),c('03'));g.deconstructTo(c('06'),c('03'),1);
+ g.play(c('15'),[{id:c('03'),symbol:'知識'},{id:c('05'),symbol:'醫藥'}]);
+ assert.equal(g.card(c('06')).zone,'field');assert.equal(g.card(c('06')).deconstructTarget,null);
+ assert.equal(g.card(c('07')).zone,'hand');assert.equal(g.card(c('07')).sacrificedTo,null);
+ assert.ok(g.trace.find(e=>e.name==='zone'&&e.id===c('07')&&e.from==='sacrifice'&&e.to==='discard').seq<ev(g,'exile',c('05')).seq);
+});
+test('paying a deconstructing follower clears its link without removing the ritual',()=>{
+ const g=setup();field(g,c('06'),c('05'),c('04'));g.deconstructTo(c('06'),c('04'),1);hand(g,c('15'));
+ g.play(c('15'),[{id:c('06'),symbol:'知識'},{id:c('05'),symbol:'醫藥'}]);
+ assert.equal(g.card(c('04')).zone,'field');assert.equal(g.card(c('06')).zone,'exile');
+ assert.equal(g.card(c('06')).deconstructTarget,null);assert.equal(g.card(c('06')).deconstructAmount,0);
+});
+test('a known after-leaving ritual trigger resolves under the same paid-material sequence',()=>{
+ const g=setup({},[...catalogs.cen.filter(x=>x.id!=='cen24'),catalogs.kit.find(x=>x.id==='kit16')]);
+ field(g,c('03'),c('05'),'0:kit16');hand(g,c('15'),f('05'));
+ g.play(c('15'),[{id:c('03'),symbol:'知識'},{id:c('05'),symbol:'醫藥'}]);
+ assert.equal(g.cardsIn(1,'discard').length,1);
+ const discard=g.trace.find(e=>e.name==='zone'&&e.owner===1&&e.to==='discard');
+ assert.ok(discard.seq<ev(g,'exile',c('05')).seq);
 });
 test('cen18 applies all three modifiers only after successful discard-pile exile',()=>{
  const g=setup();field(g,c('18'),c('06'));bin(g,c('05'));g.locationAction(c('18'));

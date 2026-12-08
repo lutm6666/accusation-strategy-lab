@@ -268,6 +268,11 @@
     "minAttackers": 1,
     "defaultTarget": "one_enemy_location",
     "generalLocationAttackMinVoicePerAttacker": 1,
+    "activeSinImmunity": {
+      "attackAllowedIfOtherwiseEligible": true,
+      "sinApplied": false,
+      "source": "player_confirmed_see_rules/RULINGS.md"
+    },
     "aggregateVoiceComparator": "gte",
     "defaultSequence": [
       "make_attackers_sinful",
@@ -425,7 +430,7 @@
       "paymentTiming": "before_play",
       "multiplePaymentOrder": {
         "chooser": "paying_player",
-        "resolution": "one_material_and_its_triggers_before_next",
+        "resolution": "one_material_with_link_cleanup_and_triggers_before_next",
         "source": "player_confirmed_see_rules/RULINGS.md"
       },
       "materialOwner": "self",
@@ -455,7 +460,7 @@
       },
       "unknown": [
         "replacement_symbol_interactions",
-        "other_unconfirmed_payment_trigger_interactions"
+        "unknown_card_specific_payment_replacements"
       ],
       "source": "P13"
     }

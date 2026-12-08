@@ -215,7 +215,7 @@ class Engine extends State{
      for(const p of payments){
        const material=this.card(p.id);
        need(material.zone==='field'&&material.owner===seat&&material.type!=='leader'&&material.symbols.includes(p.symbol),'Invalid ascension material');
-       if(material.guarding||material.deconstructing||material.attachedTo||[...this.cards.values()].some(x=>x.attachedTo===material.id))unverified('Ascension payment has a linked object');
+       if(material.attachedTo||[...this.cards.values()].some(x=>x.attachedTo===material.id))unverified('Fixture validator does not resolve attachment interactions; use duel engine');
      }
    }else need(payments.length===0,'Not an ascension play');
    this.spend(1);

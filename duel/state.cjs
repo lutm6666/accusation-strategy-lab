@@ -676,6 +676,12 @@ class Game {
     const n=this.passive('ascensionReduction',c,c.owner,'play');
     return Math.min(slots.length,Math.max(0,n));
   }
+  hasAscensionLinks(id){
+    const c=this.card(id);
+    return Boolean(c.attachedTo||c.guardTarget||c.deconstructTarget||
+      this.cardsIn(null,'field',x=>x.attachedTo===id||x.guardTarget===id||x.deconstructTarget===id).length||
+      this.cardsIn(null,'sacrifice',x=>x.sacrificedTo===id).length);
+  }
   ascensionPlans(id){
     const c=this.card(id),slots=this.ascensionSlots(id),out=[];
     const reduced=this.ascensionReduction(c,slots);
@@ -686,12 +692,12 @@ class Game {
         if(visited.has(key))return;
         visited.add(key);
         const hasBridge=used.some(p=>this.card(p.id).printedId==='cen17'&&this.active(this.card(p.id)));
-        const orderMatters=hasBridge&&used.some(p=>this.card(p.id).type==='follower')&&
-          this.cardsIn(c.owner,'discard').length>0;
+        const orderMatters=used.length>1&&(used.some(p=>this.hasAscensionLinks(p.id))||
+          hasBridge&&used.some(p=>this.card(p.id).type==='follower')&&this.cardsIn(c.owner,'discard').length>0);
         const add=payments=>out.push({kind:'play',id,payments});
         if(!orderMatters){add(used);return;}
-        // Include every order for the same set of materials when the ordering can
-        // affect recovery. Try followers before the Bridge in stable policy ties.
+        // A paid host can feed the discard pile before a later Bridge trigger.
+        // Let the player order the materials; prefer Bridge last in stable policy ties.
         const bridgeLast=[...used].sort((a,b)=>Number(this.card(a.id).printedId==='cen17')-
           Number(this.card(b.id).printedId==='cen17'));
         const order=(pending,prefix)=>{
@@ -727,15 +733,17 @@ class Game {
     // Player-confirmed: exile and fully settle each chosen material in order.
     // The Bridge listens only while active. Do not assume timings for other hooks.
     if(payments.length&&this.cardsIn(c.owner,'field',x=>this.active(x)&&
-      (this.spec(x.id).triggers?.fieldLeft||x.printedId!=='cen17'&&
+      (x.printedId!=='kit16'&&this.spec(x.id).triggers?.fieldLeft||x.printedId!=='cen17'&&
        this.spec(x.id).triggers?.exiled&&payments.some(a=>this.card(a.id).type==='follower'))).length)
       this.fail('Ascension payment with a pending leave/exile trigger needs a ruling',{id});
     for(const p of payments){
       requireMove(this.ascensionMaterials(c.owner,p.symbol).some(m=>m.id===p.id),'Invalid ascension material');
       const m=this.card(p.id);
-      if(m.attachedTo||m.guardTarget||m.deconstructTarget||this.cardsIn(null,'field',x=>x.attachedTo===m.id||x.guardTarget===m.id||x.deconstructTarget===m.id).length||
-         this.cardsIn(null,'sacrifice',x=>x.sacrificedTo===m.id).length)
-        this.fail('Ascension payment has a linked object',{id,material:m.id});
+      // Ordinary hosts and support cards use the normal field-leaving path:
+      // drop links now, settle this material's triggers, then pay the next one.
+      // Printed attachment spells have no material symbol. Do not infer the
+      // destination for independently paying a hypothetical attached card.
+      if(m.attachedTo)this.fail('Ascension payment selected an attached card directly',{id,material:m.id});
     }
     return reduced;
   }
@@ -755,15 +763,12 @@ class Game {
     return c.zone==='field'&&c.owner!==seat&&(holyWar?c.type==='follower'&&c.sin:c.type==='location'||c.type==='follower'&&!c.sin&&this.condition(id,'offering'))&&
       this.passive('preventAttackTarget',c,c.owner,'attack')<=0;
   }
-  raidNeedsRuling(id){
-    return (this.condition(id,'immuneSin')||this.attachmentEffect(id,'preventHostSin'))&&!this.condition(id,'mayRaidWhileImmune');
-  }
   raidPlans(seat,{free=false,extraVoice=0}={}){
     requireMove(seat===this.turn&&integer(extraVoice,0),'Invalid raid plan request');
     if(this.attackLocked(seat)||this.actions<this.raidCost(seat,free))return [];
     const plans=[],base=extraVoice+this.raidBonus(seat);
     for(const holyWar of free?[false]:[false,true]){
-      const attackers=this.eligibleAttackers(seat,{holyWar}).map(id=>({id,v:this.voice(id,'attack'),solo:this.condition(id,'soloRaid'),needsRuling:this.raidNeedsRuling(id)})).filter(x=>!(free&&extraVoice>0&&x.solo));
+      const attackers=this.eligibleAttackers(seat,{holyWar}).map(id=>({id,v:this.voice(id,'attack'),solo:this.condition(id,'soloRaid')})).filter(x=>!(free&&extraVoice>0&&x.solo));
       if(!attackers.length&&!(free&&extraVoice>0))continue;
       const suffix=Array(attackers.length+1).fill(0);
       for(let i=attackers.length-1;i>=0;i--)suffix[i]=suffix[i+1]+attackers[i].v;
@@ -772,7 +777,7 @@ class Game {
         const visit=(i,chosen,sum)=>{
           if(sum>=required&&(chosen.length||free&&extraVoice>0)){
             if((chosen.length===1&&!free)||chosen.every(x=>sum-x.v<required)){
-              const plan={ids:chosen.map(x=>x.id),target:target.id,uncertain:chosen.some(x=>x.needsRuling)};
+              const plan={ids:chosen.map(x=>x.id),target:target.id,uncertain:false};
               if(holyWar)plan.holyWar=true;
               plans.push(plan);
             }
@@ -799,7 +804,6 @@ class Game {
     const total=ids.reduce((n,id)=>n+this.voice(id,'attack'),0)+extraVoice+this.raidBonus(seat),
       guard=this.card(target).type==='follower'?this.voice(target,'normal'):this.guard(target);
     requireMove(total>=guard,'Eligible attackers fall short of guard');
-    if(ids.some(id=>this.raidNeedsRuling(id)))this.fail('Raid with a follower that cannot become sinful needs a specific ruling',{ids:[...ids],target});
     const after=new Map(ids.filter(id=>this.spec(id).afterOwnRaid).map(id=>[id,this.spec(id).afterOwnRaid]));
     this.spend(this.raidCost(seat,free));this.raidsMade.add(seat);const bonus=this.raidBonus(seat);this.attackBonuses.delete(seat);
     const event={seat,ids:[...ids],target,total,guard,free,extraVoice,bonus};
