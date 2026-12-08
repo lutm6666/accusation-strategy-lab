@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit','vir'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
 const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
 function build(main,sub,mainIds,subIds){
   assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
@@ -16,6 +16,15 @@ function build(main,sub,mainIds,subIds){
   return [...fixed.map(id=>cards.get(id)),...resolve(mainIds,main,12),...resolve(subIds,sub,8)];
 }
 const variants={
+ 'virus-moth':build('vir','mot',
+  ['vir05','vir06','vir08','vir10','vir11','vir13','vir14','vir15','vir16','vir17','vir19','vir21'],
+  ['mot05','mot06','mot09','mot13','mot17','mot18','mot20','mot23']),
+ 'virus-asylum':build('vir','asy',
+  ['vir05','vir07','vir08','vir09','vir12','vir14','vir16','vir17','vir19','vir20','vir21','vir24'],
+  ['asy07','asy09','asy12','asy13','asy15','asy16','asy22','asy23']),
+ 'virus-asylum-draw':build('vir','asy',
+  ['vir05','vir07','vir08','vir09','vir12','vir14','vir16','vir17','vir18','vir19','vir21','vir24'],
+  ['asy07','asy09','asy12','asy13','asy15','asy16','asy22','asy23']),
  'gate-fox':build('dor','fox',
   ['dor05','dor06','dor07','dor08','dor09','dor10','dor11','dor15','dor16','dor19','dor21','dor24'],
   ['fox05','fox06','fox08','fox13','fox15','fox16','fox18','fox19']),

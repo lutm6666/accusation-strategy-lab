@@ -26,3 +26,8 @@ node duel/report.cjs /tmp/white-fox-report
 ```
 
 本次已發佈 [實際執行結果與逐局紀錄](../review/white-fox-pilot/RESULTS.md)。沒有用未決場次或單場結果估算勝率。
+
+
+## 擴充試驗
+
+每個教團的卡牌覆蓋表與固定種子試驗另存於 `review/`。最新一批見[疫病中心 24 張／鼠王與自訂牌表](../review/virus-pilot/RESULTS.md)。合計 168 張已接入 1v1 引擎，仍有個別交互作用會明確中止；不等同於已支援 2v2 或其餘 45 張。

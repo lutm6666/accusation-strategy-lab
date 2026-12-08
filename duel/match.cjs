@@ -14,7 +14,7 @@ const allSymbols=[...new Set(Object.values(catalogs).flat().flatMap(c=>c.symbols
 const mixed=[...custom.fixedIds,...custom.mainIds,...custom.subIds].map(id=>lookup.get(id));
 const cardSets={original,custom:mixed};
 const selected=[...new Set([...original,...mixed].map(c=>c.id))].sort();
-assert.equal(lookup.size,144);
+assert.equal(lookup.size,168);
 assert.equal(selected.length,32);
 for(const deck of Object.values(cardSets)){
  assert.equal(deck.length,24);assert.equal(new Set(deck.map(c=>c.id)).size,24);assert.ok(deck.every(Boolean));
@@ -30,7 +30,8 @@ const handlers={
  ...require('./gate.cjs'),
  ...require('./asylum.cjs'),
  ...require('./moth.cjs'),
- ...require('./kitchen.cjs')
+ ...require('./kitchen.cjs'),
+ ...require('./virus.cjs')
 };
 const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
   +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
@@ -59,8 +60,12 @@ function symbolSnapshot(g){
 }
 function auditTrace(trace,seats,outcome,decksForMatch){
  if(!trace.length){assert.equal(outcome,'unresolved');return;}
- const zone=new Map();
- seats.forEach((side,seat)=>decksForMatch[side].forEach(c=>zone.set(seat+':'+c.id,{zone:c.type==='教主'?'plot':c.type==='儀式'?'hand':'deck',seat})));
+ const zone=new Map(), printedType=new Map(), transformed=new Set();
+ seats.forEach((side,seat)=>decksForMatch[side].forEach(c=>{
+    const id=seat+':'+c.id;printedType.set(id,c.type);
+    zone.set(id,{zone:c.type==='教主'?'plot':c.type==='儀式'?'hand':'deck',seat});
+ }));
+ let ratCheck=null;const lockedDust=new Map();
  assert.equal(zone.size,48);
  let budget=null,active=null,winner=null;
  for(const [index,e] of trace.entries()){
@@ -69,6 +74,20 @@ function auditTrace(trace,seats,outcome,decksForMatch){
      const before=zone.get(e.id);
      assert.deepEqual(before,{zone:e.from,seat:e.fromOwner});
      zone.set(e.id,{zone:e.to,seat:e.owner});
+     if(e.to!=='field')transformed.delete(e.id);
+   }
+   if(e.name==='transform-woodland'){
+     assert.equal(printedType.get(e.id),'信徒');assert.equal(zone.get(e.id).zone,'field');transformed.add(e.id);
+   }
+   if(e.name==='stardust-lock'&&e.id.endsWith(':vir24'))lockedDust.set(e.id,e);
+   if(e.name==='rat-king-check'){
+     assert.equal(lockedDust.get(e.id)?.met,true);
+     assert.equal(printedType.get(e.id),'魔法');assert.ok(e.id.endsWith(':vir24'));
+     assert.deepEqual(zone.get(e.id),{zone:'limbo',seat:e.owner});
+     const candidates=[...zone].filter(([id])=>printedType.get(id)==='信徒');
+     assert.equal(e.exile,candidates.filter(([,z])=>z.zone==='exile'&&z.seat===e.owner).length);
+     assert.equal(e.remaining,candidates.filter(([id,z])=>z.zone==='field'&&!transformed.has(id)).length);
+     ratCheck=e;
    }
    if(e.name==='turn-start'){
      assert.equal(e.actions,e.turn===1?1:2);
@@ -88,6 +107,8 @@ function auditTrace(trace,seats,outcome,decksForMatch){
      else if(e.reason==='empty-deck-ritual-not-executed'){
        assert.equal(winner,1-active);
        assert.ok(![...zone.values()].some(z=>z.seat===active&&z.zone==='deck'));
+     }else if(e.reason==='rat-king'){
+       assert.equal(ratCheck?.seq,index-1);assert.equal(ratCheck.owner,winner);assert.ok(ratCheck.exile>ratCheck.remaining);
      }else assert.fail('Unknown terminal reason '+e.reason);
    }
  }
@@ -110,7 +131,7 @@ function variantDeck(swaps) {
 function replay(seed,customFirst,{withTrace=false,moveLimit=340,swaps=[],pilot=policy,opponent='white-fox',challenger='custom'}={}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid uint32 seed');
  const seats=customFirst?['custom','original']:['original','custom'];
- const prebuilt={'white-fox':catalogs.fox,crow:catalogs.cro,gate:catalogs.dor,asylum:catalogs.asy,moth:catalogs.mot,kitchen:catalogs.kit};
+ const prebuilt={'white-fox':catalogs.fox,crow:catalogs.cro,gate:catalogs.dor,asylum:catalogs.asy,moth:catalogs.mot,kitchen:catalogs.kit,virus:catalogs.vir};
  assert.ok(Object.hasOwn(prebuilt,opponent),'Unknown opponent prebuilt');
  assert.ok(challenger==='custom'||Object.hasOwn(prebuilt,challenger)||Object.hasOwn(variants,challenger),'Unknown challenger');
  assert.ok(challenger==='custom'||!swaps.length,'Swaps are only supported for the archived custom list');

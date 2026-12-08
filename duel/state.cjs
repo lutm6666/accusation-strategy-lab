@@ -71,7 +71,7 @@ class Game {
     if(!this.hasSpec(c.printedId))this.fail('Missing playable-card handler',{id,printedId:c.printedId});
     const spec=this.handlers instanceof Map?this.handlers.get(c.printedId):this.handlers[c.printedId];
     if(!spec||typeof spec!=='object')this.fail('Invalid playable-card handler',{id,printedId:c.printedId});
-    return this.muted(id)?{}:spec;
+    return c.parasite||this.muted(id)?{}:spec;
   }
   attachmentEffect(id,flag){
     if(!this.hasHostedEffects)return false;
@@ -92,6 +92,19 @@ class Game {
     const c=this.card(id);
     requireMove(c.type==='follower'&&c.zone==='field'&&[0,1].includes(seat)&&c.owner!==seat,'Invalid control transfer');
     if(c.guardTarget||c.deconstructTarget)this.fail('Control transfer of a supported follower needs a ruling',{id});
+    return this.move(id,'field',seat);
+  }
+  transformWoodland(id,attachment){
+    const c=this.card(id),a=this.card(attachment);
+    requireMove(c.type==='follower'&&c.zone==='field'&&c.sin&&a.attachedTo===id,'Invalid woodland transformation');
+    c.parasite=attachment;c.type='location';c.guard=c.volume;c.locationType='荒野';c.sin=false;
+    this.event('transform-woodland',{id,attachment,guard:c.guard});
+    return true;
+  }
+  seizeWoodland(id,seat){
+    const c=this.card(id);
+    requireMove(c.type==='location'&&c.parasite&&c.zone==='field'&&c.owner!==seat,'Invalid transformed woodland transfer');
+    if(this.cardsIn(c.owner,'field',x=>x.guardTarget===id).length)this.fail('Control transfer of a guarded woodland needs a ruling',{id});
     return this.move(id,'field',seat);
   }
   exileDuringAccusation(id){
@@ -217,7 +230,7 @@ class Game {
   }
   stardust(seat){return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin).length;}
   calamity(id){
-    const c=this.card(id);return (c.calamity??0)+this.passive('calamity',c,c.owner,c.type==='ritual'?'ritual_execution':'normal')+(c.type==='ritual'?this.passive('ritualCalamity',c,c.owner,'ritual_execution'):0);
+    const c=this.card(id);return (c.calamity??0)+this.passive('calamity',c,c.owner,c.type==='ritual'?'ritual_execution':'normal')+(c.type==='ritual'?this.passive('ritualCalamity',c,c.owner,'ritual_execution'):c.type==='spell'?this.passive('spellCalamity',c,c.owner,'normal'):0);
   }
   mod(id,stat,delta,expiry='turn'){
     requireMove((this.registry.has(id)||[0,1].includes(id))&&typeof stat==='string'&&Number.isFinite(delta),'Invalid modifier');
@@ -264,6 +277,10 @@ class Game {
     requireMove(zones.has(zone)&&(owner===undefined||[0,1].includes(owner)),'Unknown zone/controller');
     if(from==='exile')this.fail('Cannot move an exiled card',{id,zone});
     if(from==='field'&&zone!=='field'){
+      if(c.attachedTo){
+        const host=this.card(c.attachedTo);
+        if(host.zone==='field'&&host.parasite===id)this.fail('Removing Parasite separately while its transformed host remains needs a ruling',{id,host:host.id});
+      }
       if(c.type==='leader')this.fail('Leader cannot leave field',{id,zone});
       if(c.attachedTo){c.attachedTo=null;zone='discard';owner=fromOwner;}
       this.unguard(id);
@@ -280,6 +297,7 @@ class Game {
     if(from==='field'&&zone!=='field'){
       for(const x of this.cardsIn(null,'field',a=>a.attachedTo===id)){this.move(x.id,'discard',x.owner);}
       for(const x of this.cardsIn(null,'sacrifice',a=>a.sacrificedTo===id)){x.sacrificedTo=null;this.move(x.id,'discard');}
+      if(c.parasite){delete c.parasite;delete c.guard;delete c.locationType;c.type='follower';}
       if(fieldLeft&&!deferFieldLeft&&!this.result)this.fire('fieldLeft',fieldLeft,fieldLeft.owner);
     }
     return c;
@@ -374,7 +392,7 @@ class Game {
   sin(id,value=true){
     const c=this.card(id);requireMove(c.zone==='field'&&c.type==='follower'&&typeof value==='boolean','Must change sin of a field follower');
     if(!value&&this.attachmentEffect(id,'cannotClearHostSin')){this.event('clear-sin-prevented',{id});return false;}
-    if(value&&this.condition(id,'immuneSin')){this.event('sin-prevented',{id});return false;}
+    if(value&&(this.condition(id,'immuneSin')||this.attachmentEffect(id,'preventHostSin'))){this.event('sin-prevented',{id});return false;}
     const changed=c.sin!==value;
     c.sin=value;this.event(value?'sin':'clear-sin',{id});if(value){
       this.unguard(id);
@@ -436,9 +454,9 @@ class Game {
       const ids=this.cardsIn(op,'hand',x=>x.type==='follower'&&!this.condition(x.id,'offering')&&!this.condition(x.id,'cannotAccuse')&&this.voice(x.id,'accuse')>=doom).map(x=>x.id);
       this.event('counter-window',{seat:op,id,kind,doom});
       let response;
-      this.counterSource=id;
+      const previousCounterSource=this.counterSource;this.counterSource=id;
       try{[response]=this.choose(op,'accuse',ids,{min:0,max:1});}
-      finally{this.counterSource=null;}
+      finally{this.counterSource=previousCounterSource??null;}
       if(response!==undefined){
         if(this.condition(response,'immuneSin')&&!this.condition(response,'mayAccuseWhileImmune')&&this.passive('preventAccuseSin',this.card(response),op,'accuse')<=0)this.fail('Countering with a follower that cannot become sinful needs a specific ruling',{id:response,against:id});
         this.event('counter-reveal',{seat:op,id:response,against:id});this.event('effect-nullified',{id,kind,by:response});
@@ -477,6 +495,41 @@ class Game {
     const [target]=this.choose(c.owner,'deconstruct',opts,{min:0,max:1});
     return target?this.deconstructTo(id,target,n):false;
   }
+  isAttachmentSpell(id){
+    const s=this.spec(id);
+    return !!(s.attachmentSpell||s.grantsHolyWar||s.muteHost||s.cannotRaidHost);
+  }
+  playEffectSpell(id,source,allowedZones){
+    const c=this.card(id);
+    requireMove(c.type==='spell'&&c.owner===this.turn&&this.card(source).owner===c.owner&&allowedZones.includes(c.zone),'Invalid effect spell play');
+    const s=this.spec(id);
+    if(typeof s.spell!=='function')this.fail('Missing spell executor',{id});
+    this.event('effect-play',{id,source,from:c.zone});
+    this.event('play',{id,type:c.type});
+    return this.withOrigin({id,printedId:c.printedId,handler:'castSpell'},()=>this.castSpell(id,c,s));
+  }
+  castSpell(id,c,s){
+    if(this.stack.filter(o=>o.handler==='castSpell').length>=24)this.fail('Recursive spell play exceeded resolution boundary',{id});
+    this.spellsPlayed.add(c.owner);
+    this.move(id,'limbo');
+    const dust=this.stardust(c.owner),star=integer(c.stardust,0)&&dust>=c.stardust&&this.passive('preventStardust',c,c.owner,'play')<=0;
+    this.event('stardust-lock',{id,dust,cost:c.stardust??null,met:star});
+    const boost=star&&s.starCalamity!==undefined?this.run(id,'starCalamity',{star,dust}):0;
+    if(!Number.isInteger(boost)||boost<0)this.fail('Stardust calamity adjustment invalid',{id,boost});
+    const doom=this.calamity(id)+boost;
+    this.fire('spellPlayed',{id,doom,star},c.owner);
+    if(this.result)return {cancelled:false,value:false};
+    const r=this.resolveCountered('spell',id,()=>{
+      const value=this.run(id,star&&s.starReplace?'starReplace':'spell',{star,dust});
+      if(star&&s.starExtra&&!this.result){
+        this.event('stardust-extra',{id,baseSucceeded:value!==false});
+        this.run(id,'starExtra',{star,dust,baseSucceeded:value!==false,baseResult:value});
+      }
+      return value;
+    },doom);
+    if(c.zone==='limbo'&&!this.result)this.move(id,'discard');
+    return r;
+  }
   play(id){
     const c=this.card(id),s=this.spec(id);
     requireMove(c.owner===this.turn&&['hand','plot'].includes(c.zone),'Must play own hand or plot card');
@@ -484,32 +537,19 @@ class Game {
     if(this.condition(id,'ascension'))this.fail('Ascension does not belong to validated pilot',{id});
     if(c.type==='spell'&&typeof s.spell!=='function')this.fail('Missing spell executor',{id});
     this.spend(this.playCost(id));this.event('play',{id,type:c.type});
-    if(c.type==='spell'){
-      this.spellsPlayed.add(c.owner);
-      this.move(id,'limbo');
-      const dust=this.stardust(c.owner),star=integer(c.stardust,0)&&dust>=c.stardust&&this.passive('preventStardust',c,c.owner,'play')<=0;
-      this.event('stardust-lock',{id,dust,cost:c.stardust??null,met:star});
-      const boost=star&&s.starCalamity!==undefined?this.run(id,'starCalamity',{star,dust}):0;
-      if(!Number.isInteger(boost)||boost<0)this.fail('Stardust calamity adjustment invalid',{id,boost});
-      const doom=this.calamity(id)+boost;
-      this.fire('spellPlayed',{id,doom,star},c.owner);
-      const r=this.resolveCountered('spell',id,()=>{
-        const value=this.run(id,star&&s.starReplace?'starReplace':'spell',{star,dust});
-        if(star&&s.starExtra&&!this.result){
-          this.event('stardust-extra',{id,baseSucceeded:value!==false});
-          this.run(id,'starExtra',{star,dust,baseSucceeded:value!==false,baseResult:value});
-        }
-        return value;
-      },doom);
-      if(c.zone==='limbo'&&!this.result)this.move(id,'discard');
-      return r;
-    }
+    if(c.type==='spell')return this.castSpell(id,c,s);
     this.move(id,'field');this.event('enter',{id,mode:'play'});
     if(c.type!=='follower')return {cancelled:false};
     const chant=()=>s.chant?this.resolveCountered('chant',id,()=>this.resolveChant(id,false)):null;
     const support=s.guardValue?'guard':s.deconstructValue?'deconstruct':null;
     if(s.guardValue&&s.deconstructValue)this.fail('Multiple simultaneous support abilities are outside this pilot',{id});
-    const applySupport=()=>support==='guard'?this.guarded(id):support==='deconstruct'?this.deconstruct(id):false;
+    const initialOwner=c.owner;
+    const applySupport=()=>{
+      if(support&&c.zone==='field'&&c.owner!==initialOwner&&
+        this.cardsIn(null,'field',x=>x.type===(support==='guard'?'location':'ritual')).length)
+        this.fail('Accused chant transferred before support; support controller needs a ruling',{id,initialOwner,newOwner:c.owner,support});
+      return support==='guard'?this.guarded(id):support==='deconstruct'?this.deconstruct(id):false;
+    };
     const hasTarget=support&&this.cardsIn(c.owner,'field',x=>x.type===(support==='guard'?'location':'ritual')).length;
     let r;
     if(s.chant&&hasTarget){
@@ -551,7 +591,7 @@ class Game {
   eligibleAttackers(seat,{holyWar=false}={}){
     requireMove(seat===0||seat===1,'Invalid attacker seat');
     return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'offering')&&!this.condition(c.id,'cannotAttack')&&
-      !this.attachmentEffect(c.id,'cannotRaidHost')&&this.voice(c.id,'attack')>=1&&(!holyWar||this.hasHolyWar(c.id))).map(c=>c.id);
+      !this.attachmentEffect(c.id,'cannotRaidHost')&&this.passive('preventRaid',c,seat,'attack')<=0&&this.voice(c.id,'attack')>=1&&(!holyWar||this.hasHolyWar(c.id))).map(c=>c.id);
   }
   attackTargetAllowed(seat,id,holyWar=false) {
     const c=this.card(id);
@@ -559,7 +599,7 @@ class Game {
       this.passive('preventAttackTarget',c,c.owner,'attack')<=0;
   }
   raidNeedsRuling(id){
-    return this.condition(id,'immuneSin')&&!this.condition(id,'mayRaidWhileImmune');
+    return (this.condition(id,'immuneSin')||this.attachmentEffect(id,'preventHostSin'))&&!this.condition(id,'mayRaidWhileImmune');
   }
   raidPlans(seat,{free=false,extraVoice=0}={}){
     requireMove(seat===this.turn&&integer(extraVoice,0),'Invalid raid plan request');
@@ -673,6 +713,11 @@ class Game {
     for(const [id,c] of this.registry){
       if(c.id!==id||!zones.has(c.zone)||!id.startsWith(c.originalOwner+':')||![0,1].includes(c.owner))
         invariantFail('Identity or zone invariant',{id,c});
+      if(c.parasite){
+        const attachment=this.registry.get(c.parasite);
+        if(c.zone!=='field'||c.type!=='location'||c.locationType!=='荒野'||c.guard!==c.volume||
+           attachment?.zone!=='field'||attachment?.attachedTo!==id)invariantFail('Transformed woodland invariant',{id});
+      }
       if(c.sin&&(c.zone!=='field'||c.type!=='follower'))invariantFail('Sin applies only to a field follower',{id});
       if(c.guardTarget){
         const target=this.registry.get(c.guardTarget);

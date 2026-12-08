@@ -1,0 +1,177 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {Game,UnsupportedRule}=require('../duel/state.cjs');
+const {catalogs,variants}=require('../duel/decks.cjs');
+const {replay}=require('../duel/match.cjs');
+const handlers=Object.assign({},...['virus','kitchen','moth','asylum','gate','fox-fixed','fox-followers','fox-sites-spells','crow','crow-prebuilt'].map(s=>require('../duel/'+s+'.cjs')));
+const v=n=>'0:vir'+n,f=n=>'1:fox'+n;
+const field=(g,...ids)=>ids.forEach(id=>g.move(id,'field'));
+const hand=(g,...ids)=>ids.forEach(id=>g.move(id,'hand'));
+const bin=(g,...ids)=>ids.forEach(id=>g.move(id,'discard'));
+const event=(g,name,id)=>g.trace.findLast(e=>e.name===name&&(!id||e.id===id));
+const one=({options})=>options.slice(0,1);
+const picked=id=>({options})=>options.includes(id)?[id]:[];
+function setup(picks={},left=catalogs.vir,right=catalogs.fox){
+ const g=new Game({decks:[left,right],handlers,shuffle:x=>x,random:()=>0,choose:x=>picks[x.label]?picks[x.label](x):x.options.slice(0,x.min)});
+ g.mulligan(0);g.mulligan(1);for(const c of g.cardsIn(null,'hand',q=>q.type!=='ritual'))g.move(c.id,'deck');return g;
+}
+function bind(g,id,host){g.move(id,'limbo');g.attach(id,host);}
+test('vir01 lowers only attached opposing field followers and seizes at zero or less once per turn',()=>{
+ const g=setup();
+ field(g,v('01'),f('05'),f('09'),v('11'));bind(g,v('19'),f('05'));bind(g,v('20'),v('11'));
+ assert.equal(g.voice(f('05')),g.card(f('05')).volume-3);assert.equal(g.voice(f('09')),g.card(f('09')).volume);
+ assert.equal(g.voice(v('11')),0);if(g.voice(f('05'))>0)g.mod(f('05'),'voice',-1);
+ assert.ok(g.legalActions(0).some(x=>x.kind==='quick'&&x.id===v('01')));g.quick(v('01'));
+ assert.equal(g.card(f('05')).owner,0);assert.equal(g.voice(f('05')),g.card(f('05')).volume-2-(g.modifiers.length?1:0));
+ assert.throws(()=>g.quick(v('01')),/unavailable/);
+});
+test('vir02 needs four own exiled followers, at seven gains one ritual calamity',()=>{
+ const g=setup();field(g,v('02'),...['05','06','07','08','09','10','11','16'].map(v));
+ for(const id of ['05','06','07','16'])g.exile(v(id));
+ assert.equal(g.ritualReady(v('02')),false);g.exile(v('08'));assert.equal(g.ritualReady(v('02')),true);assert.equal(g.calamity(v('02')),2);
+ for(const id of ['09','10','11'])g.exile(v(id));assert.equal(g.calamity(v('02')),3);
+});
+test('vir03 requires four nature and three live attachments across both sides',()=>{
+ const g=setup();field(g,v('03'),v('07'),v('10'),v('17'),f('05'));
+ for(const id of ['19','20','22'])bind(g,v(id),f('05'));
+ assert.equal(g.ritualReady(v('03')),true);g.destroy(f('05'));assert.equal(g.ritualReady(v('03')),false);
+});
+test('vir04 counts distinct field symbols, not reductions or anything in sacrifice',()=>{
+ const g=setup({},variants['virus-moth']);field(g,v('04'),v('16'),v('17'),'0:mot09');
+ assert.equal(g.ritualReady(v('04')),true);
+ g.destroy('0:mot09');g.sacrifice(v('08'),v('04'));assert.equal(g.ritualReady(v('04')),false);
+});
+test('vir05 adds one field voice penalty per full four taboo, not to hand voice',()=>{
+ const g=setup();field(g,v('05'),v('02'),v('12'),v('15'),v('16'),f('06'));hand(g,f('09'));
+ assert.equal(g.voice(f('06')),g.card(f('06')).volume-1);assert.equal(g.voice(f('09'),'accuse'),g.card(f('09')).volume);
+ g.sin(v('05'));assert.equal(g.voice(f('06')),g.card(f('06')).volume); // A second location already disabled Quarantine reduction.
+});
+test('vir06 seizes an accused follower below holy-site count; accusation still nullifies original chant',()=>{
+ const g=setup({accuse:picked(v('06'))});g.turn=1;
+ field(g,v('14'),v('15'));hand(g,v('06'),f('06'));g.mod(f('06'),'voice',1-g.card(f('06')).volume);
+ g.mod(v('06'),'voice',5);assert.equal(g.play(f('06')).cancelled,true);assert.equal(g.card(f('06')).owner,0);
+ assert.equal(g.card(v('06')).sin,true);
+ const h=setup();field(h,v('14'),f('05'));h.mod(f('05'),'voice',1-h.card(f('05')).volume);
+ assert.equal(h.run(v('06'),'accused',{against:f('05')}),false);
+});
+test('vir07 exiles chosen follower then places exactly two woodlands from discard',()=>{
+ const g=setup({'virus-exile-up-to-two':picked(v('05'))});field(g,v('07'),v('05'));bin(g,v('16'),v('17'));
+ g.triggerChant(v('07'));assert.equal(g.card(v('05')).zone,'exile');
+ assert.ok(['16','17'].every(x=>g.card(v(x)).zone==='field'));
+ const h=setup({'virus-exile-up-to-two':picked(v('05'))});field(h,v('07'),v('05'));bin(h,v('16'));
+ assert.throws(()=>h.triggerChant(v('07')),UnsupportedRule);assert.equal(h.result,null);
+});
+test('vir08 sees the exact cast doom before accusation and recovers only from discard',()=>{
+ const g=setup({'virus-exile-own':picked(v('05'))});field(g,v('08'),v('05'));bin(g,v('17'));hand(g,v('19'));
+ g.play(v('19'));assert.equal(g.card(v('05')).zone,'exile');assert.equal(g.card(v('17')).zone,'hand');
+ assert.ok(event(g,'exile',v('05')).seq<event(g,'counter-window',v('19')).seq);
+ const h=setup();field(h,v('08'),v('05'));hand(h,v('20'));h.play(v('20'));
+ assert.equal(h.card(v('05')).zone,'field');
+});
+test('vir09 searches one spell and adds only friendly spell calamity until the turn changes',()=>{
+ const g=setup({'virus-search-spell':picked(v('20'))});field(g,v('09'));
+ g.triggerChant(v('09'));assert.equal(g.card(v('20')).zone,'hand');assert.equal(g.calamity(v('20')),2);
+ assert.equal(g.calamity(v('12')),4);g.end();assert.equal(g.calamity(v('20')),1);
+});
+test('vir10 casts by effect with its own counter window and does not spend a normal action',()=>{
+ const g=setup({'virus-cast':picked(v('20')),accuse:one});field(g,v('10'),v('16'));hand(g,v('20'),f('09'));
+ g.triggerChant(v('10'));assert.equal(g.actions,1);assert.ok(event(g,'effect-play',v('20')));
+ assert.ok(event(g,'effect-nullified',v('20')));assert.equal(g.card(v('20')).zone,'discard');
+});
+test('vir11 hand accusation voice counts enemy sinful followers; field bonus needs a scored ritual',()=>{
+ const g=setup();field(g,f('05'),f('06'));g.sin(f('05'));g.sin(f('06'));hand(g,v('11'));
+ assert.equal(g.voice(v('11'),'accuse'),2);assert.equal(g.voice(v('11')),0);
+ field(g,v('11'));assert.equal(g.calamity(v('20')),1);field(g,v('02'));g.complete(v('02'));assert.equal(g.calamity(v('20')),2);
+});
+test('vir12 chant destroys own woodland and draws; later own-turn destruction adds doom again',()=>{
+ const g=setup();field(g,v('12'),v('16'),v('17'));
+ g.triggerChant(v('12'));assert.equal(g.card(v('16')).zone,'discard');assert.equal(g.calamity(v('20')),2);
+ assert.equal(event(g,'draw').n,1);g.destroy(v('17'));assert.equal(g.calamity(v('20')),3);
+});
+test('vir13 rounds knowledge down and uses strictly below threshold',()=>{
+ const g=setup();field(g,v('13'),v('04'),v('16'),v('06'),v('11'),f('05'),f('06'));
+ g.mod(f('05'),'voice',1-g.card(f('05')).volume);g.mod(f('06'),'voice',2-g.card(f('06')).volume);
+ g.locationAction(v('13'));assert.equal(g.card(f('05')).owner,0);assert.equal(g.card(f('06')).owner,1);
+});
+test('vir14 Lab accepts an attachment in discard, but not another type of spell',()=>{
+ const g=setup({'virus-cast':picked(v('19'))});field(g,v('14'),v('17'),v('11'));bin(g,v('19'),v('18'));
+ g.locationAction(v('14'));assert.equal(event(g,'effect-play',v('19')).from,'discard');assert.equal(g.card(v('19')).zone,'field');
+ assert.equal(g.actions,0);assert.ok(!g.trace.find(e=>e.label==='virus-cast').options.includes(v('18')));
+});
+test('vir15 affects only field voice, ends its reduction with second site, and prohibits threshold raids',()=>{
+ const g=setup();field(g,v('15'),v('12'),f('05'));hand(g,v('11'));
+ assert.equal(g.voice(v('12')),0);assert.equal(g.voice(f('05')),g.card(f('05')).volume-1);assert.equal(g.voice(v('11'),'accuse'),0);
+ field(g,v('17'));assert.equal(g.voice(v('12')),1);assert.ok(!g.eligibleAttackers(0).includes(v('12')));
+ g.mod(v('12'),'voice',1);assert.ok(g.eligibleAttackers(0).includes(v('12')));
+});
+for(const [id,guard,symbols] of [['16',2,['知識','自然','禁忌']],['17',3,['自然','醫藥']]]){
+ test('vir'+id+' blank woodland retains guard and symbols, without a location action',()=>{
+  const g=setup();field(g,v(id));assert.equal(g.guard(v(id)),guard);assert.equal(g.card(v(id)).locationType,'荒野');
+  assert.deepEqual(g.card(v(id)).symbols,symbols);assert.ok(!g.legalActions(0).some(a=>a.kind==='location'&&a.id===v(id)));
+ });
+}
+test('vir18 recovers a spell, then optional starred destruction moves itself to plot',()=>{
+ const g=setup({'virus-search-zone':()=>['discard'],'virus-search-spell':picked(v('20')),'virus-destroy-wood':one});
+ field(g,v('11'),v('05'),v('16'));bin(g,v('20'));hand(g,v('18'));g.play(v('18'));
+ assert.equal(g.card(v('18')).zone,'plot');assert.equal(g.card(v('16')).zone,'discard');assert.equal(g.card(v('20')).zone,'hand');
+});
+test('vir19 attaches -2 and adds a turn-limited nature penalty on the same host',()=>{
+ const g=setup({'virus-attach-vir19':picked(f('05'))});field(g,v('07'),v('12'),v('17'),f('05'));hand(g,v('19'));
+ g.play(v('19'));assert.equal(g.voice(f('05')),g.card(f('05')).volume-5);
+ g.end();assert.equal(g.voice(f('05')),g.card(f('05')).volume-2);g.destroy(f('05'));
+ assert.equal(g.card(v('19')).zone,'discard');
+});
+test('vir20 increases doom by medicine when starred, prevents new sin, and unresolved raid stops',()=>{
+ const g=setup({'virus-attach-vir20':picked(v('05'))});field(g,v('05'),v('08'),v('17'),f('17'));hand(g,v('20'));
+ g.play(v('20'));assert.equal(event(g,'execute',v('20')).doom,3);assert.equal(g.sin(v('05')),false);
+ g.mod(v('05'),'voice',5);g.actions=1;assert.throws(()=>g.attack(0,[v('05')],f('17')),UnsupportedRule);
+ assert.equal(g.result,null);
+});
+test('vir21 checks current voice but uses printed guard and restores printed identity after leaving',()=>{
+ const g=setup({'virus-attach-vir21':picked(f('05'))});field(g,v('05'),v('11'),f('05'));g.sin(f('05'));
+ g.mod(f('05'),'voice',2-g.card(f('05')).volume);hand(g,v('21'));g.play(v('21'));
+ assert.equal(g.card(f('05')).type,'location');assert.equal(g.card(f('05')).locationType,'荒野');assert.equal(g.guard(f('05')),g.card(f('05')).volume);
+ assert.equal(g.card(f('05')).owner,0);g.invariant();g.exile(f('05'));
+ assert.equal(g.card(f('05')).type,'follower');assert.equal(g.card(f('05')).zone,'exile');assert.equal(g.card(v('21')).zone,'discard');
+});
+test('vir22 attached penalty and separate graduated sin effect; stars still resolve without an attachment',()=>{
+ const g=setup({'virus-attach-vir22':picked(f('05')),'virus-sin':picked(f('06'))});
+ field(g,v('05'),v('12'),v('16'),f('05'),f('06'));hand(g,v('22'));g.play(v('22'));
+ assert.equal(g.voice(f('05')),g.card(f('05')).volume-2);assert.equal(g.card(f('06')).sin,true);
+ // Two controlled Anatomists empty the board after the dust check, before the spell.
+ const h=setup({},catalogs.vir,catalogs.vir);
+ h.move('1:vir08','field',0);field(h,v('08'));hand(h,v('22'));
+ h.mod(0,'spellCalamity',1);h.play(v('22'));
+ assert.equal(event(h,'stardust-lock',v('22')).met,true);
+ assert.equal(event(h,'stardust-extra',v('22')).baseSucceeded,false);
+ assert.equal(h.card(v('22')).zone,'discard');
+});
+test('vir23 compares against already-reduced host voice, strict inequality, and leaves unequal controller pointers',()=>{
+ const g=setup({'virus-attach-vir23':picked(v('07')),'virus-seize':picked(f('05'))});
+ field(g,v('07'),v('05'),v('11'),f('05'),f('06'));g.mod(f('05'),'voice',1-g.card(f('05')).volume);g.mod(f('06'),'voice',2-g.card(f('06')).volume);
+ hand(g,v('23'));g.play(v('23'));assert.equal(g.voice(v('07')),2);assert.equal(g.card(f('05')).owner,0);assert.equal(g.card(f('06')).owner,1);
+ const h=setup();field(h,f('05'));bind(h,v('19'),f('05'));h.seize(f('05'),0);assert.equal(h.card(v('19')).owner,0);h.destroy(f('05'));assert.equal(h.card(v('19')).zone,'discard');
+});
+test('vir24 matches both fields and special win uses strict comparison after base resolution',()=>{
+ const g=setup({'virus-rat-first':picked(v('05'))});field(g,...['05','06','07','08','09','10'].map(v),f('05'));
+ g.mod(f('05'),'voice',2-g.card(f('05')).volume);
+ for(const id of ['06','07','10'])g.mod(v(id),'voice',2-g.card(v(id)).volume);
+ hand(g,v('24'));g.play(v('24'));assert.equal(g.result.reason,'rat-king');
+ assert.equal(g.card(f('05')).zone,'exile');assert.equal(g.card(v('09')).zone,'field');
+ const h=setup();field(h,v('05'),f('05'));h.exile(v('05'));
+ assert.equal(h.run(v('24'),'starExtra'),false);assert.equal(h.result,null);
+});
+test('supported seizure and detached parasite stop rather than inventing link/return behavior',()=>{
+ const g=setup();field(g,v('12'),v('16'),f('05'),f('17'));
+ g.guardTo(f('05'),f('17'),1);assert.throws(()=>g.seize(f('05'),0),/supported follower/);
+ const h=setup();field(h,f('05'));h.sin(f('05'));bind(h,v('21'),f('05'));h.transformWoodland(f('05'),v('21'));
+ assert.throws(()=>h.destroy(v('21')),/Removing Parasite/);assert.equal(h.result,null);
+});
+test('Virus paired deck replay is deterministic and conserves 24 unique cards per deck',()=>{
+ for(const k of ['virus-moth','virus-asylum','virus-asylum-draw'])assert.equal(new Set(variants[k].map(c=>c.id)).size,24);
+ for(const first of [false,true]){
+  const opts={challenger:'virus',opponent:'white-fox',withTrace:true};
+  const a=replay(4517,first,opts);assert.deepEqual(a,replay(4517,first,opts));
+ }
+});
