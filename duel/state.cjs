@@ -451,7 +451,7 @@ class Game {
     const lock=this.accusationLocks.get(seat);
     const blocked=lock==='all'||(lock==='chant'&&kind==='chant');
     if(!blocked){
-      const ids=this.cardsIn(op,'hand',x=>x.type==='follower'&&!this.condition(x.id,'offering')&&!this.condition(x.id,'cannotAccuse')&&this.voice(x.id,'accuse')>=doom).map(x=>x.id);
+      const ids=this.cardsIn(op,'hand',x=>x.type==='follower'&&!this.condition(x.id,'ascension')&&!this.condition(x.id,'offering')&&!this.condition(x.id,'cannotAccuse')&&this.voice(x.id,'accuse')>=doom).map(x=>x.id);
       this.event('counter-window',{seat:op,id,kind,doom});
       let response;
       const previousCounterSource=this.counterSource;this.counterSource=id;
@@ -530,13 +530,23 @@ class Game {
     if(c.zone==='limbo'&&!this.result)this.move(id,'discard');
     return r;
   }
-  play(id){
+  play(id,payments=[]){
     const c=this.card(id),s=this.spec(id);
     requireMove(c.owner===this.turn&&['hand','plot'].includes(c.zone),'Must play own hand or plot card');
     if(c.type==='leader')requireMove(this.unlocked(),'Leader locked until first completion');
-    if(this.condition(id,'ascension'))this.fail('Ascension does not belong to validated pilot',{id});
+    const ascend=this.condition(id,'ascension');
+    if(ascend)this.validateAscension(id,payments);
+    else requireMove(Array.isArray(payments)&&payments.length===0,'Non-ascension card cannot use material');
     if(c.type==='spell'&&typeof s.spell!=='function')this.fail('Missing spell executor',{id});
-    this.spend(this.playCost(id));this.event('play',{id,type:c.type});
+    this.spend(this.playCost(id));
+    for(const payment of payments){
+      const material=this.card(payment.id);
+      if(material.zone!=='field'||material.owner!==c.owner||!this.exile(payment.id))
+        this.fail('Ascension material changed before its exile completed',{id,material:material.id});
+      this.event('ascend-payment',{id,material:payment.id,symbol:payment.symbol});
+      if(this.result)return {cancelled:false,value:false};
+    }
+    this.event('play',{id,type:c.type});
     if(c.type==='spell')return this.castSpell(id,c,s);
     this.move(id,'field');this.event('enter',{id,mode:'play'});
     if(c.type!=='follower')return {cancelled:false};
@@ -581,6 +591,55 @@ class Game {
   rebuild(id){
     const c=this.card(id);requireMove(c.owner===this.turn&&c.type==='ritual'&&c.zone==='discard','Need own discarded ritual');
     this.spend(2);this.place(id);this.event('rebuild',{id});
+  }
+  ascensionSlots(id){
+    const rule=this.spec(id);
+    if(!rule.ascension)return [];
+    const needs=rule.ascensionNeeds;
+    if(!needs||!Object.keys(needs).length||Object.values(needs).some(n=>!integer(n,1)))
+      this.fail('Missing executable ascension requirements',{id});
+    return Object.entries(needs).flatMap(([symbol,n])=>Array(n).fill(symbol));
+  }
+  ascensionMaterials(seat,symbol){
+    return this.cardsIn(seat,'field',c=>c.type!=='leader'&&
+      (c.symbols.includes(symbol)||(this.active(c)&&this.condition(c.id,'wildAscensionMaterial')))&&
+      this.passive('preventExile',c,seat,'normal')<=0);
+  }
+  ascensionPlans(id){
+    const c=this.card(id),slots=this.ascensionSlots(id),out=[];
+    if(this.passive('ascensionReduction',c,c.owner,'play')>0)
+      return [{kind:'play',id,ascensionUnverified:true}];
+    const visited=new Set();
+    const visit=(index,used)=>{
+      if(index===slots.length){
+        const key=JSON.stringify([...used].map(p=>p.id).sort());
+        if(!visited.has(key)){visited.add(key);out.push({kind:'play',id,payments:used});}
+        return;
+      }
+      const symbol=slots[index];
+      for(const m of this.ascensionMaterials(c.owner,symbol)){
+        if(!used.some(p=>p.id===m.id))visit(index+1,[...used,{id:m.id,symbol}]);
+      }
+    };
+    visit(0,[]);return out;
+  }
+  validateAscension(id,payments){
+    const c=this.card(id),slots=this.ascensionSlots(id);
+    if(this.passive('ascensionReduction',c,c.owner,'play')>0)
+      this.fail('Ascension reduction floor and allocation need a ruling',{id});
+    requireMove(c.type==='follower'&&Array.isArray(payments)&&payments.every(p=>p&&typeof p.id==='string'&&typeof p.symbol==='string')&&
+      payments.length===slots.length&&distinct(payments.map(p=>p.id))&&
+      slots.every(symbol=>slots.filter(x=>x===symbol).length===payments.filter(p=>p.symbol===symbol).length),'Invalid ascension slots');
+    if(payments.length&&this.cardsIn(c.owner,'field',x=>this.active(x)&&
+      (this.spec(x.id).triggers?.fieldLeft||this.spec(x.id).triggers?.exiled)).length)
+      this.fail('Ascension payment with a pending leave/exile trigger needs a ruling',{id});
+    for(const p of payments){
+      requireMove(this.ascensionMaterials(c.owner,p.symbol).some(m=>m.id===p.id),'Invalid ascension material');
+      const m=this.card(p.id);
+      if(m.attachedTo||m.guardTarget||m.deconstructTarget||this.cardsIn(null,'field',x=>x.attachedTo===m.id||x.guardTarget===m.id||x.deconstructTarget===m.id).length||
+         this.cardsIn(null,'sacrifice',x=>x.sacrificedTo===m.id).length)
+        this.fail('Ascension payment has a linked object',{id,material:m.id});
+    }
   }
   hasHolyWar(id){
     return this.condition(id,'holyWar')||this.attachmentEffect(id,'grantsHolyWar');
@@ -666,7 +725,10 @@ class Game {
     }
     if(this.cardsIn(seat,'deck').length||!out.some(x=>x.kind==='end'))out.push({kind:'end'});
     for(const c of this.cardsIn(seat,null,x=>['hand','plot'].includes(x.zone)))
-      if((c.type!=='leader'||this.unlocked())&&this.actions>=this.playCost(c.id))out.push({kind:'play',id:c.id});
+      if((c.type!=='leader'||this.unlocked())&&this.actions>=this.playCost(c.id)){
+        if(this.condition(c.id,'ascension'))out.push(...this.ascensionPlans(c.id));
+        else out.push({kind:'play',id:c.id});
+      }
     if(this.actions>=this.raidCost(seat))out.push(...this.raidPlans(seat).map(x=>({kind:'attack',...x})));
     if(this.actions>=2)for(const c of this.cardsIn(seat,'discard',x=>x.type==='ritual'))out.push({kind:'rebuild',id:c.id});
     return out;
@@ -696,7 +758,7 @@ class Game {
       this.event('action',{action:{...action}});
       let result;
       switch(action.kind){
-        case 'play':result=this.play(action.id);break;
+        case 'play':result=this.play(action.id,action.payments);break;
         case 'quick':result=this.quick(action.id);break;
         case 'location':result=this.locationAction(action.id);break;
         case 'rebuild':result=this.rebuild(action.id);break;

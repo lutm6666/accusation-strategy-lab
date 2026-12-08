@@ -31,3 +31,5 @@ node duel/report.cjs /tmp/white-fox-report
 ## 擴充試驗
 
 每個教團的卡牌覆蓋表與固定種子試驗另存於 `review/`。最新一批見[疫病中心 24 張／鼠王與自訂牌表](../review/virus-pilot/RESULTS.md)。合計 168 張已接入 1v1 引擎，仍有個別交互作用會明確中止；不等同於已支援 2v2 或其餘 45 張。
+
+紫靈山前置：1v1 引擎已有可驗證的[飛升基礎支付與禁止控訴／效果進場測試](../tests/duel-ascension.test.cjs)。飛升減免、涉及連結與離場觸發的例外仍停在未決；不代表紫靈山牌組已開放模擬。
