@@ -34,11 +34,13 @@ globalThis.ACC_TABLE_DEMO=(()=>{
  const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
  function renderer({types,named,describe,commit,symbols,inspect,showActions}){
+  let prompt=null;
   let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[],hasRendered=false,motion=[],starts=new Map(),running=new Set();
   function cancelMotion(){for(const animation of running)animation.cancel();running.clear();}
   function displayNode(nodes){return [...nodes].find(n=>n.getClientRects().length&&n.getBoundingClientRect().width>0);}
   function rect(node){return node?.getBoundingClientRect();}
   function begin(g,p){
+   prompt=p;
    cancelMotion();starts=new Map();
    for(const node of document.querySelectorAll('[data-table-id][data-table-zone="hand"]'))
     if(node.getClientRects().length)starts.set(node.dataset.tableId,rect(node));
@@ -75,6 +77,11 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     const row=el('div',null,'table-symbols');
     c.symbols.forEach(s=>row.append(el('span',s)));
     x.append(row);
+   }
+   if(c.type==='ritual'&&c.zone==='field'){
+    const tool=globalThis.ACC_RITUAL_PROGRESS;
+    const state=tool?.progress(g,c,globalThis.ACC_CARD_EFFECTS?.ritualConditions?.(c.printedId),prompt);
+    if(state)tool.append(x,state);
    }
    const summary=globalThis.ACC_EFFECTS?.[c.printedId];
    if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(x,c.printedId,summary);
@@ -197,6 +204,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
      const f=fieldBadges(g,c,types), info=el('span',null,'table-tile-info');
      info.append(el('span',f.identity,'table-tile-role'));
      if(f.status)info.append(el('span',f.status,'table-tile-status'));
+     const canRitual=c.type==='ritual'&&actions.some(a=>a.kind==='end'&&a.ritual===c.id);
+     if(canRitual)info.append(el('span','可執行','table-tile-status'));
      b.append(info);
      const data=el('span',null,'table-tile-data');
      if(f.stat)data.append(el('span',f.stat,'table-tile-stat'));
@@ -204,7 +213,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
       const icon=el('span',name+(n>1?'×'+n:''),'table-tile-symbol');icon.dataset.symbol=name;icon.title=name;icon.setAttribute('aria-hidden','true');data.append(icon);
      }
      if(data.childElementCount)b.append(data);
-     b.setAttribute('aria-label',[c.name,f.identity,f.status,f.stat,...f.symbols.map(({name,n})=>name+(n>1?' '+n+' 個':''))].filter(Boolean).join('，'));
+     b.setAttribute('aria-label',[c.name,f.identity,f.status,canRitual?'可執行':null,f.stat,...f.symbols.map(({name,n})=>name+(n>1?' '+n+' 個':''))].filter(Boolean).join('，'));
     }else{
      const token=c.type==='location'?'守護 '+(c.zone==='field'?g.guard(c.id):c.guard??0):c.type==='follower'?(c.sin?'罪惡':'聲量 '+c.volume):types[c.type];
      b.append(el('small',token));

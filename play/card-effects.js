@@ -172,7 +172,8 @@
   if(data.note){const p=el('p','裁定：'+data.note,'table-effect-note');outer.append(p);}
   host.append(outer);
  }
- const api={format,append,ready};
+ const ritualConditions=id=>records.get(id)?.effects.find(e=>e.kind==='ritual')?.conditions;
+ const api={format,append,ready,ritualConditions};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else globalThis.ACC_CARD_EFFECTS=api;
 })();
