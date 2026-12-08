@@ -9,7 +9,7 @@ function mock(cards = [], selections = {}) {
   const calls = [];
   const g = {
     teams: [0, 1],
-    calls, handlers: {},
+    calls, handlers: {}, mayGuard: () => true,
     card: id => items.get(id),
     cardsIn: (owner, zone, predicate = () => true) => [...items.values()].filter(
       c => (owner === null || c.owner === owner) && c.zone === zone && predicate(c)),

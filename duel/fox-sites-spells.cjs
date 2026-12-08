@@ -45,7 +45,7 @@ module.exports = {
         const guard = g.handlers?.[follower.printedId ?? follower.id]?.guardValue ?? follower.guardValue;
         const value = typeof guard === 'function' ? guard(g, target, seat) : guard;
         if (!(value > 0)) return false;
-        const site = one(g, seat, 'fox15-guard', field(g, seat, 'location'));
+        const site = one(g, seat, 'fox15-guard', field(g, seat, 'location', site => g.mayGuard(target,site.id)));
         if (site === undefined) return false;
         g.guardTo(target, site, value);
         return true;

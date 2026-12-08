@@ -1,21 +1,35 @@
 'use strict';
 const assert=require('node:assert/strict');
-const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit','vir','cen'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit','vir','cen','exi'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
 const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
 function build(main,sub,mainIds,subIds){
-  assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
+  assert.ok(main!==sub&&main!=='exi'&&sub!=='exi'&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
   const fixed=catalogs[main].filter(c=>['儀式','教主'].includes(c.type)).map(c=>c.id);
   assert.equal(fixed.length,4);
   const resolve=(ids,faction,n)=>{
     assert.ok(Array.isArray(ids)&&ids.length===n&&new Set(ids).size===n,'Illegal custom slot count or repeated card');
     return ids.map(id=>{
       const card=cards.get(id);
-      assert.ok(card&&id.startsWith(faction)&&!['教主','儀式'].includes(card.type),'Illegal faction/ordinary card slot: '+id);return card;
+      assert.ok(card&&(id.startsWith(faction)||id.startsWith('exi'))&&!['教主','儀式'].includes(card.type),'Illegal faction/ordinary card slot: '+id);return card;
     });
   };
-  return [...fixed.map(id=>cards.get(id)),...resolve(mainIds,main,12),...resolve(subIds,sub,8)];
+  const list=[...fixed.map(id=>cards.get(id)),...resolve(mainIds,main,12),...resolve(subIds,sub,8)];
+  assert.equal(new Set(list.map(c=>c.id)).size,24,'Repeated card across main and secondary slots');
+  return list;
 }
 const variants={
+ 'fox-exiles':build('fox','dor',
+  ['fox05','fox06','fox07','fox08','fox11','fox15','fox18','fox20','exi03','exi04','exi11','exi32'],
+  ['dor05','dor06','dor09','dor15','dor19','exi01','exi16','exi18']),
+ 'cinnabar-exiles':build('cen','vir',
+  ['cen05','cen06','cen07','cen08','cen10','cen12','cen18','cen22','exi05','exi06','exi07','exi17'],
+  ['vir07','vir09','vir12','vir16','vir19','exi08','exi12','exi33']),
+ 'kitchen-exiles':build('kit','mot',
+  ['kit05','kit06','kit07','kit08','kit09','kit10','kit18','kit20','exi02','exi09','exi13','exi15'],
+  ['mot05','mot13','mot17','mot19','mot23','exi10','exi14','exi31']),
+ 'kitchen-exiles-no-dog':build('kit','mot',
+  ['kit05','kit06','kit07','kit08','kit09','kit10','kit18','kit20','exi02','exi09','exi13','exi15'],
+  ['mot05','mot13','mot17','mot19','mot23','exi10','exi14','mot20']),
  'cinnabar-gate':build('cen','dor',
   ['cen05','cen06','cen07','cen08','cen09','cen10','cen11','cen12','cen17','cen18','cen19','cen22'],
   ['dor05','dor06','dor09','dor11','dor15','dor19','dor23','dor24']),

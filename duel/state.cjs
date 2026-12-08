@@ -78,7 +78,11 @@ class Game {
     return this.cardsIn(null,'field',c=>c.attachedTo===id&&
       (this.handlers instanceof Map?this.handlers.get(c.printedId):this.handlers[c.printedId])?.[flag]).length>0;
   }
-  muted(id){return this.card(id).type==='follower'&&this.card(id).zone==='field'&&this.attachmentEffect(id,'muteHost');}
+  muted(id){
+    const c=this.card(id);
+    return c.zone==='field'&&(c.type==='follower'&&this.attachmentEffect(id,'muteHost')||
+      c.type==='leader'&&this.attachmentEffect(id,'muteLeader'));
+  }
   unlinkSupport(id){
     const c=this.card(id);
     requireMove(c.zone==='field'&&c.type==='follower','Invalid support removal');
@@ -420,14 +424,24 @@ class Game {
     }return true;
   }
   unguard(id){const c=this.card(id);if(c.guardTarget){const target=c.guardTarget;c.guardTarget=null;c.guardAmount=0;this.event('unguard',{id,target});} }
+  mayGuard(id,target){
+    const x=this.card(target);
+    return !this.condition(id,'noWoodlandGuard')||x.locationType!=='荒野';
+  }
   guardTo(id,target,n){
     const c=this.card(id),x=this.card(target);
-    requireMove(integer(n,1)&&c.type==='follower'&&!c.sin&&c.zone==='field'&&x.type==='location'&&x.zone==='field'&&x.owner===c.owner,'Invalid guard placement');
-    c.guardTarget=target;c.guardAmount=n;this.event('guard',{id,target,n});return true;
+    requireMove(integer(n,1)&&c.type==='follower'&&!c.sin&&c.zone==='field'&&x.type==='location'&&x.zone==='field'&&x.owner===c.owner&&this.mayGuard(id,target),'Invalid guard placement');
+    c.guardTarget=target;c.guardAmount=n;this.event('guard',{id,target,n});
+    if(this.dynamicLocationTypes&&this.spec(id).makesGuardedWoodland){
+      // Exiles FAQ: the site becomes a Woodland, immediately releasing Swamp Witch.
+      for(const old of this.cardsIn(c.owner,'field',f=>f.guardTarget===target&&!this.mayGuard(f.id,target)))this.unguard(old.id);
+    }
+    return true;
   }
   attach(id,target){
     const c=this.card(id),t=this.card(target);
-    requireMove(c.type==='spell'&&(['limbo','field'].includes(c.zone)||c.zone==='discard'&&this.stack.some(x=>x.id===id&&x.handler==='directDiscardSpell'))&&t.zone==='field'&&['follower','location'].includes(t.type),'Invalid attachment');
+    requireMove(c.type==='spell'&&(['limbo','field'].includes(c.zone)||c.zone==='discard'&&this.stack.some(x=>x.id===id&&x.handler==='directDiscardSpell'))&&t.zone==='field'&&(['follower','location'].includes(t.type)||
+      t.type==='leader'&&t.owner!==c.owner&&this.condition(id,'muteLeader')),'Invalid attachment');
     if(c.zone!=='field')this.move(id,'field');
     c.attachedTo=target;this.hasHostedEffects=true;this.event('attach',{id,target,controller:c.owner});return true;
   }
@@ -479,7 +493,14 @@ class Game {
       if(response!==undefined){
         if(this.condition(response,'immuneSin')&&!this.condition(response,'mayAccuseWhileImmune')&&this.passive('preventAccuseSin',this.card(response),op,'accuse')<=0)this.fail('Countering with a follower that cannot become sinful needs a specific ruling',{id:response,against:id});
         this.event('counter-reveal',{seat:op,id:response,against:id});this.event('effect-nullified',{id,kind,by:response});
-        this.run(response,'accused',{against:id,kind,doom});
+        const responds=typeof this.spec(response).accused==='function';
+        const stations=responds?this.cardsIn(null,'field',x=>this.condition(x.id,'accusationEffectScreen')):[];
+        if(stations.length){
+          const precedence=[this.turn,1-this.turn].map(s=>stations.filter(x=>x.owner===s)).find(a=>a.length>0);
+          const selected=precedence.length===1?precedence[0].id:this.choose(precedence[0].owner,'accusation-effect-screen',precedence.map(x=>x.id))[0];
+          this.event('accusation-effect-nullified',{id:response,by:selected});
+          this.move(selected,'plot');
+        }else this.run(response,'accused',{against:id,kind,doom});
         if(!this.result&&this.card(response).zone==='hand'){
           this.move(response,'field');this.enter(response,'accuse');
           if(this.passive('preventAccuseSin',this.card(response),op,'accuse')<=0)this.sin(response);
@@ -496,7 +517,7 @@ class Game {
     const n=typeof guardValue==='function'?this.run(id,'guardValue'):guardValue;
     if(!n||c.zone!=='field'||c.sin)return false;
     if(!integer(n,1))this.fail('Guard value must be a positive integer',{id,n});
-    const opts=this.cardsIn(c.owner,'field',x=>x.type==='location').map(x=>x.id);
+    const opts=this.cardsIn(c.owner,'field',x=>x.type==='location'&&this.mayGuard(id,x.id)).map(x=>x.id);
     const [target]=this.choose(c.owner,'guard',opts,{min:0,max:1});
     return target?this.guardTo(id,target,n):false;
   }
@@ -516,7 +537,7 @@ class Game {
   }
   isAttachmentSpell(id){
     const s=this.spec(id);
-    return !!(s.attachmentSpell||s.grantsHolyWar||s.muteHost||s.cannotRaidHost);
+    return !!(s.attachmentSpell||s.grantsHolyWar||s.muteHost||s.muteLeader||s.cannotRaidHost);
   }
   playEffectSpell(id,source,allowedZones){
     const c=this.card(id);
@@ -759,8 +780,9 @@ class Game {
       if(!this.result&&this.card(id).zone==='field'&&this.run(id,'raidExileReplacement',event))exileInstead=true;
     }
     for(const id of ids)if(this.card(id).zone==='field')this.sin(id);
-    if(!this.result&&this.card(target).zone==='field'){if(exileInstead)this.exile(target);else this.destroy(target);}
-    for(const [id,fn] of after)if(!this.result)this.withOrigin({id,handler:'afterOwnRaid'},()=>fn(this,id,seat,event));
+    let targetRemoved=false;
+    if(!this.result&&this.card(target).zone==='field')targetRemoved=exileInstead?this.exile(target):this.destroy(target);
+    for(const [id,fn] of after)if(!this.result)this.withOrigin({id,handler:'afterOwnRaid'},()=>fn(this,id,seat,{...event,targetRemoved,exileInstead}));
     return true;
   }
   legalActions(seat){

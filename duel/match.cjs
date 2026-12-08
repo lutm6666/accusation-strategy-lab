@@ -14,7 +14,7 @@ const allSymbols=[...new Set(Object.values(catalogs).flat().flatMap(c=>c.symbols
 const mixed=[...custom.fixedIds,...custom.mainIds,...custom.subIds].map(id=>lookup.get(id));
 const cardSets={original,custom:mixed};
 const selected=[...new Set([...original,...mixed].map(c=>c.id))].sort();
-assert.equal(lookup.size,192);
+assert.equal(lookup.size,213);
 assert.equal(selected.length,32);
 for(const deck of Object.values(cardSets)){
  assert.equal(deck.length,24);assert.equal(new Set(deck.map(c=>c.id)).size,24);assert.ok(deck.every(Boolean));
@@ -32,7 +32,8 @@ const handlers={
  ...require('./moth.cjs'),
  ...require('./kitchen.cjs'),
  ...require('./virus.cjs'),
- ...require('./cinnabar.cjs')
+ ...require('./cinnabar.cjs'),
+ ...require('./exiles.cjs')
 };
 const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
   +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
@@ -42,6 +43,16 @@ function coverage(){
   original:original.some(c=>c.id===id),custom:mixed.some(c=>c.id===id),
   registered:Object.hasOwn(handlers,id),test:'tests/'+testFor(id),hooks:Object.keys(handlers[id]??{}).sort()
  }));
+}
+function allCoverage(){
+ const files={dor:'duel-gate.test.cjs',asy:'duel-asylum.test.cjs',mot:'duel-moth.test.cjs',
+  kit:'duel-kitchen.test.cjs',vir:'duel-virus.test.cjs',cen:'duel-cinnabar.test.cjs',exi:'duel-exiles.test.cjs'};
+ assert.equal(Object.keys(handlers).length,lookup.size);
+ return [...lookup.values()].map(c=>{
+  const id=c.id,h=handlers[id];assert.ok(h&&typeof h==='object','No handler for '+id);
+  return {id,name:c.name,faction:c.faction,source:c.sourceUrl,hooks:Object.keys(h).sort(),
+   test:'tests/'+(id.startsWith('cro')&&+id.slice(3)<5?'duel-crow-prebuilt.test.cjs':files[id.slice(0,3)]??testFor(id))};
+ });
 }
 function seeded(seed,salt){
  let x=(seed^salt)>>>0;
@@ -207,6 +218,7 @@ if(require.main===module){
  const [cmd,...args]=process.argv.slice(2);
  let out;
  if(cmd==='coverage')out=coverage();
+ else if(cmd==='coverage-all')out=allCoverage();
  else if(cmd==='one')out=replay(Number(args[0]??1),args[1]==='custom',{withTrace:true});
  else if(cmd==='batch')out=batch(Number(args[0]),Number(args[1]??1));
  else if(cmd==='find'){
@@ -218,7 +230,7 @@ if(require.main===module){
      if(g.outcome!=='unresolved'){firstCompleted=replay(start+i,side,{withTrace:true});break search;}
    }
    out={probes,firstCompleted};
- }else throw Error('Usage: node duel/match.cjs coverage | one SEED original|custom | batch 10|100|1000 [FIRST_SEED] | find [FIRST_SEED] [LIMIT]');
+ }else throw Error('Usage: node duel/match.cjs coverage | coverage-all | one SEED original|custom | batch 10|100|1000 [FIRST_SEED] | find [FIRST_SEED] [LIMIT]');
  process.stdout.write(JSON.stringify(out,null,2)+'\n');
 }
-module.exports={coverage,replay,batch,seeded,variantDeck};
+module.exports={coverage,allCoverage,replay,batch,seeded,variantDeck};
