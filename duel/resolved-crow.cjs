@@ -53,5 +53,14 @@ function run(dir){
  }
  return {replay:summarize(repeat),regression:compareOriginal(repeat),validation:summarize(validation)};
 }
-if(require.main===module)process.stdout.write(JSON.stringify(run(process.argv[2]),null,2)+'\n');
+if(require.main===module){
+ const target=process.argv[2];
+ let data;
+ if(target==='--crow-aware'){
+  const games=sample(2856,500,require('./crow-aware-policy.cjs'));
+  if(process.argv[3])writeLedgers(process.argv[3],games);
+  data=summarize(games);
+ }else data=run(target);
+ process.stdout.write(JSON.stringify(data,null,2)+'\n');
+}
 module.exports={summarize,compareOriginal,run};

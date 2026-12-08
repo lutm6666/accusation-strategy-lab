@@ -133,5 +133,6 @@ module.exports = {
     guardValue: 1,
     immuneSin: true,
     mayRaidWhileImmune: true, // Player-confirmed for 櫻華; not a rule for all immune cards.
+    mayAccuseWhileImmune: true, // Separate player confirmation: entry still occurs, without sin.
   },
 };

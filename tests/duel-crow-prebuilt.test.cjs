@@ -76,10 +76,26 @@ test('cro14 can raid twice without sin; other attackers and action payment remai
  assert.equal(g.card(c('14')).sin,false);assert.equal(g.card(c('05')).sin,true);
  assert.equal(g.actions,0);assert.equal(g.card(f('18')).zone,'discard');assert.equal(g.card(f('17')).zone,'discard');
 });
-test('cro14 ruling is card-specific: Sakurahana still needs an accusation ruling',()=>{
- const g=fixture({accuse:o=>o.slice(0,1)});to(g,'hand',c('21'),f('14'));
- assert.throws(()=>g.play(c('21')),/Countering with a follower that cannot become sinful/);
- assert.equal(g.card(f('14')).zone,'hand');
+test('fox14 may accuse at voice 1, enters without sin, but does not get a normal-entry guard',()=>{
+ const g=fixture({accuse:o=>o.slice(0,1)});to(g,'hand',c('21'),f('14'));to(g,'field',f('17'));
+ assert.equal(g.voice(f('14'),'accuse'),1);assert.equal(g.play(c('21')).cancelled,true);
+ assert.equal(g.card(f('14')).zone,'field');assert.equal(g.card(f('14')).sin,false);
+ assert.equal(g.card(f('14')).guardTarget,null);assert.equal(g.card(f('17')).zone,'field');
+ assert.ok(g.trace.some(e=>e.name==='sin-prevented'&&e.id===f('14')));
+});
+test('fox14 still cannot accuse above its voice and the immunity exception is not generic',()=>{
+ const g=fixture({accuse:o=>o.slice(0,1)});to(g,'hand',c('21'),f('14'));to(g,'field',c('05'),c('06'),c('07'));
+ assert.equal(g.play(c('21')).cancelled,false);assert.equal(g.card(f('14')).zone,'hand');
+ const h=fixture({accuse:o=>o.slice(0,1)});to(h,'hand',c('21'),f('14'));
+ h.handlers={...handlers,fox14:{...handlers.fox14,mayAccuseWhileImmune:false}};
+ assert.throws(()=>h.play(c('21')),/Countering with a follower that cannot become sinful/);
+ assert.equal(h.card(f('14')).zone,'hand');
+});
+test('Crow match formerly blocked by fox14 accusation replays to a terminal result',()=>{
+ const opts={opponent:'crow',challenger:'white-fox',withTrace:true};
+ const g=replay(2758,false,opts);assert.notEqual(g.outcome,'unresolved');
+ const e=g.trace.find(e=>e.name==='counter-reveal'&&e.id.endsWith(':fox14'));
+ assert.ok(e);assert.ok(g.trace.some(ev=>ev.seq>e.seq&&ev.name==='sin-prevented'&&ev.id===e.id));
 });
 test('cro15 rounds down decay count and enemy chooses their own discard',()=>{
  const g=fixture({ 'crow-discard':o=>o.slice(-1)});to(g,'field',c('09'),c('19'));to(g,'hand',c('15'),f('05'),f('06'));g.play(c('15'));
@@ -134,4 +150,12 @@ test('full Crow prebuilt deterministically completes formerly blocked accusation
   assert.notEqual(valid.outcome,'unresolved');assert.equal(valid.trace.at(-1).name,'win');
   assert.equal(replay(seed,first,opts).traceSha256,valid.traceSha256);
  }
+});
+test('Crow-aware pilot prioritizes the three-location ritual using public state',()=>{
+ const g=fixture();
+ const base=require('../duel/policy.cjs'), tuned=require('../duel/crow-aware-policy.cjs');
+ assert.equal(base.selectAction(g,0,g.legalActions(0)).id,c('02'));
+ assert.equal(tuned.selectAction(g,0,g.legalActions(0)).id,c('03'));
+ to(g,'field',c('03'),c('16'),c('17'));to(g,'hand',c('18'),c('05'));
+ assert.equal(tuned.selectAction(g,0,g.legalActions(0)).id,c('18'));
 });

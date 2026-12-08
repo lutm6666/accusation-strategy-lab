@@ -26,3 +26,5 @@
 進一步研究：[狐渡與白衣武士單卡拆解](review/white-fox-ablation/RESULTS.md)｜[鴉教團預組試跑、逐卡覆蓋與待確認裁定](review/crow-prebuilt/RESULTS.md)。
 
 鴉雛裁定確認後，見 [白狐／橋控對鴉預組的跨牌組驗證](review/crow-prebuilt/resolved/RESULTS.md)。
+
+櫻華控訴裁定確認後，見 [鴉預組完整配對與打法敏感度比較](review/crow-prebuilt/final/RESULTS.md)。

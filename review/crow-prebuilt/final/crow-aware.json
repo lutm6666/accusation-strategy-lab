@@ -1,0 +1,44 @@
+{
+  "seedFirst": 2856,
+  "seedCount": 500,
+  "policyId": "public-crow-ritual-priority-v1",
+  "results": {
+    "whiteFox": {
+      "complete": 999,
+      "unresolved": 1,
+      "stops": {
+        "fox23: unresolved equal-count destruction with insufficient enemy followers": 1
+      },
+      "challengerWins": 684,
+      "crowWins": 315,
+      "challengerFirstWins": 333,
+      "challengerSecondWins": 351,
+      "challengerWinRate": null
+    },
+    "custom": {
+      "complete": 1000,
+      "unresolved": 0,
+      "stops": {},
+      "challengerWins": 698,
+      "crowWins": 302,
+      "challengerFirstWins": 326,
+      "challengerSecondWins": 372,
+      "challengerWinRate": 0.698
+    },
+    "bridge": {
+      "complete": 1000,
+      "unresolved": 0,
+      "stops": {},
+      "challengerWins": 715,
+      "crowWins": 285,
+      "challengerFirstWins": 336,
+      "challengerSecondWins": 379,
+      "challengerWinRate": 0.715
+    }
+  },
+  "bridgeVersusCustom": {
+    "valid": 1000,
+    "lossToWin": 129,
+    "winToLoss": 112
+  }
+}
