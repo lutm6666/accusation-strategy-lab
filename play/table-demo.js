@@ -24,10 +24,16 @@ globalThis.ACC_TABLE_DEMO=(()=>{
   }
   return frames;
  }
+ function plotEntries(g,seat,actions){
+  return g.cardsIn(seat,'plot').map(card=>({
+   card,locked:card.type==='leader'&&!g.unlocked(),
+   playable:seat===0&&actions.some(a=>a.kind==='play'&&a.id===card.id)
+  }));
+ }
  const publicZones=new Set(['field','plot','score','discard','exile']);
  const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
- function renderer({types,named,describe,commit,symbols,inspect}){
+ function renderer({types,named,describe,commit,symbols,inspect,showActions}){
   let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[],hasRendered=false,motion=[],starts=new Map(),running=new Set();
   function cancelMotion(){for(const animation of running)animation.cancel();running.clear();}
   function displayNode(nodes){return [...nodes].find(n=>n.getClientRects().length&&n.getBoundingClientRect().width>0);}
@@ -63,6 +69,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    if(Number.isInteger(c.calamity))states.push('災厄 '+c.calamity);
    if(Number.isInteger(c.stardust))states.push('星塵門檻 '+c.stardust);
    x.append(el('div',states.filter(Boolean).join(' · '),'table-card-stats'));
+   if(c.zone==='plot'&&c.type==='leader'&&!g.unlocked())
+    x.append(el('p','教主尚未解鎖：任一方完成第一張儀式後才能打出。','table-link'));
    if(c.symbols.length){
     const row=el('div',null,'table-symbols');
     c.symbols.forEach(s=>row.append(el('span',s)));
@@ -93,7 +101,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     button.type='button';
     button.addEventListener('click',()=>{
      if(direct.length===1&&!a.payments)commit(direct[0].i);
-     else document.getElementById('battle-decision').scrollIntoView({block:'start',behavior:'smooth'});
+     else showActions();
     });x.append(button);
    }
    if(guardTargets.includes(c.id)){
@@ -256,12 +264,30 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     return a.finished.catch(()=>{}).finally(()=>{ghost.remove();running.delete(a);});
    }));
   }
+  function plot(g,labels,host,button){
+   const sections=[];let total=0;
+   for(const seat of [0,1]){
+    const entries=plotEntries(g,seat,actions);total+=entries.length;
+    const section=el('section',null,'table-plot-side');
+    section.append(el('h4',(seat?'電腦':'你')+' · '+labels[seat]+'（'+entries.length+' 張）'));
+    if(!entries.length)section.append(el('p','沒有牌','muted'));
+    for(const {card:c,locked,playable} of entries){
+     const b=el('button',null,'table-plot-entry');b.type='button';
+     b.append(el('strong',c.name),el('span',[types[c.type],locked?'尚未解鎖':playable?'可打出':null].filter(Boolean).join(' · ')));
+     b.addEventListener('click',()=>inspect(c.id));section.append(b);
+    }
+    sections.push(section);
+   }
+   host.replaceChildren(...sections);
+   button.textContent='陰謀區 '+total;
+   button.setAttribute('aria-label','陰謀區，共 '+total+' 張');
+  }
   function recentLine(){
    return [...events].reverse().find(x=>x.event.name!=='turn-start')?.text??'尚未出牌';
   }
-  return {begin,reset,card,row,side,center,mobile,recentLine,animate};
+  return {begin,reset,card,row,side,center,mobile,plot,recentLine,animate};
  }
- return {renderer,fieldBadges,playFrames};
+ return {renderer,fieldBadges,playFrames,plotEntries};
 })();
 
 if(typeof module!=='undefined')module.exports=globalThis.ACC_TABLE_DEMO;

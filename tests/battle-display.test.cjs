@@ -68,3 +68,17 @@ test('animation uses only new public plays and field arrivals, not draws or stat
  assert.deepEqual(playFrames(r.game,before),[{id:'0:fox09',seat:0,type:'follower',lands:true}]);
  assert.deepEqual(playFrames(r.game,r.game.trace.length),[]);
 });
+test('both plot zones expose public cards but only legal player actions mark a card playable',()=>{
+ const {plotEntries}=require('../play/table-demo.js');
+ const g=session({seed:13,first:1,player:'fox',opponent:'cro',level:'basic'},[]).game;
+ const own=plotEntries(g,0,[]),opp=plotEntries(g,1,[]);
+ assert.equal(own.length,1);assert.equal(opp.length,1);
+ assert.equal(own[0].card.type,'leader');assert.equal(own[0].locked,true);
+ assert.equal(opp[0].card.type,'leader');assert.equal(opp[0].locked,true);
+ assert.equal(own[0].playable,false);assert.equal(opp[0].playable,false);
+ // Construct an unlocked UI fixture without changing the real session.
+ const fixture={cardsIn:(...a)=>g.cardsIn(...a),unlocked:()=>true};
+ const actions=[...own,...opp].map(({card})=>({id:card.id,kind:'play'}));
+ assert.equal(plotEntries(fixture,0,actions)[0].playable,true);
+ assert.equal(plotEntries(fixture,1,actions)[0].playable,false);
+});

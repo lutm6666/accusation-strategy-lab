@@ -55,13 +55,16 @@
   catch{$('setup-note').textContent='此自訂牌表不完整或不合法。請回組牌區修正，或用原裝開局。';}
  }
  const named=(g,id)=>g.registry.get(id)?.name??String(id);
- const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols,inspect});
+ const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols,inspect,showActions});
  const mobileView=()=>window.matchMedia('(max-width:740px), (max-height:540px) and (pointer:coarse)').matches;
  function closeDialog(name){const modal=$(name);if(modal?.open)modal.close();}
  function inspect(id){
   const g=last?.game;if(!table||!g?.registry.has(id))return;
   $('card-slot').replaceChildren(table.card(g,g.card(id)));
   if(!$('card-dialog').open)$('card-dialog').showModal();
+ }
+ function showActions(){
+  closeDialog('card-dialog');closeDialog('plot-dialog');openDecision();
  }
  function openDecision(){
   if(!table)return;
@@ -73,6 +76,10 @@
   $('close-choice').addEventListener('click',()=>closeDialog('choice-dialog'));
   $('open-choice').addEventListener('click',openDecision);
   $('mobile-choose').addEventListener('click',openDecision);
+  $('mobile-plot').addEventListener('click',()=>{
+   if(last&&!$('plot-dialog').open)$('plot-dialog').showModal();
+  });
+  $('close-plot').addEventListener('click',()=>closeDialog('plot-dialog'));
   $('close-card').addEventListener('click',()=>closeDialog('card-dialog'));
   $('mobile-end').addEventListener('click',()=>{
    const p=last?.prompt;const i=p?.kind==='action'?p.options.findIndex(a=>a.kind==='end'&&!a.ritual):-1;
@@ -270,6 +277,7 @@
    else {closeDialog('choice-dialog');$('journal').before(decision);}
    table.mobile(g,labels,[$('mobile-opp'),$('mobile-self'),$('mobile-hand')]);
    $('mobile-event').textContent=table.recentLine();
+   table.plot(g,labels,$('plot-slot'),$('mobile-plot'));
    const mobileAction=$('mobile-choose');
    mobileAction.textContent=stopped||g.result?'查看結果':p?.kind==='mulligan'?'選擇調度':p?.kind==='choice'?'回到選擇':'可用行動';
    $('mobile-end').hidden=!(p?.kind==='action'&&g.cardsIn(0,'deck').length>0&&!p.options.some(a=>a.kind==='end'&&a.ritual));
@@ -322,12 +330,12 @@
  }
  function commit(answer){
   if(!active||!last?.prompt||last?.stopped)return;
-  closeDialog('card-dialog');
+  closeDialog('card-dialog');closeDialog('plot-dialog');
   commands.push({key:last.prompt.key,answer});
   run();
  }
  function reset(){
-  closeDialog('choice-dialog');closeDialog('card-dialog');
+  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');
   renderEpoch++;active=false;config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }

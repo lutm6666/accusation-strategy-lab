@@ -112,7 +112,7 @@
  .table-mobile-pager button{padding:.08rem .16rem;min-width:27px;min-height:37px}
  .table-mobile-empty{margin:0;color:#d2c6d1;font-size:.8rem;padding:.2rem}
  #battle-mobile-event{flex:none;margin:0;padding:.24rem .39rem;line-height:1.27;font-size:.78rem;background:#392d27;color:#f8e1c5;border-radius:.36rem;overflow-wrap:anywhere}
- .table-mobile-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.32rem;flex:none}
+ .table-mobile-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.32rem;flex:none}
  .table-mobile-actions button{justify-content:center;min-height:41px;text-align:center;padding:.25rem;font-size:.85rem}
  .table-dialog{max-height:92vh;max-height:92dvh}
 }
@@ -134,3 +134,10 @@
 .table-tile-symbol:is([data-symbol=夜幕],[data-symbol=凋零],[data-symbol=禁忌]){background:#493958;color:#f2dbff}
 .table-tile-symbol[data-symbol=灰燼]{background:#41434a;color:#f1ece3}
 @media(prefers-reduced-motion:reduce){.table-play-flight{display:none}}
+
+.table-plot-note{font-size:.87rem;margin:.15rem 0 .55rem}
+.table-plot-side{margin:.45rem 0;border-top:1px solid #b698ac55;padding-top:.35rem}
+.table-plot-side h4{margin:.12rem 0 .35rem;font-size:.9rem;color:#ead6b7}
+.table-plot-side p{margin:.12rem 0;font-size:.87rem}
+.table-plot-entry{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:.45rem;width:100%;min-height:44px;margin:.24rem 0}
+.table-plot-entry span{font-size:.78rem;color:#ead6b7}
