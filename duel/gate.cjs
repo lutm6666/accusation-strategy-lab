@@ -43,11 +43,11 @@ module.exports={
   if(!target)return false;
   const deck=g.cardsIn(seat,'deck');
   if(!deck.length)return false;
-  if(deck.length===1)g.fail('Door Surveyor sacrificing two from a one-card deck needs a ruling',{remaining:1,seat});
+  // Project ruling: if only one card is left, sacrifice that last card.
   // The ritual is selected before any identities of top-deck cards are available to the chooser.
   return chooseSacrifice(g,seat,deck.slice(0,2).map(c=>c.id),target);
  }},
- dor08:{deconstructValue:1,immuneSin:true},
+ dor08:{deconstructValue:1,immuneSin:true,mayRaidWhileImmune:true,mayAccuseWhileImmune:true},
  dor09:{chant(g,_id,seat){return recoverSpell(g,seat);},deconstructValue:1},
  dor10:{chant(g,_id,seat){
   return repeat(field(g,seat,'location',c=>c.locationType==='圖書館').length,()=>{

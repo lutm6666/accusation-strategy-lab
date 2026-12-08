@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const catalogs=Object.fromEntries(['fox','cro','dor'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const catalogs=Object.fromEntries(['fox','cro','dor','asy'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
 const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
 function build(main,sub,mainIds,subIds){
   assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
@@ -21,6 +21,12 @@ const variants={
   ['fox05','fox06','fox08','fox13','fox15','fox16','fox18','fox19']),
  'gate-crow':build('dor','cro',
   ['dor05','dor06','dor07','dor08','dor09','dor10','dor11','dor15','dor16','dor19','dor23','dor24'],
-  ['cro06','cro07','cro08','cro09','cro10','cro18','cro19','cro22'])
+  ['cro06','cro07','cro08','cro09','cro10','cro18','cro19','cro22']),
+ 'asylum-gate':build('asy','dor',
+  ['asy06','asy07','asy09','asy11','asy12','asy14','asy15','asy16','asy17','asy19','asy21','asy23'],
+  ['dor05','dor06','dor09','dor11','dor15','dor19','dor21','dor24']),
+ 'asylum-crow':build('asy','cro',
+  ['asy05','asy07','asy09','asy11','asy12','asy14','asy15','asy16','asy17','asy19','asy21','asy23'],
+  ['cro05','cro06','cro07','cro10','cro16','cro17','cro21','cro23'])
 };
 module.exports={catalogs,build,variants};

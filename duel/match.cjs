@@ -14,7 +14,7 @@ const allSymbols=[...new Set(Object.values(catalogs).flat().flatMap(c=>c.symbols
 const mixed=[...custom.fixedIds,...custom.mainIds,...custom.subIds].map(id=>lookup.get(id));
 const cardSets={original,custom:mixed};
 const selected=[...new Set([...original,...mixed].map(c=>c.id))].sort();
-assert.equal(lookup.size,72);
+assert.equal(lookup.size,96);
 assert.equal(selected.length,32);
 for(const deck of Object.values(cardSets)){
  assert.equal(deck.length,24);assert.equal(new Set(deck.map(c=>c.id)).size,24);assert.ok(deck.every(Boolean));
@@ -27,7 +27,8 @@ const handlers={
  ...require('./fox-sites-spells.cjs'),
  ...require('./crow.cjs'),
  ...require('./crow-prebuilt.cjs'),
- ...require('./gate.cjs')
+ ...require('./gate.cjs'),
+ ...require('./asylum.cjs')
 };
 const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
   +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
@@ -107,7 +108,7 @@ function variantDeck(swaps) {
 function replay(seed,customFirst,{withTrace=false,moveLimit=340,swaps=[],pilot=policy,opponent='white-fox',challenger='custom'}={}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid uint32 seed');
  const seats=customFirst?['custom','original']:['original','custom'];
- const prebuilt={'white-fox':catalogs.fox,crow:catalogs.cro,gate:catalogs.dor};
+ const prebuilt={'white-fox':catalogs.fox,crow:catalogs.cro,gate:catalogs.dor,asylum:catalogs.asy};
  assert.ok(Object.hasOwn(prebuilt,opponent),'Unknown opponent prebuilt');
  assert.ok(challenger==='custom'||Object.hasOwn(prebuilt,challenger)||Object.hasOwn(variants,challenger),'Unknown challenger');
  assert.ok(challenger==='custom'||!swaps.length,'Swaps are only supported for the archived custom list');

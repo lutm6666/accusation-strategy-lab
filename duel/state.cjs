@@ -24,7 +24,7 @@ class Game {
     this.teams=Object.freeze([0,1]);this.first=first;this.turn=first;this.turnNumber=1;this.actions=1;this.phase='mulligan';
     this.mulliganSeat=first;this.mulliganCount=0;this.result=null;this.trace=[];this.registry=new Map();
     this.quickUsed=new Set();this.spellsPlayed=new Set();this.turnLocks=new Map();this.attackLocks=new Map();this.attackBonuses=new Map();this.accusationLocks=new Map();this.modifiers=[];
-    this.chantDepth=new Map();this.chantsSeen=new Set();this.stack=[];this.reason=null;this.stopped=null;
+    this.chantDepth=new Map();this.chantsSeen=new Set();this.stack=[];this.reason=null;this.hasHostedEffects=false;this.stopped=null;
     for(let seat=0;seat<2;seat++){
       const list=decks[seat];
       requireMove(Array.isArray(list)&&list.length===24&&distinct(list.map(x=>x.id)),'Deck needs 24 unique printed IDs per seat');
@@ -65,7 +65,25 @@ class Game {
     if(!this.hasSpec(c.printedId))this.fail('Missing playable-card handler',{id,printedId:c.printedId});
     const spec=this.handlers instanceof Map?this.handlers.get(c.printedId):this.handlers[c.printedId];
     if(!spec||typeof spec!=='object')this.fail('Invalid playable-card handler',{id,printedId:c.printedId});
-    return spec;
+    return this.muted(id)?{}:spec;
+  }
+  attachmentEffect(id,flag){
+    if(!this.hasHostedEffects)return false;
+    return this.cardsIn(null,'field',c=>c.attachedTo===id&&
+      (this.handlers instanceof Map?this.handlers.get(c.printedId):this.handlers[c.printedId])?.[flag]).length>0;
+  }
+  muted(id){return this.card(id).type==='follower'&&this.card(id).zone==='field'&&this.attachmentEffect(id,'muteHost');}
+  seize(id,seat){
+    const c=this.card(id);
+    requireMove(c.type==='follower'&&c.zone==='field'&&[0,1].includes(seat)&&c.owner!==seat,'Invalid control transfer');
+    if(c.guardTarget||c.deconstructTarget)this.fail('Control transfer of a supported follower needs a ruling',{id});
+    return this.move(id,'field',seat);
+  }
+  exileDuringAccusation(id){
+    const c=this.card(id);
+    requireMove(['hand','limbo','field'].includes(c.zone),'Invalid accusation exile zone');
+    if(c.zone==='field')return this.exile(id);
+    this.move(id,'exile');this.event('exile',{id,owner:c.owner});return true;
   }
   withOrigin(origin,fn){
     this.stack.push(Object.freeze({...origin}));
@@ -123,15 +141,25 @@ class Game {
     else this.mulliganSeat=1-seat;
     this.invariant();
   }
-  fire(name,event){
-    const active=this.cardsIn(null,'field',c=>this.active(c));
+  fire(name,event,onlySeat=null){
+    const active=this.cardsIn(onlySeat,'field',c=>this.active(c));
     const order=active.filter(c=>c.owner===this.turn).concat(active.filter(c=>c.owner!==this.turn));
     const callbacks=order.flatMap(c=>{
       const f=this.spec(c.id).triggers?.[name];return f?[{c,f}]:[];
     });
-    // No simultaneous trigger cards exist in the validated pilot; don't choose their ordering silently.
-    if(callbacks.length>1)this.fail('Ordering multiple triggered handlers is outside the pilot',{name});
-    for(const {c,f} of callbacks){if(typeof f!=='function')this.fail('Invalid trigger',{id:c.id,name});this.withOrigin({id:c.id,handler:'trigger:'+name},()=>f(this,c.id,c.owner,event));}
+    // R10/P01: the active player resolves their simultaneous effects first;
+    // each owner orders their own callbacks. Snapshot identities before resolving.
+    for(const owner of [this.turn,1-this.turn]){
+      const own=callbacks.filter(x=>x.c.owner===owner);
+      const byId=new Map(own.map(x=>[x.c.id,x]));
+      const order=own.length>1?this.choose(owner,'simultaneous-'+name,[...byId.keys()],{min:own.length,max:own.length}):[...byId.keys()];
+      for(const id of order){
+        if(this.result)return;
+        const {c,f}=byId.get(id);
+        if(typeof f!=='function')this.fail('Invalid trigger',{id,name});
+        this.withOrigin({id:c.id,handler:'trigger:'+name},()=>f(this,c.id,owner,event));
+      }
+    }
   }
   active(c){return c.zone==='field'&&!c.sin;}
   passive(stat,target,seat,mode){
@@ -301,6 +329,7 @@ class Game {
   }
   sin(id,value=true){
     const c=this.card(id);requireMove(c.zone==='field'&&c.type==='follower'&&typeof value==='boolean','Must change sin of a field follower');
+    if(!value&&this.attachmentEffect(id,'cannotClearHostSin')){this.event('clear-sin-prevented',{id});return false;}
     if(value&&this.condition(id,'immuneSin')){this.event('sin-prevented',{id});return false;}
     const changed=c.sin!==value;
     c.sin=value;this.event(value?'sin':'clear-sin',{id});if(value){
@@ -319,7 +348,7 @@ class Game {
     const c=this.card(id),t=this.card(target);
     requireMove(c.type==='spell'&&['limbo','field'].includes(c.zone)&&t.zone==='field'&&['follower','location'].includes(t.type),'Invalid attachment');
     if(c.zone==='limbo')this.move(id,'field');
-    c.attachedTo=target;this.event('attach',{id,target,controller:c.owner});return true;
+    c.attachedTo=target;this.hasHostedEffects=true;this.event('attach',{id,target,controller:c.owner});return true;
   }
   ritualDeficit(id,requirements=this.spec(id).symbolNeeds){
     const c=this.card(id);
@@ -362,11 +391,13 @@ class Game {
       try{[response]=this.choose(op,'accuse',ids,{min:0,max:1});}
       finally{this.counterSource=null;}
       if(response!==undefined){
-        if(this.condition(response,'immuneSin')&&!this.condition(response,'mayAccuseWhileImmune'))this.fail('Countering with a follower that cannot become sinful needs a specific ruling',{id:response,against:id});
+        if(this.condition(response,'immuneSin')&&!this.condition(response,'mayAccuseWhileImmune')&&this.passive('preventAccuseSin',this.card(response),op,'accuse')<=0)this.fail('Countering with a follower that cannot become sinful needs a specific ruling',{id:response,against:id});
         this.event('counter-reveal',{seat:op,id:response,against:id});this.event('effect-nullified',{id,kind,by:response});
         this.run(response,'accused',{against:id,kind,doom});
-        if(!this.result){
-          this.move(response,'field');this.event('enter',{id:response,mode:'accuse'});this.sin(response);
+        if(!this.result&&this.card(response).zone==='hand'){
+          this.move(response,'field');this.event('enter',{id:response,mode:'accuse'});
+          if(this.passive('preventAccuseSin',this.card(response),op,'accuse')<=0)this.sin(response);
+          else this.event('accuse-sin-prevented',{id:response});
           if(!this.result)this.fire('afterAccusation',{response,against:id,kind});
         }
         return {cancelled:true,value:false};
@@ -411,6 +442,8 @@ class Game {
       this.event('stardust-lock',{id,dust,cost:c.stardust??null,met:star});
       const boost=star&&s.starCalamity!==undefined?this.run(id,'starCalamity',{star,dust}):0;
       if(!Number.isInteger(boost)||boost<0)this.fail('Stardust calamity adjustment invalid',{id,boost});
+      const doom=this.calamity(id)+boost;
+      this.fire('spellPlayed',{id,doom,star},c.owner);
       const r=this.resolveCountered('spell',id,()=>{
         const value=this.run(id,star&&s.starReplace?'starReplace':'spell',{star,dust});
         if(star&&s.starExtra&&!this.result){
@@ -418,7 +451,7 @@ class Game {
           this.run(id,'starExtra',{star,dust,baseSucceeded:value!==false});
         }
         return value;
-      },this.calamity(id)+boost);
+      },doom);
       if(c.zone==='limbo'&&!this.result)this.move(id,'discard');
       return r;
     }
@@ -450,7 +483,7 @@ class Game {
   locationAction(id){
     const c=this.card(id);requireMove(c.owner===this.turn&&c.type==='location'&&this.active(c)&&!this.locked(c.owner,'location')&&typeof this.spec(id).location==='function','Invalid location action');
     this.spend(1);
-    return this.resolveCountered('location',id,()=>this.run(id,'location'));
+    return this.resolveCountered('location',id,()=>{this.fire('locationTriggered',{id},c.owner);return this.run(id,'location');});
   }
   quick(id){
     const c=this.card(id);requireMove(c.owner===this.turn&&this.active(c)&&typeof this.spec(id).quick==='function'&&!this.quickUsed.has(id)&&(!this.spec(id).canQuick||this.run(id,'canQuick')),'Quick action unavailable');
@@ -462,7 +495,7 @@ class Game {
   }
   eligibleAttackers(seat){
     requireMove(seat===0||seat===1,'Invalid attacker seat');
-    return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'cannotAttack')&&this.voice(c.id,'attack')>=1).map(c=>c.id);
+    return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'cannotAttack')&&!this.attachmentEffect(c.id,'cannotRaidHost')&&this.voice(c.id,'attack')>=1).map(c=>c.id);
   }
   attackTargetAllowed(seat,id) {
     const c=this.card(id);

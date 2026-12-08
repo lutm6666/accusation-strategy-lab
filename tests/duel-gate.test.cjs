@@ -56,17 +56,21 @@ test('dor07 choose ritual, then sacrifice exactly the two hidden top cards',()=>
  x.play(d('07'));assert.deepEqual(x.cardsIn(0,'sacrifice').map(c=>c.id),top);
  assert.ok(at(x,'choice').seq<at(x,'sacrifice').seq);
 });
-test('dor07 half-filled hidden source does not silently resolve, no ritual does nothing',()=>{
+test('dor07 sacrifices the last card, no ritual does nothing and exhaustion is not an immediate loss',()=>{
  const x=g();to(x,'field',d('02'));to(x,'hand',d('07'));to(x,'discard',...x.cardsIn(0,'deck').slice(1).map(c=>c.id));
- assert.throws(()=>x.play(d('07')),/one-card deck/);
+ const top=x.cardsIn(0,'deck')[0].id;x.play(d('07'));
+ assert.equal(x.card(top).sacrificedTo,d('02'));assert.equal(x.cardsIn(0,'deck').length,0);assert.equal(x.result,null);
  const y=g();to(y,'hand',d('07'));const size=y.cardsIn(0,'deck').length;
  y.play(d('07'));assert.equal(y.cardsIn(0,'deck').length,size);
 });
-test('dor08 immune to forced sin, and no extrapolated attack or accusation exception',()=>{
- const x=g();to(x,'field',d('08'),f('18'));assert.equal(x.sin(d('08')),false);
- assert.throws(()=>x.attack(0,[d('08')],f('18')),UnsupportedRule);
+test('dor08 can raid twice or accuse and enter without sin; normal support is not auto-activated on accusation',()=>{
+ const x=g();to(x,'field',d('08'),d('05'),f('18'),f('17'));x.actions=2;
+ assert.equal(x.sin(d('08')),false);x.attack(0,[d('08')],f('18'));x.attack(0,[d('08'),d('05')],f('17'));
+ assert.equal(x.card(d('08')).sin,false);assert.equal(x.card(d('05')).sin,true);assert.equal(x.actions,0);
  const y=g({accuse:({options})=>options.slice(0,1)},'cro');
- to(y,'hand',d('08'),c('21'));y.turn=1;assert.throws(()=>y.play(c('21')),UnsupportedRule);
+ to(y,'hand',d('08'),c('21'));to(y,'field',d('02'));y.turn=1;y.play(c('21'));
+ assert.equal(y.card(c('21')).zone,'discard');assert.equal(y.card(d('08')).zone,'field');
+ assert.equal(y.card(d('08')).sin,false);assert.equal(y.card(d('08')).deconstructTarget,null);
 });
 test('dor09 recovers a spell; an accusation does not suppress its own separate deconstruction',()=>{
  for(const cancel of [false,true]){
@@ -166,7 +170,7 @@ test('dor24 may sacrifice itself from limbo, then counts alchemy and draws after
  assert.equal(x.card(d('24')).sacrificedTo,d('03'));assert.ok(at(x,'sacrifice',d('24')).seq<at(x,'draw').seq);x.invariant();
 });
 test('new Gate mixes are legal 12+8 and full seeded prebuilt and custom matches audit',()=>{
- for(const [key,deck] of Object.entries(variants)){
+ for(const [key,deck] of Object.entries(variants).filter(([name])=>name.startsWith('gate-'))){
   assert.equal(new Set(deck.map(c=>c.id)).size,24);
   assert.equal(deck.slice(4,16).every(c=>c.id.startsWith('dor')),true);
   assert.equal(deck.slice(16).every(c=>c.id.startsWith(key==='gate-fox'?'fox':'cro')),true);

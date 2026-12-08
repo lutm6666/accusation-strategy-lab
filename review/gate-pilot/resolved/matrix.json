@@ -1,0 +1,463 @@
+{
+  "start": 3856,
+  "seedCount": 50,
+  "coverage": [
+    {
+      "id": "dor01",
+      "source": "https://accusation-card-tool.pages.dev/card/dor01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor02",
+      "source": "https://accusation-card-tool.pages.dev/card/dor02/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor03",
+      "source": "https://accusation-card-tool.pages.dev/card/dor03/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor04",
+      "source": "https://accusation-card-tool.pages.dev/card/dor04/",
+      "hooks": [
+        "symbolNeeds",
+        "ritualReady"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor05",
+      "source": "https://accusation-card-tool.pages.dev/card/dor05/",
+      "hooks": [
+        "deconstructValue"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor06",
+      "source": "https://accusation-card-tool.pages.dev/card/dor06/",
+      "hooks": [
+        "deconstructValue",
+        "liveDeconstruction"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor07",
+      "source": "https://accusation-card-tool.pages.dev/card/dor07/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor08",
+      "source": "https://accusation-card-tool.pages.dev/card/dor08/",
+      "hooks": [
+        "deconstructValue",
+        "immuneSin",
+        "mayRaidWhileImmune",
+        "mayAccuseWhileImmune"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor09",
+      "source": "https://accusation-card-tool.pages.dev/card/dor09/",
+      "hooks": [
+        "chant",
+        "deconstructValue"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor10",
+      "source": "https://accusation-card-tool.pages.dev/card/dor10/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor11",
+      "source": "https://accusation-card-tool.pages.dev/card/dor11/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor12",
+      "source": "https://accusation-card-tool.pages.dev/card/dor12/",
+      "hooks": [
+        "becameSinful"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor13",
+      "source": "https://accusation-card-tool.pages.dev/card/dor13/",
+      "hooks": [
+        "soloRaid",
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor14",
+      "source": "https://accusation-card-tool.pages.dev/card/dor14/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor15",
+      "source": "https://accusation-card-tool.pages.dev/card/dor15/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor16",
+      "source": "https://accusation-card-tool.pages.dev/card/dor16/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor17",
+      "source": "https://accusation-card-tool.pages.dev/card/dor17/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor18",
+      "source": "https://accusation-card-tool.pages.dev/card/dor18/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor19",
+      "source": "https://accusation-card-tool.pages.dev/card/dor19/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor20",
+      "source": "https://accusation-card-tool.pages.dev/card/dor20/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor21",
+      "source": "https://accusation-card-tool.pages.dev/card/dor21/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor22",
+      "source": "https://accusation-card-tool.pages.dev/card/dor22/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor23",
+      "source": "https://accusation-card-tool.pages.dev/card/dor23/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": [
+        "partially_available_multi_draw"
+      ]
+    },
+    {
+      "id": "dor24",
+      "source": "https://accusation-card-tool.pages.dev/card/dor24/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    }
+  ],
+  "variants": {
+    "gate-fox": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor07",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor21",
+      "dor24",
+      "fox05",
+      "fox06",
+      "fox08",
+      "fox13",
+      "fox15",
+      "fox16",
+      "fox18",
+      "fox19"
+    ],
+    "gate-crow": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor07",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor23",
+      "dor24",
+      "cro06",
+      "cro07",
+      "cro08",
+      "cro09",
+      "cro10",
+      "cro18",
+      "cro19",
+      "cro22"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/gate/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 49,
+      "opponentWins": 51,
+      "winRate": 0.49,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/gate/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 70,
+      "opponentWins": 30,
+      "winRate": 0.7,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/gate-fox/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 37,
+      "opponentWins": 63,
+      "winRate": 0.37,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-fox/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 82,
+      "opponentWins": 18,
+      "winRate": 0.82,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/gate-crow/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 41,
+      "opponentWins": 59,
+      "winRate": 0.41,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-crow/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 74,
+      "opponentWins": 26,
+      "winRate": 0.74,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-gate-resource-v1/gate/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 54,
+      "opponentWins": 46,
+      "winRate": 0.54,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 12,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 57,
+      "opponentWins": 43,
+      "winRate": 0.57,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 16,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-fox/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 48,
+      "opponentWins": 52,
+      "winRate": 0.48,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-fox/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 56,
+      "opponentWins": 44,
+      "winRate": 0.56,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-crow/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 47,
+      "opponentWins": 53,
+      "winRate": 0.47,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-crow/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 71,
+      "opponentWins": 29,
+      "winRate": 0.71,
+      "issues": {},
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 18,
+        "reason": "ritual-count"
+      }
+    }
+  }
+}
