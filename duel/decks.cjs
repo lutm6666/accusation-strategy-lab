@@ -18,6 +18,15 @@ function build(main,sub,mainIds,subIds){
   return list;
 }
 const variants={
+ 'moth-cinnabar':build('mot','cen',
+  ['mot05','mot06','mot07','mot09','mot10','mot11','mot13','mot17','mot18','mot19','mot20','mot24'],
+  ['cen05','cen06','cen07','cen11','cen17','cen18','cen19','cen22']),
+ 'virus-gate':build('vir','dor',
+  ['vir05','vir06','vir08','vir09','vir10','vir11','vir13','vir14','vir16','vir17','vir19','vir23'],
+  ['dor05','dor06','dor09','dor11','dor15','dor19','dor23','dor24']),
+ 'fox-kitchen':build('fox','kit',
+  ['fox05','fox06','fox07','fox08','fox10','fox11','fox14','fox15','fox17','fox18','fox19','fox20'],
+  ['kit06','kit08','kit10','kit12','kit14','kit15','kit19','kit23']),
  'crow-kitchen':build('cro','kit',
   ['cro05','cro06','cro07','cro09','cro10','cro13','cro15','cro16','cro18','cro19','cro21','cro23'],
   ['kit06','kit08','kit10','kit12','kit14','kit15','kit19','kit22']),

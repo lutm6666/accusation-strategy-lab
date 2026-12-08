@@ -33,13 +33,14 @@ function witnesses(r){
  }
  return found;
 }
-function studyBatch(dir,count=50,opponents=['white-fox','crow']){
+function studyBatch(dir,count=50,opponents=['white-fox','crow'],config={}){
+ const {seedStart=5700,groups=study,pilots=policies,mark=witnesses}=config;
  assert.ok(Number.isInteger(count)&&count>0&&count<=50);
  if(dir)fs.mkdirSync(dir,{recursive:true});
- const result={seedStart:5700,seedCount:count,opponents,swapSeats:true,lists:Object.fromEntries(Object.values(study).map(([n])=>[n,variants[n].map(c=>c.id)])),batches:{}};
- for(const [pair,[variant,native]] of Object.entries(study))for(const policy of policies)for(const opponent of opponents){
+ const result={seedStart,seedCount:count,opponents,swapSeats:true,lists:Object.fromEntries(Object.values(groups).map(([n])=>[n,variants[n].map(c=>c.id)])),batches:{}};
+ for(const [pair,[variant,native]] of Object.entries(groups))for(const policy of pilots)for(const opponent of opponents){
   const row={custom:{wins:0,valid:0,stopped:0},prebuilt:{wins:0,valid:0,stopped:0},bothValid:0,customOnlyWins:0,prebuiltOnlyWins:0,examples:{},witnessGames:{},stops:[]};
-  for(let seed=5700;seed<5700+count;seed++)for(const first of [false,true]){
+  for(let seed=seedStart;seed<seedStart+count;seed++)for(const first of [false,true]){
    const got={};
    for(const [role,challenger] of [['custom',variant],['prebuilt',native]]){
     const r=replay(seed,first,{pilot:policy,opponent,challenger,withTrace:true});got[role]=r.outcome;
@@ -47,7 +48,7 @@ function studyBatch(dir,count=50,opponents=['white-fox','crow']){
     if(dir)fs.writeFileSync(path.join(dir,file),JSON.stringify(r)+'\n');
     if(r.outcome==='unresolved'){row[role].stopped++;row.stops.push({role,seed,first,reason:r.reason,traceSha256:r.traceSha256});continue;}
     row[role].valid++;if(r.outcome==='custom_win')row[role].wins++;
-    if(role==='custom')for(const [id,seq] of Object.entries(witnesses(r))){
+    if(role==='custom')for(const [id,seq] of Object.entries(mark(r))){
      row.witnessGames[id]=(row.witnessGames[id]??0)+1;
      row.examples[id]??={file,seed,first,seq,traceSha256:r.traceSha256};
     }

@@ -1,0 +1,500 @@
+{
+  "newPairs": {
+    "seedStart": 6000,
+    "seedCount": 50,
+    "opponents": [
+      "gate",
+      "virus"
+    ],
+    "swapSeats": true,
+    "lists": {
+      "moth-cinnabar": [
+        "mot01",
+        "mot02",
+        "mot03",
+        "mot04",
+        "mot05",
+        "mot06",
+        "mot07",
+        "mot09",
+        "mot10",
+        "mot11",
+        "mot13",
+        "mot17",
+        "mot18",
+        "mot19",
+        "mot20",
+        "mot24",
+        "cen05",
+        "cen06",
+        "cen07",
+        "cen11",
+        "cen17",
+        "cen18",
+        "cen19",
+        "cen22"
+      ],
+      "virus-gate": [
+        "vir01",
+        "vir02",
+        "vir03",
+        "vir04",
+        "vir05",
+        "vir06",
+        "vir08",
+        "vir09",
+        "vir10",
+        "vir11",
+        "vir13",
+        "vir14",
+        "vir16",
+        "vir17",
+        "vir19",
+        "vir23",
+        "dor05",
+        "dor06",
+        "dor09",
+        "dor11",
+        "dor15",
+        "dor19",
+        "dor23",
+        "dor24"
+      ],
+      "fox-kitchen": [
+        "fox01",
+        "fox02",
+        "fox03",
+        "fox04",
+        "fox05",
+        "fox06",
+        "fox07",
+        "fox08",
+        "fox10",
+        "fox11",
+        "fox14",
+        "fox15",
+        "fox17",
+        "fox18",
+        "fox19",
+        "fox20",
+        "kit06",
+        "kit08",
+        "kit10",
+        "kit12",
+        "kit14",
+        "kit15",
+        "kit19",
+        "kit23"
+      ]
+    },
+    "batches": {
+      "mot:cen/public-board-heuristic-v1/gate": {
+        "custom": {
+          "wins": 8,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 14,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 7,
+        "prebuiltOnlyWins": 13,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "mot:cen/public-board-heuristic-v1/virus": {
+        "custom": {
+          "wins": 80,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 70,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 17,
+        "prebuiltOnlyWins": 7,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "mot:cen/public-wide-faction-v1/gate": {
+        "custom": {
+          "wins": 8,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 30,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 7,
+        "prebuiltOnlyWins": 29,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "mot:cen/public-wide-faction-v1/virus": {
+        "custom": {
+          "wins": 72,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 80,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 11,
+        "prebuiltOnlyWins": 19,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "vir:dor/public-board-heuristic-v1/gate": {
+        "custom": {
+          "wins": 7,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 13,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 6,
+        "prebuiltOnlyWins": 12,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "vir:dor/public-board-heuristic-v1/virus": {
+        "custom": {
+          "wins": 65,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 50,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 23,
+        "prebuiltOnlyWins": 8,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "vir:dor/public-wide-faction-v1/gate": {
+        "custom": {
+          "wins": 13,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 13,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 10,
+        "prebuiltOnlyWins": 10,
+        "examples": {
+          "occultist_recovers_virus_attachment": {
+            "file": "public-wide-faction-v1-virus-gate-gate-6007-1.json",
+            "seed": 6007,
+            "first": true,
+            "seq": 353,
+            "traceSha256": "6d596433e128fd3b20257d214ae09c09b33dbbec7ec57c16006711fbec6ccc1c"
+          }
+        },
+        "witnessGames": {
+          "occultist_recovers_virus_attachment": 1
+        },
+        "stops": []
+      },
+      "vir:dor/public-wide-faction-v1/virus": {
+        "custom": {
+          "wins": 74,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 51,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 29,
+        "prebuiltOnlyWins": 6,
+        "examples": {
+          "occultist_recovers_virus_attachment": {
+            "file": "public-wide-faction-v1-virus-gate-virus-6015-0.json",
+            "seed": 6015,
+            "first": false,
+            "seq": 404,
+            "traceSha256": "05f7590e6de081267e76cc206eea712dcd49e599af5c7103326d312d900d7694"
+          }
+        },
+        "witnessGames": {
+          "occultist_recovers_virus_attachment": 3
+        },
+        "stops": []
+      },
+      "fox:kit/public-board-heuristic-v1/gate": {
+        "custom": {
+          "wins": 14,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 55,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 9,
+        "prebuiltOnlyWins": 50,
+        "examples": {
+          "apprentice_places_fox": {
+            "file": "public-board-heuristic-v1-fox-kitchen-gate-6004-0.json",
+            "seed": 6004,
+            "first": false,
+            "seq": 77,
+            "traceSha256": "fc36d72305c56735dbf93e4abc6e89a762310b81c1ef4ad9defbd7286cf1e955"
+          }
+        },
+        "witnessGames": {
+          "apprentice_places_fox": 11
+        },
+        "stops": []
+      },
+      "fox:kit/public-board-heuristic-v1/virus": {
+        "custom": {
+          "wins": 77,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 87,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 6,
+        "prebuiltOnlyWins": 16,
+        "examples": {
+          "apprentice_places_fox": {
+            "file": "public-board-heuristic-v1-fox-kitchen-virus-6000-1.json",
+            "seed": 6000,
+            "first": true,
+            "seq": 161,
+            "traceSha256": "61ace02b0e8da14aee486d4f7d9af24af4e05ab000d43036fe3051d89a88e9f4"
+          }
+        },
+        "witnessGames": {
+          "apprentice_places_fox": 30
+        },
+        "stops": []
+      },
+      "fox:kit/public-wide-faction-v1/gate": {
+        "custom": {
+          "wins": 17,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 58,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 9,
+        "prebuiltOnlyWins": 50,
+        "examples": {
+          "apprentice_places_fox": {
+            "file": "public-wide-faction-v1-fox-kitchen-gate-6004-0.json",
+            "seed": 6004,
+            "first": false,
+            "seq": 77,
+            "traceSha256": "c1c22d12955f9c286c3081f8f569bbd4ea2e094688b9ea887ce23db28184bcc6"
+          }
+        },
+        "witnessGames": {
+          "apprentice_places_fox": 13
+        },
+        "stops": []
+      },
+      "fox:kit/public-wide-faction-v1/virus": {
+        "custom": {
+          "wins": 81,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 94,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 3,
+        "prebuiltOnlyWins": 16,
+        "examples": {
+          "apprentice_places_fox": {
+            "file": "public-wide-faction-v1-fox-kitchen-virus-6000-1.json",
+            "seed": 6000,
+            "first": true,
+            "seq": 161,
+            "traceSha256": "2accfa42865cbb77d245cdfe81cb63407028fc04a54180e06621261374e33800"
+          }
+        },
+        "witnessGames": {
+          "apprentice_places_fox": 31
+        },
+        "stops": []
+      }
+    }
+  },
+  "followup": {
+    "seedStart": 6000,
+    "seedCount": 50,
+    "opponents": [
+      "gate",
+      "virus"
+    ],
+    "swapSeats": true,
+    "lists": {
+      "asylum-moth": [
+        "asy01",
+        "asy02",
+        "asy03",
+        "asy04",
+        "asy05",
+        "asy07",
+        "asy09",
+        "asy10",
+        "asy11",
+        "asy12",
+        "asy13",
+        "asy14",
+        "asy15",
+        "asy16",
+        "asy17",
+        "asy23",
+        "mot05",
+        "mot06",
+        "mot09",
+        "mot11",
+        "mot13",
+        "mot17",
+        "mot19",
+        "mot20"
+      ]
+    },
+    "batches": {
+      "asy:mot/public-board-heuristic-v1/gate": {
+        "custom": {
+          "wins": 64,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 45,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 34,
+        "prebuiltOnlyWins": 15,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "asy:mot/public-board-heuristic-v1/virus": {
+        "custom": {
+          "wins": 99,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 96,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 4,
+        "prebuiltOnlyWins": 1,
+        "examples": {},
+        "witnessGames": {},
+        "stops": []
+      },
+      "asy:mot/public-frontier-ritual-v1/gate": {
+        "custom": {
+          "wins": 68,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 45,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 38,
+        "prebuiltOnlyWins": 15,
+        "examples": {
+          "deer_target_holy_war": {
+            "file": "public-frontier-ritual-v1-asylum-moth-gate-6003-0.json",
+            "seed": 6003,
+            "first": false,
+            "seq": 157,
+            "traceSha256": "2c790bb88b7e2168527845fd464759e09cdd753de5544afe220a8066bfddde13"
+          }
+        },
+        "witnessGames": {
+          "deer_target_holy_war": 17
+        },
+        "stops": []
+      },
+      "asy:mot/public-frontier-ritual-v1/virus": {
+        "custom": {
+          "wins": 96,
+          "valid": 100,
+          "stopped": 0
+        },
+        "prebuilt": {
+          "wins": 97,
+          "valid": 100,
+          "stopped": 0
+        },
+        "bothValid": 100,
+        "customOnlyWins": 3,
+        "prebuiltOnlyWins": 4,
+        "examples": {
+          "deer_target_holy_war": {
+            "file": "public-frontier-ritual-v1-asylum-moth-virus-6004-1.json",
+            "seed": 6004,
+            "first": true,
+            "seq": 148,
+            "traceSha256": "dc9691127477ad7a5c0caced28e7d126ede83e8e9e9917bc46b15e5835d7c278"
+          }
+        },
+        "witnessGames": {
+          "deer_target_holy_war": 11
+        },
+        "stops": []
+      }
+    }
+  }
+}

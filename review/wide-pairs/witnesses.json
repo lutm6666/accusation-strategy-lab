@@ -1,0 +1,279 @@
+{
+  "occultist_recovers_virus_attachment": {
+    "row": "vir:dor/public-wide-faction-v1/gate",
+    "file": "public-wide-faction-v1-virus-gate-gate-6007-1.json",
+    "seed": 6007,
+    "first": true,
+    "seq": 353,
+    "traceSha256": "6d596433e128fd3b20257d214ae09c09b33dbbec7ec57c16006711fbec6ccc1c",
+    "outcome": "original_win",
+    "excerpt": [
+      {
+        "seq": 353,
+        "turn": 15,
+        "seat": 0,
+        "label": "gate-recover-spell",
+        "options": [
+          "0:dor24",
+          "0:vir23"
+        ],
+        "selected": [
+          "0:vir23"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 354,
+        "turn": 15,
+        "seat": 0,
+        "id": "0:vir23",
+        "from": "discard",
+        "to": "hand",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 355,
+        "turn": 15,
+        "seat": 0,
+        "label": "deconstruct",
+        "options": [
+          "0:vir02",
+          "0:vir03"
+        ],
+        "selected": [
+          "0:vir02"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 356,
+        "turn": 15,
+        "seat": 0,
+        "id": "0:dor09",
+        "target": "0:vir02",
+        "n": 1,
+        "name": "deconstruct"
+      },
+      {
+        "seq": 357,
+        "turn": 15,
+        "seat": 0,
+        "action": {
+          "kind": "end"
+        },
+        "name": "action"
+      },
+      {
+        "seq": 358,
+        "turn": 15,
+        "seat": 0,
+        "label": "ending-discard",
+        "options": [
+          "0:vir04",
+          "0:vir16",
+          "0:vir05",
+          "0:vir14",
+          "0:dor06",
+          "0:vir10",
+          "0:dor23",
+          "0:vir23"
+        ],
+        "selected": [
+          "0:dor23",
+          "0:vir23"
+        ],
+        "name": "choice"
+      }
+    ]
+  },
+  "apprentice_places_fox": {
+    "row": "fox:kit/public-board-heuristic-v1/gate",
+    "file": "public-board-heuristic-v1-fox-kitchen-gate-6004-0.json",
+    "seed": 6004,
+    "first": false,
+    "seq": 77,
+    "traceSha256": "fc36d72305c56735dbf93e4abc6e89a762310b81c1ef4ad9defbd7286cf1e955",
+    "outcome": "original_win",
+    "excerpt": [
+      {
+        "seq": 77,
+        "turn": 4,
+        "seat": 1,
+        "label": "kitchen-search-follower",
+        "options": [
+          "1:fox08",
+          "1:kit06",
+          "1:fox05",
+          "1:fox06",
+          "1:kit15",
+          "1:fox10",
+          "1:kit12",
+          "1:fox11",
+          "1:fox07"
+        ],
+        "selected": [
+          "1:fox06"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 78,
+        "turn": 4,
+        "seat": 1,
+        "id": "1:fox06",
+        "source": "deck",
+        "to": "field",
+        "name": "search-reveal"
+      },
+      {
+        "seq": 79,
+        "turn": 4,
+        "seat": 1,
+        "id": "1:fox06",
+        "from": "deck",
+        "to": "field",
+        "fromOwner": 1,
+        "owner": 1,
+        "name": "zone"
+      },
+      {
+        "seq": 80,
+        "turn": 4,
+        "seat": 1,
+        "id": "1:fox06",
+        "mode": "effect",
+        "name": "enter"
+      },
+      {
+        "seq": 81,
+        "turn": 4,
+        "seat": 1,
+        "count": 14,
+        "name": "shuffle"
+      },
+      {
+        "seq": 82,
+        "turn": 4,
+        "seat": 1,
+        "action": {
+          "kind": "end"
+        },
+        "name": "action"
+      }
+    ]
+  },
+  "deer_target_holy_war": {
+    "row": "asy:mot/public-frontier-ritual-v1/gate",
+    "file": "public-frontier-ritual-v1-asylum-moth-gate-6003-0.json",
+    "seed": 6003,
+    "first": false,
+    "seq": 157,
+    "traceSha256": "2c790bb88b7e2168527845fd464759e09cdd753de5544afe220a8066bfddde13",
+    "outcome": "custom_win",
+    "excerpt": [
+      {
+        "seq": 157,
+        "turn": 8,
+        "seat": 1,
+        "ids": [
+          "1:mot05"
+        ],
+        "target": "0:dor07",
+        "total": 4,
+        "guard": 1,
+        "free": false,
+        "extraVoice": 0,
+        "bonus": 0,
+        "holyWar": true,
+        "name": "attack"
+      },
+      {
+        "seq": 158,
+        "turn": 8,
+        "seat": 1,
+        "id": "1:mot05",
+        "name": "sin"
+      },
+      {
+        "seq": 159,
+        "turn": 8,
+        "seat": 1,
+        "id": "0:dor07",
+        "from": "field",
+        "to": "discard",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 160,
+        "turn": 8,
+        "seat": 1,
+        "id": "0:dor07",
+        "owner": 0,
+        "name": "destroy"
+      },
+      {
+        "seq": 161,
+        "turn": 8,
+        "seat": 1,
+        "action": {
+          "kind": "play",
+          "id": "1:asy16"
+        },
+        "name": "action"
+      },
+      {
+        "seq": 162,
+        "turn": 8,
+        "seat": 1,
+        "n": 1,
+        "remaining": 0,
+        "name": "spend"
+      }
+    ],
+    "earlier": [
+      {
+        "seq": 119,
+        "turn": 6,
+        "seat": 0,
+        "label": "moth-deer-minimum",
+        "options": [
+          "0:dor07"
+        ],
+        "selected": [
+          "0:dor07"
+        ],
+        "name": "choice"
+      },
+      {
+        "seq": 120,
+        "turn": 6,
+        "seat": 1,
+        "id": "0:dor07",
+        "from": "hand",
+        "to": "field",
+        "fromOwner": 0,
+        "owner": 0,
+        "name": "zone"
+      },
+      {
+        "seq": 121,
+        "turn": 6,
+        "seat": 1,
+        "id": "0:dor07",
+        "mode": "effect",
+        "name": "enter"
+      },
+      {
+        "seq": 122,
+        "turn": 6,
+        "seat": 1,
+        "id": "0:dor07",
+        "name": "sin"
+      }
+    ]
+  }
+}
