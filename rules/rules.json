@@ -18,6 +18,16 @@
       "publicImages": false,
       "reference": "COMPLETE_RULEBOOK.md"
     },
+    "epidemic_and_ascension_print_original": {
+      "title": "控訴-疫與飛升-規則紙255x180mm.pdf",
+      "pages": 4,
+      "sha256": "2c9d7e9365b1fa86e6d7cbc84a32bf3ae779d336a7aaed607f71e628f55babef",
+      "negativeRestrictionsTakePriority": {
+        "page": 3,
+        "rule": 7
+      },
+      "ascensionPage": 4
+    },
     "repository_recorded_external": {
       "reference": "RULINGS.md",
       "independentlyRechecked": false,

@@ -696,9 +696,11 @@ class Game {
     if(payments.length&&this.cardsIn(c.owner,'field',x=>this.active(x)&&
       (this.spec(x.id).triggers?.fieldLeft||this.spec(x.id).triggers?.exiled&&
        payments.some(a=>this.card(a.id).type==='follower')&&
-       // While the Bridge remains, it only recovers an existing discard card.
-       // Paid materials enter exile, so their order does not alter that discard pool.
-       !(x.printedId==='cen17'&&!payments.some(a=>a.id===x.id)))).length)
+       // Bridge order can change recovery only when the Bridge is paid and
+       // its controller has a discard to recover. Linked payments still stop below:
+       // attachments or offerings could otherwise fill an initially empty discard.
+       !(x.printedId==='cen17'&&(!payments.some(a=>a.id===x.id)||
+         !this.cardsIn(c.owner,'discard').length)))).length)
       this.fail('Ascension payment with a pending leave/exile trigger needs a ruling',{id});
     for(const p of payments){
       requireMove(this.ascensionMaterials(c.owner,p.symbol).some(m=>m.id===p.id),'Invalid ascension material');

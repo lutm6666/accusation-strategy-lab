@@ -1,0 +1,1027 @@
+{
+  "start": 4800,
+  "seedCount": 25,
+  "coverage": [
+    {
+      "id": "cen01",
+      "source": "https://accusation-card-tool.pages.dev/card/cen01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen02",
+      "source": "https://accusation-card-tool.pages.dev/card/cen02/",
+      "hooks": [
+        "symbolNeeds",
+        "ritualReady"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen03",
+      "source": "https://accusation-card-tool.pages.dev/card/cen03/",
+      "hooks": [
+        "ritualReady"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen04",
+      "source": "https://accusation-card-tool.pages.dev/card/cen04/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen05",
+      "source": "https://accusation-card-tool.pages.dev/card/cen05/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen06",
+      "source": "https://accusation-card-tool.pages.dev/card/cen06/",
+      "hooks": [
+        "passive",
+        "castFromHand"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen07",
+      "source": "https://accusation-card-tool.pages.dev/card/cen07/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen08",
+      "source": "https://accusation-card-tool.pages.dev/card/cen08/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen09",
+      "source": "https://accusation-card-tool.pages.dev/card/cen09/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen10",
+      "source": "https://accusation-card-tool.pages.dev/card/cen10/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen11",
+      "source": "https://accusation-card-tool.pages.dev/card/cen11/",
+      "hooks": [
+        "wildAscensionMaterial",
+        "immuneSin"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen12",
+      "source": "https://accusation-card-tool.pages.dev/card/cen12/",
+      "hooks": [
+        "cannotAccuse",
+        "chant"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen13",
+      "source": "https://accusation-card-tool.pages.dev/card/cen13/",
+      "hooks": [
+        "ascension",
+        "ascensionNeeds",
+        "chant"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen14",
+      "source": "https://accusation-card-tool.pages.dev/card/cen14/",
+      "hooks": [
+        "ascension",
+        "ascensionNeeds",
+        "chant"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen15",
+      "source": "https://accusation-card-tool.pages.dev/card/cen15/",
+      "hooks": [
+        "ascension",
+        "ascensionNeeds",
+        "passive"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen16",
+      "source": "https://accusation-card-tool.pages.dev/card/cen16/",
+      "hooks": [
+        "ascension",
+        "ascensionNeeds",
+        "immuneSin",
+        "mayRaidWhileImmune",
+        "raidExileReplacement"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen17",
+      "source": "https://accusation-card-tool.pages.dev/card/cen17/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen18",
+      "source": "https://accusation-card-tool.pages.dev/card/cen18/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen19",
+      "source": "https://accusation-card-tool.pages.dev/card/cen19/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen20",
+      "source": "https://accusation-card-tool.pages.dev/card/cen20/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen21",
+      "source": "https://accusation-card-tool.pages.dev/card/cen21/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen22",
+      "source": "https://accusation-card-tool.pages.dev/card/cen22/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen23",
+      "source": "https://accusation-card-tool.pages.dev/card/cen23/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    },
+    {
+      "id": "cen24",
+      "source": "https://accusation-card-tool.pages.dev/card/cen24/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-cinnabar.test.cjs"
+    }
+  ],
+  "variants": {
+    "cinnabar-gate": [
+      "cen01",
+      "cen02",
+      "cen03",
+      "cen04",
+      "cen05",
+      "cen06",
+      "cen07",
+      "cen08",
+      "cen09",
+      "cen10",
+      "cen11",
+      "cen12",
+      "cen17",
+      "cen18",
+      "cen19",
+      "cen22",
+      "dor05",
+      "dor06",
+      "dor09",
+      "dor11",
+      "dor15",
+      "dor19",
+      "dor23",
+      "dor24"
+    ],
+    "cinnabar-gate-ascension": [
+      "cen01",
+      "cen02",
+      "cen03",
+      "cen04",
+      "cen05",
+      "cen06",
+      "cen07",
+      "cen08",
+      "cen09",
+      "cen10",
+      "cen11",
+      "cen12",
+      "cen14",
+      "cen17",
+      "cen19",
+      "cen22",
+      "dor05",
+      "dor06",
+      "dor09",
+      "dor11",
+      "dor15",
+      "dor19",
+      "dor23",
+      "dor24"
+    ],
+    "cinnabar-virus": [
+      "cen01",
+      "cen02",
+      "cen03",
+      "cen04",
+      "cen05",
+      "cen06",
+      "cen07",
+      "cen08",
+      "cen09",
+      "cen10",
+      "cen12",
+      "cen13",
+      "cen17",
+      "cen19",
+      "cen23",
+      "cen24",
+      "vir07",
+      "vir08",
+      "vir09",
+      "vir12",
+      "vir16",
+      "vir17",
+      "vir19",
+      "vir21"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/cinnabar/white-fox": {
+      "valid": 24,
+      "unresolved": 26,
+      "challengerWins": 2,
+      "opponentWins": 22,
+      "winRate": null,
+      "issues": {
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 7,
+          "seed": 4800,
+          "first": true,
+          "turn": 15,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 8,
+          "seed": 4804,
+          "first": false,
+          "turn": 3,
+          "source": null
+        },
+        "Ascension reduction floor and allocation need a ruling": {
+          "count": 11,
+          "seed": 4806,
+          "first": true,
+          "turn": 17,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 20,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar/crow": {
+      "valid": 24,
+      "unresolved": 26,
+      "challengerWins": 16,
+      "opponentWins": 8,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 4,
+          "seed": 4801,
+          "first": false,
+          "turn": 13,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 9,
+          "seed": 4801,
+          "first": true,
+          "turn": 5,
+          "source": null
+        },
+        "Ascension reduction floor and allocation need a ruling": {
+          "count": 12,
+          "seed": 4806,
+          "first": true,
+          "turn": 17,
+          "source": null
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 4810,
+          "first": true,
+          "turn": 13,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar/virus": {
+      "valid": 28,
+      "unresolved": 22,
+      "challengerWins": 26,
+      "opponentWins": 2,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 9,
+          "seed": 4800,
+          "first": true,
+          "turn": 13,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 3,
+          "seed": 4801,
+          "first": true,
+          "turn": 5,
+          "source": null
+        },
+        "Ascension reduction floor and allocation need a ruling": {
+          "count": 9,
+          "seed": 4803,
+          "first": false,
+          "turn": 4,
+          "source": null
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 4819,
+          "first": false,
+          "turn": 14,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-gate/white-fox": {
+      "valid": 43,
+      "unresolved": 7,
+      "challengerWins": 6,
+      "opponentWins": 37,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 7,
+          "seed": 4803,
+          "first": true,
+          "turn": 12,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-gate/crow": {
+      "valid": 43,
+      "unresolved": 7,
+      "challengerWins": 25,
+      "opponentWins": 18,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 5,
+          "seed": 4807,
+          "first": false,
+          "turn": 3,
+          "source": null
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 2,
+          "seed": 4808,
+          "first": false,
+          "turn": 8,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-gate/virus": {
+      "valid": 45,
+      "unresolved": 5,
+      "challengerWins": 36,
+      "opponentWins": 9,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 3,
+          "seed": 4801,
+          "first": true,
+          "turn": 10,
+          "source": null
+        },
+        "Control transfer of a supported follower needs a ruling": {
+          "count": 1,
+          "seed": 4802,
+          "first": true,
+          "turn": 14,
+          "source": "vir23"
+        },
+        "Accused chant transferred before support; support controller needs a ruling": {
+          "count": 1,
+          "seed": 4812,
+          "first": false,
+          "turn": 12,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-gate-ascension/white-fox": {
+      "valid": 33,
+      "unresolved": 17,
+      "challengerWins": 15,
+      "opponentWins": 18,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 3,
+          "seed": 4800,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 9,
+          "seed": 4800,
+          "first": true,
+          "turn": 8,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 5,
+          "seed": 4808,
+          "first": false,
+          "turn": 6,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4801,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-gate-ascension/crow": {
+      "valid": 37,
+      "unresolved": 13,
+      "challengerWins": 27,
+      "opponentWins": 10,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 3,
+          "seed": 4800,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 5,
+          "seed": 4804,
+          "first": true,
+          "turn": 9,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 5,
+          "seed": 4807,
+          "first": false,
+          "turn": 3,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": true,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-gate-ascension/virus": {
+      "valid": 36,
+      "unresolved": 14,
+      "challengerWins": 28,
+      "opponentWins": 8,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 4,
+          "seed": 4800,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 5,
+          "seed": 4801,
+          "first": true,
+          "turn": 10,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 4,
+          "seed": 4804,
+          "first": true,
+          "turn": 9,
+          "source": null
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 4807,
+          "first": true,
+          "turn": 19,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4801,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-virus/white-fox": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 1,
+      "opponentWins": 49,
+      "winRate": 0.02,
+      "issues": {},
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 18,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-virus/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 19,
+      "opponentWins": 31,
+      "winRate": 0.38,
+      "issues": {},
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/cinnabar-virus/virus": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 24,
+      "opponentWins": 26,
+      "winRate": 0.48,
+      "issues": {},
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar/white-fox": {
+      "valid": 28,
+      "unresolved": 22,
+      "challengerWins": 11,
+      "opponentWins": 17,
+      "winRate": null,
+      "issues": {
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 7,
+          "seed": 4800,
+          "first": false,
+          "turn": 12,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 11,
+          "seed": 4804,
+          "first": false,
+          "turn": 3,
+          "source": null
+        },
+        "Ascension reduction floor and allocation need a ruling": {
+          "count": 4,
+          "seed": 4808,
+          "first": false,
+          "turn": 10,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4801,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar/crow": {
+      "valid": 25,
+      "unresolved": 25,
+      "challengerWins": 17,
+      "opponentWins": 8,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 11,
+          "seed": 4801,
+          "first": false,
+          "turn": 13,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 6,
+          "seed": 4801,
+          "first": true,
+          "turn": 7,
+          "source": null
+        },
+        "Ascension payment has a linked object": {
+          "count": 1,
+          "seed": 4802,
+          "first": true,
+          "turn": 13,
+          "source": null
+        },
+        "Ascension reduction floor and allocation need a ruling": {
+          "count": 6,
+          "seed": 4805,
+          "first": true,
+          "turn": 17,
+          "source": null
+        },
+        "Cinnabar exact discard shortage requires a ruling": {
+          "count": 1,
+          "seed": 4823,
+          "first": false,
+          "turn": 12,
+          "source": "cen24"
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar/virus": {
+      "valid": 28,
+      "unresolved": 22,
+      "challengerWins": 22,
+      "opponentWins": 6,
+      "winRate": null,
+      "issues": {
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 5,
+          "seed": 4800,
+          "first": false,
+          "turn": 12,
+          "source": null
+        },
+        "Ascension payment has a linked object": {
+          "count": 4,
+          "seed": 4802,
+          "first": false,
+          "turn": 14,
+          "source": null
+        },
+        "Ascension reduction floor and allocation need a ruling": {
+          "count": 8,
+          "seed": 4803,
+          "first": false,
+          "turn": 4,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 5,
+          "seed": 4810,
+          "first": false,
+          "turn": 17,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4804,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-gate/white-fox": {
+      "valid": 41,
+      "unresolved": 9,
+      "challengerWins": 12,
+      "opponentWins": 29,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 9,
+          "seed": 4803,
+          "first": true,
+          "turn": 12,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-gate/crow": {
+      "valid": 44,
+      "unresolved": 6,
+      "challengerWins": 27,
+      "opponentWins": 17,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 5,
+          "seed": 4807,
+          "first": false,
+          "turn": 3,
+          "source": null
+        },
+        "Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 4811,
+          "first": false,
+          "turn": 16,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-gate/virus": {
+      "valid": 36,
+      "unresolved": 14,
+      "challengerWins": 23,
+      "opponentWins": 13,
+      "winRate": null,
+      "issues": {
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 14,
+          "seed": 4801,
+          "first": true,
+          "turn": 10,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-gate-ascension/white-fox": {
+      "valid": 38,
+      "unresolved": 12,
+      "challengerWins": 23,
+      "opponentWins": 15,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 4,
+          "seed": 4800,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 8,
+          "seed": 4800,
+          "first": true,
+          "turn": 8,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4801,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-gate-ascension/crow": {
+      "valid": 39,
+      "unresolved": 11,
+      "challengerWins": 22,
+      "opponentWins": 17,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 3,
+          "seed": 4800,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 2,
+          "seed": 4804,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 6,
+          "seed": 4807,
+          "first": false,
+          "turn": 3,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": true,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-gate-ascension/virus": {
+      "valid": 28,
+      "unresolved": 22,
+      "challengerWins": 21,
+      "opponentWins": 7,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 7,
+          "seed": 4800,
+          "first": false,
+          "turn": 8,
+          "source": null
+        },
+        "Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 12,
+          "seed": 4801,
+          "first": true,
+          "turn": 10,
+          "source": null
+        },
+        "Ascension payment with a pending leave/exile trigger needs a ruling": {
+          "count": 3,
+          "seed": 4804,
+          "first": false,
+          "turn": 12,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4801,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-virus/white-fox": {
+      "valid": 49,
+      "unresolved": 1,
+      "challengerWins": 14,
+      "opponentWins": 35,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 1,
+          "seed": 4824,
+          "first": true,
+          "turn": 17,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 18,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-virus/crow": {
+      "valid": 50,
+      "unresolved": 0,
+      "challengerWins": 20,
+      "opponentWins": 30,
+      "winRate": 0.4,
+      "issues": {},
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 13,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-cinnabar-ritual-v1/cinnabar-virus/virus": {
+      "valid": 49,
+      "unresolved": 1,
+      "challengerWins": 25,
+      "opponentWins": 24,
+      "winRate": null,
+      "issues": {
+        "Ascension payment has a linked object": {
+          "count": 1,
+          "seed": 4810,
+          "first": true,
+          "turn": 17,
+          "source": null
+        }
+      },
+      "example": {
+        "seed": 4800,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    }
+  }
+}

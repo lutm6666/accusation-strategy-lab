@@ -105,7 +105,7 @@ test('cen16 spends exactly two offerings to replace attack destruction with exil
  assert.equal(g.card(c('16')).sin,false);assert.equal(g.card(f('17')).zone,'exile');assert.equal(g.card(c('06')).zone,'discard');
  assert.equal(g.card(c('07')).zone,'discard');assert.ok(!ev(g,'destroy',f('17')));
 });
-test('cen17 recovers per unlinked follower paid, but simultaneous Bridge payment remains unresolved',()=>{
+test('cen17 recovers per unlinked follower paid, but Bridge payment with a possible recovery remains unresolved',()=>{
  const g=setup();field(g,c('17'),c('06'));bin(g,c('05'));hand(g,c('13'));
  g.play(c('13'),[{id:c('06'),symbol:'知識'}]);assert.equal(g.card(c('05')).zone,'hand');
  assert.ok(ev(g,'zone',c('05')).seq<ev(g,'enter',c('13')).seq);
@@ -113,9 +113,26 @@ test('cen17 recovers per unlinked follower paid, but simultaneous Bridge payment
  m.play(c('15'),[{id:c('06'),symbol:'知識'},{id:c('05'),symbol:'醫藥'}]);
  assert.equal(m.card(c('07')).zone,'hand');assert.equal(m.card(c('10')).zone,'hand');
  assert.ok(ev(m,'zone',c('10')).seq<ev(m,'enter',c('15')).seq);
- const h=setup();field(h,c('17'),c('06'),c('14'));hand(h,c('16'));
+ const h=setup();field(h,c('17'),c('06'),c('14'));bin(h,c('05'));hand(h,c('16'));
  assert.throws(()=>h.play(c('16'),[{id:c('14'),symbol:'野性'},{id:c('06'),symbol:'知識'},{id:c('17'),symbol:'煉金'}]),UnsupportedRule);
  assert.equal(h.actions,1);assert.equal(h.card(c('06')).zone,'field');
+});
+test('cen17 with empty discard and unlinked materials can be paid in either order without recovery',()=>{
+ for(const bridgeFirst of [false,true]){
+  const g=setup();field(g,c('17'),c('05'));hand(g,c('14'));
+  const payments=[{id:c('17'),symbol:'煉金'},{id:c('05'),symbol:'醫藥'}];
+  g.play(c('14'),bridgeFirst?payments:payments.reverse());
+  assert.equal(g.card(c('17')).zone,'exile');assert.equal(g.card(c('05')).zone,'exile');
+  assert.equal(g.card(c('14')).zone,'field');assert.equal(g.cardsIn(0,'discard').length,0);
+  assert.ok(!g.trace.some(e=>e.label==='cinnabar-recover'));
+ }
+});
+test('cen17 with empty discard still stops when a paid host has an attachment',()=>{
+ const g=setup({},[...catalogs.cen.filter(x=>x.id!=='cen24'),catalogs.vir.find(x=>x.id==='vir19')]);
+ field(g,c('17'),c('05'),'0:vir19');hand(g,c('14'));
+ g.card('0:vir19').attachedTo=c('05');
+ assert.throws(()=>g.play(c('14'),[{id:c('17'),symbol:'煉金'},{id:c('05'),symbol:'醫藥'}]),/linked object/);
+ assert.equal(g.actions,1);assert.equal(g.card(c('17')).zone,'field');
 });
 test('cen18 applies all three modifiers only after successful discard-pile exile',()=>{
  const g=setup();field(g,c('18'),c('06'));bin(g,c('05'));g.locationAction(c('18'));
