@@ -109,6 +109,23 @@ test('vir13 rounds knowledge down and uses strictly below threshold',()=>{
  g.mod(f('05'),'voice',1-g.card(f('05')).volume);g.mod(f('06'),'voice',2-g.card(f('06')).volume);
  g.locationAction(v('13'));assert.equal(g.card(f('05')).owner,0);assert.equal(g.card(f('06')).owner,1);
 });
+test('vir13 releases an existing guard before seizure and leaves the attachment on the host',()=>{
+ const target=f('14'),old=f('17');
+ const g=setup({'virus-seize':picked(target)});field(g,v('13'),v('04'),v('16'),v('06'),target,old);
+ g.guardTo(target,old,1);bind(g,v('19'),target);g.mod(target,'voice',1-g.voice(target));
+ g.locationAction(v('13'));assert.equal(g.card(target).owner,0);assert.equal(g.card(target).guardTarget,null);
+ assert.equal(g.guard(old),g.card(old).guard);assert.ok(event(g,'unguard',target).seq<event(g,'zone',target).seq);
+ assert.equal(g.card(v('19')).attachedTo,target);g.invariant();
+});
+test('vir13 immediately releases an existing deconstruction, not independent support windows',()=>{
+ const target='1:dor05',ritual='1:dor04';
+ const g=setup({'virus-seize':picked(target)},catalogs.vir,catalogs.dor);
+ field(g,v('13'),v('04'),v('16'),v('06'),target,ritual);g.deconstructTo(target,ritual,1);
+ g.mod(target,'voice',1-g.voice(target));const before=g.ritualDeficit(ritual,{凋零:2});
+ g.locationAction(v('13'));assert.equal(g.card(target).owner,0);assert.equal(g.card(target).deconstructTarget,null);
+ assert.equal(g.ritualDeficit(ritual,{凋零:2}),before+1);
+ assert.ok(event(g,'unlink-deconstruction',target).seq<event(g,'zone',target).seq);g.invariant();
+});
 test('vir14 Lab accepts an attachment in discard, but not another type of spell',()=>{
  const g=setup({'virus-cast':picked(v('19'))});field(g,v('14'),v('17'),v('11'));bin(g,v('19'),v('18'));
  g.locationAction(v('14'));assert.equal(event(g,'effect-play',v('19')).from,'discard');assert.equal(g.card(v('19')).zone,'field');
