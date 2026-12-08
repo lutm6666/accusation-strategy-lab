@@ -183,3 +183,27 @@ test('asy24 sacrifices one when that side has only one eligible follower and pre
  assert.deepEqual(g.cardsIn(1,'sacrifice').map(c=>c.id),[f('05'),f('06')]);
  assert.equal(g.card(a('06')).zone,'field');g.invariant();
 });
+
+test('asy23 base attachment removes guard immediately without changing controller or restoring it later',()=>{
+ const g=setup();
+ to(g,'field',f('08'),f('18'));g.guardTo(f('08'),f('18'),3);
+ to(g,'hand',a('23'));g.play(a('23'));
+ assert.equal(event(g,'stardust-lock',a('23')).met,false);
+ assert.equal(g.card(f('08')).owner,1);assert.equal(g.card(f('08')).guardTarget,null);
+ assert.equal(g.guard(f('18')),2);
+ assert.ok(event(g,'attach',a('23')).seq<event(g,'unguard',f('08')).seq);
+ g.destroy(a('23'));
+ assert.equal(g.card(f('08')).guardTarget,null);assert.equal(g.guard(f('18')),2);
+ g.invariant();
+});
+
+test('asy23 drops deconstruction before stardust transfers control',()=>{
+ const g=setup({},'dor');
+ to(g,'field',d('02'),d('05'),a('05'),a('06'),a('07'));
+ g.deconstructTo(d('05'),d('02'),1);assert.equal(g.ritualDeficit(d('02')),3);
+ to(g,'hand',a('23'));g.play(a('23'));
+ const detach=event(g,'unlink-deconstruction',d('05')), move=event(g,'zone',d('05'));
+ assert.ok(detach.seq<move.seq);assert.equal(move.owner,0);
+ assert.equal(g.card(d('05')).deconstructTarget,null);assert.equal(g.ritualDeficit(d('02')),5);
+ assert.equal(g.card(a('23')).attachedTo,d('05'));g.invariant();
+});

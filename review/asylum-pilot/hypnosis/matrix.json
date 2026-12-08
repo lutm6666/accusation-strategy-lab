@@ -1,0 +1,440 @@
+{
+  "start": 3906,
+  "seedCount": 50,
+  "coverage": [
+    {
+      "id": "asy01",
+      "source": "https://accusation-card-tool.pages.dev/card/asy01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy02",
+      "source": "https://accusation-card-tool.pages.dev/card/asy02/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy03",
+      "source": "https://accusation-card-tool.pages.dev/card/asy03/",
+      "hooks": [
+        "ritualReady"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy04",
+      "source": "https://accusation-card-tool.pages.dev/card/asy04/",
+      "hooks": [
+        "symbolNeeds",
+        "ritualReady"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy05",
+      "source": "https://accusation-card-tool.pages.dev/card/asy05/",
+      "hooks": [
+        "accused"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy06",
+      "source": "https://accusation-card-tool.pages.dev/card/asy06/",
+      "hooks": [
+        "deconstructValue",
+        "accused"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy07",
+      "source": "https://accusation-card-tool.pages.dev/card/asy07/",
+      "hooks": [
+        "accused"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy08",
+      "source": "https://accusation-card-tool.pages.dev/card/asy08/",
+      "hooks": [
+        "accused"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy09",
+      "source": "https://accusation-card-tool.pages.dev/card/asy09/",
+      "hooks": [
+        "accused",
+        "becameSinful"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy10",
+      "source": "https://accusation-card-tool.pages.dev/card/asy10/",
+      "hooks": [
+        "cannotAttack",
+        "immuneSin",
+        "mayAccuseWhileImmune",
+        "triggers"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy11",
+      "source": "https://accusation-card-tool.pages.dev/card/asy11/",
+      "hooks": [
+        "deconstructValue",
+        "passive"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy12",
+      "source": "https://accusation-card-tool.pages.dev/card/asy12/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy13",
+      "source": "https://accusation-card-tool.pages.dev/card/asy13/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy14",
+      "source": "https://accusation-card-tool.pages.dev/card/asy14/",
+      "hooks": [
+        "deconstructValue",
+        "chant"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy15",
+      "source": "https://accusation-card-tool.pages.dev/card/asy15/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy16",
+      "source": "https://accusation-card-tool.pages.dev/card/asy16/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy17",
+      "source": "https://accusation-card-tool.pages.dev/card/asy17/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy18",
+      "source": "https://accusation-card-tool.pages.dev/card/asy18/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy19",
+      "source": "https://accusation-card-tool.pages.dev/card/asy19/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy20",
+      "source": "https://accusation-card-tool.pages.dev/card/asy20/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy21",
+      "source": "https://accusation-card-tool.pages.dev/card/asy21/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy22",
+      "source": "https://accusation-card-tool.pages.dev/card/asy22/",
+      "hooks": [
+        "cannotRaidHost",
+        "cannotClearHostSin",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy23",
+      "source": "https://accusation-card-tool.pages.dev/card/asy23/",
+      "hooks": [
+        "muteHost",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    },
+    {
+      "id": "asy24",
+      "source": "https://accusation-card-tool.pages.dev/card/asy24/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-asylum.test.cjs"
+    }
+  ],
+  "variants": {
+    "asylum-gate": [
+      "asy01",
+      "asy02",
+      "asy03",
+      "asy04",
+      "asy06",
+      "asy07",
+      "asy09",
+      "asy11",
+      "asy12",
+      "asy14",
+      "asy15",
+      "asy16",
+      "asy17",
+      "asy19",
+      "asy21",
+      "asy23",
+      "dor05",
+      "dor06",
+      "dor09",
+      "dor11",
+      "dor15",
+      "dor19",
+      "dor21",
+      "dor24"
+    ],
+    "asylum-crow": [
+      "asy01",
+      "asy02",
+      "asy03",
+      "asy04",
+      "asy05",
+      "asy07",
+      "asy09",
+      "asy11",
+      "asy12",
+      "asy14",
+      "asy15",
+      "asy16",
+      "asy17",
+      "asy19",
+      "asy21",
+      "asy23",
+      "cro05",
+      "cro06",
+      "cro07",
+      "cro10",
+      "cro16",
+      "cro17",
+      "cro21",
+      "cro23"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/asylum/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 40,
+      "opponentWins": 60,
+      "winRate": 0.4,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 22,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/asylum/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 73,
+      "opponentWins": 27,
+      "winRate": 0.73,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/asylum-gate/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 41,
+      "opponentWins": 59,
+      "winRate": 0.41,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/asylum-gate/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 55,
+      "opponentWins": 45,
+      "winRate": 0.55,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 21,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/asylum-crow/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 36,
+      "opponentWins": 64,
+      "winRate": 0.36,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/asylum-crow/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 59,
+      "opponentWins": 41,
+      "winRate": 0.59,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-asylum-board-v1/asylum/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 39,
+      "opponentWins": 61,
+      "winRate": 0.39,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 21,
+        "reason": "ritual-count"
+      }
+    },
+    "public-asylum-board-v1/asylum/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 49,
+      "opponentWins": 51,
+      "winRate": 0.49,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-asylum-board-v1/asylum-gate/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 37,
+      "opponentWins": 63,
+      "winRate": 0.37,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "ritual-count"
+      }
+    },
+    "public-asylum-board-v1/asylum-gate/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 34,
+      "opponentWins": 66,
+      "winRate": 0.34,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "ritual-count"
+      }
+    },
+    "public-asylum-board-v1/asylum-crow/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 38,
+      "opponentWins": 62,
+      "winRate": 0.38,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-asylum-board-v1/asylum-crow/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 50,
+      "opponentWins": 50,
+      "winRate": 0.5,
+      "issues": {},
+      "example": {
+        "seed": 3906,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    }
+  }
+}

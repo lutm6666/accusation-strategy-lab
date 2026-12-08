@@ -73,6 +73,15 @@ class Game {
       (this.handlers instanceof Map?this.handlers.get(c.printedId):this.handlers[c.printedId])?.[flag]).length>0;
   }
   muted(id){return this.card(id).type==='follower'&&this.card(id).zone==='field'&&this.attachmentEffect(id,'muteHost');}
+  unlinkSupport(id){
+    const c=this.card(id);
+    requireMove(c.zone==='field'&&c.type==='follower','Invalid support removal');
+    this.unguard(id);
+    if(c.deconstructTarget){
+      const target=c.deconstructTarget;c.deconstructTarget=null;c.deconstructAmount=0;
+      this.event('unlink-deconstruction',{id,target});
+    }
+  }
   seize(id,seat){
     const c=this.card(id);
     requireMove(c.type==='follower'&&c.zone==='field'&&[0,1].includes(seat)&&c.owner!==seat,'Invalid control transfer');

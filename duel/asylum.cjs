@@ -31,9 +31,9 @@ function purge(g,half){
 function attach(g,id,seat,enemy){
  const target=one(g,seat,enemy?'asylum-mute':'asylum-bind',follows(g,enemy?1-seat:null));
  if(!target)return false;
- const c=g.card(target);
- if(enemy&&(c.guardTarget||c.deconstructTarget))g.fail('Deep Hypnosis on a linked follower needs a ruling',{id,target});
- g.attach(id,target);return true;
+ g.attach(id,target);
+ if(enemy)g.unlinkSupport(target); // Card-specific confirmation, before any Stardust control transfer.
+ return true;
 }
 module.exports={
  asy01:{
