@@ -34,7 +34,7 @@ function witnesses(r){
  return found;
 }
 function studyBatch(dir,count=50,opponents=['white-fox','crow'],config={}){
- const {seedStart=5700,groups=study,pilots=policies,mark=witnesses}=config;
+ const {seedStart=5700,groups=study,pilots=policies,mark=witnesses,onRun}=config;
  assert.ok(Number.isInteger(count)&&count>0&&count<=50);
  if(dir)fs.mkdirSync(dir,{recursive:true});
  const result={seedStart,seedCount:count,opponents,swapSeats:true,lists:Object.fromEntries(Object.values(groups).map(([n])=>[n,variants[n].map(c=>c.id)])),batches:{}};
@@ -46,6 +46,7 @@ function studyBatch(dir,count=50,opponents=['white-fox','crow'],config={}){
     const r=replay(seed,first,{pilot:policy,opponent,challenger,withTrace:true});got[role]=r.outcome;
     const file=[policy.policyId,challenger,opponent,seed,+first].join('-')+'.json';
     if(dir)fs.writeFileSync(path.join(dir,file),JSON.stringify(r)+'\n');
+    onRun?.({pair,policy:policy.policyId,opponent,role,challenger,file,result:r});
     if(r.outcome==='unresolved'){row[role].stopped++;row.stops.push({role,seed,first,reason:r.reason,traceSha256:r.traceSha256});continue;}
     row[role].valid++;if(r.outcome==='custom_win')row[role].wins++;
     if(role==='custom')for(const [id,seq] of Object.entries(mark(r))){

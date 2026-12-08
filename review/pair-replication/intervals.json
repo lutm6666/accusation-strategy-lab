@@ -1,0 +1,127 @@
+{
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 75019,
+  "resampling_unit": "seed (both seats and every included opponent)",
+  "results": {
+    "dor:cen/public-board-heuristic-v1": {
+      "white-fox": {
+        "delta_points": -5.0,
+        "interval_95_points": [
+          -17.0,
+          7.0
+        ]
+      },
+      "gate": {
+        "delta_points": 11.0,
+        "interval_95_points": [
+          -3.0,
+          25.0
+        ]
+      },
+      "asylum": {
+        "delta_points": 34.0,
+        "interval_95_points": [
+          20.0,
+          48.0
+        ]
+      },
+      "equal_weight_panel": {
+        "delta_points": 13.33,
+        "interval_95_points": [
+          5.33,
+          21.33
+        ]
+      }
+    },
+    "dor:cen/public-faction-resource-v1": {
+      "white-fox": {
+        "delta_points": -3.0,
+        "interval_95_points": [
+          -16.0,
+          10.0
+        ]
+      },
+      "gate": {
+        "delta_points": 7.0,
+        "interval_95_points": [
+          -6.0,
+          20.0
+        ]
+      },
+      "asylum": {
+        "delta_points": 35.0,
+        "interval_95_points": [
+          21.0,
+          48.0
+        ]
+      },
+      "equal_weight_panel": {
+        "delta_points": 13.0,
+        "interval_95_points": [
+          5.33,
+          21.0
+        ]
+      }
+    },
+    "vir:mot/public-board-heuristic-v1": {
+      "white-fox": {
+        "delta_points": 3.0,
+        "interval_95_points": [
+          -6.0,
+          12.0
+        ]
+      },
+      "gate": {
+        "delta_points": -3.0,
+        "interval_95_points": [
+          -11.0,
+          4.0
+        ]
+      },
+      "asylum": {
+        "delta_points": 3.0,
+        "interval_95_points": [
+          0.0,
+          8.0
+        ]
+      },
+      "equal_weight_panel": {
+        "delta_points": 1.0,
+        "interval_95_points": [
+          -4.0,
+          5.33
+        ]
+      }
+    },
+    "vir:mot/public-faction-resource-v1": {
+      "white-fox": {
+        "delta_points": -3.0,
+        "interval_95_points": [
+          -10.0,
+          4.0
+        ]
+      },
+      "gate": {
+        "delta_points": -2.0,
+        "interval_95_points": [
+          -10.0,
+          6.0
+        ]
+      },
+      "asylum": {
+        "delta_points": 1.0,
+        "interval_95_points": [
+          -4.0,
+          6.0
+        ]
+      },
+      "equal_weight_panel": {
+        "delta_points": -1.33,
+        "interval_95_points": [
+          -5.33,
+          2.33
+        ]
+      }
+    }
+  }
+}

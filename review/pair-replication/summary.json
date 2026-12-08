@@ -1,0 +1,837 @@
+{
+  "seedStart": 6800,
+  "seedCount": 50,
+  "opponents": [
+    "white-fox",
+    "gate",
+    "asylum"
+  ],
+  "swapSeats": true,
+  "lists": {
+    "grid-dor-cen": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor20",
+      "dor21",
+      "dor24",
+      "cen06",
+      "cen07",
+      "cen08",
+      "cen09",
+      "cen10",
+      "cen17",
+      "cen18",
+      "cen22"
+    ],
+    "grid-vir-mot": [
+      "vir01",
+      "vir02",
+      "vir03",
+      "vir04",
+      "vir05",
+      "vir06",
+      "vir08",
+      "vir10",
+      "vir11",
+      "vir13",
+      "vir14",
+      "vir15",
+      "vir16",
+      "vir17",
+      "vir19",
+      "vir21",
+      "mot05",
+      "mot06",
+      "mot09",
+      "mot13",
+      "mot17",
+      "mot18",
+      "mot20",
+      "mot23"
+    ]
+  },
+  "batches": {
+    "dor:cen/public-board-heuristic-v1/white-fox": {
+      "custom": {
+        "wins": 43,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 48,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 17,
+      "prebuiltOnlyWins": 22,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "dor:cen/public-board-heuristic-v1/gate": {
+      "custom": {
+        "wins": 58,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 47,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 30,
+      "prebuiltOnlyWins": 19,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "dor:cen/public-board-heuristic-v1/asylum": {
+      "custom": {
+        "wins": 80,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 46,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 45,
+      "prebuiltOnlyWins": 11,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "dor:cen/public-faction-resource-v1/white-fox": {
+      "custom": {
+        "wins": 52,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 55,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 21,
+      "prebuiltOnlyWins": 24,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "dor:cen/public-faction-resource-v1/gate": {
+      "custom": {
+        "wins": 56,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 49,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 27,
+      "prebuiltOnlyWins": 20,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "dor:cen/public-faction-resource-v1/asylum": {
+      "custom": {
+        "wins": 80,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 45,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 44,
+      "prebuiltOnlyWins": 9,
+      "examples": {},
+      "witnessGames": {},
+      "stops": []
+    },
+    "vir:mot/public-board-heuristic-v1/white-fox": {
+      "custom": {
+        "wins": 14,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 11,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 10,
+      "prebuiltOnlyWins": 7,
+      "examples": {
+        "moth_follower_guards_virus_location": {
+          "file": "public-board-heuristic-v1-grid-vir-mot-white-fox-6800-0.json",
+          "seed": 6800,
+          "first": false,
+          "seq": 156,
+          "traceSha256": "543aa10928ef74fdf2b67ca0dd53ab5f69e2ed039467f296e89cc4113a48835f"
+        },
+        "moth_raid_offers_card_to_virus_ritual": {
+          "file": "public-board-heuristic-v1-grid-vir-mot-white-fox-6801-0.json",
+          "seed": 6801,
+          "first": false,
+          "seq": 316,
+          "traceSha256": "397619eb7590248642056c830a420a3e8aadfa1a54610725d79415776879b594"
+        }
+      },
+      "witnessGames": {
+        "moth_follower_guards_virus_location": 57,
+        "moth_raid_offers_card_to_virus_ritual": 27
+      },
+      "stops": []
+    },
+    "vir:mot/public-board-heuristic-v1/gate": {
+      "custom": {
+        "wins": 5,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 8,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 5,
+      "prebuiltOnlyWins": 8,
+      "examples": {
+        "moth_follower_guards_virus_location": {
+          "file": "public-board-heuristic-v1-grid-vir-mot-gate-6800-0.json",
+          "seed": 6800,
+          "first": false,
+          "seq": 151,
+          "traceSha256": "58b6929ad6c81a84f6315b4aa0c8831db87634c4a44a433e95f0f13325bca39a"
+        },
+        "moth_raid_offers_card_to_virus_ritual": {
+          "file": "public-board-heuristic-v1-grid-vir-mot-gate-6803-0.json",
+          "seed": 6803,
+          "first": false,
+          "seq": 317,
+          "traceSha256": "d9d2ec6cec51d6e9d0f561ba65647dbc64b9936d370e592ef212f15760b04fa6"
+        }
+      },
+      "witnessGames": {
+        "moth_follower_guards_virus_location": 53,
+        "moth_raid_offers_card_to_virus_ritual": 15
+      },
+      "stops": []
+    },
+    "vir:mot/public-board-heuristic-v1/asylum": {
+      "custom": {
+        "wins": 3,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 0,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 3,
+      "prebuiltOnlyWins": 0,
+      "examples": {
+        "moth_follower_guards_virus_location": {
+          "file": "public-board-heuristic-v1-grid-vir-mot-asylum-6800-0.json",
+          "seed": 6800,
+          "first": false,
+          "seq": 137,
+          "traceSha256": "bd60e767404dda0c7c549427f240df915094123ab413f788dff5dc1aa983a2f1"
+        },
+        "moth_raid_offers_card_to_virus_ritual": {
+          "file": "public-board-heuristic-v1-grid-vir-mot-asylum-6800-1.json",
+          "seed": 6800,
+          "first": true,
+          "seq": 279,
+          "traceSha256": "bfb8ac1837415431991a8902a7f75238fd7c664665b457e6c65b7cc63f6f6e43"
+        }
+      },
+      "witnessGames": {
+        "moth_follower_guards_virus_location": 62,
+        "moth_raid_offers_card_to_virus_ritual": 36
+      },
+      "stops": []
+    },
+    "vir:mot/public-faction-resource-v1/white-fox": {
+      "custom": {
+        "wins": 7,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 10,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 5,
+      "prebuiltOnlyWins": 8,
+      "examples": {
+        "moth_follower_guards_virus_location": {
+          "file": "public-faction-resource-v1-grid-vir-mot-white-fox-6800-0.json",
+          "seed": 6800,
+          "first": false,
+          "seq": 156,
+          "traceSha256": "b229e228b02baa9905bb71f43d2f83db50c74352bd67c6aeb23793b00bbda515"
+        },
+        "moth_raid_offers_card_to_virus_ritual": {
+          "file": "public-faction-resource-v1-grid-vir-mot-white-fox-6803-1.json",
+          "seed": 6803,
+          "first": true,
+          "seq": 252,
+          "traceSha256": "28b1120c4b873b4b2ce2b452f9e23a14f9044a7d246f10327ca2ba8781b99fca"
+        }
+      },
+      "witnessGames": {
+        "moth_follower_guards_virus_location": 50,
+        "moth_raid_offers_card_to_virus_ritual": 18
+      },
+      "stops": []
+    },
+    "vir:mot/public-faction-resource-v1/gate": {
+      "custom": {
+        "wins": 7,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 9,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 6,
+      "prebuiltOnlyWins": 8,
+      "examples": {
+        "moth_follower_guards_virus_location": {
+          "file": "public-faction-resource-v1-grid-vir-mot-gate-6801-0.json",
+          "seed": 6801,
+          "first": false,
+          "seq": 73,
+          "traceSha256": "33bbccb510dc494b9da48e010db5c526ba7b18b6177b3c8f1cbada6b1de24271"
+        },
+        "moth_raid_offers_card_to_virus_ritual": {
+          "file": "public-faction-resource-v1-grid-vir-mot-gate-6813-1.json",
+          "seed": 6813,
+          "first": true,
+          "seq": 387,
+          "traceSha256": "2ab60a4d88611c369907fb79ac918d9e5967f38cff6c980053a18d26d1f618f0"
+        }
+      },
+      "witnessGames": {
+        "moth_follower_guards_virus_location": 42,
+        "moth_raid_offers_card_to_virus_ritual": 8
+      },
+      "stops": []
+    },
+    "vir:mot/public-faction-resource-v1/asylum": {
+      "custom": {
+        "wins": 4,
+        "valid": 100,
+        "stopped": 0
+      },
+      "prebuilt": {
+        "wins": 3,
+        "valid": 100,
+        "stopped": 0
+      },
+      "bothValid": 100,
+      "customOnlyWins": 4,
+      "prebuiltOnlyWins": 3,
+      "examples": {
+        "moth_follower_guards_virus_location": {
+          "file": "public-faction-resource-v1-grid-vir-mot-asylum-6800-0.json",
+          "seed": 6800,
+          "first": false,
+          "seq": 137,
+          "traceSha256": "f54bdfd4d3ae7f2ee8d9af5030b4f3295d98aacadbc67b079881f71e944aee54"
+        },
+        "moth_raid_offers_card_to_virus_ritual": {
+          "file": "public-faction-resource-v1-grid-vir-mot-asylum-6806-0.json",
+          "seed": 6806,
+          "first": false,
+          "seq": 285,
+          "traceSha256": "49c74818fadc2e7d2eff732df2bce9d0dd48b1e20d716e087501c1a837de477f"
+        }
+      },
+      "witnessGames": {
+        "moth_follower_guards_virus_location": 55,
+        "moth_raid_offers_card_to_virus_ritual": 18
+      },
+      "stops": []
+    }
+  },
+  "groups": {
+    "dor:cen": [
+      "grid-dor-cen",
+      "gate"
+    ],
+    "vir:mot": [
+      "grid-vir-mot",
+      "virus"
+    ]
+  },
+  "seats": {
+    "dor:cen/public-board-heuristic-v1/white-fox/custom": {
+      "first": {
+        "wins": 23,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 20,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-board-heuristic-v1/white-fox/prebuilt": {
+      "first": {
+        "wins": 25,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 23,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-board-heuristic-v1/gate/custom": {
+      "first": {
+        "wins": 32,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 26,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-board-heuristic-v1/gate/prebuilt": {
+      "first": {
+        "wins": 23,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 24,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-board-heuristic-v1/asylum/custom": {
+      "first": {
+        "wins": 42,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 38,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-board-heuristic-v1/asylum/prebuilt": {
+      "first": {
+        "wins": 24,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 22,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-faction-resource-v1/white-fox/custom": {
+      "first": {
+        "wins": 30,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 22,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-faction-resource-v1/white-fox/prebuilt": {
+      "first": {
+        "wins": 27,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 28,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-faction-resource-v1/gate/custom": {
+      "first": {
+        "wins": 29,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 27,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-faction-resource-v1/gate/prebuilt": {
+      "first": {
+        "wins": 26,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 23,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-faction-resource-v1/asylum/custom": {
+      "first": {
+        "wins": 43,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 37,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "dor:cen/public-faction-resource-v1/asylum/prebuilt": {
+      "first": {
+        "wins": 24,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 21,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-board-heuristic-v1/white-fox/custom": {
+      "first": {
+        "wins": 5,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 9,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-board-heuristic-v1/white-fox/prebuilt": {
+      "first": {
+        "wins": 2,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 9,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-board-heuristic-v1/gate/custom": {
+      "first": {
+        "wins": 0,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 5,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-board-heuristic-v1/gate/prebuilt": {
+      "first": {
+        "wins": 3,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 5,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-board-heuristic-v1/asylum/custom": {
+      "first": {
+        "wins": 1,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 2,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-board-heuristic-v1/asylum/prebuilt": {
+      "first": {
+        "wins": 0,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 0,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-faction-resource-v1/white-fox/custom": {
+      "first": {
+        "wins": 2,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 5,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-faction-resource-v1/white-fox/prebuilt": {
+      "first": {
+        "wins": 4,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 6,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-faction-resource-v1/gate/custom": {
+      "first": {
+        "wins": 1,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 6,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-faction-resource-v1/gate/prebuilt": {
+      "first": {
+        "wins": 2,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 7,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-faction-resource-v1/asylum/custom": {
+      "first": {
+        "wins": 0,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 4,
+        "valid": 50,
+        "stopped": 0
+      }
+    },
+    "vir:mot/public-faction-resource-v1/asylum/prebuilt": {
+      "first": {
+        "wins": 0,
+        "valid": 50,
+        "stopped": 0
+      },
+      "second": {
+        "wins": 3,
+        "valid": 50,
+        "stopped": 0
+      }
+    }
+  },
+  "terminal": {
+    "dor:cen/public-board-heuristic-v1/white-fox/custom": {
+      "ritual-count": 100
+    },
+    "dor:cen/public-board-heuristic-v1/white-fox/prebuilt": {
+      "ritual-count": 88,
+      "empty-deck-ritual-not-executed": 12
+    },
+    "dor:cen/public-board-heuristic-v1/gate/custom": {
+      "ritual-count": 91,
+      "empty-deck-ritual-not-executed": 9
+    },
+    "dor:cen/public-board-heuristic-v1/gate/prebuilt": {
+      "ritual-count": 86,
+      "empty-deck-ritual-not-executed": 14
+    },
+    "dor:cen/public-board-heuristic-v1/asylum/custom": {
+      "ritual-count": 93,
+      "empty-deck-ritual-not-executed": 7
+    },
+    "dor:cen/public-board-heuristic-v1/asylum/prebuilt": {
+      "ritual-count": 84,
+      "empty-deck-ritual-not-executed": 16
+    },
+    "dor:cen/public-faction-resource-v1/white-fox/custom": {
+      "ritual-count": 100
+    },
+    "dor:cen/public-faction-resource-v1/white-fox/prebuilt": {
+      "ritual-count": 91,
+      "empty-deck-ritual-not-executed": 9
+    },
+    "dor:cen/public-faction-resource-v1/gate/custom": {
+      "ritual-count": 93,
+      "empty-deck-ritual-not-executed": 7
+    },
+    "dor:cen/public-faction-resource-v1/gate/prebuilt": {
+      "ritual-count": 87,
+      "empty-deck-ritual-not-executed": 13
+    },
+    "dor:cen/public-faction-resource-v1/asylum/custom": {
+      "ritual-count": 95,
+      "empty-deck-ritual-not-executed": 5
+    },
+    "dor:cen/public-faction-resource-v1/asylum/prebuilt": {
+      "ritual-count": 84,
+      "empty-deck-ritual-not-executed": 16
+    },
+    "vir:mot/public-board-heuristic-v1/white-fox/custom": {
+      "ritual-count": 76,
+      "empty-deck-ritual-not-executed": 24
+    },
+    "vir:mot/public-board-heuristic-v1/white-fox/prebuilt": {
+      "ritual-count": 59,
+      "empty-deck-ritual-not-executed": 41
+    },
+    "vir:mot/public-board-heuristic-v1/gate/custom": {
+      "ritual-count": 82,
+      "empty-deck-ritual-not-executed": 18
+    },
+    "vir:mot/public-board-heuristic-v1/gate/prebuilt": {
+      "ritual-count": 66,
+      "empty-deck-ritual-not-executed": 34
+    },
+    "vir:mot/public-board-heuristic-v1/asylum/custom": {
+      "ritual-count": 71,
+      "empty-deck-ritual-not-executed": 29
+    },
+    "vir:mot/public-board-heuristic-v1/asylum/prebuilt": {
+      "ritual-count": 49,
+      "empty-deck-ritual-not-executed": 51
+    },
+    "vir:mot/public-faction-resource-v1/white-fox/custom": {
+      "ritual-count": 85,
+      "empty-deck-ritual-not-executed": 15
+    },
+    "vir:mot/public-faction-resource-v1/white-fox/prebuilt": {
+      "ritual-count": 62,
+      "empty-deck-ritual-not-executed": 38
+    },
+    "vir:mot/public-faction-resource-v1/gate/custom": {
+      "ritual-count": 84,
+      "empty-deck-ritual-not-executed": 16
+    },
+    "vir:mot/public-faction-resource-v1/gate/prebuilt": {
+      "ritual-count": 66,
+      "empty-deck-ritual-not-executed": 34
+    },
+    "vir:mot/public-faction-resource-v1/asylum/custom": {
+      "ritual-count": 67,
+      "empty-deck-ritual-not-executed": 33
+    },
+    "vir:mot/public-faction-resource-v1/asylum/prebuilt": {
+      "ritual-count": 41,
+      "empty-deck-ritual-not-executed": 59
+    }
+  },
+  "samples": {
+    "dor:cen/public-board-heuristic-v1/white-fox/custom": {
+      "file": "public-board-heuristic-v1-grid-dor-cen-white-fox-6803-0.json",
+      "traceSha256": "ccb402894ab037121dce843f55b8574107a7021fbcddd937765d2d3f853e5c55"
+    },
+    "dor:cen/public-board-heuristic-v1/gate/custom": {
+      "file": "public-board-heuristic-v1-grid-dor-cen-gate-6801-0.json",
+      "traceSha256": "7e235bfa6c1dcf0bb84c45d2f7b4cdb8217114c26ad38371cbca67922408775a"
+    },
+    "dor:cen/public-board-heuristic-v1/asylum/custom": {
+      "file": "public-board-heuristic-v1-grid-dor-cen-asylum-6800-1.json",
+      "traceSha256": "002785747f870e62252cf4599542cb539d067b20313e36cc30496d988e1e09e8"
+    },
+    "dor:cen/public-faction-resource-v1/white-fox/custom": {
+      "file": "public-faction-resource-v1-grid-dor-cen-white-fox-6800-1.json",
+      "traceSha256": "99b089fe8d32d83ab47ca0df7ad3425f1662fa76e45dda94354cbc283b933806"
+    },
+    "dor:cen/public-faction-resource-v1/gate/custom": {
+      "file": "public-faction-resource-v1-grid-dor-cen-gate-6801-0.json",
+      "traceSha256": "3c20dae37d0cdcd8de1a598c7ef92fbd9efe98be2087c040ef9737b0079b9174"
+    },
+    "dor:cen/public-faction-resource-v1/asylum/custom": {
+      "file": "public-faction-resource-v1-grid-dor-cen-asylum-6800-1.json",
+      "traceSha256": "672c6c4417e427f02386cfb9fc76e5b0c08dea81fa9cd8b3f86d2447b434b1bd"
+    },
+    "vir:mot/public-board-heuristic-v1/white-fox/custom": {
+      "file": "public-board-heuristic-v1-grid-vir-mot-white-fox-6802-0.json",
+      "traceSha256": "7495808a2e74e724e2478e878c9c1471fa7df096a2ee27d380b480e43ffe8de6"
+    },
+    "vir:mot/public-board-heuristic-v1/gate/custom": {
+      "file": "public-board-heuristic-v1-grid-vir-mot-gate-6816-0.json",
+      "traceSha256": "10057ecc1b5ef054bc30d3e84e7f590fb7b97fa2c7042fcec46284d8c476737f"
+    },
+    "vir:mot/public-board-heuristic-v1/asylum/custom": {
+      "file": "public-board-heuristic-v1-grid-vir-mot-asylum-6833-0.json",
+      "traceSha256": "445cc7d4038fd5a36e4efb9869389a35881618661155c6d3e548ae2cf8e7b707"
+    },
+    "vir:mot/public-faction-resource-v1/white-fox/custom": {
+      "file": "public-faction-resource-v1-grid-vir-mot-white-fox-6802-0.json",
+      "traceSha256": "0561b8b3ae1e68431a775632274a8cdb8b7fdcb909884311eb5e105d6c60bea7"
+    },
+    "vir:mot/public-faction-resource-v1/gate/custom": {
+      "file": "public-faction-resource-v1-grid-vir-mot-gate-6816-0.json",
+      "traceSha256": "5f4e2680014d1da0fd56943be3d274f347ea326204eed2f9566a862f0dcda522"
+    },
+    "vir:mot/public-faction-resource-v1/asylum/custom": {
+      "file": "public-faction-resource-v1-grid-vir-mot-asylum-6819-0.json",
+      "traceSha256": "81197e587ab2332ff640e4a15b498eb2e8caec795c0d21bec022a155d573e76a"
+    }
+  },
+  "ledgerSha256": "0fa026453fb53cf491c68f688308ba651713212527822f5246315adae1d5b375"
+}
