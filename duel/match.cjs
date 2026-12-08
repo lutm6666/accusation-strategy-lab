@@ -51,10 +51,10 @@ function symbolSnapshot(g){
    return Object.fromEntries(Object.entries(totals).sort(([a],[b])=>a.localeCompare(b,'zh-Hant')));
  });
 }
-function auditTrace(trace,seats,outcome){
+function auditTrace(trace,seats,outcome,decksForMatch){
  if(!trace.length){assert.equal(outcome,'unresolved');return;}
  const zone=new Map();
- seats.forEach((side,seat)=>cardSets[side].forEach(c=>zone.set(seat+':'+c.id,{zone:c.type==='教主'?'plot':c.type==='儀式'?'hand':'deck',seat})));
+ seats.forEach((side,seat)=>decksForMatch[side].forEach(c=>zone.set(seat+':'+c.id,{zone:c.type==='教主'?'plot':c.type==='儀式'?'hand':'deck',seat})));
  assert.equal(zone.size,48);
  let budget=null,active=null,winner=null;
  for(const [index,e] of trace.entries()){
@@ -87,9 +87,24 @@ function auditTrace(trace,seats,outcome){
  }
  assert.equal(winner===null?'unresolved':seats[winner]+'_win',outcome);
 }
-function replay(seed,customFirst,{withTrace=false,moveLimit=340}={}){
+function variantDeck(swaps) {
+ assert.ok(Array.isArray(swaps)&&swaps.length<=4,'At most four main-faction replacements');
+ const list=[...mixed];
+ for(const [i,pair] of swaps.entries()) {
+   assert.ok(Array.isArray(pair)&&pair.length===2,'Each replacement must have an out and in ID');
+   const [out,incoming]=pair;
+   assert.ok(custom.mainIds.includes(out)&&!swaps.slice(0,i).some(([prior])=>prior===out),'Replace a distinct main-deck slot');
+   const card=lookup.get(incoming);
+   assert.ok(card&&card.id.startsWith('fox')&&!['教主','儀式'].includes(card.type)&&
+     !mixed.includes(card)&&!list.includes(card),'Use a distinct unused White Fox ordinary card');
+   list[list.findIndex(c=>c.id===out)]=card;
+ }
+ return list;
+}
+function replay(seed,customFirst,{withTrace=false,moveLimit=340,swaps=[],pilot=policy}={}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid uint32 seed');
  const seats=customFirst?['custom','original']:['original','custom'];
+ const decksForMatch=swaps.length?{original,custom:variantDeck(swaps)}:cardSets;
  const randomFor=Object.fromEntries(Object.entries({original:0x429b21,custom:0xe04a91}).map(([k,s])=>[k,seeded(seed,s)]));
  const random=seat=>randomFor[seats[seat]]();
  const shuffle=(ids,seat)=>{
@@ -103,13 +118,13 @@ function replay(seed,customFirst,{withTrace=false,moveLimit=340}={}){
    return [hook,(...args)=>{const result=fn(...args);const row=(hooksUsed[id]??={});row[hook]=(row[hook]??0)+1;return result;}];
  }))]));
  try{
-   for(const c of coverage())if(!c.registered)throw new UnsupportedRule('Unregistered card: '+c.id);
-   g=new Game({decks:seats.map(s=>cardSets[s]),handlers:tracked,first:0,shuffle,random,choose:policy.pick});
-   for(const seat of [0,1])g.mulligan(seat,policy.openingMulligan(g,seat));
+   for(const c of new Set(Object.values(decksForMatch).flat()))if(!Object.hasOwn(handlers,c.id))throw new UnsupportedRule('Unregistered card: '+c.id);
+   g=new Game({decks:seats.map(s=>decksForMatch[s]),handlers:tracked,first:0,shuffle,random,choose:pilot.pick});
+   for(const seat of [0,1])g.mulligan(seat,pilot.openingMulligan(g,seat));
    let halfTurn=0,played=new Map();
    for(let i=0;i<moveLimit&&!g.result;i++){
      if(halfTurn!==g.turnNumber){halfTurn=g.turnNumber;played=new Map();}
-     const action=policy.selectAction(g,g.turn,g.legalActions(g.turn),played);
+     const action=pilot.selectAction(g,g.turn,g.legalActions(g.turn),played);
      const decision={seat:g.turn,turn:g.turnNumber,action,symbolsBefore:symbolSnapshot(g)};
      decisions.push(decision);
      if(action.id)played.set(action.id,(played.get(action.id)??0)+1);
@@ -125,7 +140,7 @@ function replay(seed,customFirst,{withTrace=false,moveLimit=340}={}){
  if(!stop&&g.result){g.invariant();assert.ok([0,1].includes(g.result.winner));}
  const outcome=stop?'unresolved':seats[g.result.winner]+'_win';
  const trace=g?.trace??[];
- auditTrace(trace,seats,outcome);
+ auditTrace(trace,seats,outcome,decksForMatch);
  const result={seed,customFirst,outcome,reason:stop??g.result.reason,turn:g?.turnNumber??null,actions:decisions.length,
   score:[0,1].map(seat=>g?.cardsIn(seat,'score').map(c=>c.printedId)??[]),
   events:trace.length,hooksUsed,
@@ -160,4 +175,4 @@ if(require.main===module){
  }else throw Error('Usage: node duel/match.cjs coverage | one SEED original|custom | batch 10|100|1000 [FIRST_SEED] | find [FIRST_SEED] [LIMIT]');
  process.stdout.write(JSON.stringify(out,null,2)+'\n');
 }
-module.exports={coverage,replay,batch,seeded};
+module.exports={coverage,replay,batch,seeded,variantDeck};

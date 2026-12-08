@@ -1,0 +1,162 @@
+{
+  "candidates": {
+    "guard": [
+      [
+        "fox05",
+        "fox15"
+      ],
+      [
+        "fox11",
+        "fox09"
+      ]
+    ],
+    "bridge": [
+      [
+        "fox05",
+        "fox13"
+      ],
+      [
+        "fox11",
+        "fox09"
+      ]
+    ],
+    "combined": [
+      [
+        "fox05",
+        "fox15"
+      ],
+      [
+        "fox11",
+        "fox09"
+      ],
+      [
+        "fox17",
+        "fox13"
+      ]
+    ]
+  },
+  "tuning": {
+    "seedFirst": 1556,
+    "seedCount": 200,
+    "policy": "public-board-heuristic-v1",
+    "results": {
+      "guard": {
+        "attempts": 400,
+        "pairedValid": 400,
+        "baselineWins": 159,
+        "variantWins": 156,
+        "gain": 42,
+        "loss": 45,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 200,
+            "baselineWins": 80,
+            "variantWins": 83
+          },
+          "second": {
+            "valid": 200,
+            "baselineWins": 79,
+            "variantWins": 73
+          }
+        }
+      },
+      "bridge": {
+        "attempts": 400,
+        "pairedValid": 400,
+        "baselineWins": 159,
+        "variantWins": 207,
+        "gain": 76,
+        "loss": 28,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 200,
+            "baselineWins": 80,
+            "variantWins": 99
+          },
+          "second": {
+            "valid": 200,
+            "baselineWins": 79,
+            "variantWins": 108
+          }
+        }
+      },
+      "combined": {
+        "attempts": 400,
+        "pairedValid": 400,
+        "baselineWins": 159,
+        "variantWins": 127,
+        "gain": 41,
+        "loss": 73,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 200,
+            "baselineWins": 80,
+            "variantWins": 58
+          },
+          "second": {
+            "valid": 200,
+            "baselineWins": 79,
+            "variantWins": 69
+          }
+        }
+      }
+    }
+  },
+  "selected": "bridge",
+  "validation": {
+    "seedFirst": 1756,
+    "seedCount": 500,
+    "results": {
+      "public-board-heuristic-v1": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 452,
+        "variantWins": 506,
+        "gain": 153,
+        "loss": 99,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 225,
+            "variantWins": 251
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 227,
+            "variantWins": 255
+          }
+        }
+      },
+      "public-ritual-priority-v1": {
+        "attempts": 1000,
+        "pairedValid": 1000,
+        "baselineWins": 477,
+        "variantWins": 554,
+        "gain": 151,
+        "loss": 74,
+        "baselineStops": [],
+        "variantStops": [],
+        "bySeat": {
+          "first": {
+            "valid": 500,
+            "baselineWins": 240,
+            "variantWins": 281
+          },
+          "second": {
+            "valid": 500,
+            "baselineWins": 237,
+            "variantWins": 273
+          }
+        }
+      }
+    }
+  }
+}

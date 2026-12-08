@@ -1,0 +1,71 @@
+{
+  "total": 3110,
+  "valid": 3110,
+  "unresolved": 0,
+  "noRitual": 29,
+  "original": {
+    "first": 1601,
+    "firstAndWon": 1084,
+    "wins": 1737,
+    "winReasons": {
+      "ritual-count": 1567,
+      "empty-deck-ritual-not-executed": 170
+    },
+    "readyChoices": 6055,
+    "executes": 6055,
+    "nullified": 2048,
+    "destroyed": 410,
+    "exiled": 0,
+    "completed": 4394,
+    "byRitual": {
+      "fox02": {
+        "executes": 3145,
+        "nullified": 953,
+        "completed": 2530,
+        "destroyed": 394
+      },
+      "fox03": {
+        "executes": 2747,
+        "completed": 1733,
+        "nullified": 1062,
+        "destroyed": 16
+      },
+      "fox04": {
+        "executes": 163,
+        "completed": 131,
+        "nullified": 33
+      }
+    }
+  },
+  "custom": {
+    "first": 1480,
+    "firstAndWon": 838,
+    "wins": 1373,
+    "winReasons": {
+      "ritual-count": 1218,
+      "empty-deck-ritual-not-executed": 155
+    },
+    "readyChoices": 3877,
+    "executes": 3877,
+    "nullified": 627,
+    "destroyed": 0,
+    "exiled": 0,
+    "completed": 3944,
+    "byRitual": {
+      "fox02": {
+        "executes": 2467,
+        "completed": 2720,
+        "nullified": 378
+      },
+      "fox03": {
+        "executes": 1405,
+        "completed": 1219,
+        "nullified": 249
+      },
+      "fox04": {
+        "executes": 5,
+        "completed": 5
+      }
+    }
+  }
+}
