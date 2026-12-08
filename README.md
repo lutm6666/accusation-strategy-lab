@@ -46,3 +46,18 @@
 [禁忌廚房抽牌裁定：1,591 場完局、9 場未決](review/kitchen-pilot/confirmed/RESULTS.md)。
 
 [禁忌廚房全數完局與岩鹽排序對照](review/kitchen-pilot/oven/RESULTS.md)。
+
+## 和電腦對戰
+
+開啟 [battle.html](battle.html) 可在瀏覽器內進行單人 1 對 1。可選八個原裝教團、研究牌組，或在首頁完成 24 張組牌後選「用這副牌對戰」。對戰提供調度、控訴、卡牌目標、襲擊與聖戰、快速效果、儀式和公開事件。兩種電腦策略沿用模擬器，不查看對手手牌；牌序可用固定種子重現。未確認規則會終止對局而不判勝負，尚不支援多人、2v2 或儲存進度。
+
+更動規則引擎、瀏覽器對戰或牌表後，更新不需外部套件的靜態瀏覽器套件：
+
+```sh
+node tools/build-battle.cjs
+node tools/build-battle.cjs --check
+node --test tests/*.test.cjs
+python3 -m http.server 8000
+```
+
+在 `/battle.html` 試玩；同一入口亦可用已下載的完整網站目錄開啟。介面使用與 `duel/match.cjs` 同源的 `Game`、卡牌執行器和洗牌器；中斷等待玩家輸入時，由相同種子與已做的選擇重建，避免略過或重複結算卡牌。

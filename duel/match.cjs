@@ -21,20 +21,7 @@ for(const deck of Object.values(cardSets)){
  assert.equal(deck.filter(c=>c.type==='教主').length,1);
  assert.equal(deck.filter(c=>c.type==='儀式').length,3);
 }
-const handlers={
- ...require('./fox-fixed.cjs'),
- ...require('./fox-followers.cjs'),
- ...require('./fox-sites-spells.cjs'),
- ...require('./crow.cjs'),
- ...require('./crow-prebuilt.cjs'),
- ...require('./gate.cjs'),
- ...require('./asylum.cjs'),
- ...require('./moth.cjs'),
- ...require('./kitchen.cjs'),
- ...require('./virus.cjs'),
- ...require('./cinnabar.cjs'),
- ...require('./exiles.cjs')
-};
+const handlers=require('./handlers.cjs');
 const testFor=id=>id.startsWith('cro')?'duel-crow.test.cjs':
   +id.slice(3)<=4?'duel-fox-fixed.test.cjs':+id.slice(3)<=14?'duel-fox-followers.test.cjs':'duel-fox-sites-spells.test.cjs';
 function coverage(){
@@ -54,10 +41,7 @@ function allCoverage(){
    test:'tests/'+(id.startsWith('cro')&&+id.slice(3)<5?'duel-crow-prebuilt.test.cjs':files[id.slice(0,3)]??testFor(id))};
  });
 }
-function seeded(seed,salt){
- let x=(seed^salt)>>>0;
- return ()=>{x=(x+0x6D2B79F5)>>>0;let v=x;v=Math.imul(v^(v>>>15),v|1);v^=v+Math.imul(v^(v>>>7),v|61);return ((v^(v>>>14))>>>0)/4294967296;};
-}
+const {seeded}=require('./seed.cjs');
 function symbolSnapshot(g){
  return [0,1].map(seat=>{
    const totals={};

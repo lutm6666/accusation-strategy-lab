@@ -55,7 +55,7 @@ function update(){
  const {must,m,s,valid}=state();
  const nm=m.filter(neutral).length,ns=s.filter(neutral).length;
  status.textContent=(valid?'✓ 構築條件通過。':'尚未完成。')+' 固定 '+must.length+'｜主要 '+m.length+'/12（放逐者 '+nm+'）｜附屬 '+s.length+'/8（放逐者 '+ns+'）｜共 '+(must.length+m.length+s.length)+'/24';
- status.classList.toggle('good',valid);$('#deck-copy').disabled=!valid;output.value='';
+ status.classList.toggle('good',valid);$('#deck-copy').disabled=!valid;$('#deck-battle').disabled=!valid;output.value='';
  pool.querySelectorAll('input').forEach(x=>{
    const selected=picked.get(x.value),side=x.dataset.deckSide;
    x.checked=selected===side;
@@ -102,6 +102,14 @@ status.tabIndex=-1;
 const requestedPreset=allPresets.find(p=>p.title===new URLSearchParams(location.search).get('deck'));
 if(requestedPreset)loadPreset(requestedPreset);else drawPool();
 $('#deck-copy').addEventListener('click',()=>{const {must,m,s,valid}=state();if(!valid)return;output.value=[main.value+' × '+sub.value+'｜24 張','【教主與儀式】',...must.map(c=>c.name),'【主要教團】',...m.map(c=>c.name+(neutral(c)?'（放逐者）':'')),'【附屬教團】',...s.map(c=>c.name+(neutral(c)?'（放逐者）':''))].join('\n');output.focus();output.select();});
+
+// The deck contains only public card IDs; the fragment keeps it out of HTTP requests.
+$('#deck-battle').addEventListener('click',()=>{
+ const {must,m,s,valid}=state();if(!valid)return;
+ const fixed=must.find(c=>c.type==='教主'), secondary=available(sub.value,true).find(c=>c.type==='教主');
+ const deck={main:fixed.id.slice(0,3),sub:secondary.id.slice(0,3),mainIds:m.map(c=>c.id),subIds:s.map(c=>c.id)};
+ location.href='battle.html#deck='+encodeURIComponent(JSON.stringify(deck));
+});
 
 function choose(n,k){if(k<0||k>n)return 0;let r=1;k=Math.min(k,n-k);for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
 function probability(N,K,n,k){
