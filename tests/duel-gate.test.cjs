@@ -170,7 +170,7 @@ test('dor24 may sacrifice itself from limbo, then counts alchemy and draws after
  assert.equal(x.card(d('24')).sacrificedTo,d('03'));assert.ok(at(x,'sacrifice',d('24')).seq<at(x,'draw').seq);x.invariant();
 });
 test('new Gate mixes are legal 12+8 and full seeded prebuilt and custom matches audit',()=>{
- for(const [key,deck] of Object.entries(variants).filter(([name])=>name.startsWith('gate-'))){
+ for(const [key,deck] of Object.entries(variants).filter(([name])=>['gate-crow','gate-fox'].includes(name))){
   assert.equal(new Set(deck.map(c=>c.id)).size,24);
   assert.equal(deck.slice(4,16).every(c=>c.id.startsWith('dor')),true);
   assert.equal(deck.slice(16).every(c=>c.id.startsWith(key==='gate-fox'?'fox':'cro')),true);

@@ -38,3 +38,5 @@
 [瘋人院裁定更新：1,194 場完局、6 場未決](review/asylum-pilot/confirmed/RESULTS.md)。
 
 [瘋人院三項裁定確認後：1,200 場全數結算](review/asylum-pilot/hypnosis/RESULTS.md)。
+
+[逐光者執行器、四副新構築及 2,000 場換邊配對](review/moth-pilot/RESULTS.md)。

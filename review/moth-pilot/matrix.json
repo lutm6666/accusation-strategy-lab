@@ -1,0 +1,599 @@
+{
+  "start": 3956,
+  "seedCount": 50,
+  "coverage": [
+    {
+      "id": "mot01",
+      "source": "https://accusation-card-tool.pages.dev/card/mot01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot02",
+      "source": "https://accusation-card-tool.pages.dev/card/mot02/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot03",
+      "source": "https://accusation-card-tool.pages.dev/card/mot03/",
+      "hooks": [
+        "ritualReady",
+        "openingTiming",
+        "opening"
+      ],
+      "tests": "tests/duel-moth.test.cjs",
+      "openingTiming": "afterMulligan"
+    },
+    {
+      "id": "mot04",
+      "source": "https://accusation-card-tool.pages.dev/card/mot04/",
+      "hooks": [
+        "ritualReady"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot05",
+      "source": "https://accusation-card-tool.pages.dev/card/mot05/",
+      "hooks": [
+        "holyWar",
+        "passive"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot06",
+      "source": "https://accusation-card-tool.pages.dev/card/mot06/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot07",
+      "source": "https://accusation-card-tool.pages.dev/card/mot07/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot08",
+      "source": "https://accusation-card-tool.pages.dev/card/mot08/",
+      "hooks": [
+        "holyWar",
+        "passive"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot09",
+      "source": "https://accusation-card-tool.pages.dev/card/mot09/",
+      "hooks": [
+        "holyWar",
+        "soloRaid",
+        "afterOwnRaid"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot10",
+      "source": "https://accusation-card-tool.pages.dev/card/mot10/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot11",
+      "source": "https://accusation-card-tool.pages.dev/card/mot11/",
+      "hooks": [
+        "holyWar",
+        "chant"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot12",
+      "source": "https://accusation-card-tool.pages.dev/card/mot12/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot13",
+      "source": "https://accusation-card-tool.pages.dev/card/mot13/",
+      "hooks": [
+        "guardValue",
+        "makesGuardedWoodland"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot14",
+      "source": "https://accusation-card-tool.pages.dev/card/mot14/",
+      "hooks": [
+        "guardValue",
+        "triggers"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot15",
+      "source": "https://accusation-card-tool.pages.dev/card/mot15/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot16",
+      "source": "https://accusation-card-tool.pages.dev/card/mot16/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot17",
+      "source": "https://accusation-card-tool.pages.dev/card/mot17/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot18",
+      "source": "https://accusation-card-tool.pages.dev/card/mot18/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot19",
+      "source": "https://accusation-card-tool.pages.dev/card/mot19/",
+      "hooks": [],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot20",
+      "source": "https://accusation-card-tool.pages.dev/card/mot20/",
+      "hooks": [],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot21",
+      "source": "https://accusation-card-tool.pages.dev/card/mot21/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot22",
+      "source": "https://accusation-card-tool.pages.dev/card/mot22/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot23",
+      "source": "https://accusation-card-tool.pages.dev/card/mot23/",
+      "hooks": [
+        "grantsHolyWar",
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    },
+    {
+      "id": "mot24",
+      "source": "https://accusation-card-tool.pages.dev/card/mot24/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-moth.test.cjs"
+    }
+  ],
+  "variants": {
+    "moth-fox": [
+      "mot01",
+      "mot02",
+      "mot03",
+      "mot04",
+      "mot05",
+      "mot07",
+      "mot09",
+      "mot10",
+      "mot11",
+      "mot13",
+      "mot14",
+      "mot17",
+      "mot18",
+      "mot19",
+      "mot20",
+      "mot24",
+      "fox08",
+      "fox09",
+      "fox13",
+      "fox14",
+      "fox16",
+      "fox17",
+      "fox18",
+      "fox20"
+    ],
+    "moth-gate": [
+      "mot01",
+      "mot02",
+      "mot03",
+      "mot04",
+      "mot05",
+      "mot06",
+      "mot08",
+      "mot09",
+      "mot11",
+      "mot12",
+      "mot13",
+      "mot17",
+      "mot18",
+      "mot19",
+      "mot20",
+      "mot23",
+      "dor05",
+      "dor06",
+      "dor09",
+      "dor11",
+      "dor15",
+      "dor18",
+      "dor19",
+      "dor24"
+    ],
+    "fox-moth": [
+      "fox01",
+      "fox02",
+      "fox03",
+      "fox04",
+      "fox05",
+      "fox06",
+      "fox08",
+      "fox09",
+      "fox10",
+      "fox13",
+      "fox14",
+      "fox16",
+      "fox17",
+      "fox18",
+      "fox19",
+      "fox20",
+      "mot05",
+      "mot09",
+      "mot11",
+      "mot13",
+      "mot14",
+      "mot17",
+      "mot19",
+      "mot24"
+    ],
+    "gate-moth": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor08",
+      "dor09",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor17",
+      "dor18",
+      "dor19",
+      "dor21",
+      "dor24",
+      "mot06",
+      "mot08",
+      "mot11",
+      "mot12",
+      "mot18",
+      "mot20",
+      "mot22",
+      "mot23"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 8,
+      "opponentWins": 92,
+      "winRate": 0.08,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 54,
+      "opponentWins": 46,
+      "winRate": 0.54,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/moth-fox/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 7,
+      "opponentWins": 93,
+      "winRate": 0.07,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 11,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/moth-fox/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 62,
+      "opponentWins": 38,
+      "winRate": 0.62,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/moth-gate/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 10,
+      "opponentWins": 90,
+      "winRate": 0.1,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/moth-gate/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 54,
+      "opponentWins": 46,
+      "winRate": 0.54,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/fox-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 57,
+      "opponentWins": 43,
+      "winRate": 0.57,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 10,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/fox-moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 92,
+      "opponentWins": 8,
+      "winRate": 0.92,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 16,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 33,
+      "opponentWins": 67,
+      "winRate": 0.33,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 15,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 83,
+      "opponentWins": 17,
+      "winRate": 0.83,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 22,
+      "opponentWins": 78,
+      "winRate": 0.22,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 21,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 50,
+      "opponentWins": 50,
+      "winRate": 0.5,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-moth-ash-raid-v1/moth-fox/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 30,
+      "opponentWins": 70,
+      "winRate": 0.3,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/moth-fox/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 72,
+      "opponentWins": 28,
+      "winRate": 0.72,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 20,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-moth-ash-raid-v1/moth-gate/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 21,
+      "opponentWins": 79,
+      "winRate": 0.21,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 19,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/moth-gate/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 37,
+      "opponentWins": 63,
+      "winRate": 0.37,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-moth-ash-raid-v1/fox-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 59,
+      "opponentWins": 41,
+      "winRate": 0.59,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 10,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/fox-moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 81,
+      "opponentWins": 19,
+      "winRate": 0.81,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 20,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/gate-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 39,
+      "opponentWins": 61,
+      "winRate": 0.39,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 15,
+        "reason": "ritual-count"
+      }
+    },
+    "public-moth-ash-raid-v1/gate-moth/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 49,
+      "opponentWins": 51,
+      "winRate": 0.49,
+      "issues": {},
+      "example": {
+        "seed": 3956,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    }
+  }
+}

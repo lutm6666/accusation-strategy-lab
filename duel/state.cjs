@@ -20,10 +20,10 @@ class Game {
   constructor({decks,handlers,choose,shuffle,random,first=0}) {
     requireMove(Array.isArray(decks)&&decks.length===2&&(first===0||first===1),'Pilot supports 1v1 with assigned first seat');
     requireMove(typeof choose==='function'&&typeof shuffle==='function','Explicit chooser and shuffle are required');
-    this.handlers=handlers;this.chooser=choose;this.shuffle=shuffle;this.random=random;
+    this.handlers=handlers;this.dynamicLocationTypes=decks.flat().some(c=>(handlers instanceof Map?handlers.get(c.id):handlers[c.id])?.makesGuardedWoodland);this.chooser=choose;this.shuffle=shuffle;this.random=random;
     this.teams=Object.freeze([0,1]);this.first=first;this.turn=first;this.turnNumber=1;this.actions=1;this.phase='mulligan';
     this.mulliganSeat=first;this.mulliganCount=0;this.result=null;this.trace=[];this.registry=new Map();
-    this.quickUsed=new Set();this.spellsPlayed=new Set();this.turnLocks=new Map();this.attackLocks=new Map();this.attackBonuses=new Map();this.accusationLocks=new Map();this.modifiers=[];
+    this.quickUsed=new Set();this.spellsPlayed=new Set();this.raidsMade=new Set();this.turnLocks=new Map();this.attackLocks=new Map();this.attackBonuses=new Map();this.accusationLocks=new Map();this.modifiers=[];
     this.chantDepth=new Map();this.chantsSeen=new Set();this.stack=[];this.reason=null;this.hasHostedEffects=false;this.stopped=null;
     for(let seat=0;seat<2;seat++){
       const list=decks[seat];
@@ -34,8 +34,14 @@ class Game {
         const type=types[i];
         requireMove(Object.values(kinds).includes(type)&&typeof raw.id==='string','Invalid catalog row');
         const id=seat+':'+raw.id,zone=type==='leader'?'plot':type==='ritual'?'hand':'deck';
-        this.registry.set(id,{...raw,raw:{...raw},id,printedId:raw.id,owner:seat,originalOwner:seat,type,zone,sin:false,
-          symbols:[...(raw.symbols||[])],guardTarget:null,guardAmount:0,deconstructTarget:null,deconstructAmount:0,attachedTo:null,sacrificedTo:null});
+        const card={...raw,raw:{...raw},id,printedId:raw.id,owner:seat,originalOwner:seat,type,zone,sin:false,
+          symbols:[...(raw.symbols||[])],guardTarget:null,guardAmount:0,deconstructTarget:null,deconstructAmount:0,attachedTo:null,sacrificedTo:null};
+        if(type==='location')Object.defineProperty(card,'locationType',{enumerable:true,get:()=>{
+          if(this.dynamicLocationTypes&&card.zone==='field'&&this.cardsIn(card.owner,'field',f=>f.guardTarget===id&&!f.sin&&this.spec(f.id).makesGuardedWoodland).length)
+            return '荒野';
+          return raw.locationType;
+        }});
+        this.registry.set(id,card);
       });
       this.event('setup',{seat,rituals:this.cardsIn(seat,'hand').map(c=>c.id),leader:this.cardsIn(seat,'plot')[0].id});
       this.shuffleZone(seat);
@@ -139,14 +145,26 @@ class Game {
     for(const id of out){const c=this.card(id);this.registry.delete(id);this.registry.set(id,c);}
     this.event('shuffle',{seat,count:out.length});return [...out];
   }
+  opening(timing){
+    for(const seat of [this.first,1-this.first])for(const card of this.cardsIn(seat,'hand')){
+      const rule=this.spec(card.id);
+      if(rule.opening&&rule.openingTiming===timing)this.run(card.id,'opening');
+    }
+  }
   mulligan(seat,ids=[]){
-    this.alive();requireMove(this.phase==='mulligan'&&this.mulliganSeat===seat&&Array.isArray(ids)&&distinct(ids)&&ids.every(id=>{const c=this.card(id);return c.owner===seat&&c.zone==='hand';}),'Invalid mulligan order or card choice');
+    this.alive();
+    if(this.mulliganCount===0){
+      const pending=this.cardsIn(null,'hand',c=>this.spec(c.id).opening&&!this.spec(c.id).openingTiming)[0];
+      if(pending)this.fail('Return to Primordial opening timing needs a ruling',{id:pending.id});
+      this.opening('beforeMulligan');
+    }
+    requireMove(this.phase==='mulligan'&&this.mulliganSeat===seat&&Array.isArray(ids)&&distinct(ids)&&ids.every(id=>{const c=this.card(id);return c.owner===seat&&c.zone==='hand';}),'Invalid mulligan order or card choice');
     this.event('mulligan-reveal',{seat,ids:[...ids]});
     for(const id of ids)this.move(id,'limbo');
     requireMove(this.draw(seat,ids.length),'Insufficient setup deck');
     for(const id of ids)this.move(id,'deck');
     this.shuffleZone(seat);this.mulliganCount++;
-    if(this.mulliganCount===2){this.phase='main';this.event('turn-start',{actions:this.actions});}
+    if(this.mulliganCount===2){this.opening('afterMulligan');this.phase='main';this.event('turn-start',{actions:this.actions});}
     else this.mulliganSeat=1-seat;
     this.invariant();
   }
@@ -187,7 +205,7 @@ class Game {
   symbols(seat,symbol){return this.cardsIn(seat,'field').reduce((n,c)=>n+c.symbols.filter(s=>s===symbol).length,0);}
   voice(id,mode='normal'){
     const c=this.card(id);requireMove(c.type==='follower','No follower voice: '+id);
-    return (c.volume??0)+this.passive('voice',c,c.owner,mode);
+    return (c.volume??0)+this.passive('voice',c,c.owner,mode)+(mode==='attack'?this.passive('attackVoice',c,c.owner,mode):0);
   }
   guard(id){
     const c=this.card(id);requireMove(c.type==='location'&&c.zone==='field','No field location: '+id);
@@ -280,9 +298,10 @@ class Game {
   destroy(id){
     const c=this.card(id);requireMove(c.zone==='field','Must destroy field card');
     if(c.type==='leader'||this.passive('preventDestroy',c,c.owner,'normal')>0){this.event('destroy-prevented',{id});return false;}
+    const locationType=c.type==='location'?c.locationType:undefined;
     const before={owner:c.owner,guard:c.type==='location'?this.guard(id):undefined};
     this.move(id,'discard');this.event('destroy',{id,...before});
-    this.run(id,'destroyed',before);this.fire('destroyed',{id,...before});return true;
+    this.run(id,'destroyed',before);this.fire('destroyed',{id,...before,locationType});return true;
   }
   exile(id){
     const c=this.card(id);requireMove(c.zone==='field','Must exile field card');
@@ -502,57 +521,76 @@ class Game {
     const c=this.card(id);requireMove(c.owner===this.turn&&c.type==='ritual'&&c.zone==='discard','Need own discarded ritual');
     this.spend(2);this.place(id);this.event('rebuild',{id});
   }
-  eligibleAttackers(seat){
-    requireMove(seat===0||seat===1,'Invalid attacker seat');
-    return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'cannotAttack')&&!this.attachmentEffect(c.id,'cannotRaidHost')&&this.voice(c.id,'attack')>=1).map(c=>c.id);
+  hasHolyWar(id){
+    return this.condition(id,'holyWar')||this.attachmentEffect(id,'grantsHolyWar');
   }
-  attackTargetAllowed(seat,id) {
+  raidCost(seat,free=false){
+    return free||!this.raidsMade.has(seat)&&this.passive('freeFirstRaid',null,seat,'attack')>0?0:1;
+  }
+  eligibleAttackers(seat,{holyWar=false}={}){
+    requireMove(seat===0||seat===1,'Invalid attacker seat');
+    return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'cannotAttack')&&
+      !this.attachmentEffect(c.id,'cannotRaidHost')&&this.voice(c.id,'attack')>=1&&(!holyWar||this.hasHolyWar(c.id))).map(c=>c.id);
+  }
+  attackTargetAllowed(seat,id,holyWar=false) {
     const c=this.card(id);
-    return c.zone==='field'&&c.owner!==seat&&c.type==='location'&&this.passive('preventAttackTarget',c,c.owner,'attack')<=0;
+    return c.zone==='field'&&c.owner!==seat&&(holyWar?c.type==='follower'&&c.sin:c.type==='location')&&
+      this.passive('preventAttackTarget',c,c.owner,'attack')<=0;
   }
   raidNeedsRuling(id){
     return this.condition(id,'immuneSin')&&!this.condition(id,'mayRaidWhileImmune');
   }
   raidPlans(seat,{free=false,extraVoice=0}={}){
     requireMove(seat===this.turn&&integer(extraVoice,0),'Invalid raid plan request');
-    if(this.attackLocked(seat)||(!free&&this.actions<1))return [];
-    const attackers=this.eligibleAttackers(seat).map(id=>({id,v:this.voice(id,'attack'),solo:this.condition(id,'soloRaid'),needsRuling:this.raidNeedsRuling(id)})).filter(x=>!(free&&extraVoice>0&&x.solo));
+    if(this.attackLocked(seat)||this.actions<this.raidCost(seat,free))return [];
     const plans=[],base=extraVoice+this.raidBonus(seat);
-    const suffix=Array(attackers.length+1).fill(0);
-    for(let i=attackers.length-1;i>=0;i--)suffix[i]=suffix[i+1]+attackers[i].v;
-    for(const location of this.cardsIn(1-seat,'field',c=>this.attackTargetAllowed(seat,c.id))){
-      const required=this.guard(location.id)-base;
-      const visit=(i,chosen,sum)=>{
-        if(sum>=required&&(chosen.length||free&&extraVoice>0)){
-          // Only inclusion-minimal plans are pilots' candidates. The executor still accepts legal supersets.
-          if((chosen.length===1&&!free)||chosen.every(x=>sum-x.v<required))
-            plans.push({ids:chosen.map(x=>x.id),target:location.id,uncertain:chosen.some(x=>x.needsRuling)});
-          return;
-        }
-        if(sum+suffix[i]<required)return;
-        for(let j=i;j<attackers.length;j++){
-          if(chosen.some(x=>x.solo)||chosen.length&&attackers[j].solo)continue;
-          visit(j+1,[...chosen,attackers[j]],sum+attackers[j].v);
-        }
-      };
-      visit(0,[],0);
+    for(const holyWar of free?[false]:[false,true]){
+      const attackers=this.eligibleAttackers(seat,{holyWar}).map(id=>({id,v:this.voice(id,'attack'),solo:this.condition(id,'soloRaid'),needsRuling:this.raidNeedsRuling(id)})).filter(x=>!(free&&extraVoice>0&&x.solo));
+      if(!attackers.length&&!(free&&extraVoice>0))continue;
+      const suffix=Array(attackers.length+1).fill(0);
+      for(let i=attackers.length-1;i>=0;i--)suffix[i]=suffix[i+1]+attackers[i].v;
+      for(const target of this.cardsIn(1-seat,'field',c=>this.attackTargetAllowed(seat,c.id,holyWar))){
+        const required=(holyWar?this.voice(target.id,'normal'):this.guard(target.id))-base;
+        const visit=(i,chosen,sum)=>{
+          if(sum>=required&&(chosen.length||free&&extraVoice>0)){
+            if((chosen.length===1&&!free)||chosen.every(x=>sum-x.v<required)){
+              const plan={ids:chosen.map(x=>x.id),target:target.id,uncertain:chosen.some(x=>x.needsRuling)};
+              if(holyWar)plan.holyWar=true;
+              plans.push(plan);
+            }
+            return;
+          }
+          if(sum+suffix[i]<required)return;
+          for(let j=i;j<attackers.length;j++){
+            if(chosen.some(x=>x.solo)||chosen.length&&attackers[j].solo)continue;
+            visit(j+1,[...chosen,attackers[j]],sum+attackers[j].v);
+          }
+        };
+        visit(0,[],0);
+      }
     }
     return plans;
   }
-  attack(seat,ids,target,{free=false,extraVoice=0}={}){
+  attack(seat,ids,target,{free=false,extraVoice=0,holyWar=false}={}){
     this.alive();
     requireMove(seat===this.turn&&this.phase==='main'&&!this.attackLocked(seat)&&Array.isArray(ids)&&distinct(ids)&&integer(extraVoice,0)
-      &&(ids.length>0||(free&&extraVoice>0))&&this.attackTargetAllowed(seat,target),'Illegal raid declaration');
-    const legal=this.eligibleAttackers(seat);
+      &&(ids.length>0||(free&&extraVoice>0))&&(!holyWar||!free&&extraVoice===0)&&this.attackTargetAllowed(seat,target,holyWar),'Illegal raid declaration');
+    const legal=this.eligibleAttackers(seat,{holyWar});
     requireMove(ids.every(id=>legal.includes(id)),'Invalid raiding follower');
     requireMove(!ids.some(id=>this.condition(id,'soloRaid'))||(ids.length===1&&extraVoice===0),'A solo raider cannot join other attackers');
-    const total=ids.reduce((n,id)=>n+this.voice(id,'attack'),0)+extraVoice+this.raidBonus(seat),guard=this.guard(target);
+    const total=ids.reduce((n,id)=>n+this.voice(id,'attack'),0)+extraVoice+this.raidBonus(seat),
+      guard=holyWar?this.voice(target,'normal'):this.guard(target);
     requireMove(total>=guard,'Eligible attackers fall short of guard');
     if(ids.some(id=>this.raidNeedsRuling(id)))this.fail('Raid with a follower that cannot become sinful needs a specific ruling',{ids:[...ids],target});
-    this.spend(free?0:1);const bonus=this.raidBonus(seat);this.attackBonuses.delete(seat);
-    this.event('attack',{seat,ids:[...ids],target,total,guard,free,extraVoice,bonus});
-    for(const id of ids)this.sin(id);
-    if(!this.result)this.destroy(target);
+    const after=new Map(ids.filter(id=>this.spec(id).afterOwnRaid).map(id=>[id,this.spec(id).afterOwnRaid]));
+    this.spend(this.raidCost(seat,free));this.raidsMade.add(seat);const bonus=this.raidBonus(seat);this.attackBonuses.delete(seat);
+    const event={seat,ids:[...ids],target,total,guard,free,extraVoice,bonus};
+    if(holyWar)event.holyWar=true;
+    this.event('attack',event);
+    this.fire('raidDeclared',event,seat);
+    for(const id of ids)if(this.card(id).zone==='field')this.sin(id);
+    if(!this.result&&this.card(target).zone==='field')this.destroy(target);
+    for(const [id,fn] of after)if(!this.result)this.withOrigin({id,handler:'afterOwnRaid'},()=>fn(this,id,seat,event));
     return true;
   }
   legalActions(seat){
@@ -568,9 +606,7 @@ class Game {
     if(this.cardsIn(seat,'deck').length||!out.some(x=>x.kind==='end'))out.push({kind:'end'});
     for(const c of this.cardsIn(seat,null,x=>['hand','plot'].includes(x.zone)))
       if((c.type!=='leader'||this.unlocked())&&this.actions>=this.playCost(c.id))out.push({kind:'play',id:c.id});
-    if(this.actions>0){
-      out.push(...this.raidPlans(seat).map(x=>({kind:'attack',...x})));
-    }
+    if(this.actions>=this.raidCost(seat))out.push(...this.raidPlans(seat).map(x=>({kind:'attack',...x})));
     if(this.actions>=2)for(const c of this.cardsIn(seat,'discard',x=>x.type==='ritual'))out.push({kind:'rebuild',id:c.id});
     return out;
   }
@@ -588,7 +624,7 @@ class Game {
     this.draw(seat,2,{upTo:true});
     this.event('turn-end',{seat,remainingActions:this.actions});
     this.attackLocks.forEach((until,owner)=>{if(until<=this.turnNumber)this.attackLocks.delete(owner);});
-    this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();this.chantsSeen.clear();this.spellsPlayed.clear();
+    this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();this.chantsSeen.clear();this.spellsPlayed.clear();this.raidsMade.clear();
     for(const [key,turn] of this.turnLocks)if(turn<=this.turnNumber)this.turnLocks.delete(key);
     this.turn=1-seat;this.turnNumber++;this.actions=2;this.event('turn-start',{actions:this.actions});
   }
@@ -602,7 +638,7 @@ class Game {
         case 'quick':result=this.quick(action.id);break;
         case 'location':result=this.locationAction(action.id);break;
         case 'rebuild':result=this.rebuild(action.id);break;
-        case 'attack':result=this.attack(this.turn,action.ids,action.target);break;
+        case 'attack':result=this.attack(this.turn,action.ids,action.target,{holyWar:!!action.holyWar});break;
         case 'end':result=this.end(action.ritual);break;
         default:throw new IllegalMove('Unknown action '+action.kind);
       }

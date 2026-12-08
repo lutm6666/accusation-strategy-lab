@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const catalogs=Object.fromEntries(['fox','cro','dor','asy'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
 const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
 function build(main,sub,mainIds,subIds){
   assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
@@ -27,6 +27,18 @@ const variants={
   ['dor05','dor06','dor09','dor11','dor15','dor19','dor21','dor24']),
  'asylum-crow':build('asy','cro',
   ['asy05','asy07','asy09','asy11','asy12','asy14','asy15','asy16','asy17','asy19','asy21','asy23'],
-  ['cro05','cro06','cro07','cro10','cro16','cro17','cro21','cro23'])
+  ['cro05','cro06','cro07','cro10','cro16','cro17','cro21','cro23']),
+ 'moth-fox':build('mot','fox',
+  ['mot05','mot07','mot09','mot10','mot11','mot13','mot14','mot17','mot18','mot19','mot20','mot24'],
+  ['fox08','fox09','fox13','fox14','fox16','fox17','fox18','fox20']),
+ 'moth-gate':build('mot','dor',
+  ['mot05','mot06','mot08','mot09','mot11','mot12','mot13','mot17','mot18','mot19','mot20','mot23'],
+  ['dor05','dor06','dor09','dor11','dor15','dor18','dor19','dor24']),
+ 'fox-moth':build('fox','mot',
+  ['fox05','fox06','fox08','fox09','fox10','fox13','fox14','fox16','fox17','fox18','fox19','fox20'],
+  ['mot05','mot09','mot11','mot13','mot14','mot17','mot19','mot24']),
+ 'gate-moth':build('dor','mot',
+  ['dor05','dor06','dor08','dor09','dor11','dor15','dor16','dor17','dor18','dor19','dor21','dor24'],
+  ['mot06','mot08','mot11','mot12','mot18','mot20','mot22','mot23'])
 };
 module.exports={catalogs,build,variants};

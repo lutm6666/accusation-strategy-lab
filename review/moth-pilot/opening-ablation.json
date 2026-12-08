@@ -1,0 +1,65 @@
+{
+  "policy": "moth-opening-only-v1",
+  "batches": {
+    "moth/white-fox": {
+      "bothComplete": 100,
+      "baselineWins": 8,
+      "alternativeWins": 14,
+      "turnOneHand1": 0,
+      "turnOneHand6": 100,
+      "gain": 14,
+      "loss": 8,
+      "unresolved": []
+    },
+    "moth/crow": {
+      "bothComplete": 100,
+      "baselineWins": 54,
+      "alternativeWins": 76,
+      "turnOneHand1": 0,
+      "turnOneHand6": 100,
+      "gain": 31,
+      "loss": 9,
+      "unresolved": []
+    },
+    "moth-fox/white-fox": {
+      "bothComplete": 100,
+      "baselineWins": 7,
+      "alternativeWins": 18,
+      "turnOneHand1": 0,
+      "turnOneHand6": 100,
+      "gain": 17,
+      "loss": 6,
+      "unresolved": []
+    },
+    "moth-fox/crow": {
+      "bothComplete": 100,
+      "baselineWins": 62,
+      "alternativeWins": 82,
+      "turnOneHand1": 0,
+      "turnOneHand6": 100,
+      "gain": 31,
+      "loss": 11,
+      "unresolved": []
+    },
+    "moth-gate/white-fox": {
+      "bothComplete": 100,
+      "baselineWins": 10,
+      "alternativeWins": 12,
+      "turnOneHand1": 0,
+      "turnOneHand6": 100,
+      "gain": 9,
+      "loss": 7,
+      "unresolved": []
+    },
+    "moth-gate/crow": {
+      "bothComplete": 100,
+      "baselineWins": 54,
+      "alternativeWins": 74,
+      "turnOneHand1": 0,
+      "turnOneHand6": 100,
+      "gain": 34,
+      "loss": 14,
+      "unresolved": []
+    }
+  }
+}

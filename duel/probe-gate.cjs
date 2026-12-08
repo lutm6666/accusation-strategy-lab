@@ -14,10 +14,11 @@ function coverage(){
   boundaries:c.id==='dor23'?['partially_available_multi_draw']:[]}));
 }
 function matrix(start=3856,count=50,logDir,profile={}){
- const faction=profile.faction??'gate', pilots=profile.pilots??controls;
+ const pilots=profile.pilots??controls;
+ const challengers=profile.challengers??['gate','gate-fox','gate-crow'];
  if(logDir)fs.mkdirSync(logDir,{recursive:true});
- const result={start,seedCount:count,coverage:profile.coverage??coverage(),variants:Object.fromEntries(Object.entries(variants).filter(([key])=>key.startsWith(faction+'-')).map(([k,v])=>[k,v.map(c=>c.id)])),batches:{}};
- for(const pilot of pilots)for(const challenger of (profile.challengers??['gate','gate-fox','gate-crow']))for(const opponent of (profile.opponents??['white-fox','crow'])){
+ const result={start,seedCount:count,coverage:profile.coverage??coverage(),variants:Object.fromEntries(Object.entries(variants).filter(([key])=>challengers.includes(key)).map(([k,v])=>[k,v.map(c=>c.id)])),batches:{}};
+ for(const pilot of pilots)for(const challenger of challengers)for(const opponent of (profile.opponents??['white-fox','crow'])){
   const tally={valid:0,unresolved:0,challengerWins:0,opponentWins:0,winRate:null,issues:{},example:null,ledger:[]};
   for(let seed=start;seed<start+count;seed++)for(const first of [false,true]){
    const g=replay(seed,first,{challenger,opponent,pilot,withTrace:!!logDir});
