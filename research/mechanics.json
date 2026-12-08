@@ -50,8 +50,8 @@
           "duration": "current_turn"
         }
       ],
+      "reductionResolution": "玩家自行分配至印刷需求，如解構或獻祭；最低減至零，仍需回合行動。付款前鎖定。",
       "unknown": [
-        "減免下限和選擇順序",
         "支付期間連帶觸發與特殊素材互動"
       ],
       "sources": [

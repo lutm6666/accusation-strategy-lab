@@ -594,10 +594,11 @@ class Game {
     requireMove(c.owner===this.turn&&['hand','plot'].includes(c.zone),'Must play own hand or plot card');
     if(c.type==='leader')requireMove(this.unlocked(),'Leader locked until first completion');
     const ascend=this.condition(id,'ascension');
-    if(ascend)this.validateAscension(id,payments);
-    else requireMove(Array.isArray(payments)&&payments.length===0,'Non-ascension card cannot use material');
+    const reduced=ascend?this.validateAscension(id,payments):[];
+    if(!ascend)requireMove(Array.isArray(payments)&&payments.length===0,'Non-ascension card cannot use material');
     if(c.type==='spell'&&typeof s.spell!=='function')this.fail('Missing spell executor',{id});
     this.spend(this.playCost(id));
+    if(reduced.length)this.event('ascend-reduction',{id,symbols:reduced});
     for(const payment of payments){
       const material=this.card(payment.id);
       if(material.zone!=='field'||material.owner!==c.owner||!this.exile(payment.id))
@@ -671,14 +672,17 @@ class Game {
       (c.symbols.includes(symbol)||(this.active(c)&&this.condition(c.id,'wildAscensionMaterial')))&&
       this.passive('preventExile',c,seat,'normal')<=0);
   }
+  ascensionReduction(c,slots){
+    const n=this.passive('ascensionReduction',c,c.owner,'play');
+    return Math.min(slots.length,Math.max(0,n));
+  }
   ascensionPlans(id){
     const c=this.card(id),slots=this.ascensionSlots(id),out=[];
-    if(this.passive('ascensionReduction',c,c.owner,'play')>0)
-      return [{kind:'play',id,ascensionUnverified:true}];
+    const reduced=this.ascensionReduction(c,slots);
     const visited=new Set();
-    const visit=(index,used)=>{
+    const visit=(index,used,skips)=>{
       if(index===slots.length){
-        const key=JSON.stringify([...used].map(p=>p.id).sort());
+        const key=JSON.stringify(used.map(p=>reduced?[p.id,p.symbol]:p.id).sort());
         if(visited.has(key))return;
         visited.add(key);
         const hasBridge=used.some(p=>this.card(p.id).printedId==='cen17'&&this.active(this.card(p.id)));
@@ -698,19 +702,28 @@ class Game {
         return;
       }
       const symbol=slots[index];
-      for(const m of this.ascensionMaterials(c.owner,symbol)){
-        if(!used.some(p=>p.id===m.id))visit(index+1,[...used,{id:m.id,symbol}]);
+      if(slots.length-index>skips){
+        for(const m of this.ascensionMaterials(c.owner,symbol)){
+          if(!used.some(p=>p.id===m.id))visit(index+1,[...used,{id:m.id,symbol}],skips);
+        }
       }
+      if(skips>0)visit(index+1,used,skips-1);
     };
-    visit(0,[]);return out;
+    visit(0,[],reduced);return out;
   }
   validateAscension(id,payments){
     const c=this.card(id),slots=this.ascensionSlots(id);
-    if(this.passive('ascensionReduction',c,c.owner,'play')>0)
-      this.fail('Ascension reduction floor and allocation need a ruling',{id});
+    const reduction=this.ascensionReduction(c,slots);
+    const reduced=[...slots];
     requireMove(c.type==='follower'&&Array.isArray(payments)&&payments.every(p=>p&&typeof p.id==='string'&&typeof p.symbol==='string')&&
-      payments.length===slots.length&&distinct(payments.map(p=>p.id))&&
-      slots.every(symbol=>slots.filter(x=>x===symbol).length===payments.filter(p=>p.symbol===symbol).length),'Invalid ascension slots');
+      payments.length===slots.length-reduction&&distinct(payments.map(p=>p.id)),'Invalid ascension slots');
+    // The unpaid slots receive the reductions. Lock the cost before any
+    // material leaves, just as a symbol requirement is checked before resolving.
+    for(const {symbol} of payments){
+      const index=reduced.indexOf(symbol);
+      requireMove(index!==-1,'Invalid ascension slots');
+      reduced.splice(index,1);
+    }
     // Player-confirmed: exile and fully settle each chosen material in order.
     // The Bridge listens only while active. Do not assume timings for other hooks.
     if(payments.length&&this.cardsIn(c.owner,'field',x=>this.active(x)&&
@@ -724,6 +737,7 @@ class Game {
          this.cardsIn(null,'sacrifice',x=>x.sacrificedTo===m.id).length)
         this.fail('Ascension payment has a linked object',{id,material:m.id});
     }
+    return reduced;
   }
   hasHolyWar(id){
     return this.condition(id,'holyWar')||this.attachmentEffect(id,'grantsHolyWar');

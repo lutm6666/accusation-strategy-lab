@@ -82,7 +82,7 @@ module.exports={
   if(!medicine||!g.exile(medicine)||g.result)return false;
   const id=select(g,s,'cinnabar-direct-spell',zone(g,s,'discard','spell'));return id?g.directDiscardSpell(id):false;
  }},
- cen11:{wildAscensionMaterial:true,immuneSin:true},
+ cen11:{wildAscensionMaterial:true,immuneSin:true,mayAccuseWhileImmune:true},
  cen12:{cannotAccuse:true,chant(g,id,s){
   const hand=select(g,s,'cinnabar-exile-hand',zone(g,s,'hand'),true);
   if(hand){g.exileFromOwnHand(s,hand);return true;}

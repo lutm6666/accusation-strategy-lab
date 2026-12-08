@@ -43,14 +43,39 @@ test('ascension-only follower does not enter by effect and cannot accuse',()=>{
  h.resolveCountered('chant',enemy,()=>true,0);
  assert.ok(!h.trace.findLast(e=>e.label==='accuse').options.includes(fly));assert.equal(h.card(fly).zone,'hand');
 });
-test('linked material and reductions with unknown floor/allocation stop without paying',()=>{
+test('linked material stops without paying, even when one other slot is reduced',()=>{
  const h=setup({vir08:{wildAscensionMaterial:true}});field(h,wild,med,know);h.guardTo(wild,know,1);
- assert.throws(()=>h.play(fly,[pay(wild,'知識'),pay(med,'醫藥')]),/linked object/);assert.equal(h.actions,1);assert.equal(h.card(wild).zone,'field');
- const g=setup();field(g,know,med);g.mod(0,'ascensionReduction',1);
- const pending=g.legalActions(0).find(a=>a.id===fly);assert.equal(pending.ascensionUnverified,true);
- assert.throws(()=>g.act(pending),/floor and allocation/);assert.equal(g.actions,1);assert.equal(g.card(fly).zone,'hand');
+ assert.throws(()=>h.play(fly,[pay(wild,'知識'),pay(med,'醫藥')]),/linked object/);
+ h.mod(0,'ascensionReduction',1);
+ assert.throws(()=>h.play(fly,[pay(wild,'醫藥')]),/linked object/);
+ assert.equal(h.actions,1);assert.equal(h.card(wild).zone,'field');
 });
-
+test('one reduction can remove either symbol; the remaining symbol still needs a compatible card',()=>{
+ for(const chosen of [pay(know,'知識'),pay(med,'醫藥')]){
+  const g=setup();field(g,know,med);g.mod(0,'ascensionReduction',1);
+  assert.deepEqual(g.legalActions(0).filter(a=>a.id===fly).map(a=>a.payments),[[pay(know,'知識')],[pay(med,'醫藥')]]);
+  assert.throws(()=>g.play(fly,[pay(know,'自然')]),IllegalMove);
+  assert.throws(()=>g.play(fly,[pay(know,'醫藥')]),IllegalMove);
+  assert.throws(()=>g.play(fly,[]),IllegalMove);
+  assert.equal(g.actions,1);
+  g.act({kind:'play',id:fly,payments:[chosen]});
+  assert.equal(g.actions,0);assert.equal(g.card(chosen.id).zone,'exile');assert.equal(g.card(fly).zone,'field');
+  assert.deepEqual(g.trace.find(e=>e.name==='ascend-reduction').symbols,[chosen.id===know?'醫藥':'知識']);
+ }
+});
+test('reductions stack but stop at zero; fully reduced Ascension still uses an action',()=>{
+ const g=setup();g.mod(0,'ascensionReduction',1);g.mod(0,'ascensionReduction',2);
+ const plan=g.legalActions(0).find(a=>a.id===fly);
+ assert.deepEqual(plan.payments,[]);g.act(plan);
+ assert.equal(g.actions,0);assert.equal(g.cardsIn(0,'exile').length,0);assert.equal(g.card(fly).zone,'field');
+ assert.deepEqual(g.trace.find(e=>e.name==='ascend-reduction').symbols,['知識','醫藥']);
+});
+test('wildcard after a reduction may pay either remaining printed symbol, not an unprinted symbol',()=>{
+ const g=setup({vir08:{wildAscensionMaterial:true}});field(g,wild);g.mod(0,'ascensionReduction',1);
+ const choices=g.legalActions(0).filter(a=>a.id===fly);
+ assert.deepEqual(choices.map(x=>x.payments),[[pay(wild,'知識')],[pay(wild,'醫藥')]]);
+ assert.throws(()=>g.play(fly,[pay(wild,'夜幕')]),IllegalMove);
+});
 test('unverified leave trigger during payment stops before spending or mutating material',()=>{
  const g=setup({vir11:{triggers:{fieldLeft(game){game.event('should-not-run');}}}});
  field(g,know,med,'0:vir11');

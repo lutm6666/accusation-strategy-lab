@@ -77,6 +77,16 @@ test('cen11 provides one wildcard material and is immune to becoming sinful',()=
  const plan=g.legalActions(0).filter(a=>a.id===c('15'));assert.equal(plan.length,1);
  assert.deepEqual(plan[0].payments,[{id:c('11'),symbol:'知識'},{id:c('20'),symbol:'醫藥'}]);
 });
+test('cen11 can accuse from hand if voice suffices, enters without sin, and still has its wildcard',()=>{
+ const g=setup({accuse:picked(c('11'))});field(g,f('05'));hand(g,c('11'));g.turn=1;
+ const denied=g.resolveCountered('chant',f('05'),()=>true,3);
+ assert.equal(denied.cancelled,false);assert.equal(g.card(c('11')).zone,'hand');
+ const result=g.resolveCountered('chant',f('05'),()=>assert.fail('should not resolve'),2);
+ assert.equal(result.by,c('11'));assert.equal(result.cancelled,true);assert.equal(g.card(c('11')).zone,'field');
+ assert.equal(g.card(c('11')).sin,false);assert.equal(g.condition(c('11'),'wildAscensionMaterial'),true);
+ assert.ok(ev(g,'sin-prevented',c('11')));
+ assert.equal(g.raidNeedsRuling(c('11')),true);
+});
 test('cen12 cannot accuse; chant may exile hand or else destroy two own followers',()=>{
  const g=setup({'cinnabar-exile-hand':picked(c('05'))});field(g,c('12'));hand(g,c('05'));g.triggerChant(c('12'));assert.equal(g.card(c('05')).zone,'exile');
  const h=setup();field(h,c('12'),c('06'),c('08'),f('05'));h.triggerChant(c('12'));
@@ -160,10 +170,17 @@ test('cen19 excludes followers equal to own wild threshold',()=>{
  const g=setup();field(g,c('19'),c('12'),f('05'),f('06'));g.mod(f('05'),'voice',3-g.voice(f('05')));g.mod(f('06'),'voice',2-g.voice(f('06')));
  g.locationAction(c('19'));assert.equal(g.card(f('05')).zone,'field');assert.equal(g.card(f('06')).zone,'exile');
 });
-test('cen20 adds one reduction per full three medicine; cannot assume reduction allocation',()=>{
+test('cen20 can reduce a single slot to zero and its medicine count uses complete sets',()=>{
  const g=setup();field(g,c('20'),c('05'),c('11'),c('06'));hand(g,c('13'));
  assert.equal(g.passive('ascensionReduction',g.card(c('13')),0,'play'),1);
- assert.throws(()=>g.play(c('13'),[{id:c('06'),symbol:'知識'}]),/floor and allocation/);
+ assert.deepEqual(g.legalActions(0).find(a=>a.id===c('13')).payments,[]);
+ g.play(c('13'));assert.equal(g.actions,0);assert.equal(g.cardsIn(0,'exile').length,0);
+});
+test('cen20 reduction is locked before paying when Quicksilver Lake is itself the material',()=>{
+ const g=setup();field(g,c('20'),c('05'),c('11'));hand(g,c('15'));
+ g.play(c('15'),[{id:c('20'),symbol:'醫藥'}]);
+ assert.deepEqual(ev(g,'ascend-reduction',c('15')).symbols,['知識']);
+ assert.equal(g.card(c('20')).zone,'exile');assert.equal(g.card(c('15')).zone,'field');assert.equal(g.actions,0);
 });
 test('cen21 locks star and may sacrifice at most four mixed-source cards, choosing ritual before deck top is moved',()=>{
  const g=setup({'cinnabar-sacrifice-zone':one});

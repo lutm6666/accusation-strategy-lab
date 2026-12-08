@@ -48,10 +48,10 @@ function selectAction(g,s,legal,played){
  const removal=by('location','cen19');
  if(removal&&board(g,1-s,'follower').some(c=>g.voice(c.id)<g.symbols(s,'野性')))return removal;
  const active=r.map(x=>x.printedId);
- const plans=legal.filter(a=>a.payments?.length).sort((a,b)=>a.payments.reduce((n,x)=>n+score(g.card(x.id)),0)-b.payments.reduce((n,x)=>n+score(g.card(x.id)),0));
+ const plans=legal.filter(a=>a.payments&&(a.payments.length||active.includes('cen02'))).sort((a,b)=>a.payments.reduce((n,x)=>n+score(g.card(x.id)),0)-b.payments.reduce((n,x)=>n+score(g.card(x.id)),0));
  if(plans.length&&(active.includes('cen03')||active.includes('cen02')))return plans[0];
  if(active.includes('cen04')){
-  const gain=legal.filter(a=>a.kind==='play'&&g.card(a.id).type!=='ritual'&&!a.payments&&!a.ascensionUnverified)
+  const gain=legal.filter(a=>a.kind==='play'&&g.card(a.id).type!=='ritual'&&!a.payments?.length)
    .map(a=>[a,g.card(a.id).symbols.filter(x=>['醫藥','知識'].includes(x)&&g.symbols(s,x)<4).length]).sort((a,b)=>b[1]-a[1])[0];
   if(gain?.[1])return gain[0];
  }

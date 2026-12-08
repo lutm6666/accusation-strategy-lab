@@ -435,6 +435,12 @@
       ],
       "paymentDestination": "exile",
       "maxSymbolsPerMaterial": 1,
+      "reduction": {
+        "allocation": "paying_player_chooses_printed_symbol_slots",
+        "minRemainingSlots": 0,
+        "lockAt": "before_first_material_exile",
+        "source": "player_confirmed_analogy_to_deconstruct_and_sacrifice"
+      },
       "symbolMustBeOnMaterial": true,
       "example": {
         "card": "cen15",
@@ -448,8 +454,6 @@
         ]
       },
       "unknown": [
-        "reduction_floor",
-        "reduction_allocation_order",
         "replacement_symbol_interactions",
         "other_unconfirmed_payment_trigger_interactions"
       ],
@@ -538,7 +542,6 @@
     "printed_rulebook_version",
     "team_accusation_eligibility_details",
     "team_alternate_win",
-    "ascension_reduction_floor_and_order",
     "card_specific_replacements_and_trigger_interleaving",
     "full_independent_card_qa_verification"
   ],
