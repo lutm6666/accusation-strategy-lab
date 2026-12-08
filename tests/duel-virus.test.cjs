@@ -82,6 +82,20 @@ test('Lantern Procession taken by Compassion did not enter via the new controlle
   assert.equal(g.guarded(f('11')),true); // A separate effect that explicitly activates guard still works.
  }
 });
+test('a taken Concept Occultist cannot use entry deconstruction but can activate it later',()=>{
+ const occultist='1:dor09';
+ for(const originalRitual of [false,true]){
+  const g=setup({accuse:picked(v('06')),deconstruct:one},catalogs.vir,catalogs.dor);
+  g.turn=1;field(g,v('14'),v('15'),v('04'));if(originalRitual)field(g,'1:dor02');
+  hand(g,v('06'),occultist);g.mod(occultist,'voice',1-g.voice(occultist));g.mod(v('06'),'voice',6);
+  assert.equal(g.act({kind:'play',id:occultist}).cancelled,true);
+  assert.equal(g.card(occultist).owner,0);assert.equal(g.card(occultist).deconstructTarget,null);
+  assert.equal(event(g,'entry-deconstruct-unavailable',occultist).by,v('06'));
+  assert.ok(!g.trace.some(e=>e.label==='deconstruct'));
+  assert.equal(g.deconstruct(occultist),true);assert.equal(g.card(occultist).deconstructTarget,v('04'));
+  assert.equal(g.card(occultist).deconstructAmount,1);
+ }
+});
 test('vir07 exiles chosen follower then places exactly two woodlands from discard',()=>{
  const g=setup({'virus-exile-up-to-two':picked(v('05'))});field(g,v('07'),v('05'));bin(g,v('16'),v('17'));
  g.triggerChant(v('07'));assert.equal(g.card(v('05')).zone,'exile');
@@ -196,6 +210,16 @@ test('vir23 compares against already-reduced host voice, strict inequality, and 
  field(g,v('07'),v('05'),v('11'),f('05'),f('06'));g.mod(f('05'),'voice',1-g.card(f('05')).volume);g.mod(f('06'),'voice',2-g.card(f('06')).volume);
  hand(g,v('23'));g.play(v('23'));assert.equal(g.voice(v('07')),2);assert.equal(g.card(f('05')).owner,0);assert.equal(g.card(f('06')).owner,1);
  const h=setup();field(h,f('05'));bind(h,v('19'),f('05'));h.seize(f('05'),0);assert.equal(h.card(v('19')).owner,0);h.destroy(f('05'));assert.equal(h.card(v('19')).zone,'discard');
+});
+test('vir23 removes the seized follower’s existing deconstruction before transfer, keeping attached spells',()=>{
+ const rival='1:dor06',ritual='1:dor02',attachment='1:vir19';
+ const g=setup({'virus-attach-vir23':picked(v('07')),'virus-seize':picked(rival)},catalogs.vir,[...catalogs.dor.filter(x=>x.id!=='dor24'),catalogs.vir.find(x=>x.id==='vir19')]);
+ field(g,rival,ritual,v('07'),v('05'),v('11'));g.deconstructTo(rival,ritual,1);bind(g,attachment,rival);
+ hand(g,v('23'));g.play(v('23'));
+ assert.equal(g.card(rival).owner,0);assert.equal(g.card(rival).deconstructTarget,null);assert.equal(g.card(rival).deconstructAmount,0);
+ assert.equal(g.card(ritual).owner,1);assert.equal(g.card(ritual).zone,'field');
+ assert.equal(g.card(attachment).attachedTo,rival);assert.equal(g.card(attachment).owner,1);
+ assert.ok(event(g,'unlink-deconstruction',rival).seq<event(g,'zone',rival).seq);g.invariant();
 });
 test('vir24 matches printed voice on both fields and checks strict victory after the base',()=>{
  const g=setup({'virus-rat-first':picked(v('05')),'virus-rat-exile-order':({options})=>options.reverse()});

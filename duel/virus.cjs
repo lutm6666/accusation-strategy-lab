@@ -7,11 +7,12 @@ const exiled=(g,s)=>g.cardsIn(s,'exile',c=>c.type==='follower');
 const attached=(g,id)=>g.cardsIn(null,'field',c=>c.type==='spell'&&c.attachedTo&&(id===undefined||c.attachedTo===id));
 const threshold=(g,s,cap)=>followers(g,1-s).filter(c=>g.voice(c.id)<cap);
 const one=(g,s,label,pool,opt=false)=>pool.length?g.choose(s,label,pool.map(c=>c.id),{min:opt?0:1,max:1})[0]:undefined;
-const take=(g,s,cap,{unlinkConfirmed=false}={})=>{
+const take=(g,s,cap,{unlinkConfirmed=false,unlinkDeconstructionConfirmed=false}={})=>{
  const target=one(g,s,'virus-seize',threshold(g,s,cap));
  if(!target)return false;
  // This option is enabled only where the player confirmed existing support is removed.
- if(unlinkConfirmed)g.unlinkSupport(target);
+ const c=g.card(target);
+ if(unlinkConfirmed||unlinkDeconstructionConfirmed&&c.deconstructTarget&&!c.guardTarget)g.unlinkSupport(target);
  return g.seize(target,s);
 };
 const searched=(g,s,zones)=>{
@@ -128,7 +129,7 @@ module.exports={
   }
  },
  vir23:{attachmentSpell:true,passive:reduce,spell(g,id,s){return attach(g,id,s);},
-  starExtra(g,_id,s,{baseResult}){return baseResult?take(g,s,g.voice(baseResult)):false;}
+  starExtra(g,_id,s,{baseResult}){return baseResult?take(g,s,g.voice(baseResult),{unlinkDeconstructionConfirmed:true}):false;}
  },
  vir24:{
   spell(g,_id,s){

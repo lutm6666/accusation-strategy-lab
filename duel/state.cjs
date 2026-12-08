@@ -590,7 +590,7 @@ class Game {
     return r;
   }
   play(id,payments=[]){
-    const c=this.card(id),s=this.spec(id);
+    const c=this.card(id),s=this.spec(id),initialOwner=c.owner;
     requireMove(c.owner===this.turn&&['hand','plot'].includes(c.zone),'Must play own hand or plot card');
     if(c.type==='leader')requireMove(this.unlocked(),'Leader locked until first completion');
     const ascend=this.condition(id,'ascension');
@@ -613,18 +613,14 @@ class Game {
     const chant=()=>s.chant?this.resolveCountered('chant',id,()=>this.resolveChant(id,false)):null;
     const support=s.guardValue?'guard':s.deconstructValue?'deconstruct':null;
     if(s.guardValue&&s.deconstructValue)this.fail('Multiple simultaneous support abilities are outside this pilot',{id});
-    const initialOwner=c.owner;
     const applySupport=(by)=>{
-      // P04: entry guard is an option of the player who spent the turn action.
-      // The newly controlling player did not play Lantern Procession, and the original
-      // player no longer controls it. A subsequent explicit activation is unaffected.
-      if(support==='guard'&&c.printedId==='fox11'&&c.owner!==initialOwner&&by&&this.card(by).printedId==='vir06'){
-        this.event('entry-guard-unavailable',{id,by,initialOwner,owner:c.owner});
+      // The player who spent the action must still control the follower
+      // when its normal-entry support would activate. Explicit later
+      // activations are separate and use the new controller's own targets.
+      if(support&&c.zone==='field'&&c.owner!==initialOwner){
+        this.event('entry-'+support+'-unavailable',{id,by,initialOwner,owner:c.owner});
         return false;
       }
-      if(support&&c.zone==='field'&&c.owner!==initialOwner&&
-        this.cardsIn(null,'field',x=>x.type===(support==='guard'?'location':'ritual')).length)
-        this.fail('Accused chant transferred before support; support controller needs a ruling',{id,initialOwner,newOwner:c.owner,support});
       return support==='guard'?this.guarded(id):support==='deconstruct'?this.deconstruct(id):false;
     };
     const hasTarget=support&&this.cardsIn(c.owner,'field',x=>x.type===(support==='guard'?'location':'ritual')).length;

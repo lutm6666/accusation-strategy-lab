@@ -365,6 +365,8 @@
     },
     "guard": {
       "activation": "normal_play_or_explicit_activation",
+      "normalEntryRequiresActingPlayerStillControls": true,
+      "activationAfterControlChangeRequiresExplicitEffect": true,
       "target": "own_field_location",
       "increaseGuardByX": true,
       "followerRemainsField": true,
@@ -377,6 +379,8 @@
     },
     "deconstruct": {
       "activation": "normal_play_or_explicit_activation",
+      "normalEntryRequiresActingPlayerStillControls": true,
+      "activationAfterControlChangeRequiresExplicitEffect": true,
       "target": "own_field_ritual",
       "reduceSymbolRequirementsByX": true,
       "followerRemainsField": true,
