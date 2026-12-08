@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const catalogs=Object.fromEntries(['fox','cro','dor','asy','mot','kit'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
 const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
 function build(main,sub,mainIds,subIds){
   assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
@@ -39,6 +39,15 @@ const variants={
   ['mot05','mot09','mot11','mot13','mot14','mot17','mot19','mot24']),
  'gate-moth':build('dor','mot',
   ['dor05','dor06','dor08','dor09','dor11','dor15','dor16','dor17','dor18','dor19','dor21','dor24'],
-  ['mot06','mot08','mot11','mot12','mot18','mot20','mot22','mot23'])
+  ['mot06','mot08','mot11','mot12','mot18','mot20','mot22','mot23']),
+ 'kitchen-moth':build('kit','mot',
+  ['kit05','kit06','kit07','kit08','kit09','kit10','kit13','kit15','kit18','kit19','kit20','kit23'],
+  ['mot05','mot09','mot10','mot13','mot17','mot18','mot19','mot24']),
+ 'kitchen-crow':build('kit','cro',
+  ['kit05','kit06','kit07','kit08','kit09','kit10','kit12','kit14','kit15','kit17','kit18','kit20'],
+  ['cro06','cro08','cro09','cro10','cro16','cro19','cro20','cro23']),
+ 'moth-kitchen':build('mot','kit',
+  ['mot05','mot07','mot08','mot09','mot11','mot13','mot14','mot17','mot18','mot19','mot20','mot24'],
+  ['kit05','kit07','kit09','kit10','kit13','kit18','kit20','kit23'])
 };
 module.exports={catalogs,build,variants};

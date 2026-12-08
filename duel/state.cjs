@@ -168,22 +168,25 @@ class Game {
     else this.mulliganSeat=1-seat;
     this.invariant();
   }
-  fire(name,event,onlySeat=null){
-    const active=this.cardsIn(onlySeat,'field',c=>this.active(c));
-    const order=active.filter(c=>c.owner===this.turn).concat(active.filter(c=>c.owner!==this.turn));
-    const callbacks=order.flatMap(c=>{
-      const f=this.spec(c.id).triggers?.[name];return f?[{c,f}]:[];
-    });
-    // R10/P01: the active player resolves their simultaneous effects first;
-    // each owner orders their own callbacks. Snapshot identities before resolving.
+  fire(name,event,onlySeat=null){return this.fireTogether([{name,event,onlySeat}]);}
+  fireTogether(events){
+    const callbacks=events.flatMap(({name,event,onlySeat=null})=>
+      this.cardsIn(onlySeat,'field',c=>this.active(c)).flatMap(c=>{
+        const f=this.spec(c.id).triggers?.[name];
+        return f?[{c,f,name,event}]:[];
+      }));
     for(const owner of [this.turn,1-this.turn]){
-      const own=callbacks.filter(x=>x.c.owner===owner);
-      const byId=new Map(own.map(x=>[x.c.id,x]));
-      const order=own.length>1?this.choose(owner,'simultaneous-'+name,[...byId.keys()],{min:own.length,max:own.length}):[...byId.keys()];
-      for(const id of order){
+      const jobs=callbacks.filter(x=>x.c.owner===owner);
+      const counts=new Map();
+      for(const x of jobs)counts.set(x.c.id,(counts.get(x.c.id)??0)+1);
+      const byId=new Map(jobs.map(x=>[counts.get(x.c.id)>1?x.c.id+'@'+x.name:x.c.id,x]));
+      const keys=[...byId.keys()];
+      const label=events.length===1?'simultaneous-'+events[0].name:'simultaneous-'+events.map(x=>x.name).join('+');
+      const order=keys.length>1?this.choose(owner,label,keys,{min:keys.length,max:keys.length}):keys;
+      for(const key of order){
         if(this.result)return;
-        const {c,f}=byId.get(id);
-        if(typeof f!=='function')this.fail('Invalid trigger',{id,name});
+        const {c,f,name,event}=byId.get(key);
+        if(typeof f!=='function')this.fail('Invalid trigger',{id:c.id,name});
         this.withOrigin({id:c.id,handler:'trigger:'+name},()=>f(this,c.id,owner,event));
       }
     }
@@ -255,8 +258,9 @@ class Game {
     this.event('sacrifice',{id,ritual,owner:c.owner,faceDown:true});
     return true;
   }
-  move(id,zone,owner){
+  move(id,zone,owner,{deferFieldLeft=false}={}){
     const c=this.card(id),from=c.zone,fromOwner=c.owner;
+    const fieldLeft=from==='field'&&zone!=='field'?{id,owner:fromOwner,type:c.type,locationType:c.locationType}:null;
     requireMove(zones.has(zone)&&(owner===undefined||[0,1].includes(owner)),'Unknown zone/controller');
     if(from==='exile')this.fail('Cannot move an exiled card',{id,zone});
     if(from==='field'&&zone!=='field'){
@@ -276,6 +280,7 @@ class Game {
     if(from==='field'&&zone!=='field'){
       for(const x of this.cardsIn(null,'field',a=>a.attachedTo===id)){this.move(x.id,'discard',x.owner);}
       for(const x of this.cardsIn(null,'sacrifice',a=>a.sacrificedTo===id)){x.sacrificedTo=null;this.move(x.id,'discard');}
+      if(fieldLeft&&!deferFieldLeft&&!this.result)this.fire('fieldLeft',fieldLeft,fieldLeft.owner);
     }
     return c;
   }
@@ -300,12 +305,23 @@ class Game {
     if(c.type==='leader'||this.passive('preventDestroy',c,c.owner,'normal')>0){this.event('destroy-prevented',{id});return false;}
     const locationType=c.type==='location'?c.locationType:undefined;
     const before={owner:c.owner,guard:c.type==='location'?this.guard(id):undefined};
-    this.move(id,'discard');this.event('destroy',{id,...before});
-    this.run(id,'destroyed',before);this.fire('destroyed',{id,...before,locationType});return true;
+    const ownTrigger=this.active(c)?this.spec(id).destroyed:undefined;
+    const conveyor=c.type==='follower'&&this.passive('redirectDestroyedFollower',c,c.owner,'destroy')>0;
+    // FAQ 6: its own destruction effect resolves before the conveyor.
+    this.move(id,conveyor?'limbo':'discard');
+    this.event('destroy',{id,...before});
+    if(!this.result&&ownTrigger)this.withOrigin({id,printedId:c.printedId,handler:'destroyed'},()=>ownTrigger(this,id,before.owner,before));
+    if(!this.result&&conveyor&&c.zone==='limbo')this.move(id,'plot');
+    if(!this.result)this.fire('destroyed',{id,...before,locationType});
+    return true;
   }
   exile(id){
     const c=this.card(id);requireMove(c.zone==='field','Must exile field card');
     if(c.type==='leader'||this.passive('preventExile',c,c.owner,'normal')>0){this.event('exile-prevented',{id});return false;}
+    this.move(id,'exile');this.event('exile',{id,owner:c.owner});return true;
+  }
+  exileOutOfField(id){
+    const c=this.card(id);requireMove(['deck','discard'].includes(c.zone),'Invalid off-field exile zone');
     this.move(id,'exile');this.event('exile',{id,owner:c.owner});return true;
   }
   find(seat,id,{to='field'}={}){
@@ -396,8 +412,12 @@ class Game {
   unlocked(){return this.cardsIn(null,'score').length>0;}
   complete(id){
     const c=this.card(id);requireMove(c.type==='ritual'&&c.zone==='field','Only field ritual completes');
-    this.move(id,'score');this.event('ritual-complete',{id,owner:c.owner});
+    this.move(id,'score',undefined,{deferFieldLeft:true});this.event('ritual-complete',{id,owner:c.owner});
     if(this.cardsIn(c.owner,'score').length===2)this.win(c.owner,'ritual-count');
+    else this.fireTogether([
+      {name:'fieldLeft',event:{id,owner:c.owner,type:'ritual'},onlySeat:c.owner},
+      {name:'ritualCompleted',event:{id,owner:c.owner},onlySeat:c.owner}
+    ]);
     return true;
   }
   win(seat,reason){this.alive();this.result={winner:seat,reason};this.reason=reason;this.phase='ended';this.event('win',this.result);}
@@ -409,10 +429,11 @@ class Game {
   resolveCountered(kind,id,resolve,doom=this.calamity(id),{stagedTrigger=false}={}){
     const c=this.card(id),seat=c.owner,op=1-seat;
     this.event('execute',{id,kind,doom});
+    if(kind==='ritual')this.fire('ritualExecuting',{id,doom},seat);
     const lock=this.accusationLocks.get(seat);
     const blocked=lock==='all'||(lock==='chant'&&kind==='chant');
     if(!blocked){
-      const ids=this.cardsIn(op,'hand',x=>x.type==='follower'&&!this.condition(x.id,'cannotAccuse')&&this.voice(x.id,'accuse')>=doom).map(x=>x.id);
+      const ids=this.cardsIn(op,'hand',x=>x.type==='follower'&&!this.condition(x.id,'offering')&&!this.condition(x.id,'cannotAccuse')&&this.voice(x.id,'accuse')>=doom).map(x=>x.id);
       this.event('counter-window',{seat:op,id,kind,doom});
       let response;
       this.counterSource=id;
@@ -476,7 +497,7 @@ class Game {
         const value=this.run(id,star&&s.starReplace?'starReplace':'spell',{star,dust});
         if(star&&s.starExtra&&!this.result){
           this.event('stardust-extra',{id,baseSucceeded:value!==false});
-          this.run(id,'starExtra',{star,dust,baseSucceeded:value!==false});
+          this.run(id,'starExtra',{star,dust,baseSucceeded:value!==false,baseResult:value});
         }
         return value;
       },doom);
@@ -529,12 +550,12 @@ class Game {
   }
   eligibleAttackers(seat,{holyWar=false}={}){
     requireMove(seat===0||seat===1,'Invalid attacker seat');
-    return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'cannotAttack')&&
+    return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin&&!this.condition(c.id,'offering')&&!this.condition(c.id,'cannotAttack')&&
       !this.attachmentEffect(c.id,'cannotRaidHost')&&this.voice(c.id,'attack')>=1&&(!holyWar||this.hasHolyWar(c.id))).map(c=>c.id);
   }
   attackTargetAllowed(seat,id,holyWar=false) {
     const c=this.card(id);
-    return c.zone==='field'&&c.owner!==seat&&(holyWar?c.type==='follower'&&c.sin:c.type==='location')&&
+    return c.zone==='field'&&c.owner!==seat&&(holyWar?c.type==='follower'&&c.sin:c.type==='location'||c.type==='follower'&&!c.sin&&this.condition(id,'offering'))&&
       this.passive('preventAttackTarget',c,c.owner,'attack')<=0;
   }
   raidNeedsRuling(id){
@@ -550,7 +571,7 @@ class Game {
       const suffix=Array(attackers.length+1).fill(0);
       for(let i=attackers.length-1;i>=0;i--)suffix[i]=suffix[i+1]+attackers[i].v;
       for(const target of this.cardsIn(1-seat,'field',c=>this.attackTargetAllowed(seat,c.id,holyWar))){
-        const required=(holyWar?this.voice(target.id,'normal'):this.guard(target.id))-base;
+        const required=(target.type==='follower'?this.voice(target.id,'normal'):this.guard(target.id))-base;
         const visit=(i,chosen,sum)=>{
           if(sum>=required&&(chosen.length||free&&extraVoice>0)){
             if((chosen.length===1&&!free)||chosen.every(x=>sum-x.v<required)){
@@ -579,7 +600,7 @@ class Game {
     requireMove(ids.every(id=>legal.includes(id)),'Invalid raiding follower');
     requireMove(!ids.some(id=>this.condition(id,'soloRaid'))||(ids.length===1&&extraVoice===0),'A solo raider cannot join other attackers');
     const total=ids.reduce((n,id)=>n+this.voice(id,'attack'),0)+extraVoice+this.raidBonus(seat),
-      guard=holyWar?this.voice(target,'normal'):this.guard(target);
+      guard=this.card(target).type==='follower'?this.voice(target,'normal'):this.guard(target);
     requireMove(total>=guard,'Eligible attackers fall short of guard');
     if(ids.some(id=>this.raidNeedsRuling(id)))this.fail('Raid with a follower that cannot become sinful needs a specific ruling',{ids:[...ids],target});
     const after=new Map(ids.filter(id=>this.spec(id).afterOwnRaid).map(id=>[id,this.spec(id).afterOwnRaid]));
@@ -617,7 +638,8 @@ class Game {
       this.resolveCountered('ritual',ritual,()=>this.complete(ritual));
     }else if(!this.cardsIn(seat,'deck').length){this.win(1-seat,'empty-deck-ritual-not-executed');return;}
     if(this.result)return;
-    const hand=this.cardsIn(seat,'hand').map(c=>c.id),n=hand.length-6;
+    const hand=this.cardsIn(seat,'hand').map(c=>c.id),
+      n=hand.length-Math.max(0,6-this.passive('handLimitReduction',null,seat,'endTurn'));
     if(n>0){
       for(const id of this.choose(seat,'ending-discard',hand,{min:n,max:n}))this.discard(id);
     }

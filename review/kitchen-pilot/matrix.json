@@ -1,0 +1,1092 @@
+{
+  "start": 4006,
+  "seedCount": 50,
+  "coverage": [
+    {
+      "id": "kit01",
+      "source": "https://accusation-card-tool.pages.dev/card/kit01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit02",
+      "source": "https://accusation-card-tool.pages.dev/card/kit02/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit03",
+      "source": "https://accusation-card-tool.pages.dev/card/kit03/",
+      "hooks": [
+        "ritualReady"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit04",
+      "source": "https://accusation-card-tool.pages.dev/card/kit04/",
+      "hooks": [
+        "symbolNeeds",
+        "ritualReady"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit05",
+      "source": "https://accusation-card-tool.pages.dev/card/kit05/",
+      "hooks": [
+        "offering",
+        "destroyed"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit06",
+      "source": "https://accusation-card-tool.pages.dev/card/kit06/",
+      "hooks": [
+        "offering",
+        "destroyed"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit07",
+      "source": "https://accusation-card-tool.pages.dev/card/kit07/",
+      "hooks": [
+        "offering",
+        "destroyed"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit08",
+      "source": "https://accusation-card-tool.pages.dev/card/kit08/",
+      "hooks": [
+        "offering",
+        "destroyed"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit09",
+      "source": "https://accusation-card-tool.pages.dev/card/kit09/",
+      "hooks": [
+        "offering",
+        "destroyed"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit10",
+      "source": "https://accusation-card-tool.pages.dev/card/kit10/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit11",
+      "source": "https://accusation-card-tool.pages.dev/card/kit11/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit12",
+      "source": "https://accusation-card-tool.pages.dev/card/kit12/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit13",
+      "source": "https://accusation-card-tool.pages.dev/card/kit13/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit14",
+      "source": "https://accusation-card-tool.pages.dev/card/kit14/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit15",
+      "source": "https://accusation-card-tool.pages.dev/card/kit15/",
+      "hooks": [
+        "accused"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit16",
+      "source": "https://accusation-card-tool.pages.dev/card/kit16/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit17",
+      "source": "https://accusation-card-tool.pages.dev/card/kit17/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit18",
+      "source": "https://accusation-card-tool.pages.dev/card/kit18/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit19",
+      "source": "https://accusation-card-tool.pages.dev/card/kit19/",
+      "hooks": [
+        "triggers"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit20",
+      "source": "https://accusation-card-tool.pages.dev/card/kit20/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit21",
+      "source": "https://accusation-card-tool.pages.dev/card/kit21/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit22",
+      "source": "https://accusation-card-tool.pages.dev/card/kit22/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit23",
+      "source": "https://accusation-card-tool.pages.dev/card/kit23/",
+      "hooks": [
+        "spell",
+        "starCalamity"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    },
+    {
+      "id": "kit24",
+      "source": "https://accusation-card-tool.pages.dev/card/kit24/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-kitchen.test.cjs"
+    }
+  ],
+  "variants": {
+    "kitchen-moth": [
+      "kit01",
+      "kit02",
+      "kit03",
+      "kit04",
+      "kit05",
+      "kit06",
+      "kit07",
+      "kit08",
+      "kit09",
+      "kit10",
+      "kit13",
+      "kit15",
+      "kit18",
+      "kit19",
+      "kit20",
+      "kit23",
+      "mot05",
+      "mot09",
+      "mot10",
+      "mot13",
+      "mot17",
+      "mot18",
+      "mot19",
+      "mot24"
+    ],
+    "kitchen-crow": [
+      "kit01",
+      "kit02",
+      "kit03",
+      "kit04",
+      "kit05",
+      "kit06",
+      "kit07",
+      "kit08",
+      "kit09",
+      "kit10",
+      "kit12",
+      "kit14",
+      "kit15",
+      "kit17",
+      "kit18",
+      "kit20",
+      "cro06",
+      "cro08",
+      "cro09",
+      "cro10",
+      "cro16",
+      "cro19",
+      "cro20",
+      "cro23"
+    ],
+    "moth-kitchen": [
+      "mot01",
+      "mot02",
+      "mot03",
+      "mot04",
+      "mot05",
+      "mot07",
+      "mot08",
+      "mot09",
+      "mot11",
+      "mot13",
+      "mot14",
+      "mot17",
+      "mot18",
+      "mot19",
+      "mot20",
+      "mot24",
+      "kit05",
+      "kit07",
+      "kit09",
+      "kit10",
+      "kit13",
+      "kit18",
+      "kit20",
+      "kit23"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/kitchen/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 9,
+      "opponentWins": 91,
+      "winRate": 0.09,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen/crow": {
+      "valid": 97,
+      "unresolved": 3,
+      "challengerWins": 42,
+      "opponentWins": 55,
+      "winRate": null,
+      "issues": {
+        "1:kit22 Partial multi-draw requires a case-specific ruling": {
+          "count": 1,
+          "seed": 4013,
+          "first": false,
+          "turn": 14,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 14,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit22",
+                "printedId": "kit22",
+                "handler": "starReplace"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 1,
+          "seed": 4013,
+          "first": true,
+          "turn": 13,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 13,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 1,
+          "seed": 4037,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 16,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 20,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-moth/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 13,
+      "opponentWins": 87,
+      "winRate": 0.13,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-moth/crow": {
+      "valid": 97,
+      "unresolved": 3,
+      "challengerWins": 60,
+      "opponentWins": 37,
+      "winRate": null,
+      "issues": {
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 2,
+          "seed": 4023,
+          "first": true,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 1,
+          "seed": 4047,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 16,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-crow/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 7,
+      "opponentWins": 93,
+      "winRate": 0.07,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/kitchen-crow/crow": {
+      "valid": 98,
+      "unresolved": 2,
+      "challengerWins": 50,
+      "opponentWins": 48,
+      "winRate": null,
+      "issues": {
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 1,
+          "seed": 4013,
+          "first": true,
+          "turn": 13,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 13,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 1,
+          "seed": 4026,
+          "first": false,
+          "turn": 14,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 14,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/moth-kitchen/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 14,
+      "opponentWins": 86,
+      "winRate": 0.14,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/moth-kitchen/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 71,
+      "opponentWins": 29,
+      "winRate": 0.71,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 15,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-kitchen-offering-v1/kitchen/white-fox": {
+      "valid": 88,
+      "unresolved": 12,
+      "challengerWins": 29,
+      "opponentWins": 59,
+      "winRate": null,
+      "issues": {
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 4,
+          "seed": 4006,
+          "first": true,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 1,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 5,
+          "seed": 4015,
+          "first": false,
+          "turn": 14,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 14,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4036,
+          "first": false,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "1:kit18",
+              "target": "1:kit08"
+            }
+          }
+        },
+        "0:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 2,
+          "seed": 4036,
+          "first": true,
+          "turn": 5,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 5,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "0:kit18",
+              "target": "0:kit08"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-kitchen-offering-v1/kitchen/crow": {
+      "valid": 86,
+      "unresolved": 14,
+      "challengerWins": 50,
+      "opponentWins": 36,
+      "winRate": null,
+      "issues": {
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 5,
+          "seed": 4008,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 16,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 9,
+          "seed": 4008,
+          "first": true,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 18,
+        "reason": "ritual-count"
+      }
+    },
+    "public-kitchen-offering-v1/kitchen-moth/white-fox": {
+      "valid": 87,
+      "unresolved": 13,
+      "challengerWins": 28,
+      "opponentWins": 59,
+      "winRate": null,
+      "issues": {
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 7,
+          "seed": 4017,
+          "first": false,
+          "turn": 14,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 14,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4018,
+          "first": true,
+          "turn": 13,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 13,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "0:kit18",
+              "target": "0:kit08"
+            }
+          }
+        },
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 4,
+          "seed": 4019,
+          "first": true,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 1,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4036,
+          "first": false,
+          "turn": 10,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 10,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "1:kit18",
+              "target": "1:kit08"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 12,
+        "reason": "ritual-count"
+      }
+    },
+    "public-kitchen-offering-v1/kitchen-moth/crow": {
+      "valid": 77,
+      "unresolved": 23,
+      "challengerWins": 42,
+      "opponentWins": 35,
+      "winRate": null,
+      "issues": {
+        "1:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4008,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 16,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "1:kit18",
+              "target": "1:kit08"
+            }
+          }
+        },
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 11,
+          "seed": 4009,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 16,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 11,
+          "seed": 4009,
+          "first": true,
+          "turn": 17,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 17,
+              "seat": 1,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 15,
+        "reason": "ritual-count"
+      }
+    },
+    "public-kitchen-offering-v1/kitchen-crow/white-fox": {
+      "valid": 90,
+      "unresolved": 10,
+      "challengerWins": 25,
+      "opponentWins": 65,
+      "winRate": null,
+      "issues": {
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 4,
+          "seed": 4008,
+          "first": true,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 4,
+          "seed": 4012,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 16,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4014,
+          "first": true,
+          "turn": 13,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 13,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "0:kit18",
+              "target": "0:kit08"
+            }
+          }
+        },
+        "1:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4036,
+          "first": false,
+          "turn": 12,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 12,
+              "seat": 1,
+              "origin": {
+                "id": "1:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "1:kit18",
+              "target": "1:kit08"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-kitchen-offering-v1/kitchen-crow/crow": {
+      "valid": 86,
+      "unresolved": 14,
+      "challengerWins": 48,
+      "opponentWins": 38,
+      "winRate": null,
+      "issues": {
+        "1:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 7,
+          "seed": 4008,
+          "first": false,
+          "turn": 16,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 16,
+              "seat": 0,
+              "origin": {
+                "id": "1:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit01 Partial multi-draw requires a case-specific ruling": {
+          "count": 6,
+          "seed": 4008,
+          "first": true,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Partial multi-draw requires a case-specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit01",
+                "printedId": "kit01",
+                "handler": "quick"
+              },
+              "n": 2,
+              "remaining": 1
+            }
+          }
+        },
+        "0:kit18 Demon Oven selected follower already left during a destruction trigger": {
+          "count": 1,
+          "seed": 4028,
+          "first": true,
+          "turn": 17,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Demon Oven selected follower already left during a destruction trigger",
+            "context": {
+              "turn": 17,
+              "seat": 0,
+              "origin": {
+                "id": "0:kit18",
+                "printedId": "kit18",
+                "handler": "location"
+              },
+              "id": "0:kit18",
+              "target": "0:kit08"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 16,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-kitchen-offering-v1/moth-kitchen/white-fox": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 19,
+      "opponentWins": 81,
+      "winRate": 0.19,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 15,
+        "reason": "ritual-count"
+      }
+    },
+    "public-kitchen-offering-v1/moth-kitchen/crow": {
+      "valid": 100,
+      "unresolved": 0,
+      "challengerWins": 55,
+      "opponentWins": 45,
+      "winRate": 0.55,
+      "issues": {},
+      "example": {
+        "seed": 4006,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    }
+  }
+}
