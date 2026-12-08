@@ -117,3 +117,20 @@
  .table-dialog{max-height:92vh;max-height:92dvh}
 }
 @media(max-height:460px) and (pointer:coarse){.table-mobile-card{min-height:32px}.table-mobile-actions button{min-height:32px}.table-demo #battle-live #battle-save-state{display:none}}
+/* Only a short, non-interactive overlay moves. Board layout and rules stay in place. */
+.table-play-flight{position:fixed;z-index:12;pointer-events:none;transform:translate(-50%,-50%);min-width:6.9rem;max-width:10rem;padding:.4rem .6rem;background:#28242e;color:#fff7ea;border:1px solid #e8ca84;border-radius:.55rem;box-shadow:0 5px 20px #100d1590;display:grid;gap:.08rem;text-align:center;font-size:.92rem;line-height:1.2}
+.table-play-flight span{color:#ead09e;font-size:.68rem}
+.table-play-flight[data-type=location]{background:#284137}
+.table-play-flight[data-type=spell]{background:#3c2f51}
+.table-card[data-arrived=true],.table-mobile-card[data-arrived=true]{box-shadow:inset 0 0 0 1px #f6d888}
+.table-tile-info,.table-tile-data{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:.12rem;width:100%;font-size:.68rem;line-height:1.14}
+.table-tile-role,.table-tile-status,.table-tile-symbol{border-radius:.2rem;padding:.08rem .14rem;background:#17151c;color:#f9e7e8;white-space:nowrap}
+.table-tile-status{background:#254139;color:#d7f5df}
+[data-sin=true] .table-tile-status{background:#6d2b41;color:#ffe2e6}
+.table-tile-stat{color:#f5dab6;white-space:nowrap}
+.table-tile-symbol{background:#493a27;color:#ffe6b0;font-weight:800}
+.table-tile-symbol:is([data-symbol=野性],[data-symbol=自然]){background:#284a31;color:#d8f3b7}
+.table-tile-symbol:is([data-symbol=知識],[data-symbol=醫藥]){background:#25465a;color:#c8ecfc}
+.table-tile-symbol:is([data-symbol=夜幕],[data-symbol=凋零],[data-symbol=禁忌]){background:#493958;color:#f2dbff}
+.table-tile-symbol[data-symbol=灰燼]{background:#41434a;color:#f1ece3}
+@media(prefers-reduced-motion:reduce){.table-play-flight{display:none}}

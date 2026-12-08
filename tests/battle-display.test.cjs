@@ -38,3 +38,33 @@ test('one local slot keeps game configuration, pending choice and draft across r
  assert.equal(session(data.config,[...data.commands,{key:data.draft.key,answer:data.draft.ids}]).game.guard('0:fox17'),5);
  assert.equal(saves.read({getItem(){throw Error('private storage');}}).status,'unavailable');
 });
+const {fieldBadges,playFrames}=require('../play/table-demo.js');
+const names={follower:'信徒',location:'地點',spell:'魔法'};
+test('board badges use live identity, guard, sin, and retain symbols with multiplicity',()=>{
+ const g={guard:()=>7};
+ const c={type:'follower',volume:3,sin:true,zone:'field',symbols:['醫藥','醫藥','灰燼']};
+ assert.deepEqual(fieldBadges(g,c,names),{
+  identity:'信徒',status:'罪惡',stat:'聲 3',
+  symbols:[{name:'醫藥',n:2},{name:'灰燼',n:1}]
+ });
+ assert.deepEqual(fieldBadges(g,{...c,type:'location',locationType:'荒野',sin:false},names),{
+  identity:'荒野',status:null,stat:'守 7',symbols:[{name:'醫藥',n:2},{name:'灰燼',n:1}]
+ });
+ assert.equal(fieldBadges(g,{...c,type:'spell',attachedTo:'host'},names).identity,'附著');
+ assert.equal(fieldBadges(g,{...c,sin:false,guardTarget:'place'},names).status,'駐守');
+});
+test('animation uses only new public plays and field arrivals, not draws or static snapshots',()=>{
+ const cfg={seed:13,first:1,player:'fox',opponent:'cro',level:'basic'};
+ const commands=[];
+ let r=session(cfg,commands);
+ const next=answer=>{commands.push({key:r.prompt.key,answer});r=session(cfg,commands);};
+ const play=id=>next(r.prompt.options.findIndex(a=>a.kind==='play'&&a.id===id));
+ next([]);
+ assert.ok(playFrames(r.game,0).some(x=>x.seat===1));
+ const start=r.game.trace.length;play('0:fox17');
+ assert.deepEqual(playFrames(r.game,start),[{id:'0:fox17',seat:0,type:'location',lands:true}]);
+ const before=r.game.trace.length;play('0:fox09');
+ assert.equal(r.prompt.label,'guard');
+ assert.deepEqual(playFrames(r.game,before),[{id:'0:fox09',seat:0,type:'follower',lands:true}]);
+ assert.deepEqual(playFrames(r.game,r.game.trace.length),[]);
+});

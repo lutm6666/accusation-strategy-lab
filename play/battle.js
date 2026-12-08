@@ -30,6 +30,7 @@
   const rules=[[/sacrifice.*ritual/,'選擇接收供品的儀式'],[/sacrifice.*zone/,'選擇供品來自哪一區'],[/search.*zone/,'選擇要搜尋的區域'],[/complete/,'選擇要完成的儀式'],[/search/,'選擇要搜尋的牌'],[/discard/,'選擇棄牌或棄牌區目標'],[/sacrifice/,'選擇要獻祭的牌'],[/destroy/,'選擇要破壞的目標'],[/exile/,'選擇要除外的目標'],[/recover|return/,'選擇要取回或送回的牌'],[/clear/,'選擇要解除罪惡的信徒'],[/sin/,'選擇要轉為罪惡的信徒'],[/place/,'選擇要放置的牌'],[/seize/,'選擇要奪取的目標'],[/cast/,'選擇要執行的魔法']];
   return rules.find(([pattern])=>pattern.test(label))?.[1]??'選擇效果的對象或方式';
  }
+ let renderEpoch=0;
  let last,config=null,commands=[],custom=null,selected=[],active=false,ready=false;
  const persistence=globalThis.ACC_MATCH_SAVE;
  let local=null;try{local=window.localStorage;}catch{}
@@ -251,6 +252,7 @@
   update();host.append(wrap);
  }
  function render(focus=true){
+  const epoch=++renderEpoch;
   const {game:g,prompt:p,stopped,labels}=last, decision=$('decision');
   $('round').textContent=(g.phase==='mulligan'?'開局調度':'第 '+g.turnNumber+' 回合')+' · '+(g.first===0?'你先手':'電腦先手');
   $('turn').textContent=g.result?(g.result.winner===0?'你贏了':'電腦獲勝'):stopped?'對局已停止':p?.kind==='mulligan'?'選擇開局手牌':g.turn===0?'你的回合':'電腦的回合';
@@ -293,8 +295,14 @@
    else sub.textContent=(p.source?'「'+named(g,p.source)+'」需要你的決定。':'請依目前效果選擇。')+' 若要求多個目標，會按點選順序處理。';
    chooseOptions(g,p,host);
   }
-  if(autoPopup&&!$('choice-dialog').open)$('choice-dialog').showModal();
-  if(focus&&(!table||!mobileView()||autoPopup))title.focus({preventScroll:true});
+  const finish=()=>{
+   if(epoch!==renderEpoch||!active)return;
+   if(autoPopup&&!$('choice-dialog').open)$('choice-dialog').showModal();
+   if(focus&&(!table||!mobileView()||autoPopup))title.focus({preventScroll:true});
+  };
+  const motion=table?.animate(g);
+  if(motion&&autoPopup&&$('choice-dialog').open)closeDialog('choice-dialog');
+  if(motion&&autoPopup)motion.then(finish);else finish();
  }
  function run(focus=true,draft=null){
   try{
@@ -320,7 +328,7 @@
  }
  function reset(){
   closeDialog('choice-dialog');closeDialog('card-dialog');
-  active=false;config=null;last=null;commands=[];table?.reset();
+  renderEpoch++;active=false;config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }
  $('restart').addEventListener('click',()=>{

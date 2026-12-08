@@ -2,12 +2,42 @@
 globalThis.ACC_TABLE_DEMO=(()=>{
  const glyphs={follower:'信',location:'地',spell:'咒',ritual:'儀',leader:'主'};
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
+ function fieldBadges(g,c,types){
+  const identity=c.type==='location'?(c.locationType||types.location):c.attachedTo?'附著':types[c.type];
+  const status=c.type==='follower'?(c.sin?'罪惡':c.guardTarget?'駐守':c.deconstructTarget?'解構':'非罪惡'):null;
+  const stat=c.type==='follower'?'聲 '+c.volume:c.type==='location'?'守 '+g.guard(c.id):null;
+  const count=new Map();for(const symbol of c.symbols)count.set(symbol,(count.get(symbol)??0)+1);
+  return {identity,status,stat,symbols:[...count].map(([name,n])=>({name,n}))};
+ }
+ function playFrames(g,from){
+  const frames=[],position=new Map();
+  for(const e of g.trace.slice(from)){
+   if(e.name==='play'){
+    position.set(e.id,frames.length);frames.push({id:e.id,seat:e.seat,type:e.type,lands:false});
+   }else if(e.name==='zone'&&e.to==='field'&&e.from!=='field'){
+    const previous=frames[position.get(e.id)];
+    if(previous&&!previous.lands){previous.lands=true;previous.seat=e.owner;}
+    else if(g.registry.get(e.id)?.zone==='field'){
+     position.set(e.id,frames.length);frames.push({id:e.id,seat:e.owner,type:g.registry.get(e.id).type,lands:true});
+    }
+   }
+  }
+  return frames;
+ }
  const publicZones=new Set(['field','plot','score','discard','exile']);
  const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
  function renderer({types,named,describe,commit,symbols,inspect}){
-  let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[];
+  let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[],hasRendered=false,motion=[],starts=new Map(),running=new Set();
+  function cancelMotion(){for(const animation of running)animation.cancel();running.clear();}
+  function displayNode(nodes){return [...nodes].find(n=>n.getClientRects().length&&n.getBoundingClientRect().width>0);}
+  function rect(node){return node?.getBoundingClientRect();}
   function begin(g,p){
+   cancelMotion();starts=new Map();
+   for(const node of document.querySelectorAll('[data-table-id][data-table-zone="hand"]'))
+    if(node.getClientRects().length)starts.set(node.dataset.tableId,rect(node));
+   motion=hasRendered?playFrames(g,lastShown):[];
+   hasRendered=true;
    if(g.trace.length<lastShown)lastShown=0;
    const interval=g.trace.slice(lastShown).filter(e=>changingEvents.has(e.name));
    const final=interval.at(-1)??g.trace.findLast(e=>changingEvents.has(e.name));
@@ -19,9 +49,9 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    lastShown=g.trace.length;
   }
   const offsets=[0,0,0];
-  function reset(){lastShown=0;offsets.fill(0);}
+  function reset(){cancelMotion();lastShown=0;hasRendered=false;motion=[];offsets.fill(0);}
   function card(g,c){
-   const x=el('article',null,'table-card');x.dataset.type=c.type;
+   const x=el('article',null,'table-card');x.dataset.type=c.type;x.dataset.tableId=c.id;x.dataset.tableZone=c.zone;
    if(c.sin)x.dataset.sin='true';
    if(recent.has(c.id)||source===c.id)x.dataset.recent='true';
    const head=el('div',null,'table-card-top');
@@ -153,8 +183,24 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    }
    for(const c of cards.slice(offsets[index]*cap,(offsets[index]+1)*cap)){
     const b=el('button',null,'table-mobile-card');b.type='button';b.dataset.kind=c.type;
-    b.append(el('strong',c.name));const token=c.type==='location'?'守護 '+(c.zone==='field'?g.guard(c.id):c.guard??0):c.type==='follower'?(c.sin?'罪惡':'聲量 '+c.volume):types[c.type];
-    b.append(el('small',token));
+    b.dataset.tableId=c.id;b.dataset.tableZone=c.zone;
+    b.append(el('strong',c.name));
+    if(c.zone==='field'){
+     const f=fieldBadges(g,c,types), info=el('span',null,'table-tile-info');
+     info.append(el('span',f.identity,'table-tile-role'));
+     if(f.status)info.append(el('span',f.status,'table-tile-status'));
+     b.append(info);
+     const data=el('span',null,'table-tile-data');
+     if(f.stat)data.append(el('span',f.stat,'table-tile-stat'));
+     for(const {name,n} of f.symbols){
+      const icon=el('span',name+(n>1?'×'+n:''),'table-tile-symbol');icon.dataset.symbol=name;icon.title=name;icon.setAttribute('aria-hidden','true');data.append(icon);
+     }
+     if(data.childElementCount)b.append(data);
+     b.setAttribute('aria-label',[c.name,f.identity,f.status,f.stat,...f.symbols.map(({name,n})=>name+(n>1?' '+n+' 個':''))].filter(Boolean).join('，'));
+    }else{
+     const token=c.type==='location'?'守護 '+(c.zone==='field'?g.guard(c.id):c.guard??0):c.type==='follower'?(c.sin?'罪惡':'聲量 '+c.volume):types[c.type];
+     b.append(el('small',token));
+    }
     if(c.sin)b.dataset.sin='true';
     if(recent.has(c.id))b.dataset.recent='true';
     if(guardTargets.includes(c.id))b.append(el('small','可駐守'));
@@ -175,13 +221,47 @@ globalThis.ACC_TABLE_DEMO=(()=>{
      head.append(state);
     }
     host.replaceChildren(head,list);
+    const arrival=idx===2?null:motion.findLast(x=>x.lands&&x.seat===seat&&cards.some(c=>c.id===x.id));
+    if(arrival)offsets[idx]=Math.floor(cards.findIndex(c=>c.id===arrival.id)/4);
     tiles(g,cards,list,idx);
    }
+  }
+  function animate(g){
+   if(!motion.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return null;
+   const mobile=Boolean(displayNode(document.querySelectorAll('#battle-mobile-opp')));
+   const field=seat=>document.getElementById('battle-'+(mobile?(seat?'mobile-opp':'mobile-self'):(seat?'enemy':'self')));
+   const center=document.getElementById(mobile?'battle-mobile-event':'battle-center');
+   const frames=motion.slice(-3);
+   const viewportWidth=document.documentElement.clientWidth,viewportHeight=document.documentElement.clientHeight;
+   const onScreen=r=>r&&r.width>0&&r.bottom>0&&r.top<viewportHeight&&r.right>0&&r.left<viewportWidth;
+   const cardNodes=[...document.querySelectorAll('[data-table-id][data-table-zone="field"]')];
+   const middle=r=>({x:Math.min(viewportWidth-60,Math.max(60,r.left+r.width/2)),y:Math.min(viewportHeight-24,Math.max(24,r.top+r.height/2))});
+   return Promise.all(frames.map(({id,seat,type,lands},i)=>{
+    const board=field(seat),placed=displayNode(cardNodes.filter(n=>n.dataset.tableId===id));
+    const target=lands&&onScreen(rect(placed))?placed:lands?board:center;
+    if(!target)return null;
+    const end=rect(target);if(!end?.width)return null;
+    const from=starts.get(id), start=onScreen(from)?middle(from):middle(rect(board)??end);
+    const to=middle(end);if(Math.abs(start.y-to.y)<22)start.y+=seat?-30:30;
+    const ghost=el('div',null,'table-play-flight');ghost.dataset.type=type;ghost.setAttribute('aria-hidden','true');
+    ghost.append(el('span',seat?'電腦':'你'),el('strong',named(g,id)));
+    ghost.style.left=to.x+'px';ghost.style.top=to.y+'px';document.body.append(ghost);
+    if(placed){placed.dataset.arrived='true';}
+    const a=ghost.animate([
+     {transform:'translate(-50%,-50%) translate('+ (start.x-to.x)+'px,'+(start.y-to.y)+'px) scale(.86)',opacity:0,offset:0},
+     {opacity:1,offset:.25},{opacity:1,offset:.8},
+     {transform:'translate(-50%,-50%) scale(.96)',opacity:0,offset:1}
+    ],{duration:330,delay:i*115,easing:'cubic-bezier(.22,.65,.3,1)'});
+    running.add(a);
+    return a.finished.catch(()=>{}).finally(()=>{ghost.remove();running.delete(a);});
+   }));
   }
   function recentLine(){
    return [...events].reverse().find(x=>x.event.name!=='turn-start')?.text??'尚未出牌';
   }
-  return {begin,reset,card,row,side,center,mobile,recentLine};
+  return {begin,reset,card,row,side,center,mobile,recentLine,animate};
  }
- return {renderer};
+ return {renderer,fieldBadges,playFrames};
 })();
+
+if(typeof module!=='undefined')module.exports=globalThis.ACC_TABLE_DEMO;
