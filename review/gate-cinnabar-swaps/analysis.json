@@ -1,0 +1,132 @@
+{
+  "seed": 71881,
+  "resamples": 10000,
+  "heldout": {
+    "gate-cen-alchemist": {
+      "public-board-heuristic-v1/white-fox": {
+        "delta_points": -2.5,
+        "interval_95_points": [
+          -11.25,
+          5.0
+        ],
+        "extra_wins": 4,
+        "lost_wins": 6
+      },
+      "public-board-heuristic-v1/asylum": {
+        "delta_points": -3.75,
+        "interval_95_points": [
+          -12.5,
+          3.75
+        ],
+        "extra_wins": 6,
+        "lost_wins": 9
+      },
+      "public-faction-resource-v1/white-fox": {
+        "delta_points": 0,
+        "interval_95_points": [
+          -6.25,
+          6.25
+        ],
+        "extra_wins": 3,
+        "lost_wins": 3
+      },
+      "public-faction-resource-v1/asylum": {
+        "delta_points": 3.75,
+        "interval_95_points": [
+          -6.25,
+          15.0
+        ],
+        "extra_wins": 11,
+        "lost_wins": 8
+      }
+    },
+    "gate-cen-snow": {
+      "public-board-heuristic-v1/white-fox": {
+        "delta_points": 2.5,
+        "interval_95_points": [
+          -10.0,
+          15.0
+        ],
+        "extra_wins": 13,
+        "lost_wins": 11
+      },
+      "public-board-heuristic-v1/asylum": {
+        "delta_points": -1.25,
+        "interval_95_points": [
+          -8.75,
+          6.25
+        ],
+        "extra_wins": 9,
+        "lost_wins": 10
+      },
+      "public-faction-resource-v1/white-fox": {
+        "delta_points": 1.25,
+        "interval_95_points": [
+          -11.25,
+          13.75
+        ],
+        "extra_wins": 10,
+        "lost_wins": 9
+      },
+      "public-faction-resource-v1/asylum": {
+        "delta_points": 6.25,
+        "interval_95_points": [
+          -3.75,
+          17.5
+        ],
+        "extra_wins": 13,
+        "lost_wins": 8
+      }
+    }
+  },
+  "witnesses": {
+    "gate-cen-snow/public-board-heuristic-v1/white-fox": {
+      "valid": 80,
+      "chant": 39,
+      "chant_nullified": 18,
+      "cleanse": 0,
+      "accuse": 18
+    },
+    "gate-cen-snow/public-board-heuristic-v1/asylum": {
+      "valid": 80,
+      "chant": 47,
+      "chant_nullified": 36,
+      "cleanse": 0,
+      "accuse": 26
+    },
+    "gate-cen-snow/public-faction-resource-v1/white-fox": {
+      "valid": 80,
+      "chant": 41,
+      "chant_nullified": 20,
+      "cleanse": 0,
+      "accuse": 16
+    },
+    "gate-cen-snow/public-faction-resource-v1/asylum": {
+      "valid": 80,
+      "chant": 42,
+      "chant_nullified": 31,
+      "cleanse": 0,
+      "accuse": 28
+    },
+    "gate-cen-alchemist/public-board-heuristic-v1/white-fox": {
+      "valid": 80,
+      "accuse": 13,
+      "immune": 13
+    },
+    "gate-cen-alchemist/public-board-heuristic-v1/asylum": {
+      "valid": 80,
+      "accuse": 40,
+      "immune": 44
+    },
+    "gate-cen-alchemist/public-faction-resource-v1/white-fox": {
+      "valid": 80,
+      "accuse": 13,
+      "immune": 13
+    },
+    "gate-cen-alchemist/public-faction-resource-v1/asylum": {
+      "valid": 80,
+      "accuse": 39,
+      "immune": 43
+    }
+  }
+}

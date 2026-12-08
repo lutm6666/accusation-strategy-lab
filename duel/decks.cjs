@@ -108,4 +108,5 @@ const variants={
 };
 const sweep=require('./sweep-decks.cjs').compositions(catalogs,build,variants);
 for(const row of Object.values(sweep))variants[row.name]=row.cards;
+Object.assign(variants,require("./gate-cinnabar-swaps.cjs").buildSwaps(variants["grid-dor-cen"],build));
 module.exports={catalogs,build,variants,sweep};
