@@ -1,0 +1,23 @@
+{
+  "completed": 2383,
+  "unresolved": 17,
+  "previousCompletedUnchangedTrace": 2311,
+  "newlyCompleted": 72,
+  "reasons": [
+    {
+      "reason": "Accused chant transferred before support; support controller needs a ruling",
+      "card": "play",
+      "count": 2
+    },
+    {
+      "reason": "Control transfer of a supported follower needs a ruling",
+      "card": "vir13",
+      "count": 14
+    },
+    {
+      "reason": "Rat King matching set changes after the first exile; snapshot timing needs a ruling",
+      "card": "vir24",
+      "count": 1
+    }
+  ]
+}

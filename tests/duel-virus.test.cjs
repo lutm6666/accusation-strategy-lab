@@ -26,6 +26,21 @@ test('vir01 lowers only attached opposing field followers and seizes at zero or 
  assert.equal(g.card(f('05')).owner,0);assert.equal(g.voice(f('05')),g.card(f('05')).volume-2-(g.modifiers.length?1:0));
  assert.throws(()=>g.quick(v('01')),/unavailable/);
 });
+test('vir01 detaches a seized guard before transfer, but its attached spell stays with the host',()=>{
+ const g=setup({'virus-seize':picked(f('14'))});field(g,v('01'),f('14'),f('17'));
+ g.guardTo(f('14'),f('17'),1);bind(g,v('19'),f('14'));
+ assert.equal(g.guard(f('17')),g.card(f('17')).guard+1);
+ g.quick(v('01'));assert.equal(g.card(f('14')).owner,0);assert.equal(g.card(f('14')).guardTarget,null);
+ assert.equal(g.guard(f('17')),g.card(f('17')).guard);assert.equal(g.card(v('19')).attachedTo,f('14'));
+ assert.ok(event(g,'unguard',f('14')).seq<event(g,'zone',f('14')).seq);g.invariant();
+});
+test('vir01 clears a seized deconstructor before transfer, restoring only the former owner’s ritual requirements',()=>{
+ const target='1:dor05',ritual='1:dor04';
+ const g=setup({'virus-seize':picked(target)},catalogs.vir,catalogs.dor);field(g,v('01'),target,ritual);
+ g.deconstructTo(target,ritual,1);g.mod(target,'voice',-g.card(target).volume);const before=g.ritualDeficit(ritual,{凋零:2});
+ g.quick(v('01'));assert.equal(g.card(target).owner,0);assert.equal(g.card(target).deconstructTarget,null);
+ assert.equal(g.ritualDeficit(ritual,{凋零:2}),before+1);assert.ok(event(g,'unlink-deconstruction',target).seq<event(g,'zone',target).seq);g.invariant();
+});
 test('vir02 needs four own exiled followers, at seven gains one ritual calamity',()=>{
  const g=setup();field(g,v('02'),...['05','06','07','08','09','10','11','16'].map(v));
  for(const id of ['05','06','07','16'])g.exile(v(id));

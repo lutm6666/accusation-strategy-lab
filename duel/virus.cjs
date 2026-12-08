@@ -35,7 +35,13 @@ module.exports={
  vir01:{
   passive(g,id,{stat,target,seat}){return stat==='voice'&&target?.type==='follower'&&target.zone==='field'&&seat!==g.card(id).owner&&attached(g,target.id).length? -1:0;},
   canQuick(g,_id,s){return threshold(g,s,1).length>0;},
-  quick(g,_id,s){return take(g,s,1);}
+  quick(g,_id,s){
+   const target=one(g,s,'virus-seize',threshold(g,s,1));
+   if(!target)return false;
+   // Player-confirmed for Patient Zero: clear either old support link, not the magic attachments.
+   g.unlinkSupport(target);
+   return g.seize(target,s);
+  }
  },
  vir02:{
   ritualReady(g,_id,s){return exiled(g,s).length>=4;},
