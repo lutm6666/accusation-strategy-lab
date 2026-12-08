@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict');
+const catalogs=Object.fromEntries(['fox','cro','dor'].map(key=>[key,require('../data/card-rules/'+key+'.json')]));
+const cards=new Map(Object.values(catalogs).flat().map(c=>[c.id,c]));
+function build(main,sub,mainIds,subIds){
+  assert.ok(main!==sub&&catalogs[main]&&catalogs[sub],'Unknown or identical main/sub faction');
+  const fixed=catalogs[main].filter(c=>['儀式','教主'].includes(c.type)).map(c=>c.id);
+  assert.equal(fixed.length,4);
+  const resolve=(ids,faction,n)=>{
+    assert.ok(Array.isArray(ids)&&ids.length===n&&new Set(ids).size===n,'Illegal custom slot count or repeated card');
+    return ids.map(id=>{
+      const card=cards.get(id);
+      assert.ok(card&&id.startsWith(faction)&&!['教主','儀式'].includes(card.type),'Illegal faction/ordinary card slot: '+id);return card;
+    });
+  };
+  return [...fixed.map(id=>cards.get(id)),...resolve(mainIds,main,12),...resolve(subIds,sub,8)];
+}
+const variants={
+ 'gate-fox':build('dor','fox',
+  ['dor05','dor06','dor07','dor08','dor09','dor10','dor11','dor15','dor16','dor19','dor21','dor24'],
+  ['fox05','fox06','fox08','fox13','fox15','fox16','fox18','fox19']),
+ 'gate-crow':build('dor','cro',
+  ['dor05','dor06','dor07','dor08','dor09','dor10','dor11','dor15','dor16','dor19','dor23','dor24'],
+  ['cro06','cro07','cro08','cro09','cro10','cro18','cro19','cro22'])
+};
+module.exports={catalogs,build,variants};

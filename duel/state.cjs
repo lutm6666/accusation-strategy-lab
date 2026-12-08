@@ -23,7 +23,7 @@ class Game {
     this.handlers=handlers;this.chooser=choose;this.shuffle=shuffle;this.random=random;
     this.teams=Object.freeze([0,1]);this.first=first;this.turn=first;this.turnNumber=1;this.actions=1;this.phase='mulligan';
     this.mulliganSeat=first;this.mulliganCount=0;this.result=null;this.trace=[];this.registry=new Map();
-    this.quickUsed=new Set();this.attackLocks=new Map();this.attackBonuses=new Map();this.accusationLocks=new Map();this.modifiers=[];
+    this.quickUsed=new Set();this.spellsPlayed=new Set();this.turnLocks=new Map();this.attackLocks=new Map();this.attackBonuses=new Map();this.accusationLocks=new Map();this.modifiers=[];
     this.chantDepth=new Map();this.chantsSeen=new Set();this.stack=[];this.reason=null;this.stopped=null;
     for(let seat=0;seat<2;seat++){
       const list=decks[seat];
@@ -159,7 +159,7 @@ class Game {
   }
   stardust(seat){return this.cardsIn(seat,'field',c=>c.type==='follower'&&!c.sin).length;}
   calamity(id){
-    const c=this.card(id);return (c.calamity??0)+this.passive('calamity',c,c.owner,c.type==='ritual'?'ritual_execution':'normal');
+    const c=this.card(id);return (c.calamity??0)+this.passive('calamity',c,c.owner,c.type==='ritual'?'ritual_execution':'normal')+(c.type==='ritual'?this.passive('ritualCalamity',c,c.owner,'ritual_execution'):0);
   }
   mod(id,stat,delta,expiry='turn'){
     requireMove((this.registry.has(id)||[0,1].includes(id))&&typeof stat==='string'&&Number.isFinite(delta),'Invalid modifier');
@@ -180,6 +180,25 @@ class Game {
     requireMove(seat===this.turn&&['chant','all'].includes(scope),'Invalid suppression');
     const prev=this.accusationLocks.get(seat);
     this.accusationLocks.set(seat,prev==='all'?'all':scope);this.event('accusation-locked',{seat,scope});
+  }
+  lockNextTurn(seat,kind){
+    requireMove(seat===1-this.turn&&['ritual','location'].includes(kind),'Invalid next-turn restriction');
+    this.turnLocks.set(seat+':'+kind,this.turnNumber+1);
+    this.event('next-turn-lock',{targetSeat:seat,kind,until:this.turnNumber+1});
+  }
+  locked(seat,kind){return this.turnLocks.get(seat+':'+kind)===this.turnNumber;}
+  playCost(id){
+    const c=this.card(id);
+    return c.type==='spell'&&!this.spellsPlayed.has(c.owner)&&this.passive('freeFirstSpell',c,c.owner,'play')>0?0:1;
+  }
+  sacrifice(id,ritual){
+    const c=this.card(id),r=this.card(ritual);
+    requireMove(c.id!==r.id&&c.owner===r.owner&&r.type==='ritual'&&r.zone==='field'&&
+      ['deck','field','limbo','discard','hand'].includes(c.zone),'Invalid sacrifice');
+    if(c.zone==='limbo'&&c.type!=='spell')this.fail('Only a resolving spell can sacrifice itself from limbo',{id});
+    this.move(id,'sacrifice');c.sacrificedTo=ritual;
+    this.event('sacrifice',{id,ritual,owner:c.owner,faceDown:true});
+    return true;
   }
   move(id,zone,owner){
     const c=this.card(id),from=c.zone,fromOwner=c.owner;
@@ -283,9 +302,11 @@ class Game {
   sin(id,value=true){
     const c=this.card(id);requireMove(c.zone==='field'&&c.type==='follower'&&typeof value==='boolean','Must change sin of a field follower');
     if(value&&this.condition(id,'immuneSin')){this.event('sin-prevented',{id});return false;}
+    const changed=c.sin!==value;
     c.sin=value;this.event(value?'sin':'clear-sin',{id});if(value){
       this.unguard(id);
       if(c.deconstructTarget){c.deconstructTarget=null;c.deconstructAmount=0;this.event('unlink-deconstruction',{id});}
+      if(changed)this.run(id,'becameSinful');
     }return true;
   }
   unguard(id){const c=this.card(id);if(c.guardTarget){const target=c.guardTarget;c.guardTarget=null;c.guardAmount=0;this.event('unguard',{id,target});} }
@@ -300,12 +321,15 @@ class Game {
     if(c.zone==='limbo')this.move(id,'field');
     c.attachedTo=target;this.event('attach',{id,target,controller:c.owner});return true;
   }
-  ritualSymbols(id,requirements){
+  ritualDeficit(id,requirements=this.spec(id).symbolNeeds){
     const c=this.card(id);
-    const removed=this.cardsIn(c.owner,'field',x=>x.deconstructTarget===id&&!x.sin).reduce((n,x)=>n+x.deconstructAmount,0)
-      +this.cardsIn(c.owner,'sacrifice',x=>x.sacrificedTo===id).length;
-    return Object.entries(requirements??{}).reduce((n,[symbol,v])=>n+Math.max(0,v-this.symbols(c.owner,symbol)),0)<=removed;
+    const removed=this.cardsIn(c.owner,'field',x=>x.deconstructTarget===id&&!x.sin)
+      .reduce((n,x)=>n+(this.spec(x.id).liveDeconstruction?this.run(x.id,'deconstructValue'):x.deconstructAmount),0)
+      +this.cardsIn(c.owner,'sacrifice',x=>x.sacrificedTo===id).length
+      +this.passive('ritualReduction',c,c.owner,'ritual_execution');
+    return Math.max(0,Object.entries(requirements??{}).reduce((n,[symbol,v])=>n+Math.max(0,v-this.symbols(c.owner,symbol)),0)-removed);
   }
+  ritualSymbols(id,requirements){return this.ritualDeficit(id,requirements)===0;}
   ritualReady(id){
     const c=this.card(id);requireMove(c.type==='ritual'&&c.zone==='field','Not a field ritual');
     const s=this.spec(id);
@@ -379,10 +403,11 @@ class Game {
     if(c.type==='leader')requireMove(this.unlocked(),'Leader locked until first completion');
     if(this.condition(id,'ascension'))this.fail('Ascension does not belong to validated pilot',{id});
     if(c.type==='spell'&&typeof s.spell!=='function')this.fail('Missing spell executor',{id});
-    this.spend(1);this.event('play',{id,type:c.type});
+    this.spend(this.playCost(id));this.event('play',{id,type:c.type});
     if(c.type==='spell'){
+      this.spellsPlayed.add(c.owner);
       this.move(id,'limbo');
-      const dust=this.stardust(c.owner),star=integer(c.stardust,0)&&dust>=c.stardust;
+      const dust=this.stardust(c.owner),star=integer(c.stardust,0)&&dust>=c.stardust&&this.passive('preventStardust',c,c.owner,'play')<=0;
       this.event('stardust-lock',{id,dust,cost:c.stardust??null,met:star});
       const boost=star&&s.starCalamity!==undefined?this.run(id,'starCalamity',{star,dust}):0;
       if(!Number.isInteger(boost)||boost<0)this.fail('Stardust calamity adjustment invalid',{id,boost});
@@ -423,7 +448,7 @@ class Game {
     return r??{cancelled:false};
   }
   locationAction(id){
-    const c=this.card(id);requireMove(c.owner===this.turn&&c.type==='location'&&this.active(c)&&typeof this.spec(id).location==='function','Invalid location action');
+    const c=this.card(id);requireMove(c.owner===this.turn&&c.type==='location'&&this.active(c)&&!this.locked(c.owner,'location')&&typeof this.spec(id).location==='function','Invalid location action');
     this.spend(1);
     return this.resolveCountered('location',id,()=>this.run(id,'location'));
   }
@@ -449,7 +474,7 @@ class Game {
   raidPlans(seat,{free=false,extraVoice=0}={}){
     requireMove(seat===this.turn&&integer(extraVoice,0),'Invalid raid plan request');
     if(this.attackLocked(seat)||(!free&&this.actions<1))return [];
-    const attackers=this.eligibleAttackers(seat).map(id=>({id,v:this.voice(id,'attack'),needsRuling:this.raidNeedsRuling(id)}));
+    const attackers=this.eligibleAttackers(seat).map(id=>({id,v:this.voice(id,'attack'),solo:this.condition(id,'soloRaid'),needsRuling:this.raidNeedsRuling(id)})).filter(x=>!(free&&extraVoice>0&&x.solo));
     const plans=[],base=extraVoice+this.raidBonus(seat);
     const suffix=Array(attackers.length+1).fill(0);
     for(let i=attackers.length-1;i>=0;i--)suffix[i]=suffix[i+1]+attackers[i].v;
@@ -463,7 +488,10 @@ class Game {
           return;
         }
         if(sum+suffix[i]<required)return;
-        for(let j=i;j<attackers.length;j++)visit(j+1,[...chosen,attackers[j]],sum+attackers[j].v);
+        for(let j=i;j<attackers.length;j++){
+          if(chosen.some(x=>x.solo)||chosen.length&&attackers[j].solo)continue;
+          visit(j+1,[...chosen,attackers[j]],sum+attackers[j].v);
+        }
       };
       visit(0,[],0);
     }
@@ -475,6 +503,7 @@ class Game {
       &&(ids.length>0||(free&&extraVoice>0))&&this.attackTargetAllowed(seat,target),'Illegal raid declaration');
     const legal=this.eligibleAttackers(seat);
     requireMove(ids.every(id=>legal.includes(id)),'Invalid raiding follower');
+    requireMove(!ids.some(id=>this.condition(id,'soloRaid'))||(ids.length===1&&extraVoice===0),'A solo raider cannot join other attackers');
     const total=ids.reduce((n,id)=>n+this.voice(id,'attack'),0)+extraVoice+this.raidBonus(seat),guard=this.guard(target);
     requireMove(total>=guard,'Eligible attackers fall short of guard');
     if(ids.some(id=>this.raidNeedsRuling(id)))this.fail('Raid with a follower that cannot become sinful needs a specific ruling',{ids:[...ids],target});
@@ -491,13 +520,13 @@ class Game {
     for(const c of this.cardsIn(seat,'field')){
       const s=this.spec(c.id);
       if(this.active(c)&&s.quick&&!this.quickUsed.has(c.id)&&(!s.canQuick||this.run(c.id,'canQuick')))out.push({kind:'quick',id:c.id});
-      if(this.actions>0&&c.type==='location'&&s.location)out.push({kind:'location',id:c.id});
-      if(c.type==='ritual'&&this.ritualReady(c.id))out.push({kind:'end',ritual:c.id});
+      if(this.actions>0&&c.type==='location'&&s.location&&!this.locked(seat,'location'))out.push({kind:'location',id:c.id});
+      if(c.type==='ritual'&&!this.locked(seat,'ritual')&&this.ritualReady(c.id))out.push({kind:'end',ritual:c.id});
     }
     if(this.cardsIn(seat,'deck').length||!out.some(x=>x.kind==='end'))out.push({kind:'end'});
+    for(const c of this.cardsIn(seat,null,x=>['hand','plot'].includes(x.zone)))
+      if((c.type!=='leader'||this.unlocked())&&this.actions>=this.playCost(c.id))out.push({kind:'play',id:c.id});
     if(this.actions>0){
-      for(const c of this.cardsIn(seat,null,x=>['hand','plot'].includes(x.zone)))
-        if(c.type!=='leader'||this.unlocked())out.push({kind:'play',id:c.id});
       out.push(...this.raidPlans(seat).map(x=>({kind:'attack',...x})));
     }
     if(this.actions>=2)for(const c of this.cardsIn(seat,'discard',x=>x.type==='ritual'))out.push({kind:'rebuild',id:c.id});
@@ -506,7 +535,7 @@ class Game {
   end(ritual){
     const seat=this.turn;
     if(ritual!==undefined){
-      const c=this.card(ritual);requireMove(c.owner===seat&&this.ritualReady(ritual),'Not an eligible ritual');
+      const c=this.card(ritual);requireMove(c.owner===seat&&!this.locked(seat,'ritual')&&this.ritualReady(ritual),'Not an eligible ritual');
       this.resolveCountered('ritual',ritual,()=>this.complete(ritual));
     }else if(!this.cardsIn(seat,'deck').length){this.win(1-seat,'empty-deck-ritual-not-executed');return;}
     if(this.result)return;
@@ -517,7 +546,8 @@ class Game {
     this.draw(seat,2,{upTo:true});
     this.event('turn-end',{seat,remainingActions:this.actions});
     this.attackLocks.forEach((until,owner)=>{if(until<=this.turnNumber)this.attackLocks.delete(owner);});
-    this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();this.chantsSeen.clear();
+    this.modifiers=[];this.attackBonuses.clear();this.accusationLocks.clear();this.quickUsed.clear();this.chantsSeen.clear();this.spellsPlayed.clear();
+    for(const [key,turn] of this.turnLocks)if(turn<=this.turnNumber)this.turnLocks.delete(key);
     this.turn=1-seat;this.turnNumber++;this.actions=2;this.event('turn-start',{actions:this.actions});
   }
   act(action){
@@ -555,6 +585,10 @@ class Game {
           invariantFail('Deconstruction relation invariant',{id});
       }else if(c.deconstructAmount!==0)invariantFail('Orphan deconstruction amount',{id});
       if(c.attachedTo&&(c.zone!=='field'||c.type!=='spell'||this.registry.get(c.attachedTo)?.zone!=='field'))invariantFail('Attachment invariant',{id});
+      if(c.zone==='sacrifice'){
+        const target=this.registry.get(c.sacrificedTo);
+        if(target?.zone!=='field'||target?.type!=='ritual'||target?.owner!==c.owner)invariantFail('Sacrifice relation invariant',{id});
+      }else if(c.sacrificedTo)invariantFail('Orphan sacrifice pointer',{id});
       if(c.zone==='score'&&c.type!=='ritual')invariantFail('Non-ritual in score zone',{id});
       if(c.zone==='limbo'&&!this.result)invariantFail('Unresolved limbo card at action boundary',{id});
     }

@@ -1,0 +1,1316 @@
+{
+  "start": 3856,
+  "seedCount": 50,
+  "coverage": [
+    {
+      "id": "dor01",
+      "source": "https://accusation-card-tool.pages.dev/card/dor01/",
+      "hooks": [
+        "passive",
+        "canQuick",
+        "quick"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor02",
+      "source": "https://accusation-card-tool.pages.dev/card/dor02/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor03",
+      "source": "https://accusation-card-tool.pages.dev/card/dor03/",
+      "hooks": [
+        "symbolNeeds"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor04",
+      "source": "https://accusation-card-tool.pages.dev/card/dor04/",
+      "hooks": [
+        "symbolNeeds",
+        "ritualReady"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor05",
+      "source": "https://accusation-card-tool.pages.dev/card/dor05/",
+      "hooks": [
+        "deconstructValue"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor06",
+      "source": "https://accusation-card-tool.pages.dev/card/dor06/",
+      "hooks": [
+        "deconstructValue",
+        "liveDeconstruction"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor07",
+      "source": "https://accusation-card-tool.pages.dev/card/dor07/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": [
+        "only_one_card_in_deck"
+      ]
+    },
+    {
+      "id": "dor08",
+      "source": "https://accusation-card-tool.pages.dev/card/dor08/",
+      "hooks": [
+        "deconstructValue",
+        "immuneSin"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": [
+        "immune_raid",
+        "immune_accusation"
+      ]
+    },
+    {
+      "id": "dor09",
+      "source": "https://accusation-card-tool.pages.dev/card/dor09/",
+      "hooks": [
+        "chant",
+        "deconstructValue"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor10",
+      "source": "https://accusation-card-tool.pages.dev/card/dor10/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor11",
+      "source": "https://accusation-card-tool.pages.dev/card/dor11/",
+      "hooks": [
+        "chant"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor12",
+      "source": "https://accusation-card-tool.pages.dev/card/dor12/",
+      "hooks": [
+        "becameSinful"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor13",
+      "source": "https://accusation-card-tool.pages.dev/card/dor13/",
+      "hooks": [
+        "soloRaid",
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor14",
+      "source": "https://accusation-card-tool.pages.dev/card/dor14/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor15",
+      "source": "https://accusation-card-tool.pages.dev/card/dor15/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor16",
+      "source": "https://accusation-card-tool.pages.dev/card/dor16/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor17",
+      "source": "https://accusation-card-tool.pages.dev/card/dor17/",
+      "hooks": [
+        "location"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor18",
+      "source": "https://accusation-card-tool.pages.dev/card/dor18/",
+      "hooks": [
+        "passive"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor19",
+      "source": "https://accusation-card-tool.pages.dev/card/dor19/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor20",
+      "source": "https://accusation-card-tool.pages.dev/card/dor20/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor21",
+      "source": "https://accusation-card-tool.pages.dev/card/dor21/",
+      "hooks": [
+        "spell",
+        "starReplace"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor22",
+      "source": "https://accusation-card-tool.pages.dev/card/dor22/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    },
+    {
+      "id": "dor23",
+      "source": "https://accusation-card-tool.pages.dev/card/dor23/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": [
+        "partially_available_multi_draw"
+      ]
+    },
+    {
+      "id": "dor24",
+      "source": "https://accusation-card-tool.pages.dev/card/dor24/",
+      "hooks": [
+        "spell",
+        "starExtra"
+      ],
+      "tests": "tests/duel-gate.test.cjs",
+      "boundaries": []
+    }
+  ],
+  "variants": {
+    "gate-fox": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor07",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor21",
+      "dor24",
+      "fox05",
+      "fox06",
+      "fox08",
+      "fox13",
+      "fox15",
+      "fox16",
+      "fox18",
+      "fox19"
+    ],
+    "gate-crow": [
+      "dor01",
+      "dor02",
+      "dor03",
+      "dor04",
+      "dor05",
+      "dor06",
+      "dor07",
+      "dor08",
+      "dor09",
+      "dor10",
+      "dor11",
+      "dor15",
+      "dor16",
+      "dor19",
+      "dor23",
+      "dor24",
+      "cro06",
+      "cro07",
+      "cro08",
+      "cro09",
+      "cro10",
+      "cro18",
+      "cro19",
+      "cro22"
+    ]
+  },
+  "batches": {
+    "public-board-heuristic-v1/gate/white-fox": {
+      "valid": 82,
+      "unresolved": 18,
+      "challengerWins": 42,
+      "opponentWins": 40,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 10,
+          "seed": 3857,
+          "first": false,
+          "turn": 3,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 3,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:fox11"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:fox11"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 8,
+          "seed": 3857,
+          "first": true,
+          "turn": 2,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 2,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:fox11"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 19,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/gate/crow": {
+      "valid": 70,
+      "unresolved": 30,
+      "challengerWins": 52,
+      "opponentWins": 18,
+      "winRate": null,
+      "issues": {
+        "0:dor08 Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 4,
+          "seed": 3857,
+          "first": true,
+          "turn": 19,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 19,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "0:dor08",
+                    "0:dor14"
+                  ],
+                  "target": "1:cro17",
+                  "uncertain": true
+                },
+                "seat": 0
+              },
+              "ids": [
+                "0:dor08",
+                "0:dor14"
+              ],
+              "target": "1:cro17"
+            }
+          }
+        },
+        "1:dor08 Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 4,
+          "seed": 3859,
+          "first": false,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "1:dor08",
+                    "1:dor05"
+                  ],
+                  "target": "0:cro17",
+                  "uncertain": true
+                },
+                "seat": 1
+              },
+              "ids": [
+                "1:dor08",
+                "1:dor05"
+              ],
+              "target": "0:cro17"
+            }
+          }
+        },
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 11,
+          "seed": 3860,
+          "first": false,
+          "turn": 15,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 15,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:cro03"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:cro03"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 10,
+          "seed": 3864,
+          "first": true,
+          "turn": 6,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 6,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:cro10"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:cro10"
+            }
+          }
+        },
+        "1:dor07 Door Surveyor sacrificing two from a one-card deck needs a ruling": {
+          "count": 1,
+          "seed": 3882,
+          "first": false,
+          "turn": 18,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Door Surveyor sacrificing two from a one-card deck needs a ruling",
+            "context": {
+              "turn": 18,
+              "seat": 1,
+              "origin": {
+                "id": "1:dor07",
+                "printedId": "dor07",
+                "handler": "chant"
+              },
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-board-heuristic-v1/gate-fox/white-fox": {
+      "valid": 78,
+      "unresolved": 22,
+      "challengerWins": 28,
+      "opponentWins": 50,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 12,
+          "seed": 3858,
+          "first": false,
+          "turn": 3,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 3,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:fox11"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:fox11"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 10,
+          "seed": 3858,
+          "first": true,
+          "turn": 2,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 2,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:fox11"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-fox/crow": {
+      "valid": 79,
+      "unresolved": 21,
+      "challengerWins": 64,
+      "opponentWins": 15,
+      "winRate": null,
+      "issues": {
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 13,
+          "seed": 3861,
+          "first": true,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:cro10"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:cro10"
+            }
+          }
+        },
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 7,
+          "seed": 3864,
+          "first": false,
+          "turn": 9,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 9,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:cro10"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:cro10"
+            }
+          }
+        },
+        "0:dor07 Door Surveyor sacrificing two from a one-card deck needs a ruling": {
+          "count": 1,
+          "seed": 3896,
+          "first": true,
+          "turn": 17,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Door Surveyor sacrificing two from a one-card deck needs a ruling",
+            "context": {
+              "turn": 17,
+              "seat": 0,
+              "origin": {
+                "id": "0:dor07",
+                "printedId": "dor07",
+                "handler": "chant"
+              },
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 20,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-crow/white-fox": {
+      "valid": 83,
+      "unresolved": 17,
+      "challengerWins": 34,
+      "opponentWins": 49,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 10,
+          "seed": 3859,
+          "first": false,
+          "turn": 9,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 9,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:fox03"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:fox03"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 6,
+          "seed": 3865,
+          "first": true,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:fox11"
+            }
+          }
+        },
+        "1:dor07 Door Surveyor sacrificing two from a one-card deck needs a ruling": {
+          "count": 1,
+          "seed": 3884,
+          "first": false,
+          "turn": 18,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Door Surveyor sacrificing two from a one-card deck needs a ruling",
+            "context": {
+              "turn": 18,
+              "seat": 1,
+              "origin": {
+                "id": "1:dor07",
+                "printedId": "dor07",
+                "handler": "chant"
+              },
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 14,
+        "reason": "ritual-count"
+      }
+    },
+    "public-board-heuristic-v1/gate-crow/crow": {
+      "valid": 69,
+      "unresolved": 31,
+      "challengerWins": 50,
+      "opponentWins": 19,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 3856,
+          "first": false,
+          "turn": 18,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 18,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "1:dor08",
+                    "1:dor10"
+                  ],
+                  "target": "0:cro18",
+                  "uncertain": true
+                },
+                "seat": 1
+              },
+              "ids": [
+                "1:dor08",
+                "1:dor10"
+              ],
+              "target": "0:cro18"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 17,
+          "seed": 3860,
+          "first": true,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:cro10"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:cro10"
+            }
+          }
+        },
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 12,
+          "seed": 3861,
+          "first": false,
+          "turn": 9,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 9,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:cro10"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:cro10"
+            }
+          }
+        },
+        "0:dor07 Door Surveyor sacrificing two from a one-card deck needs a ruling": {
+          "count": 1,
+          "seed": 3867,
+          "first": true,
+          "turn": 17,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Door Surveyor sacrificing two from a one-card deck needs a ruling",
+            "context": {
+              "turn": 17,
+              "seat": 0,
+              "origin": {
+                "id": "0:dor07",
+                "printedId": "dor07",
+                "handler": "chant"
+              },
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": true,
+        "turn": 15,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate/white-fox": {
+      "valid": 80,
+      "unresolved": 20,
+      "challengerWins": 48,
+      "opponentWins": 32,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 11,
+          "seed": 3857,
+          "first": false,
+          "turn": 3,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 3,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:fox11"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:fox11"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 9,
+          "seed": 3857,
+          "first": true,
+          "turn": 2,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 2,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:fox11"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 12,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate/crow": {
+      "valid": 64,
+      "unresolved": 36,
+      "challengerWins": 34,
+      "opponentWins": 30,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 3859,
+          "first": false,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "1:dor08",
+                    "1:dor05"
+                  ],
+                  "target": "0:cro17",
+                  "uncertain": true
+                },
+                "seat": 1
+              },
+              "ids": [
+                "1:dor08",
+                "1:dor05"
+              ],
+              "target": "0:cro17"
+            }
+          }
+        },
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 19,
+          "seed": 3860,
+          "first": false,
+          "turn": 13,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 13,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:cro04"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:cro04"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 16,
+          "seed": 3864,
+          "first": true,
+          "turn": 4,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 4,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "1:cro03"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:cro03"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 21,
+        "reason": "empty-deck-ritual-not-executed"
+      }
+    },
+    "public-gate-resource-v1/gate-fox/white-fox": {
+      "valid": 78,
+      "unresolved": 22,
+      "challengerWins": 38,
+      "opponentWins": 40,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 12,
+          "seed": 3858,
+          "first": false,
+          "turn": 3,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 3,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:fox11"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:fox11"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 10,
+          "seed": 3858,
+          "first": true,
+          "turn": 2,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 2,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:fox11"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 17,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-fox/crow": {
+      "valid": 50,
+      "unresolved": 50,
+      "challengerWins": 32,
+      "opponentWins": 18,
+      "winRate": null,
+      "issues": {
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 27,
+          "seed": 3857,
+          "first": true,
+          "turn": 6,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 6,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:cro10"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:cro10"
+            }
+          }
+        },
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 23,
+          "seed": 3862,
+          "first": false,
+          "turn": 13,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 13,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:cro03"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:cro03"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 13,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-crow/white-fox": {
+      "valid": 84,
+      "unresolved": 16,
+      "challengerWins": 41,
+      "opponentWins": 43,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 10,
+          "seed": 3856,
+          "first": false,
+          "turn": 11,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 11,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "0:fox11"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:fox11"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 5,
+          "seed": 3865,
+          "first": true,
+          "turn": 8,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 8,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:fox11"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:fox11"
+            }
+          }
+        },
+        "1:dor07 Door Surveyor sacrificing two from a one-card deck needs a ruling": {
+          "count": 1,
+          "seed": 3901,
+          "first": false,
+          "turn": 18,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Door Surveyor sacrificing two from a one-card deck needs a ruling",
+            "context": {
+              "turn": 18,
+              "seat": 1,
+              "origin": {
+                "id": "1:dor07",
+                "printedId": "dor07",
+                "handler": "chant"
+              },
+              "remaining": 1
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": true,
+        "turn": 15,
+        "reason": "ritual-count"
+      }
+    },
+    "public-gate-resource-v1/gate-crow/crow": {
+      "valid": 41,
+      "unresolved": 59,
+      "challengerWins": 29,
+      "opponentWins": 12,
+      "winRate": null,
+      "issues": {
+        "1:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 29,
+          "seed": 3857,
+          "first": false,
+          "turn": 7,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 7,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "end",
+                  "ritual": "0:cro03"
+                },
+                "seat": 0
+              },
+              "id": "1:dor08",
+              "against": "0:cro03"
+            }
+          }
+        },
+        "0:dor08 Countering with a follower that cannot become sinful needs a specific ruling": {
+          "count": 27,
+          "seed": 3857,
+          "first": true,
+          "turn": 6,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Countering with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 6,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "play",
+                  "id": "1:cro10"
+                },
+                "seat": 1
+              },
+              "id": "0:dor08",
+              "against": "1:cro10"
+            }
+          }
+        },
+        "1:dor08 Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 2,
+          "seed": 3868,
+          "first": false,
+          "turn": 12,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 12,
+              "seat": 1,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "1:dor08",
+                    "1:dor11"
+                  ],
+                  "target": "0:cro17",
+                  "uncertain": true
+                },
+                "seat": 1
+              },
+              "ids": [
+                "1:dor08",
+                "1:dor11"
+              ],
+              "target": "0:cro17"
+            }
+          }
+        },
+        "0:dor08 Raid with a follower that cannot become sinful needs a specific ruling": {
+          "count": 1,
+          "seed": 3868,
+          "first": true,
+          "turn": 11,
+          "reason": {
+            "code": "unsupported_rule",
+            "message": "Raid with a follower that cannot become sinful needs a specific ruling",
+            "context": {
+              "turn": 11,
+              "seat": 0,
+              "origin": {
+                "action": {
+                  "kind": "attack",
+                  "ids": [
+                    "0:dor08",
+                    "0:dor11"
+                  ],
+                  "target": "1:cro17",
+                  "uncertain": true
+                },
+                "seat": 0
+              },
+              "ids": [
+                "0:dor08",
+                "0:dor11"
+              ],
+              "target": "1:cro17"
+            }
+          }
+        }
+      },
+      "example": {
+        "seed": 3856,
+        "first": false,
+        "turn": 18,
+        "reason": "ritual-count"
+      }
+    }
+  }
+}
