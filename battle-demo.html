@@ -7,7 +7,7 @@
 <title>牌桌 Demo｜控訴研究所</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="play/battle.css">
-<link rel="stylesheet" href="play/table-demo.css?v=zones-5">
+<link rel="stylesheet" href="play/table-demo.css?v=cues-1">
 </head>
 <body class="table-demo">
 <header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="index.html#learn">新手教學</a><a href="index.html#deck">組牌</a><a href="research.html">研究資料</a><a href="battle.html">原對戰頁</a><a href="battle-demo.html" aria-current="page">牌桌 Demo</a></nav></div></header>
@@ -21,6 +21,7 @@
       <label>先後手<select id="battle-first"><option value="0">我先手</option><option value="1">電腦先手</option><option value="random">隨機</option></select></label>
       <label>電腦策略<select id="battle-level"><option value="tabletop" selected>教團戰術（優先儀式）</option><option value="basic">通用練習</option><option value="resource">舊版教團策略</option></select></label>
     </div>
+    <label class="table-cues-pref"><input type="checkbox" id="battle-cues-enabled" checked> 出牌展示與結算動畫</label>
     <details><summary>固定洗牌種子（選填）</summary><label class="seed-label">0–4294967295<input id="battle-seed" type="number" min="0" max="4294967295" step="1" placeholder="隨機"></label></details>
     <div class="actions"><button type="button" class="primary" id="battle-resume" hidden>繼續上一局</button><button type="submit" class="primary" id="battle-start" disabled>開始對戰</button><a href="index.html#deck" class="ghost">組自己的牌</a></div>
     <p id="battle-save-note" role="status" class="muted"></p>
@@ -76,6 +77,15 @@
       <p class="muted table-plot-note">雙方的棄牌和除外牌分開顯示。點牌可查看完整效果。</p>
       <div id="battle-discards-slot"></div>
     </dialog>
+    <dialog id="battle-cue-dialog" class="table-dialog table-cue-dialog" aria-label="出牌與結算">
+      <div class="table-cue-bar">
+        <span id="battle-cue-step" class="muted"></span>
+        <button type="button" id="battle-cue-read">停留</button>
+        <button type="button" id="battle-cue-next">下一段</button>
+        <button type="button" id="battle-cue-skip">略過動畫</button>
+      </div>
+      <div id="battle-cue-content" aria-live="polite" aria-atomic="true"></div>
+    </dialog>
     <dialog id="battle-card-dialog" class="table-dialog" aria-label="完整卡面">
       <div class="table-dialog-bar"><strong>完整卡面</strong><button type="button" id="battle-close-card">關閉</button></div>
       <div id="battle-card-slot"></div>
@@ -87,10 +97,11 @@
 <script src="play/engine.bundle.js?v=tabletop-1" defer></script>
 <script src="play/card-effects.js?v=4" defer></script>
 <script src="play/ritual-progress.js" defer></script>
-<script src="play/table-demo.js?v=5" defer></script>
+<script src="play/table-cues.js" defer></script>
+<script src="play/table-demo.js?v=6" defer></script>
 <script src="play/match-save.js?v=tabletop-1" defer></script>
 <script src="play/tactics.js" defer></script>
 <script src="play/match-review.js" defer></script>
-<script src="play/battle.js?v=6" defer></script>
+<script src="play/battle.js?v=7" defer></script>
 </body>
 </html>

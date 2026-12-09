@@ -35,22 +35,17 @@ globalThis.ACC_TABLE_DEMO=(()=>{
   return discardZones.map(([zone,label])=>({label,sides:[0,1].map(seat=>g.cardsIn(seat,zone))}));
  }
  const publicZones=new Set(['field','plot','score','discard','exile']);
- const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
+ const highlightedEvents=new Set(['sacrifice','play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
  function renderer({types,named,describe,commit,symbols,inspect,showActions}){
   let prompt=null;
-  let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[],hasRendered=false,motion=[],starts=new Map(),running=new Set();
-  function cancelMotion(){for(const animation of running)animation.cancel();running.clear();}
-  function displayNode(nodes){return [...nodes].find(n=>n.getClientRects().length&&n.getBoundingClientRect().width>0);}
-  function rect(node){return node?.getBoundingClientRect();}
+  let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[],hasRendered=false,motion=[],cues=[];
   function begin(g,p){
    prompt=p;
-   cancelMotion();starts=new Map();
-   for(const node of document.querySelectorAll('[data-table-id][data-table-zone="hand"]'))
-    if(node.getClientRects().length)starts.set(node.dataset.tableId,rect(node));
+   if(g.trace.length<lastShown){lastShown=0;hasRendered=false;}
    motion=hasRendered?playFrames(g,lastShown):[];
+   cues=hasRendered?globalThis.ACC_TABLE_CUES?.frames(g,lastShown)??[]:[];
    hasRendered=true;
-   if(g.trace.length<lastShown)lastShown=0;
    const interval=g.trace.slice(lastShown).filter(e=>changingEvents.has(e.name));
    const final=interval.at(-1)??g.trace.findLast(e=>changingEvents.has(e.name));
    recent=new Set((interval.length?interval:final?[final]:[]).flatMap(e=>[e.id,e.target,...(e.name==='attack'?e.ids:[])].filter(Boolean)));
@@ -61,7 +56,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    lastShown=g.trace.length;
   }
   const offsets=[0,0,0];
-  function reset(){cancelMotion();lastShown=0;hasRendered=false;motion=[];offsets.fill(0);}
+  function reset(){lastShown=0;hasRendered=false;motion=[];cues=[];offsets.fill(0);}
   function card(g,c){
    const x=el('article',null,'table-card');x.dataset.type=c.type;x.dataset.tableId=c.id;x.dataset.tableZone=c.zone;
    if(c.sin)x.dataset.sin='true';
@@ -247,35 +242,21 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     tiles(g,cards,list,idx);
    }
   }
-  function animate(g){
-   if(!motion.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return null;
-   const mobile=Boolean(displayNode(document.querySelectorAll('#battle-mobile-opp')));
-   const field=seat=>document.getElementById('battle-'+(mobile?(seat?'mobile-opp':'mobile-self'):(seat?'enemy':'self')));
-   const center=document.getElementById(mobile?'battle-mobile-event':'battle-center');
-   const frames=motion.slice(-3);
-   const viewportWidth=document.documentElement.clientWidth,viewportHeight=document.documentElement.clientHeight;
-   const onScreen=r=>r&&r.width>0&&r.bottom>0&&r.top<viewportHeight&&r.right>0&&r.left<viewportWidth;
-   const cardNodes=[...document.querySelectorAll('[data-table-id][data-table-zone="field"]')];
-   const middle=r=>({x:Math.min(viewportWidth-60,Math.max(60,r.left+r.width/2)),y:Math.min(viewportHeight-24,Math.max(24,r.top+r.height/2))});
-   return Promise.all(frames.map(({id,seat,type,lands},i)=>{
-    const board=field(seat),placed=displayNode(cardNodes.filter(n=>n.dataset.tableId===id));
-    const target=lands&&onScreen(rect(placed))?placed:lands?board:center;
-    if(!target)return null;
-    const end=rect(target);if(!end?.width)return null;
-    const from=starts.get(id), start=onScreen(from)?middle(from):middle(rect(board)??end);
-    const to=middle(end);if(Math.abs(start.y-to.y)<22)start.y+=seat?-30:30;
-    const ghost=el('div',null,'table-play-flight');ghost.dataset.type=type;ghost.setAttribute('aria-hidden','true');
-    ghost.append(el('span',seat?'電腦':'你'),el('strong',named(g,id)));
-    ghost.style.left=to.x+'px';ghost.style.top=to.y+'px';document.body.append(ghost);
-    if(placed){placed.dataset.arrived='true';}
-    const a=ghost.animate([
-     {transform:'translate(-50%,-50%) translate('+ (start.x-to.x)+'px,'+(start.y-to.y)+'px) scale(.86)',opacity:0,offset:0},
-     {opacity:1,offset:.25},{opacity:1,offset:.8},
-     {transform:'translate(-50%,-50%) scale(.96)',opacity:0,offset:1}
-    ],{duration:330,delay:i*115,easing:'cubic-bezier(.22,.65,.3,1)'});
-    running.add(a);
-    return a.finished.catch(()=>{}).finally(()=>{ghost.remove();running.delete(a);});
-   }));
+  function reveal(g,frame){
+   const c=g.card(frame.id),x=el('article',null,'table-card table-cue-face');
+   x.dataset.type=frame.type;
+   const head=el('div',null,'table-card-top');
+   head.append(el('span',glyphs[frame.type]??'卡','table-glyph'),el('strong',c.name));
+   x.append(head);
+   const phrases=[types[frame.type],c.locationType,
+    Number.isInteger(c.volume)&&frame.type==='follower'?'聲量 '+c.volume:null,
+    Number.isInteger(c.guard)&&frame.type==='location'?'守護 '+c.guard:null,
+    Number.isInteger(c.calamity)?'災厄 '+c.calamity:null,...c.symbols];
+   x.append(el('p',phrases.filter(Boolean).join(' · '),'table-card-stats'));
+   const summary=globalThis.ACC_EFFECTS?.[c.printedId];
+   if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(x,c.printedId,summary);
+   else if(summary)x.append(el('p',summary,'table-card-effect'));
+   return x;
   }
   function plot(g,labels,host,button){
    const sections=[];let total=0;
@@ -318,7 +299,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
   function recentLine(){
    return [...events].reverse().find(x=>x.event.name!=='turn-start')?.text??'尚未出牌';
   }
-  return {begin,reset,card,row,side,center,mobile,plot,discards,recentLine,animate};
+  return {begin,reset,card,row,side,center,mobile,plot,discards,recentLine,reveal,cues:()=>cues};
  }
  return {renderer,fieldBadges,playFrames,plotEntries,discardEntries};
 })();

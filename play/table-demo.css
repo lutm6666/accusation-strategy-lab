@@ -117,12 +117,6 @@
  .table-dialog{max-height:92vh;max-height:92dvh}
 }
 @media(max-height:460px) and (pointer:coarse){.table-mobile-card{min-height:32px}.table-mobile-actions button{min-height:32px}.table-demo #battle-live #battle-save-state{display:none}}
-/* Only a short, non-interactive overlay moves. Board layout and rules stay in place. */
-.table-play-flight{position:fixed;z-index:12;pointer-events:none;transform:translate(-50%,-50%);min-width:6.9rem;max-width:10rem;padding:.4rem .6rem;background:#28242e;color:#fff7ea;border:1px solid #e8ca84;border-radius:.55rem;box-shadow:0 5px 20px #100d1590;display:grid;gap:.08rem;text-align:center;font-size:.92rem;line-height:1.2}
-.table-play-flight span{color:#ead09e;font-size:.68rem}
-.table-play-flight[data-type=location]{background:#284137}
-.table-play-flight[data-type=spell]{background:#3c2f51}
-.table-card[data-arrived=true],.table-mobile-card[data-arrived=true]{box-shadow:inset 0 0 0 1px #f6d888}
 .table-tile-info,.table-tile-data{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:.12rem;width:100%;font-size:.68rem;line-height:1.14}
 .table-tile-role,.table-tile-status,.table-tile-symbol{border-radius:.2rem;padding:.08rem .14rem;background:#17151c;color:#f9e7e8;white-space:nowrap}
 .table-tile-status{background:#254139;color:#d7f5df}
@@ -133,7 +127,6 @@
 .table-tile-symbol:is([data-symbol=知識],[data-symbol=醫藥]){background:#25465a;color:#c8ecfc}
 .table-tile-symbol:is([data-symbol=夜幕],[data-symbol=凋零],[data-symbol=禁忌]){background:#493958;color:#f2dbff}
 .table-tile-symbol[data-symbol=灰燼]{background:#41434a;color:#f1ece3}
-@media(prefers-reduced-motion:reduce){.table-play-flight{display:none}}
 
 .table-plot-note{font-size:.87rem;margin:.15rem 0 .55rem}
 .table-plot-side{margin:.45rem 0;border-top:1px solid #b698ac55;padding-top:.35rem}
@@ -160,3 +153,44 @@
 .table-hints label{display:flex;gap:.42rem;align-items:center;min-height:37px;font-weight:720}
 .table-hints p{margin:.16rem 0 .32rem;font-size:.86rem;line-height:1.43}
 .table-hint-path{border-top:1px solid #cdb68c44;padding:.25rem 0 0}
+
+/* Public play and resolution are paced separately; neither changes game state. */
+.table-cues-pref{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 0}
+.table-cue-dialog{--cue:#e9c982;width:min(29rem,calc(100vw - 18px));overflow:hidden;padding:0;background:#211a24;border-color:#c99d75;max-height:90dvh}
+.table-cue-dialog[open]{display:flex;flex-direction:column}
+.table-cue-dialog::backdrop{background:#140f19b8}
+.table-cue-bar{display:flex;align-items:center;gap:.28rem;padding:.4rem .45rem;flex:none;border-bottom:1px solid #674d60}
+.table-cue-bar span{margin-right:auto;font-variant-numeric:tabular-nums;font-size:.78rem}
+.table-cue-bar button{white-space:nowrap;min-height:44px;padding:.25rem .47rem;font-size:.82rem;font-weight:650}
+#battle-cue-content{overflow:auto;overscroll-behavior:contain;min-height:0}
+.table-cue-pane{padding:.58rem;animation:table-cue-open 180ms ease-out both}
+.table-cue-pane:not([data-cue=face]):not([data-cue=ascend]){display:grid;justify-items:center;align-content:center;text-align:center;gap:.42rem;min-height:9.5rem}
+.table-cue-kicker,.table-cue-pane h3,.table-cue-value,.table-cue-route{margin:.12rem 0;font-size:.87rem}
+.table-cue-kicker,.table-cue-pane h3{font-weight:800;color:var(--cue)}
+.table-cue-face{width:auto;min-height:0;box-shadow:none;margin:.25rem 0}
+.table-cue-face .table-card-top strong{font-size:1.15rem}
+.table-cue-face .table-card-stats{margin:.3rem 0}
+.table-cue-route{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem;overflow-wrap:anywhere}
+.table-cue-route strong{padding:.18rem .38rem;border:1px solid var(--cue);border-radius:.35rem;background:#211b26}
+.table-cue-arrow,.table-cue-value{color:var(--cue)}
+.table-cue-emblem{display:grid;place-items:center;width:3.2rem;height:3.2rem;color:var(--cue);background:#16111a;border:2px solid;border-radius:.75rem;font-size:1.58rem;line-height:1;animation:table-cue-lock 590ms ease-out both}
+[data-cue=attack],[data-cue=destroy]{--cue:#ffa28f}
+[data-cue=attack] .table-cue-emblem{animation-name:table-cue-raid}
+[data-cue=destroy] .table-cue-emblem{animation-name:table-cue-break;border-style:dashed}
+[data-cue=guard]{--cue:#b8e9bf}
+[data-cue=guard] .table-cue-emblem{border-radius:48% 48% 65% 65%}
+[data-cue=sacrifice]{--cue:#efb3cb}
+[data-cue=sacrifice] .table-cue-emblem{animation-name:table-cue-offer}
+[data-cue=deconstruct],[data-cue=attach]{--cue:#bcd7fa}
+[data-cue=deconstruct] .table-cue-emblem{animation-name:table-cue-link;border-style:dotted}
+[data-cue=exile] .table-cue-emblem{animation-name:table-cue-raid;--cue:#d0b9e8}
+[data-cue=ascend]{--cue:#f2dc96;animation-name:table-cue-rise;animation-duration:420ms}
+[data-cue=ascend] .table-cue-face{border-color:var(--cue);box-shadow:0 0 0 1px #f2dc9680}
+@keyframes table-cue-open{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes table-cue-lock{from{opacity:.3;transform:scale(.72)}42%{transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+@keyframes table-cue-raid{from{opacity:.25;transform:translateX(-2rem) rotate(-20deg)}62%{transform:translateX(.35rem) rotate(9deg)}to{opacity:1;transform:translateX(0)}}
+@keyframes table-cue-break{from{transform:scale(1.18)}26%{transform:translateX(-.25rem)}45%{transform:translateX(.24rem) rotate(5deg)}to{opacity:.75;transform:scale(.91)}}
+@keyframes table-cue-offer{from{transform:translateY(-.75rem) scale(.9);opacity:.3}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes table-cue-link{from{transform:rotate(-45deg) scale(.7);opacity:.4}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes table-cue-rise{from{transform:translateY(1rem) scale(.96);opacity:.45}to{transform:translateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.table-cue-pane,.table-cue-emblem{animation:none!important}}

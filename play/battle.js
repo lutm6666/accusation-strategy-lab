@@ -56,6 +56,16 @@
  }
  const named=(g,id)=>g.registry.get(id)?.name??String(id);
  const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols,inspect,showActions});
+ const cueSetting=$('cues-enabled'), cueKey='accusation.table-cues.enabled';
+ if(cueSetting){
+  try{cueSetting.checked=localStorage.getItem(cueKey)!=='false';}catch{}
+  cueSetting.addEventListener('change',()=>{try{localStorage.setItem(cueKey,String(cueSetting.checked));}catch{}});
+ }
+ const cues=table&&globalThis.ACC_TABLE_CUES?.controller({
+  dialog:$('cue-dialog'),content:$('cue-content'),read:$('cue-read'),next:$('cue-next'),
+  skip:$('cue-skip'),step:$('cue-step'),named,face:table.reveal,
+  enabled:()=>Boolean(cueSetting?.checked&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+ });
  const mobileView=()=>window.matchMedia('(max-width:740px), (max-height:540px) and (pointer:coarse)').matches;
  function closeDialog(name){const modal=$(name);if(modal?.open)modal.close();}
  function inspect(id){
@@ -408,9 +418,10 @@
    if(autoPopup&&!$('choice-dialog').open)$('choice-dialog').showModal();
    if(focus&&(!table||!mobileView()||autoPopup))title.focus({preventScroll:true});
   };
-  const motion=table?.animate(g);
-  if(motion&&autoPopup&&$('choice-dialog').open)closeDialog('choice-dialog');
-  if(motion&&autoPopup)motion.then(finish);else finish();
+  const frames=table?.cues()??[];
+  if(cues?.willPlay(frames))closeDialog('choice-dialog');
+  const motion=cues?.show(g,frames);
+  if(motion)motion.then(finish);else finish();
  }
  function run(focus=true,draft=null){
   try{
@@ -429,14 +440,14 @@
   }
  }
  function commit(answer){
-  if(!active||!last?.prompt||last?.stopped)return;
+  if(!active||!last?.prompt||last?.stopped||$('cue-dialog')?.open)return;
   closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');
   commands.push({key:last.prompt.key,answer});
   run();
  }
  function reset(){
   closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');closeDialog('review-dialog');
-  renderEpoch++;active=false;config=null;last=null;commands=[];table?.reset();
+  renderEpoch++;active=false;cues?.stop();config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }
  $('restart').addEventListener('click',()=>{
