@@ -4,6 +4,8 @@ const handlers=require('../duel/handlers.cjs');
 const {seeded}=require('../duel/seed.cjs');
 const {catalogs,variants,build}=require('../duel/decks.cjs');
 const basic=require('../duel/policy.cjs'),resource=require('../duel/replication-policy.cjs');
+const tabletop=require('../duel/tabletop-policy.cjs');
+const policies=Object.freeze({basic,resource,tabletop});
 const factions=Object.freeze(Object.fromEntries(Object.keys(catalogs).filter(k=>k!=='exi').map(k=>[k,catalogs[k][0].faction])));
 const curated={
  'grid-dor-cen':'門教團＋紫靈山',
@@ -52,7 +54,7 @@ function raidFrom(answer,plans){
 }
 function session(config,commands=[],{humanPilot=null,moveLimit=limit}={}){
  const {seed,player,opponent,custom,first,level}=config;
- if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![0,1].includes(first)||!['basic','resource'].includes(level)||!Array.isArray(commands))
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![0,1].includes(first)||!own(policies,level)||!Array.isArray(commands))
   throw Error('對局設定不正確。');
  if(opponent==='custom')throw Error('請選擇電腦的牌組。');
  const decks=[chooseDeck(player,custom),chooseDeck(opponent)];
@@ -61,7 +63,7 @@ function session(config,commands=[],{humanPilot=null,moveLimit=limit}={}){
  const shuffle=(ids,s)=>{
   const xs=[...ids];for(let i=xs.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]];}return xs;
  };
- const cpu=level==='resource'?resource:basic;
+ const cpu=policies[level];
  let cursor=0,g,paused=null,stopped=null,actionsTaken=0;
  const keyOf=(prompt,game)=>JSON.stringify([prompt.kind,game.turnNumber,game.trace.length,prompt.label??null,prompt.source??null]);
  function ask(game,prompt){

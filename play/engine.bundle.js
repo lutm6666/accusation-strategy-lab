@@ -8,6 +8,8 @@ const handlers=require("duel/handlers.cjs");
 const {seeded}=require("duel/seed.cjs");
 const {catalogs,variants,build}=require("duel/decks.cjs");
 const basic=require("duel/policy.cjs"),resource=require("duel/replication-policy.cjs");
+const tabletop=require("duel/tabletop-policy.cjs");
+const policies=Object.freeze({basic,resource,tabletop});
 const factions=Object.freeze(Object.fromEntries(Object.keys(catalogs).filter(k=>k!=='exi').map(k=>[k,catalogs[k][0].faction])));
 const curated={
  'grid-dor-cen':'門教團＋紫靈山',
@@ -56,7 +58,7 @@ function raidFrom(answer,plans){
 }
 function session(config,commands=[],{humanPilot=null,moveLimit=limit}={}){
  const {seed,player,opponent,custom,first,level}=config;
- if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![0,1].includes(first)||!['basic','resource'].includes(level)||!Array.isArray(commands))
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![0,1].includes(first)||!own(policies,level)||!Array.isArray(commands))
   throw Error('對局設定不正確。');
  if(opponent==='custom')throw Error('請選擇電腦的牌組。');
  const decks=[chooseDeck(player,custom),chooseDeck(opponent)];
@@ -65,7 +67,7 @@ function session(config,commands=[],{humanPilot=null,moveLimit=limit}={}){
  const shuffle=(ids,s)=>{
   const xs=[...ids];for(let i=xs.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]];}return xs;
  };
- const cpu=level==='resource'?resource:basic;
+ const cpu=policies[level];
  let cursor=0,g,paused=null,stopped=null,actionsTaken=0;
  const keyOf=(prompt,game)=>JSON.stringify([prompt.kind,game.turnNumber,game.trace.length,prompt.label??null,prompt.source??null]);
  function ask(game,prompt){
@@ -3945,6 +3947,115 @@ function selectAction(g, seat, legal, played) {
   return baseChoice;
 }
 module.exports = {...base, policyId:'public-ritual-priority-v1', selectAction};
+
+},
+"duel/tabletop-policy.cjs":(module,exports,require)=>{
+'use strict';
+// A new policy ID keeps in-progress saves pinned to their original opponent.
+const resource=require("duel/replication-policy.cjs"), kitchen=require("duel/kitchen-policy.cjs"), virus=require("duel/virus-policy.cjs");
+function plan(g,seat){
+ // Read only the player's own public leader, not the opponent's deck/hand.
+ const leader=g.cardsIn(seat,'plot',c=>c.type==='leader')[0]??g.cardsIn(seat,'field',c=>c.type==='leader')[0]
+  ??g.cardsIn(seat,'discard',c=>c.type==='leader')[0]??g.cardsIn(seat,'exile',c=>c.type==='leader')[0];
+ return leader?.printedId==='kit01'?kitchen:leader?.printedId==='vir01'?virus:resource;
+}
+function virusPreparation(g,seat,legal,planned){
+ const board=g.cardsIn(seat,'field');
+ const available=legal.filter(a=>a.kind==='play');
+ const by=id=>available.find(a=>g.card(a.id).printedId===id);
+ // The original Virus deck only supplies four distinct printed symbol types.
+ // Prefer a path the known hand or public board can support, not a small raw gap.
+ if(!board.some(c=>c.type==='ritual')&&['vir02','vir03','vir04'].some(id=>by(id)===planned)){
+  const diverse=new Set(board.flatMap(c=>c.symbols));
+  const exileCount=g.cardsIn(seat,'exile',c=>c.type==='follower').length;
+  if(diverse.size>=6&&by('vir04'))return by('vir04');
+  if(exileCount>=3&&by('vir02'))return by('vir02');
+  return by('vir03')??planned;
+ }
+ if(!board.some(c=>c.printedId==='vir03')||!['end','play','attack'].includes(planned.kind))return planned;
+ // Never suppress a special-win attempt or the specialist's effects to spread attachments.
+ const selected=planned.kind==='play'?g.card(planned.id):null;
+ if(selected?.type==='spell'||selected?.type==='leader')return planned;
+ if(g.ritualDeficit(seat+':vir03')===0)return planned;
+ return available.filter(a=>['location','follower'].includes(g.card(a.id).type)&&g.card(a.id).symbols.includes('自然'))
+  .sort((a,b)=>g.card(b.id).symbols.length-g.card(a.id).symbols.length||a.id.localeCompare(b.id))[0]??planned;
+}
+function selectAction(g,seat,legal,played){
+ const ready=legal.filter(a=>a.kind==='end'&&a.ritual);
+ // Honor the engine's list. An attempt can still be accused; it is not a score.
+ // Bank the current opportunity rather than spend another action that could remove it.
+ if(ready.length)return ready.sort((a,b)=>g.calamity(b.ritual)-g.calamity(a.ritual)||a.ritual.localeCompare(b.ritual))[0];
+ const p=plan(g,seat), chosen=p.selectAction(g,seat,legal,played);
+ return p===virus?virusPreparation(g,seat,legal,chosen):chosen;
+}
+module.exports={policyId:'tabletop-faction-v1',selectAction,
+ pick(input){return plan(input.game,input.seat).pick(input);},
+ openingMulligan(g,seat){return plan(g,seat).openingMulligan(g,seat);}};
+
+},
+"duel/kitchen-policy.cjs":(module,exports,require)=>{
+'use strict';
+const base=require("duel/moth-policy.cjs");
+const ownKitchen=(g,s)=>g.cardsIn(s,null,c=>c.printedId==='kit01'&&['plot','field'].includes(c.zone)).length>0;
+const value=c=>(c.symbols.length*2)+(c.volume??0)+(c.guard??0)+(c.type==='ritual'?8:0)-(c.sin?2:0);
+const sacrificeWorth=c=>value(c)+({'kit05':4,'kit06':5,'kit07':9,'kit08':10,'kit09':-10}[c.printedId]??0);
+function pick(input){
+ const {game:g,seat,label,options,min,max}=input;
+ if(!options.length)return [];
+ if(label==='kitchen-draw-player')return [g.cardsIn(1-seat,'deck').length<=2?'enemy':'self'];
+ if(label==='kitchen-appetizer-mode')return [g.cardsIn(1-seat,'deck').length<=2?'draw':'discard'];
+ if(label==='simultaneous-fieldLeft+ritualCompleted'&&options.some(id=>id.endsWith(':kit16')))
+  return [...options].sort((a,b)=>Number(!a.endsWith(':kit16'))-Number(!b.endsWith(':kit16')));
+ if(label==='kitchen-discard'||label==='kitchen-to-plot'||label==='kitchen-exile-discard')
+  return [...options].sort((a,b)=>value(g.card(a))-value(g.card(b))||a.localeCompare(b)).slice(0,min);
+ if(label==='kitchen-oven-three'||label==='kitchen-destroy-own')
+  return [...options].sort((a,b)=>sacrificeWorth(g.card(a))-sacrificeWorth(g.card(b))||a.localeCompare(b)).slice(0,min);
+ if(label==='kitchen-destroy')
+  return [...options].sort((a,b)=>score(g.card(b))-score(g.card(a))||a.localeCompare(b)).slice(0,min);
+ if(label==='kitchen-search-follower'){
+  return [...options].sort((a,b)=>growth(g.card(b))-growth(g.card(a))||a.localeCompare(b)).slice(0,max);
+ }
+ if(label==='kitchen-recover'||label==='kitchen-shuffle-follower'){
+  return [...options].sort((a,b)=>value(g.card(b))-value(g.card(a))||a.localeCompare(b)).slice(0,min);
+ }
+ if(label==='kitchen-discard-ritual'){
+  const least=[...options].sort((a,b)=>value(g.card(a))-value(g.card(b)))[0];
+  return g.cardsIn(seat,'field',c=>c.type==='ritual').length?[least]:[];
+ }
+ return base.pick(input);
+ function score(c){return c.owner===seat?-sacrificeWorth(c):value(c)+5;}
+ function growth(c){return value(c)+(c.symbols.includes('灰燼')?3:0)+(c.symbols.includes('凋零')?1:0);}
+}
+function selectAction(g,seat,legal,played){
+ const choice=base.selectAction(g,seat,legal,played);
+ if(!ownKitchen(g,seat))return choice;
+ const board=g.cardsIn(seat,'field'),rituals=board.filter(c=>c.type==='ritual');
+ const foes=g.cardsIn(1-seat,'field'), oppDeck=g.cardsIn(1-seat,'deck').length;
+ const ownDisc=g.cardsIn(seat,'discard').length, ownHand=g.cardsIn(seat,'hand').length;
+ const ready=legal.find(a=>a.kind==='end'&&a.ritual);
+ const winner=g.cardsIn(seat,'score').length===1;
+ if(ready&&(winner||g.actions===0))return ready;
+ if(ready){
+  const direct=legal.find(a=>a.kind==='play'&&a.id.endsWith(':kit23'));
+  if(direct)return direct;
+ }
+ const oven=legal.find(a=>a.kind==='location'&&a.id.endsWith(':kit18'));
+ if(oven&&rituals.length&&g.symbols(seat,'灰燼')>=4&&board.filter(c=>c.type==='follower').length>=3&&
+    (winner||!ready))return oven;
+ if(foes.some(c=>c.type==='ritual'&&g.ritualReady(c.id))&&g.cardsIn(1-seat,'score').length===1){
+  const lock=legal.find(a=>a.kind==='play'&&a.id.endsWith(':kit14'));if(lock&&!ready)return lock;
+ }
+ if(!rituals.length){
+  const rank={kit02:g.ritualDeficit(''+seat+':kit02'),kit03:Math.max(0,9-ownDisc),kit04:g.ritualDeficit(''+seat+':kit04')+Math.min(6,oppDeck)};
+  const setup=legal.filter(a=>a.kind==='play'&&g.card(a.id).type==='ritual').sort((a,b)=>rank[g.card(a.id).printedId]-rank[g.card(b.id).printedId])[0];
+  if(setup)return setup;
+ }
+ if(choice.kind==='quick'&&choice.id?.endsWith(':kit01')&&ownHand>=5&&oppDeck>2&&!winner){
+  const rest=legal.filter(a=>a!==choice);if(rest.length)return base.selectAction(g,seat,rest,played);
+ }
+ return choice;
+}
+module.exports={...base,pick,selectAction,policyId:'public-kitchen-offering-v1'};
 
 }
 };

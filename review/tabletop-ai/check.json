@@ -1,0 +1,169 @@
+{
+  "seeds": [
+    12000,
+    12005
+  ],
+  "opponents": [
+    "fox",
+    "cro",
+    "dor"
+  ],
+  "runs": {
+    "basic": {
+      "runs": 252,
+      "finished": 252,
+      "stopped": 0,
+      "withAttempt": 166,
+      "withCompletion": 119,
+      "readyMissedAtEnd": 0,
+      "readyDeferred": 1,
+      "deckLoss": 51,
+      "byFaction": {
+        "fox": {
+          "runs": 24,
+          "attempt": 19,
+          "complete": 18
+        },
+        "cro": {
+          "runs": 24,
+          "attempt": 5,
+          "complete": 4
+        },
+        "dor": {
+          "runs": 24,
+          "attempt": 20,
+          "complete": 16
+        },
+        "asy": {
+          "runs": 36,
+          "attempt": 30,
+          "complete": 22
+        },
+        "mot": {
+          "runs": 36,
+          "attempt": 36,
+          "complete": 22
+        },
+        "kit": {
+          "runs": 36,
+          "attempt": 33,
+          "complete": 26
+        },
+        "vir": {
+          "runs": 36,
+          "attempt": 1,
+          "complete": 0
+        },
+        "cen": {
+          "runs": 36,
+          "attempt": 22,
+          "complete": 11
+        }
+      }
+    },
+    "resource": {
+      "runs": 252,
+      "finished": 252,
+      "stopped": 0,
+      "withAttempt": 171,
+      "withCompletion": 124,
+      "readyMissedAtEnd": 0,
+      "readyDeferred": 6,
+      "deckLoss": 53,
+      "byFaction": {
+        "fox": {
+          "runs": 24,
+          "attempt": 20,
+          "complete": 18
+        },
+        "cro": {
+          "runs": 24,
+          "attempt": 24,
+          "complete": 11
+        },
+        "dor": {
+          "runs": 24,
+          "attempt": 21,
+          "complete": 17
+        },
+        "asy": {
+          "runs": 36,
+          "attempt": 31,
+          "complete": 22
+        },
+        "mot": {
+          "runs": 36,
+          "attempt": 23,
+          "complete": 16
+        },
+        "kit": {
+          "runs": 36,
+          "attempt": 33,
+          "complete": 26
+        },
+        "vir": {
+          "runs": 36,
+          "attempt": 2,
+          "complete": 1
+        },
+        "cen": {
+          "runs": 36,
+          "attempt": 17,
+          "complete": 13
+        }
+      }
+    },
+    "tabletop": {
+      "runs": 252,
+      "finished": 252,
+      "stopped": 0,
+      "withAttempt": 178,
+      "withCompletion": 138,
+      "readyMissedAtEnd": 0,
+      "readyDeferred": 0,
+      "deckLoss": 31,
+      "byFaction": {
+        "fox": {
+          "runs": 24,
+          "attempt": 20,
+          "complete": 18
+        },
+        "cro": {
+          "runs": 24,
+          "attempt": 24,
+          "complete": 11
+        },
+        "dor": {
+          "runs": 24,
+          "attempt": 21,
+          "complete": 17
+        },
+        "asy": {
+          "runs": 36,
+          "attempt": 31,
+          "complete": 22
+        },
+        "mot": {
+          "runs": 36,
+          "attempt": 23,
+          "complete": 16
+        },
+        "kit": {
+          "runs": 36,
+          "attempt": 29,
+          "complete": 29
+        },
+        "vir": {
+          "runs": 36,
+          "attempt": 13,
+          "complete": 11
+        },
+        "cen": {
+          "runs": 36,
+          "attempt": 17,
+          "complete": 14
+        }
+      }
+    }
+  }
+}
