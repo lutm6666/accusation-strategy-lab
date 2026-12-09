@@ -64,7 +64,7 @@
   if(!$('card-dialog').open)$('card-dialog').showModal();
  }
  function showActions(){
-  closeDialog('card-dialog');closeDialog('plot-dialog');openDecision();
+  closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');openDecision();
  }
  function openDecision(){
   if(!table)return;
@@ -80,6 +80,10 @@
    if(last&&!$('plot-dialog').open)$('plot-dialog').showModal();
   });
   $('close-plot').addEventListener('click',()=>closeDialog('plot-dialog'));
+  $('mobile-discards').addEventListener('click',()=>{
+   if(last&&!$('discards-dialog').open)$('discards-dialog').showModal();
+  });
+  $('close-discards').addEventListener('click',()=>closeDialog('discards-dialog'));
   $('close-review')?.addEventListener('click',()=>closeDialog('review-dialog'));
   $('close-card').addEventListener('click',()=>closeDialog('card-dialog'));
   $('mobile-end').addEventListener('click',()=>{
@@ -371,6 +375,7 @@
    table.mobile(g,labels,[$('mobile-opp'),$('mobile-self'),$('mobile-hand')]);
    $('mobile-event').textContent=table.recentLine();
    table.plot(g,labels,$('plot-slot'),$('mobile-plot'));
+   table.discards(g,labels,$('discards-slot'),$('mobile-discards'));
    const mobileAction=$('mobile-choose');
    mobileAction.textContent=stopped||g.result?'查看結果':p?.kind==='mulligan'?'選擇調度':p?.kind==='choice'?'回到選擇':'可用行動';
    $('mobile-end').hidden=!(p?.kind==='action'&&g.cardsIn(0,'deck').length>0&&!p.options.some(a=>a.kind==='end'&&a.ritual));
@@ -425,12 +430,12 @@
  }
  function commit(answer){
   if(!active||!last?.prompt||last?.stopped)return;
-  closeDialog('card-dialog');closeDialog('plot-dialog');
+  closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');
   commands.push({key:last.prompt.key,answer});
   run();
  }
  function reset(){
-  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('review-dialog');
+  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');closeDialog('review-dialog');
   renderEpoch++;active=false;config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }

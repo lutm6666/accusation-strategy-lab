@@ -30,6 +30,10 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    playable:seat===0&&actions.some(a=>a.kind==='play'&&a.id===card.id)
   }));
  }
+ const discardZones=[['discard','棄牌區'],['exile','除外區']];
+ function discardEntries(g){
+  return discardZones.map(([zone,label])=>({label,sides:[0,1].map(seat=>g.cardsIn(seat,zone))}));
+ }
  const publicZones=new Set(['field','plot','score','discard','exile']);
  const highlightedEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
@@ -157,9 +161,9 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    }
    host.replaceChildren(top,totals,groups);
    const other=el('div',null,'table-other-zones');
-   for(const [zone,name] of [['plot','陰謀區'],['discard','棄牌區'],['exile','除外區']]){
-    const cards=get(zone);if(!cards.length)continue;
-    const wrapper=el('details');wrapper.append(el('summary',name+' '+cards.length),row(g,cards));other.append(wrapper);
+   for(const [zone,name] of [['plot','陰謀區'],...discardZones]){
+    const cards=get(zone);
+    const wrapper=el('details');wrapper.append(el('summary',name+' '+cards.length),cards.length?row(g,cards):el('p','沒有牌','table-zone-empty'));other.append(wrapper);
    }
    host.append(other);
   }
@@ -291,12 +295,32 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    button.textContent='陰謀區 '+total;
    button.setAttribute('aria-label','陰謀區，共 '+total+' 張');
   }
+  function discards(g,labels,host,button){
+   const groups=discardEntries(g);
+   host.replaceChildren(...groups.map(({label,sides})=>{
+    const group=el('section',null,'table-plot-side');
+    group.append(el('h3',label));
+    for(const [seat,cards] of sides.entries()){
+     group.append(el('h4',(seat?'電腦':'你')+' · '+labels[seat]+'（'+cards.length+' 張）'));
+     if(!cards.length)group.append(el('p','沒有牌','muted'));
+     for(const c of cards){
+      const b=el('button',null,'table-plot-entry');b.type='button';
+      b.append(el('strong',c.name),el('span',types[c.type]));
+      b.addEventListener('click',()=>inspect(c.id));group.append(b);
+     }
+    }
+    return group;
+   }));
+   const [discard,exile]=groups.map(({sides})=>sides[0].length+sides[1].length);
+   button.textContent='棄 '+discard+'／除 '+exile;
+   button.setAttribute('aria-label','棄牌區 '+discard+' 張，除外區 '+exile+' 張');
+  }
   function recentLine(){
    return [...events].reverse().find(x=>x.event.name!=='turn-start')?.text??'尚未出牌';
   }
-  return {begin,reset,card,row,side,center,mobile,plot,recentLine,animate};
+  return {begin,reset,card,row,side,center,mobile,plot,discards,recentLine,animate};
  }
- return {renderer,fieldBadges,playFrames,plotEntries};
+ return {renderer,fieldBadges,playFrames,plotEntries,discardEntries};
 })();
 
 if(typeof module!=='undefined')module.exports=globalThis.ACC_TABLE_DEMO;

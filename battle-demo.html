@@ -7,7 +7,7 @@
 <title>牌桌 Demo｜控訴研究所</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="play/battle.css">
-<link rel="stylesheet" href="play/table-demo.css?v=5">
+<link rel="stylesheet" href="play/table-demo.css?v=zones-5">
 </head>
 <body class="table-demo">
 <header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="index.html#learn">新手教學</a><a href="index.html#deck">組牌</a><a href="research.html">研究資料</a><a href="battle.html">原對戰頁</a><a href="battle-demo.html" aria-current="page">牌桌 Demo</a></nav></div></header>
@@ -38,6 +38,7 @@
       <div id="battle-mobile-hand" class="table-mobile-side" aria-label="己方手牌"></div>
       <div class="table-mobile-actions"><button type="button" class="primary" id="battle-mobile-choose">可用行動</button>
         <button type="button" id="battle-mobile-plot" aria-haspopup="dialog" aria-controls="battle-plot-dialog">陰謀區</button>
+        <button type="button" id="battle-mobile-discards" aria-haspopup="dialog" aria-controls="battle-discards-dialog">棄牌／除外</button>
         <button type="button" id="battle-mobile-end" hidden>結束回合</button></div>
     </div>
     <div class="battle-grid">
@@ -70,6 +71,11 @@
       <p class="muted table-plot-note">雙方公開。教主須等任一方完成第一張儀式後，才能在自己的回合打出。</p>
       <div id="battle-plot-slot"></div>
     </dialog>
+    <dialog id="battle-discards-dialog" class="table-dialog" aria-labelledby="battle-discards-title">
+      <div class="table-dialog-bar"><strong id="battle-discards-title">棄牌區與除外區</strong><button type="button" id="battle-close-discards">關閉</button></div>
+      <p class="muted table-plot-note">雙方的棄牌和除外牌分開顯示。點牌可查看完整效果。</p>
+      <div id="battle-discards-slot"></div>
+    </dialog>
     <dialog id="battle-card-dialog" class="table-dialog" aria-label="完整卡面">
       <div class="table-dialog-bar"><strong>完整卡面</strong><button type="button" id="battle-close-card">關閉</button></div>
       <div id="battle-card-slot"></div>
@@ -81,10 +87,10 @@
 <script src="play/engine.bundle.js" defer></script>
 <script src="play/card-effects.js?v=4" defer></script>
 <script src="play/ritual-progress.js" defer></script>
-<script src="play/table-demo.js?v=4" defer></script>
+<script src="play/table-demo.js?v=5" defer></script>
 <script src="play/match-save.js" defer></script>
 <script src="play/tactics.js" defer></script>
 <script src="play/match-review.js" defer></script>
-<script src="play/battle.js?v=5" defer></script>
+<script src="play/battle.js?v=6" defer></script>
 </body>
 </html>

@@ -112,7 +112,7 @@
  .table-mobile-pager button{padding:.08rem .16rem;min-width:27px;min-height:37px}
  .table-mobile-empty{margin:0;color:#d2c6d1;font-size:.8rem;padding:.2rem}
  #battle-mobile-event{flex:none;margin:0;padding:.24rem .39rem;line-height:1.27;font-size:.78rem;background:#392d27;color:#f8e1c5;border-radius:.36rem;overflow-wrap:anywhere}
- .table-mobile-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.32rem;flex:none}
+ .table-mobile-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:.25rem;flex:none}
  .table-mobile-actions button{justify-content:center;min-height:41px;text-align:center;padding:.25rem;font-size:.85rem}
  .table-dialog{max-height:92vh;max-height:92dvh}
 }
