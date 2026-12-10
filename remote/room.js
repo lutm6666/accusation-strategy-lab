@@ -56,9 +56,9 @@
  function inspect(c){
   $('card-title').textContent=c.name;
   const h=$('card-effects');h.replaceChildren(node('p',describe(c)));
-  const populate=()=>{if($('card-title').textContent===c.name)globalThis.ACC_CARD_EFFECTS?.append(h,c.printedId,'');};
-  const source=node('a','查看原卡／裁定');source.href='https://accusation-card-tool.pages.dev/card/'+encodeURIComponent(c.printedId)+'/';source.target='_blank';source.rel='noopener noreferrer';h.append(source);
-  globalThis.ACC_CARD_EFFECTS?.ready?.then(populate).catch(()=>{});
+  const summary=Object.hasOwn(globalThis.ACC_EFFECTS??{},c.printedId)?globalThis.ACC_EFFECTS[c.printedId]:null;
+  if(summary)h.append(node('p',summary,'effect-summary'));
+  const source=node('a','查看完整卡文與裁定');source.href='https://accusation-card-tool.pages.dev/card/'+encodeURIComponent(c.printedId)+'/';source.target='_blank';source.rel='noopener noreferrer';h.append(source);
   if(!$('inspect').open)$('inspect').showModal();
  }
  function describe(c){

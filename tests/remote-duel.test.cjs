@@ -98,7 +98,25 @@ test('built Worker exposes only intended assets and API, without a browser-acces
   const {default:worker}=await import(pathToFileURL(out));
   const get=url=>worker.fetch(new Request('https://duel.example'+url),{});
   const page=await get('/');
-  a.equal(page.status,200);a.match(await page.text(),/邀朋友打一局/);
+  a.equal(page.status,200);const html=await page.text();
+  a.match(html,/邀朋友打一局/);
+  a.match(html,/data\/effects\.js/);
+  a.doesNotMatch(html,/play\/card-effects/);
+  const ui=await (await get('/remote/room.js')).text();
+  a.match(ui,/ACC_EFFECTS/);
+  a.match(ui,/查看完整卡文與裁定/);
+  a.doesNotMatch(ui,/ACC_CARD_EFFECTS/);
+  a.equal((await get('/data/card-rules/fox.json')).status,404);
+  const vm=require('node:vm'),context=vm.createContext({});
+  vm.runInContext(await (await get('/data/effects.js')).text(),context);
+  vm.runInContext(fs.readFileSync('data/catalog.js','utf8'),context);
+  for(const card of context.ACC_CARDS){
+   a.ok(context.ACC_EFFECTS[card.id]?.trim(),card.id);
+  }
+  a.equal(context.ACC_EFFECTS.fox13,'雙方場上每有 1 座橋，狐渡的控訴聲量就 +2。');
+  const fox=require('../data/card-rules/fox.json').find(x=>x.id==='fox13');
+  const rule=fox.effects[0].operations[0];
+  a.equal(rule.delta,2);a.equal(rule.perGroup.groupSize,1);a.equal(rule.perGroup.target.owner,'all_players');
   a.equal((await get('/remote/api.cjs')).status,404);
   a.equal((await get('/duel/state.cjs')).status,404);
   a.equal((await get('/api/duel/health')).status,503);
