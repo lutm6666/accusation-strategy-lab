@@ -72,3 +72,11 @@ test('table thumbnails appear without an open action; shared source and unobstru
   a.equal(paper.thumbnail(host,{name:'未知',printedId}),false);a.deepEqual(host.children,[label]);
  }
 });
+
+test('artwork suppresses repeated print only after it loads, in both overlays',()=>{
+ const css=fs.readFileSync('play/printed-card.css','utf8');
+ a.match(css,/\.printed-card-art:not\(\[hidden\]\) ~ \.printed-card-content \{ display: none; \}/);
+ for(const page of ['battle-demo.html','battle.html']) {
+  a.match(fs.readFileSync(page,'utf8'),/play\/printed-card\.css\?v=card-face-1/);
+ }
+});

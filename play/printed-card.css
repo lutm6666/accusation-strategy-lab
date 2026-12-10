@@ -21,7 +21,8 @@
 .printed-card-art[hidden] { display: none; }
 .printed-card-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(47dvh, 28rem); margin: 0 auto; object-fit: contain; border-radius: .4rem; }
 .printed-card-art figcaption { margin-top: .25rem; color: #604739; font-size: .78rem; }
-.printed-card-art[data-mode="reveal"]:not([hidden]) ~ .printed-card-content { display: none; }
+/* Once the original card is visible, show its printed text only once. */
+.printed-card-art:not([hidden]) ~ .printed-card-content { display: none; }
 
 /* Miniatures use the complete uncut original; retained labels carry live game state. */
 .printed-card-thumb {
