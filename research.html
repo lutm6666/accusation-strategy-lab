@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><title>控訴研究所｜卡牌規則與構築研究</title><link rel="stylesheet" href="styles.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><title>控訴研究所｜卡牌規則與構築研究</title><link rel="stylesheet" href="styles.css?v=rule-view-1"><link rel="stylesheet" href="play/printed-card.css?v=art-2"></head>
 <body>
 <header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="研究導覽"><a href="#cards-data">卡牌資料</a><a href="#combinations">主副搭配</a><a href="#benchmark">開局比較</a><a href="index.html#deck">組牌</a><a href="battle.html">電腦對戰</a></nav></div></header>
 <main class="wrap">
-<section class="hero study-hero"><div><p class="eyebrow">RESEARCH / 研究資料</p><h1>先讀懂規則，<br><em>再比較牌組。</em></h1><p class="lede">213 張卡牌的結構資料 · 56 組有方向的搭配 · 11 副可載入的牌表。</p><p>查卡頁保留好讀的摘要；這頁提供可核對的條件、數值、裁定和原文。開局機率不是對戰勝率。</p></div><div class="sigil" aria-hidden="true"><span>研</span><i>Ⅷ</i></div></section>
+<section class="hero study-hero"><div><p class="eyebrow">RESEARCH / 研究資料</p><h1>先讀懂規則，<br><em>再比較牌組。</em></h1><p class="lede">213 張卡牌的圖文與裁定 · 56 組有方向的搭配 · 11 副可載入的牌表。</p><p>在這裡核對原卡面、數值和裁定。開局機率不是對戰勝率。</p></div><div class="sigil" aria-hidden="true"><span>研</span><i>Ⅷ</i></div></section>
 <section id="cards-data"><p class="eyebrow">01 / CARD RULES</p><h2>效果與裁定資料</h2>
-<p class="intro">儀式一定要分清符號、信徒數和其他條件。以下可看每張牌的資料欄位與相關 QA；不明處不以常識補成裁定。</p>
+<p class="intro">儀式一定要分清符號、信徒數和其他條件。這裡可查看原版卡面與相關裁定；未確認的情況不自行推定。</p>
 <div class="filters"><label>卡名／卡號 <input id="rule-search" type="search" placeholder="例如：稻魂祭、fox03"></label><label>類別 <select id="rule-type"><option value="">全部</option><option>儀式</option><option>教主</option><option>信徒</option><option>魔法</option><option>地點</option></select></label></div>
-<p id="rule-count" aria-live="polite"></p><div class="lab-columns study-columns"><div id="rule-list" class="study-list" aria-label="匹配卡牌"></div><article id="rule-detail" class="panel" aria-live="polite"><h3>選一張卡看結構資料</h3><p>每個效果段可展開看精確欄位，或前往原站。</p></article></div>
-<div class="actions"><a class="ghost" href="data/card-rules/index.json">卡牌資料索引 JSON</a><a class="ghost" href="https://accusation-card-tool.pages.dev/rules.pdf">原站規則書</a></div>
+<p id="rule-count" aria-live="polite"></p><div class="lab-columns study-columns"><div id="rule-list" class="study-list" aria-label="匹配卡牌"></div><article id="rule-detail" class="panel" aria-live="polite"><h3>選一張卡查看卡面與裁定</h3><p>可以用卡名或卡號搜尋。</p></article></div>
+<div class="actions"><a class="ghost" href="https://accusation-card-tool.pages.dev/rules.pdf">原站規則書</a></div>
 <h3 class="study-subheading">擴充關鍵字與特殊勝利</h3>
 <div class="study-list" id="mechanics">
 <details><summary>飛升：先支付素材，再用 1 個回合行動打出</summary><p>打出前除外己方場上的非教主牌。每張素材最多提供 1 個該牌有的符號；著魔煉丹師的卡文另允許它提供任意符號。飛升信徒不能用來控訴，也不能靠其他效果進場。</p><p>蝶夫人：知識 1；蜘蛛僧：煉金 1＋醫藥 1；蜈蚣智者：知識 1＋醫藥 1；蛇娘子：野性 1＋知識 1＋煉金 1。百蠱堂、汞月湖、蠱丹法另有減免；減免下限、選擇順序和支付時觸發效果仍待確認。<a href="https://github.com/lutm6666/accusation-strategy-lab/tree/main/rules">查看統一規則庫</a>。</p></details>
@@ -25,4 +25,4 @@
 <div class="study-table"><table><caption>11 副牌的精確抽牌機率，不是勝率</caption><thead><tr><th>配對</th><th>原裝</th><th>自訂</th></tr></thead><tbody id="bench-body"></tbody></table></div>
 <article class="panel"><h3>尚無完整對戰勝率</h3><p>完整規則引擎、決策策略與回歸案例尚未驗證。包含未確認裁定的局會明示未決，不把抽牌結果、無法判定的局或理論分析假裝成勝率。</p></article></section>
 </main><footer class="wrap">控訴研究所 · 非官方規則研究 · <a href="https://github.com/lutm6666/accusation-strategy-lab">GitHub</a></footer>
-<script src="data/catalog.js"></script><script src="data/effects.js"></script><script src="research.js"></script></body></html>
+<script src="data/catalog.js"></script><script src="data/effects.js"></script><script src="play/printed-card.js?v=art-2"></script><script src="research.js?v=rule-view-1"></script></body></html>

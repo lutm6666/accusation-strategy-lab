@@ -6,7 +6,6 @@ const cardId=new Map(ACC_CARDS.map(c=>[c.id,c]));
 const pendingGroups=new Map();
 const read=async url=>{const r=await fetch(url);if(!r.ok)throw Error('資料載入失敗 '+r.status);return r.json();};
 const link=(name,href)=>Object.assign(E('a',name),{href});
-const lang={ritual:'執行儀式',triggered:'觸發',modifier:'持續修正',activated:'啟動',chant:'詠頌',stardust:'星塵強化',spell_base:'魔法基礎效果',spell:'魔法',location_action:'地點行動',keyword:'關鍵字',continuous:'持續',guard:'駐守',deconstruct:'解構'};
 let chosen=null;
 let selectionToken=0;
 async function showRule(id){
@@ -22,18 +21,14 @@ async function showRule(id){
   if(!record)throw Error('找不到卡片資料');
   const tags=[record.faction,record.type,...record.symbols];
   for(const [label,k] of [['聲量','volume'],['守護','guard'],['災厄','calamity'],['星塵','stardust'],['地點','locationType']])if(record[k]!=null)tags.push(label+' '+record[k]);
-  const nodes=[E('h3',record.name),E('p',id.toUpperCase()+' · '+tags.join(' · '),'muted'),E('p',ACC_EFFECTS[id])];
-  if(!record.effects.length)nodes.push(E('p','來源明列沒有額外效果。'));
-  for(const e of record.effects){
-   const section=E('details');section.open=record.type==='儀式';
-   const amount=e.activation?.amount;
-   nodes.push(add(section,E('summary',e.id.toUpperCase()+' · '+(lang[e.kind]??e.kind)+(amount===undefined?'':'（星塵 '+amount+'）')),E('pre',JSON.stringify(e,null,2),'rule-json')));
-  }
+  const face=add(E('div',undefined,'rule-card-face'),E('p',ACC_EFFECTS[id],'rule-card-fallback'));
+  const nodes=[E('h3',record.name),E('p',id.toUpperCase()+' · '+tags.join(' · '),'muted'),face];
   for(const n of record.notes)nodes.push(E('p',n,'feedback'));
   const direct=E('div',undefined,'actions');
-  direct.append(link('原站卡文',record.sourceUrl),link('分組 JSON','data/card-rules/'+group+'.json'));
+  direct.append(link('原站卡文',record.sourceUrl));
   for(const n of record.rulings)direct.append(link(n.category+' QA'+(n.questionIndexes.length?' #'+n.questionIndexes.join(', '):''),n.source));
   nodes.push(direct);box.replaceChildren(...nodes);
+  globalThis.ACC_PRINTED_CARD?.thumbnail(face,{printedId:id,name:record.name});
  }catch(e){if(seq===selectionToken)box.replaceChildren(E('h3',c.name),E('p','規則資料未載入。'),link('直接看原站卡文','https://accusation-card-tool.pages.dev/card/'+id+'/'));}
 }
 function renderRules(){
