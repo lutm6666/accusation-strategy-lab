@@ -1,0 +1,18 @@
+.printed-card-text {
+  color: #231b18;
+  background: #f3ead9;
+  border: 1px solid #baa68d;
+  border-radius: .5rem;
+  padding: .65rem .8rem;
+  margin: .45rem 0 .55rem;
+  font-size: .93rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.printed-card-text .printed-card-paragraph { margin: .32rem 0; }
+.printed-card-text .printed-card-note { margin: .15rem 0; color: #604739; font-size: .84rem; }
+.printed-card-text .printed-card-facts { margin: 0 0 .35rem; font-weight: 650; }
+.printed-card-symbols { display: flex; flex-wrap: wrap; gap: .25rem; margin: .15rem 0 .35rem; }
+.printed-card-symbol { display: inline-block; background: #e8d5b7; color: #332415; border: 1px solid #c1a782; border-radius: .27rem; padding: 0 .25rem; white-space: nowrap; font-size: .93em; }
+.printed-card-keyword { color: #622d33; }
+#card-effects .card-live-status { margin: .5rem 0 .1rem; font-size: .86rem; }

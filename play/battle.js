@@ -71,7 +71,7 @@
  function closeDialog(name){const modal=$(name);if(modal?.open)modal.close();}
  function inspect(id){
   const g=last?.game;if(!table||!g?.registry.has(id))return;
-  $('card-slot').replaceChildren(table.card(g,g.card(id)));
+  $('card-slot').replaceChildren(table.card(g,g.card(id),{details:true}));
   if(!$('card-dialog').open)$('card-dialog').showModal();
  }
  function showActions(){
@@ -141,7 +141,8 @@
   if(Number.isInteger(c.calamity))stats.push('災厄 '+c.calamity);
   if(Number.isInteger(c.stardust))stats.push('星塵門檻 '+c.stardust);
   heading.append(el('small',stats.filter(Boolean).join(' · ')));
-  item.append(heading,el('p',globalThis.ACC_EFFECTS?.[c.printedId]??'完整效果請看原查卡頁。'));
+  item.append(heading);
+  globalThis.ACC_PRINTED_CARD?.append(item,c);
   const linked=[c.guardTarget&&'駐守：'+named(g,c.guardTarget),c.deconstructTarget&&'解構：'+named(g,c.deconstructTarget),
      c.attachedTo&&'附著：'+named(g,c.attachedTo)].filter(Boolean);
   if(linked.length)item.append(el('p',linked.join('；')));

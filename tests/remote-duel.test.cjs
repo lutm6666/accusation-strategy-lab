@@ -103,7 +103,9 @@ test('built Worker exposes only intended assets and API, without a browser-acces
   a.match(html,/data\/effects\.js/);
   a.doesNotMatch(html,/play\/card-effects/);
   const ui=await (await get('/remote/room.js')).text();
-  a.match(ui,/ACC_EFFECTS/);
+  a.match(ui,/ACC_PRINTED_CARD/);
+  a.equal((await get('/play/printed-card.js')).status,200);
+  a.match(page.headers.get('Content-Security-Policy'),/connect-src 'self' https:\/\/accusation-card-tool\.pages\.dev/);
   a.match(ui,/查看完整卡文與裁定/);
   a.doesNotMatch(ui,/ACC_CARD_EFFECTS/);
   a.equal((await get('/data/card-rules/fox.json')).status,404);

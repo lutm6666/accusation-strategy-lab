@@ -61,7 +61,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
   }
   const offsets=[0,0,0];
   function reset(){lastShown=0;hasRendered=false;motion=[];cues=[];offsets.fill(0);}
-  function card(g,c){
+  function card(g,c,{details=false}={}){
    const x=el('article',null,'table-card');x.dataset.type=c.type;x.dataset.tableId=c.id;x.dataset.tableZone=c.zone;
    if(c.sin)x.dataset.sin='true';
    if(recent.has(c.id)||source===c.id)x.dataset.recent='true';
@@ -69,8 +69,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    head.append(el('span',glyphs[c.type]??'卡','table-glyph'),el('strong',c.name));
    x.append(head);
    const states=[types[c.type],c.locationType];
-   if(c.type==='follower')states.push('聲量 '+c.volume,c.zone==='field'?(c.sin?'罪惡':'非罪惡'):null);
-   if(c.type==='location')states.push('守護 '+(c.zone==='field'?g.guard(c.id):(c.guard??0)));
+   if(c.type==='follower')states.push('聲量 '+(details?(c.printedVolume??c.volume):c.volume),!details&&c.zone==='field'?(c.sin?'罪惡':'非罪惡'):null);
+   if(c.type==='location')states.push('守護 '+(!details&&c.zone==='field'?g.guard(c.id):(c.guard??0)));
    if(Number.isInteger(c.calamity))states.push('災厄 '+c.calamity);
    if(Number.isInteger(c.stardust))states.push('星塵門檻 '+c.stardust);
    x.append(el('div',states.filter(Boolean).join(' · '),'table-card-stats'));
@@ -85,15 +85,18 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     const tool=globalThis.ACC_RITUAL_PROGRESS;
     const state=tool?.progress(g,c,globalThis.ACC_CARD_EFFECTS?.ritualConditions?.(c.printedId),prompt);
     if(state){
-     const details=el('details',null,'table-ritual-details');
-     details.append(el('summary',state.canEnd?'儀式可執行 · 查看條件':'查看儀式進度'));
-     tool.append(details,state);x.append(details);
+     const progressBox=el('details',null,'table-ritual-details');
+     progressBox.append(el('summary',state.canEnd?'儀式可執行 · 查看條件':'查看儀式進度'));
+     tool.append(progressBox,state);x.append(progressBox);
     }
    }
-   appendSummary(x,c);
+   if(details&&globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c);
+   else appendSummary(x,c);
    for(const [target,desc] of [[c.guardTarget,'駐守'],[c.deconstructTarget,'解構'],[c.attachedTo,'附著']])
     if(target)x.append(el('div',desc+'：'+named(g,target)+(desc==='駐守'?'（守護 +'+c.guardAmount+'）':''),'table-link'));
    if(c.zone==='field'){
+    if(details&&c.type==='follower'&&c.sin)x.append(el('p','本局狀態：罪惡','table-link'));
+    if(details&&c.type==='location'&&g.guard(c.id)!==c.guard)x.append(el('p','目前守護 '+g.guard(c.id),'table-link'));
     if(c.type==='location'){
      for(const f of g.cardsIn(c.owner,'field',a=>a.guardTarget===c.id&&!a.sin))
       x.append(el('div','駐守者：'+f.name+'（+'+f.guardAmount+'）','table-link'));
@@ -122,7 +125,12 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     b.setAttribute('aria-label','駐守此處：'+c.name);
     b.addEventListener('click',()=>commit([c.id]));x.append(b);
    }
-   if(c.sourceUrl?.startsWith('https://accusation-card-tool.pages.dev/')){
+   if(!details){
+    const view=el('button','展開卡面','table-card-act');view.type='button';
+    view.setAttribute('aria-label','展開卡面：'+c.name);
+    view.addEventListener('click',()=>inspect(c.id));x.append(view);
+   }
+   if(details&&c.sourceUrl?.startsWith('https://accusation-card-tool.pages.dev/')){
     const a=el('a','查看完整卡文與裁定');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';x.append(a);
    }
    return x;
@@ -259,7 +267,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     Number.isInteger(c.guard)&&frame.type==='location'?'守護 '+c.guard:null,
     Number.isInteger(c.calamity)?'災厄 '+c.calamity:null,...c.symbols];
    x.append(el('p',phrases.filter(Boolean).join(' · '),'table-card-stats'));
-   appendSummary(x,c);
+   if(globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c);
+   else appendSummary(x,c);
    return x;
   }
   function plot(g,labels,host,button){

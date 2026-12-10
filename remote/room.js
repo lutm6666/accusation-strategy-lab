@@ -55,9 +55,13 @@
  }
  function inspect(c){
   $('card-title').textContent=c.name;
-  const h=$('card-effects');h.replaceChildren(node('p',describe(c)));
-  const summary=Object.hasOwn(globalThis.ACC_EFFECTS??{},c.printedId)?globalThis.ACC_EFFECTS[c.printedId]:null;
-  if(summary)h.append(node('p',summary,'effect-summary'));
+  const h=$('card-effects');h.replaceChildren();
+  globalThis.ACC_PRINTED_CARD.append(h,c,{facts:true});
+  const status=[c.sin?'罪惡':'',c.guard?'駐守 '+c.guard:'',c.deconstruct?'解構 '+c.deconstruct:'',c.attachment?'附著 '+c.attachment:''];
+  if(c.printedVoice!=null&&c.voice!==c.printedVoice)status.push('目前聲量 '+c.voice);
+  if(c.guardValue!=null)status.push('目前守護 '+c.guardValue);
+  const flags=status.filter(Boolean);
+  if(flags.length)h.append(node('p','本局狀態：'+flags.join(' · '),'card-live-status'));
   const source=node('a','查看完整卡文與裁定');source.href='https://accusation-card-tool.pages.dev/card/'+encodeURIComponent(c.printedId)+'/';source.target='_blank';source.rel='noopener noreferrer';h.append(source);
   if(!$('inspect').open)$('inspect').showModal();
  }

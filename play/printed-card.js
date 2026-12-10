@@ -1,0 +1,78 @@
+'use strict';
+(() => {
+ const origin='https://accusation-card-tool.pages.dev';
+ const labels=/(星塵效果|地點行動|執行儀式|詠頌|供品|聖戰)[：:]/g;
+ const symbol=/\((\d+)\*([一-龥]+)\)/g;
+ function make(tag,text,cl){
+  const n=document.createElement(tag);if(text)n.textContent=text;if(cl)n.className=cl;return n;
+ }
+ function index(rows){
+  if(!Array.isArray(rows))return new Map();
+  const cards=new Map();
+  for(const c of rows){
+   if(!c||!/^([a-z]{3})\d{2}$/.test(c.id)||typeof c.name!=='string'||typeof c.effect!=='string'||!c.effect.trim())continue;
+   if(cards.has(c.id))throw new Error('Duplicate printed card ID');
+   cards.set(c.id,c);
+  }
+  return cards;
+ }
+ let loading;
+ function load(){
+  return loading??=fetch(origin+'/cards.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)})
+   .then(r=>{if(!r.ok)throw Error('Card text unavailable');return r.json();}).then(index)
+   .catch(()=>new Map());
+ }
+ function blocks(text){
+  let cursor=0,head=null;const out=[];
+  for(const m of text.matchAll(labels)){
+   const items=text.slice(cursor,m.index).trim();if(items)out.push({head,text:items});
+   head=m[1];cursor=m.index+m[0].length;
+  }
+  const body=text.slice(cursor).trim();if(body)out.push({head,text:body});
+  return out;
+ }
+ function printEffects(host,effect){
+  for(const b of blocks(effect)){
+   const p=make('p',null,'printed-card-paragraph');
+   if(b.head)p.append(make('strong',b.head+'：','printed-card-keyword'));
+   let cursor=0;
+   for(const m of b.text.matchAll(symbol)){
+    if(m.index>cursor)p.append(document.createTextNode(b.text.slice(cursor,m.index)));
+    p.append(make('span',m[2]+' ×'+m[1],'printed-card-symbol'));
+    cursor=m.index+m[0].length;
+   }
+   if(cursor<b.text.length)p.append(document.createTextNode(b.text.slice(cursor)));
+   host.append(p);
+  }
+ }
+ function append(host,c,{facts=false}={}){
+  const id=c.printedId,spellout=make('section',null,'printed-card-text');
+  const fallback=(message)=>{
+   const summary=Object.hasOwn(globalThis.ACC_EFFECTS??{},id)?globalThis.ACC_EFFECTS[id]:'';
+   spellout.replaceChildren(make('p',message,'printed-card-note'));
+   if(summary)spellout.append(make('p',summary,'printed-card-paragraph'));
+  };
+  fallback('正在載入卡文 · 暫顯摘要');
+  host.append(spellout);
+  return load().then(cards=>{
+   const printed=cards.get(id);
+   if(!printed||printed.name!==c.name){fallback('未能載入完整卡文 · 摘要');return false;}
+   spellout.replaceChildren();
+   if(facts){
+    const flags=[printed.type,printed.locationType,
+     ...[['volume','聲量'],['guard','守護'],['calamity','災厄'],['stardust','星塵']].flatMap(([key,word])=>Number.isInteger(printed[key])?[word+' '+printed[key]]:[])].filter(Boolean);
+    if(flags.length)spellout.append(make('p',flags.join(' · '),'printed-card-facts'));
+    if(Array.isArray(printed.symbols)&&printed.symbols.length){
+     const row=make('div',null,'printed-card-symbols');
+     for(const s of printed.symbols)if(typeof s==='string')row.append(make('span',s,'printed-card-symbol'));
+     spellout.append(row);
+    }
+   }
+   printEffects(spellout,printed.effect);
+   return true;
+  });
+ }
+ const api={append,load,index,blocks};
+ if(typeof module!=='undefined')module.exports=api;
+ else {globalThis.ACC_PRINTED_CARD=api;load();}
+})();

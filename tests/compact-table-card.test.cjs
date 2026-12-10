@@ -19,7 +19,7 @@ test('solo card, current resolution and animation show the same concise summary 
  const fox=g.card('0:fox13');
  t.begin(g,{kind:'choice',source:fox.id});
  const pending=new Element('div');t.center(g,{kind:'choice'},pending);
- const detail=t.card(g,fox),reveal=t.reveal(g,{id:fox.id,type:'follower'});
+ const detail=t.card(g,fox,{details:true}),reveal=t.reveal(g,{id:fox.id,type:'follower'});
  for(const surface of [detail,pending,reveal]){
   const summary=descendants(surface).filter(n=>n.className==='table-card-effect');
   a.equal(summary.length,1);
