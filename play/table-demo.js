@@ -2,6 +2,10 @@
 globalThis.ACC_TABLE_DEMO=(()=>{
  const glyphs={follower:'信',location:'地',spell:'咒',ritual:'儀',leader:'主'};
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
+ function appendSummary(host,c){
+  const summary=Object.hasOwn(globalThis.ACC_EFFECTS??{},c.printedId)?globalThis.ACC_EFFECTS[c.printedId]:null;
+  if(summary)host.append(el('p',summary,'table-card-effect'));
+ }
  function fieldBadges(g,c,types){
   const identity=c.type==='location'?(c.locationType||types.location):c.attachedTo?'附著':types[c.type];
   const status=c.type==='follower'?(c.sin?'罪惡':c.guardTarget?'駐守':c.deconstructTarget?'解構':'非罪惡'):null;
@@ -80,11 +84,13 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    if(c.type==='ritual'&&c.zone==='field'){
     const tool=globalThis.ACC_RITUAL_PROGRESS;
     const state=tool?.progress(g,c,globalThis.ACC_CARD_EFFECTS?.ritualConditions?.(c.printedId),prompt);
-    if(state)tool.append(x,state);
+    if(state){
+     const details=el('details',null,'table-ritual-details');
+     details.append(el('summary',state.canEnd?'儀式可執行 · 查看條件':'查看儀式進度'));
+     tool.append(details,state);x.append(details);
+    }
    }
-   const summary=globalThis.ACC_EFFECTS?.[c.printedId];
-   if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(x,c.printedId,summary);
-   else x.append(el('p',summary??'完整效果請見原卡面。','table-card-effect'));
+   appendSummary(x,c);
    for(const [target,desc] of [[c.guardTarget,'駐守'],[c.deconstructTarget,'解構'],[c.attachedTo,'附著']])
     if(target)x.append(el('div',desc+'：'+named(g,target)+(desc==='駐守'?'（守護 +'+c.guardAmount+'）':''),'table-link'));
    if(c.zone==='field'){
@@ -117,7 +123,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     b.addEventListener('click',()=>commit([c.id]));x.append(b);
    }
    if(c.sourceUrl?.startsWith('https://accusation-card-tool.pages.dev/')){
-    const a=el('a','原卡面');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';x.append(a);
+    const a=el('a','查看完整卡文與裁定');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';x.append(a);
    }
    return x;
   }
@@ -175,7 +181,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    if(pending&&(pending.owner===0||publicZones.has(pending.zone)||p?.label==='accuse')){
     const preview=el('div',null,'table-pending');
     preview.append(el('h4','正在處理：'+pending.name));
-    if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(preview,pending.printedId,globalThis.ACC_EFFECTS?.[pending.printedId]);
+    appendSummary(preview,pending);
     host.append(preview);
    }
    if(recentEvents.length){
@@ -253,9 +259,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     Number.isInteger(c.guard)&&frame.type==='location'?'守護 '+c.guard:null,
     Number.isInteger(c.calamity)?'災厄 '+c.calamity:null,...c.symbols];
    x.append(el('p',phrases.filter(Boolean).join(' · '),'table-card-stats'));
-   const summary=globalThis.ACC_EFFECTS?.[c.printedId];
-   if(globalThis.ACC_CARD_EFFECTS)globalThis.ACC_CARD_EFFECTS.append(x,c.printedId,summary);
-   else if(summary)x.append(el('p',summary,'table-card-effect'));
+   appendSummary(x,c);
    return x;
   }
   function plot(g,labels,host,button){
