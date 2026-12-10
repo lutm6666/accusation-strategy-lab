@@ -199,3 +199,10 @@
 .table-mobile-card { --card-thumb-width: clamp(2rem, 7.2dvh, 3.65rem); align-content: start; }
 .table-card > .printed-card-thumb[data-loaded="true"] ~ .table-card-effect { display: none; }
 .table-plot-entry > .printed-card-thumb { --card-thumb-width: 2.9rem; margin: 0; }
+
+/* With loaded art, keep only the name, controls and live match state. */
+:is(.table-card,.table-mobile-card,.table-plot-entry):has(> .printed-card-thumb[data-loaded="true"]) .table-printed-duplicate,
+.table-card:has(> .printed-card-text > .printed-card-art:not([hidden])) .table-printed-duplicate,
+.table-mobile-card:has(> .printed-card-thumb[data-loaded="true"]) .table-tile-info:not(:has(> :not(.table-printed-duplicate))) {
+  display: none;
+}

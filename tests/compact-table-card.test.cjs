@@ -33,3 +33,20 @@ test('solo card, current resolution and animation show the same concise summary 
  a.equal(details.children[0].textContent,'儀式可執行 · 查看條件');
  a.equal(details.open,undefined);
 });
+
+test('printed facts are marked separately from live match state',()=>{
+ const {currentFieldStat}=require('../play/table-demo.js');
+ const css=require('node:fs').readFileSync('play/table-demo.css','utf8');
+ const {game:g}=session({seed:13,first:0,player:'fox',opponent:'cro',level:'basic'},[]);
+ const t=renderer({types:{follower:'信徒'},named:()=>'',describe:()=>''});
+ const fox={...g.card('0:fox13'),zone:'field',sin:true};
+ const card=t.card(g,fox,{details:true});
+ const dup=descendants(card).filter(n=>n.className?.includes('table-printed-duplicate'));
+ a.ok(dup.some(n=>n.textContent.includes('聲量 3')));
+ a.ok(descendants(card).some(n=>n.textContent==='罪惡'&&n.className==='table-link'));
+ a.equal(currentFieldStat({voice:()=>3},fox),null);
+ a.equal(currentFieldStat({voice:()=>2},fox),'目前聲量 2');
+ a.equal(currentFieldStat({guard:()=>6},{zone:'field',type:'location',guard:3}),'目前守護 6');
+ a.match(css,/:has\(> \.printed-card-thumb\[data-loaded="true"\]\) \.table-printed-duplicate/);
+ a.match(css,/\.printed-card-art:not\(\[hidden\]\)\) \.table-printed-duplicate/);
+});

@@ -13,6 +13,18 @@ globalThis.ACC_TABLE_DEMO=(()=>{
   const count=new Map();for(const symbol of c.symbols)count.set(symbol,(count.get(symbol)??0)+1);
   return {identity,status,stat,symbols:[...count].map(([name,n])=>({name,n}))};
  }
+ function currentFieldStat(g,c){
+  if(c.zone!=='field')return null;
+  if(c.type==='follower'){
+   const current=g.voice(c.id,'normal');
+   if(current!==(c.printedVolume??c.volume))return '目前聲量 '+current;
+  }
+  if(c.type==='location'){
+   const current=g.guard(c.id);
+   if(current!==(c.guard??0))return '目前守護 '+current;
+  }
+  return null;
+ }
  function playFrames(g,from){
   const frames=[],position=new Map();
   for(const e of g.trace.slice(from)){
@@ -66,18 +78,18 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    if(c.sin)x.dataset.sin='true';
    if(recent.has(c.id)||source===c.id)x.dataset.recent='true';
    const head=el('div',null,'table-card-top');
-   head.append(el('span',glyphs[c.type]??'卡','table-glyph'),el('strong',c.name));
+   head.append(el('span',glyphs[c.type]??'卡','table-glyph table-printed-duplicate'),el('strong',c.name));
    x.append(head);
    const states=[types[c.type],c.locationType];
-   if(c.type==='follower')states.push('聲量 '+(details?(c.printedVolume??c.volume):c.volume),!details&&c.zone==='field'?(c.sin?'罪惡':'非罪惡'):null);
-   if(c.type==='location')states.push('守護 '+(!details&&c.zone==='field'?g.guard(c.id):(c.guard??0)));
+   if(c.type==='follower')states.push('聲量 '+(c.printedVolume??c.volume));
+   if(c.type==='location')states.push('守護 '+(c.guard??0));
    if(Number.isInteger(c.calamity))states.push('災厄 '+c.calamity);
    if(Number.isInteger(c.stardust))states.push('星塵門檻 '+c.stardust);
-   x.append(el('div',states.filter(Boolean).join(' · '),'table-card-stats'));
+   x.append(el('div',states.filter(Boolean).join(' · '),'table-card-stats table-printed-duplicate'));
    if(c.zone==='plot'&&c.type==='leader'&&!g.unlocked())
     x.append(el('p','教主尚未解鎖：任一方完成第一張儀式後才能打出。','table-link'));
    if(c.symbols.length){
-    const row=el('div',null,'table-symbols');
+    const row=el('div',null,'table-symbols table-printed-duplicate');
     c.symbols.forEach(s=>row.append(el('span',s)));
     x.append(row);
    }
@@ -95,8 +107,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    for(const [target,desc] of [[c.guardTarget,'駐守'],[c.deconstructTarget,'解構'],[c.attachedTo,'附著']])
     if(target)x.append(el('div',desc+'：'+named(g,target)+(desc==='駐守'?'（守護 +'+c.guardAmount+'）':''),'table-link'));
    if(c.zone==='field'){
-    if(details&&c.type==='follower'&&c.sin)x.append(el('p','本局狀態：罪惡','table-link'));
-    if(details&&c.type==='location'&&g.guard(c.id)!==c.guard)x.append(el('p','目前守護 '+g.guard(c.id),'table-link'));
+    if(c.type==='follower')x.append(el('p',c.sin?'罪惡':'非罪惡','table-link'));
+    const live=currentFieldStat(g,c);if(live)x.append(el('p',live,'table-link'));
     if(c.type==='location'){
      for(const f of g.cardsIn(c.owner,'field',a=>a.guardTarget===c.id&&!a.sin))
       x.append(el('div','駐守者：'+f.name+'（+'+f.guardAmount+'）','table-link'));
@@ -206,21 +218,22 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     b.append(el('strong',c.name));
     if(c.zone==='field'){
      const f=fieldBadges(g,c,types), info=el('span',null,'table-tile-info');
-     info.append(el('span',f.identity,'table-tile-role'));
+     info.append(el('span',f.identity,'table-tile-role'+(c.attachedTo?'':' table-printed-duplicate')));
      if(f.status)info.append(el('span',f.status,'table-tile-status'));
      const canRitual=c.type==='ritual'&&actions.some(a=>a.kind==='end'&&a.ritual===c.id);
      if(canRitual)info.append(el('span','可執行','table-tile-status'));
      b.append(info);
-     const data=el('span',null,'table-tile-data');
+     const data=el('span',null,'table-tile-data table-printed-duplicate');
      if(f.stat)data.append(el('span',f.stat,'table-tile-stat'));
      for(const {name,n} of f.symbols){
       const icon=el('span',name+(n>1?'×'+n:''),'table-tile-symbol');icon.dataset.symbol=name;icon.title=name;icon.setAttribute('aria-hidden','true');data.append(icon);
      }
      if(data.childElementCount)b.append(data);
+     const live=currentFieldStat(g,c);if(live)b.append(el('small',live,'table-tile-stat'));
      b.setAttribute('aria-label',[c.name,f.identity,f.status,canRitual?'可執行':null,f.stat,...f.symbols.map(({name,n})=>name+(n>1?' '+n+' 個':''))].filter(Boolean).join('，'));
     }else{
      const token=c.type==='location'?'守護 '+(c.zone==='field'?g.guard(c.id):c.guard??0):c.type==='follower'?(c.sin?'罪惡':'聲量 '+c.volume):types[c.type];
-     b.append(el('small',token));
+     b.append(el('small',token,c.sin?'':'table-printed-duplicate'));
     }
     if(c.sin)b.dataset.sin='true';
     if(recent.has(c.id))b.dataset.recent='true';
@@ -253,13 +266,13 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    const c=g.card(frame.id),x=el('article',null,'table-card table-cue-face');
    x.dataset.type=frame.type;
    const head=el('div',null,'table-card-top');
-   head.append(el('span',glyphs[frame.type]??'卡','table-glyph'),el('strong',c.name));
+   head.append(el('span',glyphs[frame.type]??'卡','table-glyph table-printed-duplicate'),el('strong',c.name));
    x.append(head);
    const phrases=[types[frame.type],c.locationType,
     Number.isInteger(c.volume)&&frame.type==='follower'?'聲量 '+c.volume:null,
     Number.isInteger(c.guard)&&frame.type==='location'?'守護 '+c.guard:null,
     Number.isInteger(c.calamity)?'災厄 '+c.calamity:null,...c.symbols];
-   x.append(el('p',phrases.filter(Boolean).join(' · '),'table-card-stats'));
+   x.append(el('p',phrases.filter(Boolean).join(' · '),'table-card-stats table-printed-duplicate'));
    if(globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c,{art:'reveal'});
    else appendSummary(x,c);
    return x;
@@ -274,7 +287,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     for(const {card:c,locked,playable} of entries){
      const b=el('button',null,'table-plot-entry');b.type='button';
      globalThis.ACC_PRINTED_CARD?.thumbnail(b,c);
-    b.append(el('strong',c.name),el('span',[types[c.type],locked?'尚未解鎖':playable?'可打出':null].filter(Boolean).join(' · ')));
+     b.append(el('strong',c.name),el('span',types[c.type],'table-printed-duplicate'));
+     if(locked||playable)b.append(el('span',locked?'尚未解鎖':'可打出'));
      b.addEventListener('click',()=>inspect(c.id));section.append(b);
     }
     sections.push(section);
@@ -308,7 +322,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
   }
   return {begin,reset,card,row,side,center,mobile,plot,discards,recentLine,reveal,cues:()=>cues};
  }
- return {renderer,fieldBadges,playFrames,plotEntries,discardEntries};
+ return {renderer,fieldBadges,currentFieldStat,playFrames,plotEntries,discardEntries};
 })();
 
 if(typeof module!=='undefined')module.exports=globalThis.ACC_TABLE_DEMO;
