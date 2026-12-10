@@ -106,6 +106,9 @@ test('built Worker exposes only intended assets and API, without a browser-acces
   a.match(ui,/ACC_PRINTED_CARD/);
   a.equal((await get('/play/printed-card.js')).status,200);
   a.match(page.headers.get('Content-Security-Policy'),/connect-src 'self' https:\/\/accusation-card-tool\.pages\.dev/);
+  a.match(page.headers.get('Content-Security-Policy'),/img-src 'self' https:\/\/accusation-card-tool\.pages\.dev/);
+  a.match(html,/id="play-preview"/);
+  a.match(ui,/art:'reveal'/);
   a.match(ui,/查看完整卡文與裁定/);
   a.doesNotMatch(ui,/ACC_CARD_EFFECTS/);
   a.equal((await get('/data/card-rules/fox.json')).status,404);
@@ -141,4 +144,19 @@ test('shared remote rules can settle a legal terminal result, visible to both se
   await parse(await act(fn,room,i,v.revision,answer),200);
  }
  a.fail('Both participants should receive a shared legal result.');
+});
+
+test('remote art previews contain only publicly played or accusing cards',()=>{
+ const {viewFor,ENGINE}=require('../remote/game.cjs');
+ const unit=(id,name,owner,zone)=>({id:owner+':'+id,printedId:id,name,owner,zone,type:'follower',symbols:[]});
+ const a1=unit('fox13','狐渡',0,'field'), b1=unit('cro07','公開控訴牌',1,'hand'), secret=unit('cro08','未公開的牌',1,'deck');
+ const room={engine:ENGINE,decks:['fox','cro'],revision:8};
+ const game={registry:new Map([a1,b1,secret].map(c=>[c.id,c])),voice:()=>3,cardsIn:(i,z)=>[a1,b1,secret].filter(c=>c.owner===i&&c.zone===z),
+  trace:[{name:'draw',id:secret.id,seat:1},{name:'play',id:a1.id,seat:0,turn:2},{name:'counter-reveal',id:b1.id,seat:1,turn:2}]};
+ const v=viewFor(room,0,{game});
+ a.deepEqual(v.history.map(e=>e.preview),[
+  {serial:0,kind:'play',printedId:'fox13',name:'狐渡'},
+  {serial:1,kind:'counter-reveal',printedId:'cro07',name:'公開控訴牌'}
+ ]);
+ a.ok(!JSON.stringify(v).includes(secret.printedId));a.deepEqual(v.sides[1].hand.cards,[]);
 });

@@ -14,6 +14,27 @@
  let invite=/^[0-9a-f]{64}$/.test(fragment.get('invite')??'')?fragment.get('invite'):null;
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  let pollBusy=false, saved=storage('read'),room=null,auth=null,pendingToken=null,view=null,busy=false,timer=null,failures=0,choice=[],raid=null,dialogHidden=false;
+ const cue=$('play-preview'),previewSetting=$('preview-enabled'),previewKey='accusation.remote-1v1.preview.v1';
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ let cueQueue=[],cueTimer;
+ try{previewSetting.checked=localStorage.getItem(previewKey)!=='false';}catch{}
+ previewSetting.addEventListener('change',()=>{
+  try{localStorage.setItem(previewKey,String(previewSetting.checked));}catch{}
+  if(!previewSetting.checked){cueQueue=[];if(cue.open)cue.close();}
+ });
+ function nextPreview(){
+  clearTimeout(cueTimer);
+  const card=cueQueue.shift();
+  if(!card){drawDecision();return;}
+  $('preview-title').textContent=(card.kind==='counter-reveal'?'控訴：':'打出：')+card.name;
+  const host=$('preview-card');host.replaceChildren();
+  globalThis.ACC_PRINTED_CARD.append(host,card,{facts:true,art:'reveal'});
+  if($('decision').open)$('decision').close();
+  if(!cue.open)cue.showModal();
+  cueTimer=setTimeout(()=>cue.close(),2400);
+ }
+ cue.addEventListener('close',()=>{clearTimeout(cueTimer);$('preview-card').replaceChildren();if(!cue.open)nextPreview();});
+ $('preview-skip').addEventListener('click',()=>{cueQueue=[];cue.close();});
  const announce=t=>$('notice').textContent=t;
  const showError=t=>{$('error').textContent=t;$('decision-error').textContent=t;$('refresh').hidden=!room||!t;};
  const api=async (part,{post,credential=auth}={})=>{
@@ -28,9 +49,17 @@
  function inviteLink(){const url=new URL(location.pathname,location.origin);url.hash=new URLSearchParams({room,invite});return url.href;}
  function store(){if(room&&auth)storage('write',{room,auth,invite:view?.seat===0&&view.status==='waiting'?invite:null});}
  function apply(result){
-  if(room!==result.room)room=result.room;
+  const sameRoom=room===result.room;
+  if(!sameRoom)room=result.room;
   if(view&&view.revision>result.view.revision||view?.revision===result.view.revision&&view.status===result.view.status)return;
-  view=result.view;choice=[];raid=null;dialogHidden=false;store();render();
+  const incoming=result.view;
+  const prior=Object.is(view?.seat,incoming.seat)&&view?.history&&sameRoom?view.history.findLast(e=>e.preview)?.preview.serial??-1:null;
+  if(prior!=null&&previewSetting.checked&&!reducedMotion.matches&&!document.hidden&&!$('inspect').open){
+   const newCues=(incoming.history??[]).flatMap(e=>e.preview?.serial>prior?[e.preview]:[]);
+   cueQueue.push(...newCues.slice(-3));
+   if(newCues.length&&!cue.open)nextPreview();
+  }
+  view=incoming;choice=[];raid=null;dialogHidden=false;store();render();
  }
  function schedule(){
   clearTimeout(timer);
@@ -56,7 +85,7 @@
  function inspect(c){
   $('card-title').textContent=c.name;
   const h=$('card-effects');h.replaceChildren();
-  globalThis.ACC_PRINTED_CARD.append(h,c,{facts:true});
+  globalThis.ACC_PRINTED_CARD.append(h,c,{facts:true,art:'detail'});
   const status=[c.sin?'罪惡':'',c.guard?'駐守 '+c.guard:'',c.deconstruct?'解構 '+c.deconstruct:'',c.attachment?'附著 '+c.attachment:''];
   if(c.printedVoice!=null&&c.voice!==c.printedVoice)status.push('目前聲量 '+c.voice);
   if(c.guardValue!=null)status.push('目前守護 '+c.guardValue);
@@ -99,7 +128,11 @@
   $('turn').textContent=(view.phase==='mulligan'?'開局調度':'第 '+view.turn+' 回合｜剩 '+view.actions+' 個一般行動')+
    (view.status==='active'?'｜'+(view.pending===view.seat?'等你選擇':'等待對手操作'):'');
   if(view.sides)$('table').replaceChildren(board(1-view.seat),board(view.seat));
-  $('history').replaceChildren(...(view.history||[]).map(e=>node('li','第 '+e.turn+' 回合 · '+e.text)));
+  $('history').replaceChildren(...(view.history||[]).map(e=>{
+   const row=node('li','第 '+e.turn+' 回合 · '+e.text);
+   if(e.preview)row.append(button('看卡',()=>inspect(e.preview),'history-card'));
+   return row;
+  }));
   announce(view.status==='finished'?(view.result.winner===view.seat?'你獲勝':'對手獲勝')+'：'+(reasons[view.result.reason]??'符合牌卡勝利條件'):
    view.stop||'');
   drawDecision();
@@ -112,6 +145,7 @@
  }
  function drawDecision(){
   const d=$('decision'),p=view?.decision,opts=$('decision-options'),send=$('decision-submit'),note=$('decision-note');
+  if(cue.open){$('decision-open').hidden=true;return;}
   $('decision-open').hidden=!p||!dialogHidden;
   if(!p||dialogHidden){if(d.open)d.close();return;}
   if(!d.open)d.showModal();

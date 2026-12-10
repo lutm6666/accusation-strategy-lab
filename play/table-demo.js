@@ -90,7 +90,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
      tool.append(progressBox,state);x.append(progressBox);
     }
    }
-   if(details&&globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c);
+   if(details&&globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c,{art:'detail'});
    else appendSummary(x,c);
    for(const [target,desc] of [[c.guardTarget,'駐守'],[c.deconstructTarget,'解構'],[c.attachedTo,'附著']])
     if(target)x.append(el('div',desc+'：'+named(g,target)+(desc==='駐守'?'（守護 +'+c.guardAmount+'）':''),'table-link'));
@@ -267,7 +267,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     Number.isInteger(c.guard)&&frame.type==='location'?'守護 '+c.guard:null,
     Number.isInteger(c.calamity)?'災厄 '+c.calamity:null,...c.symbols];
    x.append(el('p',phrases.filter(Boolean).join(' · '),'table-card-stats'));
-   if(globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c);
+   if(globalThis.ACC_PRINTED_CARD)globalThis.ACC_PRINTED_CARD.append(x,c,{art:'reveal'});
    else appendSummary(x,c);
    return x;
   }

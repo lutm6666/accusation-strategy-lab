@@ -2,8 +2,11 @@
 const test=require('node:test'),a=require('node:assert/strict');
 const paper=require('../play/printed-card.js');
 class Element{
- constructor(tag){this.tag=tag;this.children=[];this.textContent='';}
- append(...children){this.children.push(...children);}
+ constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.dataset={};this.handlers={};}
+ append(...children){children.forEach(x=>{x.parent=this;});this.children.push(...children);}
+ prepend(child){child.parent=this;this.children.unshift(child);}
+ remove(){this.parent.children=this.parent.children.filter(x=>x!==this);}
+ addEventListener(name,fn){this.handlers[name]=fn;}
  replaceChildren(...children){this.children=children;}
 }
 const flat=n=>[n,...n.children.flatMap(flat)];
@@ -16,8 +19,17 @@ test('printed card retains all clauses with only layout and symbol typography ch
  ]}};
  globalThis.ACC_EFFECTS={fox22:'待替換的摘要',fox17:'摘要'};
  const h=new Element('article'),k=new Element('article'),missing=new Element('article');
- await Promise.all([paper.append(h,{printedId:'fox22',name:'魂燈'},{facts:true}),paper.append(k,{printedId:'fox17',name:'神隱之森'},{facts:true}),paper.append(missing,{printedId:'fox22',name:'不吻合'})]);
+ await Promise.all([paper.append(h,{printedId:'fox22',name:'魂燈'},{facts:true,art:'detail'}),paper.append(k,{printedId:'fox17',name:'神隱之森'},{facts:true,art:'reveal'}),paper.append(missing,{printedId:'fox22',name:'不吻合'},{art:'detail'})]);
  a.equal(calls.length,1);
+ const art=flat(h).find(n=>n.tag==='figure'),image=art.children[0];
+ a.equal(art.dataset.mode,'detail');a.equal(art.hidden,true);
+ a.equal(image.src,'https://accusation-card-tool.pages.dev/images/fox22-w640.webp');
+ a.equal(image.referrerPolicy,'no-referrer');a.equal(image.crossOrigin,'anonymous');
+ image.handlers.load();a.equal(art.hidden,false);
+ a.match(art.children[1].textContent,/愚人古堡工作室.*查卡工具/);
+ const cue=flat(k).find(n=>n.tag==='figure');a.equal(cue.dataset.mode,'reveal');
+ cue.children[0].handlers.error();a.ok(!flat(k).some(n=>n.tag==='img'));
+ a.ok(!flat(missing).some(n=>n.tag==='img'));
  a.equal(calls[0][0],'https://accusation-card-tool.pages.dev/cards.json');
  a.equal(calls[0][1].credentials,'omit');
  const output=flat(h).map(n=>n.textContent).join(' ');

@@ -142,7 +142,10 @@
   if(Number.isInteger(c.stardust))stats.push('星塵門檻 '+c.stardust);
   heading.append(el('small',stats.filter(Boolean).join(' · ')));
   item.append(heading);
-  globalThis.ACC_PRINTED_CARD?.append(item,c);
+  item.addEventListener('toggle',()=>{
+   if(!item.open||item.querySelector('.printed-card-text'))return;
+   globalThis.ACC_PRINTED_CARD?.append(item,c,{art:'detail'});
+  });
   const linked=[c.guardTarget&&'駐守：'+named(g,c.guardTarget),c.deconstructTarget&&'解構：'+named(g,c.deconstructTarget),
      c.attachedTo&&'附著：'+named(g,c.attachedTo)].filter(Boolean);
   if(linked.length)item.append(el('p',linked.join('；')));

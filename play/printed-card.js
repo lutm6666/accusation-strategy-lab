@@ -1,6 +1,7 @@
 'use strict';
 (() => {
  const origin='https://accusation-card-tool.pages.dev';
+ const artCredit='原作：愚人古堡工作室｜圖源：《控訴》查卡工具';
  const labels=/(星塵效果|地點行動|執行儀式|詠頌|供品|聖戰)[：:]/g;
  const symbol=/\((\d+)\*([一-龥]+)\)/g;
  function make(tag,text,cl){
@@ -45,7 +46,20 @@
    host.append(p);
   }
  }
- function append(host,c,{facts=false}={}){
+ function appendArt(host,card,mode){
+  const figure=make('figure',null,'printed-card-art');
+  figure.hidden=true;
+  figure.dataset.mode=mode;
+  const img=make('img');
+  img.alt='《控訴》原卡面：'+card.name;img.width=640;img.height=893;
+  img.decoding='async';img.referrerPolicy='no-referrer';img.crossOrigin='anonymous';
+  img.addEventListener('load',()=>{figure.hidden=false;},{once:true});
+  img.addEventListener('error',()=>figure.remove(),{once:true});
+  const credit=make('figcaption',artCredit);
+  figure.append(img,credit);host.prepend(figure);
+  img.src=origin+'/images/'+card.id+'-w640.webp';
+ }
+ function append(host,c,{facts=false,art=null}={}){
   const id=c.printedId,spellout=make('section',null,'printed-card-text');
   const fallback=(message)=>{
    const summary=Object.hasOwn(globalThis.ACC_EFFECTS??{},id)?globalThis.ACC_EFFECTS[id]:'';
@@ -68,7 +82,9 @@
      spellout.append(row);
     }
    }
-   printEffects(spellout,printed.effect);
+   const rules=make('div',null,'printed-card-rules');
+   printEffects(rules,printed.effect);spellout.append(rules);
+   if(spellout.isConnected!==false&&(art==='detail'||art==='reveal'))appendArt(spellout,printed,art);
    return true;
   });
  }

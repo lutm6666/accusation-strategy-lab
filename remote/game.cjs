@@ -114,7 +114,8 @@ function viewFor(room,seat,computed){
  const side=i=>Object.fromEntries(['deck','hand','field','plot','discard','exile','score','sacrifice'].map(z=>{
   const cs=g.cardsIn(i,z);return [z,{count:cs.length,cards:cs.filter(face).map(display)}];
  }));
- const history=g.trace.filter(e=>publicMoves.has(e.name)||revealed(e)||['mulligan-reveal','search-reveal'].includes(e.name)).slice(-14).map(e=>{
+ const visible=g.trace.filter(e=>publicMoves.has(e.name)||revealed(e)||['mulligan-reveal','search-reveal'].includes(e.name));
+ const history=visible.slice(-14).map((e,i,tail)=>{
   if(revealed(e))return {turn:e.turn,text:'夜鹿公開手牌：'+e.ids.map(id=>by(id)?.name??'').join('、')};
   if(e.name==='mulligan-reveal')return {turn:e.turn,text:(e.seat===seat?'你':'對手')+'公開調度：'+(e.ids.map(id=>by(id)?.name??'').join('、')||'未換牌')};
   if(e.name==='search-reveal')return {turn:e.turn,text:(e.seat===seat?'你':'對手')+'公開搜尋結果：「'+by(e.id)?.name+'」'};
@@ -122,7 +123,9 @@ function viewFor(room,seat,computed){
   // Public play and accusations disclose the source even if it later returns to hand.
   const printed=(['play','counter-reveal','attack','destroy','exile','ritual-complete'].includes(e.name)?c?.name:
    face(c)?c.name:null);
-  return {turn:e.turn,text:(e.seat===seat?'你':'對手')+'：'+eventNames[e.name]+(printed?'「'+printed+'」':'')};
+  const publicCard=c&&['play','counter-reveal'].includes(e.name);
+  return {turn:e.turn,text:(e.seat===seat?'你':'對手')+'：'+eventNames[e.name]+(printed?'「'+printed+'」':''),
+   ...(publicCard?{preview:{serial:visible.length-tail.length+i,kind:e.name,printedId:c.printedId,name:c.name}}:{})};
  });
  const p=prompt&&prompt.seat===seat?prompt:null;
  let decision=null;

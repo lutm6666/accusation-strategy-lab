@@ -7,5 +7,5 @@ const assets={
  '/play/printed-card.js':['play/printed-card.js','application/javascript; charset=utf-8'],
  '/data/effects.js':['data/effects.js','application/javascript; charset=utf-8']
 };
-const policies={'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; connect-src 'self' https://accusation-card-tool.pages.dev; base-uri 'none'; form-action 'self'; object-src 'none'"};
+const policies={'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; connect-src 'self' https://accusation-card-tool.pages.dev; img-src 'self' https://accusation-card-tool.pages.dev; base-uri 'none'; form-action 'self'; object-src 'none'"};
 module.exports={assets,policies};
