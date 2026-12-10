@@ -153,11 +153,16 @@
   note.textContent=p.calamity!=null?`${p.source||'對手的效果'} · 災厄 ${p.calamity}`:
    p.kind!=='action'?(p.order?'依點選順序結算。':'')+' 已選 '+choice.length+'／需選 '+(p.min===p.max?p.min:p.min+'–'+p.max)+' 項。':'';
   opts.replaceChildren();send.replaceChildren();
+  opts.classList.toggle('remote-mulligan-grid',p.kind==='mulligan');
   const add=(text,fn,{card=null,index=null}={})=>{
    const r=node('div',null,'pick-line'),b=button(text,fn);
    b.disabled=busy;
    if(index!==null)b.setAttribute('aria-pressed',String(choice.includes(index)));
-   r.append(b);if(card)r.append(button('看卡',()=>inspect(card),'info'));opts.append(r);
+   if(card){
+    if(p.kind==='mulligan'){b.textContent=card.name;b.setAttribute('aria-label','換掉 '+card.name);}
+    globalThis.ACC_PRINTED_CARD.thumbnail(b,card);
+   }
+   r.append(b);if(card&&p.kind!=='mulligan')r.append(button('放大',()=>inspect(card),'info'));opts.append(r);
   };
   function toggle(i,max){
    if(choice.includes(i))choice=choice.filter(n=>n!==i);else if(max===1)choice=[i];else if(choice.length<max)choice.push(i);

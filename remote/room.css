@@ -10,3 +10,9 @@
 
 .card { --card-thumb-width: 5.75rem; align-self: start; }
 .card > .printed-card-thumb { margin: 0 auto .28rem; }
+
+#decision-options.remote-mulligan-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+.remote-mulligan-grid .pick-line { margin:0; min-width:0; }
+.remote-mulligan-grid .pick-line button { --card-thumb-width:clamp(3rem,10dvh,6.4rem); min-width:0; text-align:center; padding:.25rem; overflow-wrap:anywhere; }
+.pick-line:not(.remote-mulligan-grid .pick-line) button:has(.printed-card-thumb) { --card-thumb-width:2rem; display:flex; align-items:center; gap:.45rem; }
+.pick-line:not(.remote-mulligan-grid .pick-line) button > .printed-card-thumb { margin:0; }

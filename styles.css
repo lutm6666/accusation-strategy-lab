@@ -24,3 +24,8 @@
 .deck-type-breakdown small{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
 .deck-type-track{height:.25rem;display:block;grid-column:1/-1;border-radius:1rem;background:var(--line);overflow:hidden}
 .deck-type-fill{height:100%;display:block;border-radius:inherit;background:var(--rose)}
+
+/* The printed face is the primary result; keep summaries as a load/error fallback. */
+.card-index-entry { --card-thumb-width: 13rem; }
+.card-index-entry > .printed-card-thumb { margin-bottom: .5rem; }
+.card-index-entry > .printed-card-thumb[data-loaded="true"] ~ .effect-summary { display: none; }

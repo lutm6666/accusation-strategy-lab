@@ -250,8 +250,11 @@
  function chooseOptions(g,p,host){
   const wrap=el('div',null,'battle-actions battle-choices');
   const order=p.label.includes('order')&&p.max>1;
+  const opening=p.kind==='mulligan';
+  const picks=opening?el('div',null,'battle-mulligan-card-grid'):wrap;
+  if(opening)wrap.append(picks);
   const configText=el('p',null,'muted');configText.setAttribute('aria-live','polite');
-  const all=p.options.map(id=>button(optionText(g,id,p.label),()=>{
+  const all=p.options.map(id=>button('',()=>{
    const i=selected.indexOf(id);
    if(i>=0)selected.splice(i,1);
    else if(p.max===1)selected=[id];
@@ -262,18 +265,27 @@
   function update(){
    all.forEach((b,i)=>{
     const n=selected.indexOf(p.options[i]);
-    b.textContent=(order&&n>=0?(n+1)+'. ':'')+optionText(g,p.options[i],p.label);
+    b.querySelector('.battle-option-label').textContent=(order&&n>=0?(n+1)+'. ':'')+(opening?named(g,p.options[i]):optionText(g,p.options[i],p.label));
     b.setAttribute('aria-pressed',String(n>=0));
    });
    configText.textContent=(order?'按點選順序結算。':'')+'已選 '+selected.length+'，需選 '+(p.min===p.max?p.min:p.min+'–'+p.max)+' 項。';
    send.disabled=selected.length<p.min||selected.length>p.max||(p.min===0&&!selected.length);
   }
   for(const [i,option] of p.options.entries()){
-   if(table&&g.registry.has(option)){
+   const choice=all[i];choice.append(el('span',null,'battle-option-label'));
+   const c=g.registry.get(option);
+   if(c&&(opening||table)){
+    if(opening&&c.owner!==0) { picks.append(choice); continue; }
+    if(opening||c.owner===0&&c.zone!=='deck'||['field','plot','discard','exile','score'].includes(c.zone))globalThis.ACC_PRINTED_CARD?.thumbnail(choice,c);
+    if(opening){
+     choice.setAttribute('aria-label','換掉 '+c.name);picks.append(choice);
+     continue;
+    }
+    choice.classList.add('battle-choice-with-art');
     const line=el('div',null,'battle-choice-line');
-    const view=button('卡面',()=>inspect(option));view.setAttribute('aria-label','查看卡面：'+named(g,option));
-    line.append(all[i],view);wrap.append(line);
-   }else wrap.append(all[i]);
+    const view=button('放大',()=>inspect(option));view.setAttribute('aria-label','放大卡面：'+named(g,option));
+    line.append(choice,view);picks.append(line);
+   }else picks.append(choice);
   }
   wrap.append(configText,send);
   if(order)wrap.append(button('重新排序',()=>{selected=[];update();save();}));

@@ -22,3 +22,9 @@
 .battle-card > details { margin: .16rem 0; padding: 0; }
 .battle-card > details summary { min-height: 44px; font-size: .85rem; }
 @media(max-width:365px){.battle-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.battle-mulligan-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+.battle-mulligan-card-grid > button { --card-thumb-width:clamp(3rem,10dvh,6.5rem); min-width:0; display:grid; align-content:start; text-align:center; justify-items:center; padding:.25rem; font-size:.9rem; overflow-wrap:anywhere; }
+.battle-mulligan-card-grid > button[aria-pressed=true] .printed-card-thumb { outline:2px solid var(--rose); }
+.battle-choice-with-art { --card-thumb-width:2.45rem; display:flex; align-items:center; gap:.45rem; }
+.battle-choice-with-art > .printed-card-thumb { margin:0; }

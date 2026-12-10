@@ -43,6 +43,10 @@ test('printed card retains all clauses with only layout and symbol typography ch
 });
 
 test('table thumbnails appear without an open action; shared source and unobstructed fallback',async()=>{
+ delete require.cache[require.resolve('../play/printed-card.js')];
+ const paper=require('../play/printed-card.js');
+ globalThis.document={createElement:tag=>new Element(tag)};
+ globalThis.fetch=async()=>({ok:true,json:async()=>[{id:'fox17',name:'神隱之森',effect:'沒有任何效果'}]});
  const host=new Element('button'), label=new Element('span');label.textContent='神隱之森';host.append(label);
  a.equal(await paper.thumbnail(host,{printedId:'fox17',name:'神隱之森'}),true);
  const [slot]=host.children,[img]=slot.children;

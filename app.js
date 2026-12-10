@@ -20,7 +20,9 @@ function renderCards(){
   source.target='_blank';source.rel='noopener noreferrer';
   source.setAttribute('aria-label','在原查卡工具開啟「'+c.name+'」的完整卡文（另開視窗）');
   const summary=append(element('p',undefined,'effect-summary'),element('strong','效果摘要'),document.createTextNode(effects[c.id] ?? '此卡暫無效果摘要。'));
-  return append(element('article',undefined,'mini'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source,append(element('span',' · ','muted'),Object.assign(element('a','規則資料','card-source'),{href:'research.html?card='+encodeURIComponent(c.id)})));
+  const card=append(element('article',undefined,'mini card-index-entry'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source,append(element('span',' · ','muted'),Object.assign(element('a','規則資料','card-source'),{href:'research.html?card='+encodeURIComponent(c.id)})));
+  globalThis.ACC_PRINTED_CARD?.thumbnail(card,{printedId:c.id,name:c.name});
+  return card;
  }));
 }
 [f,type].forEach(n=>n.addEventListener('change',renderCards));search.addEventListener('input',renderCards);renderCards();
