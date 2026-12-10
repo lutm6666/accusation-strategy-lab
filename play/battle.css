@@ -8,3 +8,11 @@
 @media(max-width:740px){.battle-grid{grid-template-columns:1fr}.battle-control{grid-row:1}.battle-status .muted{font-size:.85rem}.battle .panel{padding:.85rem}.battle-status button{font-size:.87rem}.battle-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:365px){.battle-form{grid-template-columns:1fr}.battle-status{align-items:flex-start}.battle-cards{grid-template-columns:1fr}}
 .battle [hidden]{display:none!important}
+
+.battle-stop-report{padding:.65rem;margin-block:.55rem;border:1px solid #c6966677;border-radius:.55rem;background:#322723;overflow-wrap:anywhere}
+.battle-stop-report dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.6rem;row-gap:.35rem;margin:.15rem 0;font-size:.91rem}
+.battle-stop-report dt{font-weight:700;color:#ffe1ac}
+.battle-stop-report dd{margin:0}
+.battle-stop-report :is(p,details){margin:.55rem 0 0;font-size:.87rem}
+.battle-stop-report textarea{display:block;width:100%;box-sizing:border-box;margin-block:.5rem;font:inherit}
+.battle-stop-report summary{cursor:pointer}

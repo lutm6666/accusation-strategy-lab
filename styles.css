@@ -14,3 +14,13 @@
 .faction-plan{margin:.24rem 0 .95rem;padding:.65rem .78rem;background:#2b222d;border-inline-start:3px solid var(--gold);border-radius:.28rem}
 .faction-plan h4{margin:0 0 .15rem;color:var(--gold);font-size:.91rem}
 .faction-plan p{margin:0;line-height:1.55}
+
+.deck-composition{border:1px solid var(--line);border-radius:.55rem;background:#19151e;padding:.6rem .75rem;margin:.8rem 0;min-width:0}
+.deck-composition h4,.deck-composition p{margin:.1rem 0 .45rem}
+.deck-composition p,.deck-type-breakdown{font-size:.85rem}
+.deck-type-breakdown{display:grid;gap:.32rem;list-style:none;padding:0;margin:.5rem 0}
+.deck-type-breakdown li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:.12rem .45rem}
+.deck-type-count{color:var(--gold);font-variant-numeric:tabular-nums}
+.deck-type-breakdown small{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.deck-type-track{height:.25rem;display:block;grid-column:1/-1;border-radius:1rem;background:var(--line);overflow:hidden}
+.deck-type-fill{height:100%;display:block;border-radius:inherit;background:var(--rose)}

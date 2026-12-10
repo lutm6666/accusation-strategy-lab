@@ -51,10 +51,32 @@ function state(){
  const valid=main.value!==sub.value&&must.filter(c=>c.type==='教主').length===1&&must.filter(c=>c.type==='儀式').length===3&&m.length===12&&s.length===8&&picked.size===m.length+s.length;
  return {must,m,s,valid};
 }
+function renderDeckFeedback(current){
+ const data=globalThis.ACC_DECK_FEEDBACK.summarize(current,probability);
+ $('#deck-draw-info').textContent='隨機牌堆 '+data.drawSize+'／20 張。'+(current.valid?
+  '「開局」是 3 抽至少抽到 1 張該類型的機率，不含調度或卡牌效果。':
+  '完成合法 24 張牌組後，顯示各類型的基本開局抽取機率。');
+ $('#deck-type-breakdown').replaceChildren(...data.types.map(({type,total,fixed,chance})=>{
+  const bar=element('span',undefined,'deck-type-fill');
+  bar.style.width=(total/24*100)+'%';
+  const track=append(element('span',undefined,'deck-type-track'),bar);
+  track.setAttribute('aria-hidden','true');
+  const detail=fixed?'固定，不進隨機牌堆':chance!==null?'開局 '+(chance*100).toFixed(1)+'%':'';
+  return append(element('li'),element('strong',type),element('span',total+' 張','deck-type-count'),
+   element('small',detail),track);
+ }));
+ const {main:m,sub:s}=data;
+ $('#deck-exile-info').textContent='放逐者：主要 '+m.exiles+' 張（剩 '+m.remaining+' 格）｜附屬 '+s.exiles+' 張（剩 '+s.remaining+' 格）。換邊先取消原本那側，同卡不重複計入。';
+ for(const side of ['main','sub']){
+  const summary=pool.querySelector('[data-exile-side="'+side+'"]');
+  summary.textContent='放逐者（'+(side==='main'?'主要':'附屬')+'） · 已選 '+data[side].exiles+' 張';
+ }
+}
 function update(){
- const {must,m,s,valid}=state();
+ const current=state(), {must,m,s,valid}=current;
  const nm=m.filter(neutral).length,ns=s.filter(neutral).length;
  status.textContent=(valid?'✓ 構築條件通過。':'尚未完成。')+' 固定 '+must.length+'｜主要 '+m.length+'/12（放逐者 '+nm+'）｜附屬 '+s.length+'/8（放逐者 '+ns+'）｜共 '+(must.length+m.length+s.length)+'/24';
+ renderDeckFeedback(current);
  status.classList.toggle('good',valid);$('#deck-copy').disabled=!valid;$('#deck-battle').disabled=!valid;output.value='';
  pool.querySelectorAll('input').forEach(x=>{
    const selected=picked.get(x.value),side=x.dataset.deckSide;
@@ -82,7 +104,8 @@ function drawPool(){
  const parts=[element('p','固定：'+must.map(c=>c.name).join('、'),'muted')];
  [[main.value,'主教團一般牌','main'],[sub.value,'附屬教團一般牌','sub']].forEach(([name,label,side])=>{
   const field=element('fieldset');field.append(element('legend',label+' · '+name));
-  const detail=append(element('details',undefined,'neutral-pool'),element('summary','放逐者（計入'+(side==='main'?'主教團':'附屬教團')+'）'),cardChoices(neutrals,side));
+  const summary=element('summary');summary.dataset.exileSide=side;
+  const detail=append(element('details',undefined,'neutral-pool'),summary,cardChoices(neutrals,side));
   field.append(cardChoices(available(name,false),side),detail);parts.push(field);
  });
  pool.replaceChildren(...parts);update();

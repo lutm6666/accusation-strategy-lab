@@ -365,6 +365,21 @@
   }catch(e){hint.textContent=e.message;}
   slot.scrollIntoView({block:'nearest'});
  }
+ function showStop(g,stopped,labels,host){
+  const api=globalThis.ACC_STOP_REPORT;
+  if(!api){host.append(el('p',stopped.message));return;}
+  const data=api.summary({game:g,stopped,config,labels,commandCount:commands.length});
+  const box=el('section',undefined,'battle-stop-report');
+  const list=el('dl');
+  for(const [k,v] of data.records)list.append(el('dt',k),el('dd',v));
+  const copy=el('details');
+  copy.append(el('summary','查看／複製停局回報'));
+  const input=el('textarea');input.readOnly=true;input.rows=6;input.value=data.report;
+  input.setAttribute('aria-label','停局回報文字');
+  copy.append(input,button('選取回報文字',()=>{input.focus();input.select();}));
+  box.append(list,el('p','相同種子只重現牌序；若要重現停局，也要做相同的操作。','muted'),copy);
+  host.append(box);
+ }
  function render(focus=true){
   const epoch=++renderEpoch;
   const {game:g,prompt:p,stopped,labels}=last, decision=$('decision');
@@ -378,7 +393,7 @@
    side(g,1,labels[1]);side(g,0,labels[0]);$('hand').replaceChildren(...g.cardsIn(0,'hand').map(c=>card(g,c)));
   }
   $('log').replaceChildren(...g.trace.map(e=>describe(g,e)).filter(Boolean).slice(-22).reverse().map(x=>el('li',x)));
-  const autoPopup=Boolean(table&&(p?.kind==='choice'||p?.kind==='mulligan'&&mobileView()));
+  const autoPopup=Boolean(table&&(p?.kind==='choice'||(p?.kind==='mulligan'||stopped)&&mobileView()));
   if(table){
    if(autoPopup)$('dialog-slot').append(decision);
    else {closeDialog('choice-dialog');$('journal').before(decision);}
@@ -393,9 +408,8 @@
   const host=$('options');host.replaceChildren();const title=$('decision-title'),sub=$('decision-text');
   if(stopped||g.result){
    title.textContent=stopped?'本局不計勝負':'對局結束';
-   sub.textContent=stopped?((stopped.kind==='rule'?'規則尚未確認：':'')+stopped.message):winReasons[g.result.reason]??g.result.reason;
-   const id=stopped?.context?.id??stopped?.context?.origin?.id;
-   if(g.registry.has(id)&&g.card(id).zone!=='hand')host.append(el('p','涉及卡牌：'+named(g,id)));
+   sub.textContent=stopped?(stopped.kind==='rule'?'規則引擎安全停局：可能是待確認裁定或超出已驗證範圍，這局不判勝負。':'已到模擬安全上限。這局不判勝負。'):winReasons[g.result.reason]??g.result.reason;
+   if(stopped)showStop(g,stopped,labels,host);
    if($('review-dialog')&&globalThis.ACC_MATCH_REVIEW)host.append(button('查看對局復盤',openReview,'primary'));
    host.append(button('再打一局',reset));
   }else if(p.kind==='action'){
