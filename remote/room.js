@@ -100,7 +100,7 @@
  }
  function list(cs){
   const out=node('div',null,'cards');
-  for(const c of cs){const b=button(null,()=>inspect(c),'card');b.append(node('span',c.name),node('small',describe(c)));out.append(b);}
+  for(const c of cs){const b=button(null,()=>inspect(c),'card');globalThis.ACC_PRINTED_CARD.thumbnail(b,c);b.append(node('span',c.name),node('small',describe(c)));out.append(b);}
   return out;
  }
  function board(side){

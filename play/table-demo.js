@@ -126,8 +126,9 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     b.addEventListener('click',()=>commit([c.id]));x.append(b);
    }
    if(!details){
-    const view=el('button','展開卡面','table-card-act');view.type='button';
-    view.setAttribute('aria-label','展開卡面：'+c.name);
+    globalThis.ACC_PRINTED_CARD?.thumbnail(x,c);
+    const view=el('button','放大卡面','table-card-act');view.type='button';
+    view.setAttribute('aria-label','放大卡面：'+c.name);
     view.addEventListener('click',()=>inspect(c.id));x.append(view);
    }
    if(details&&c.sourceUrl?.startsWith('https://accusation-card-tool.pages.dev/')){
@@ -211,6 +212,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    }
    for(const c of cards.slice(offsets[index]*cap,(offsets[index]+1)*cap)){
     const b=el('button',null,'table-mobile-card');b.type='button';b.dataset.kind=c.type;
+    globalThis.ACC_PRINTED_CARD?.thumbnail(b,c);
     b.dataset.tableId=c.id;b.dataset.tableZone=c.zone;
     b.append(el('strong',c.name));
     if(c.zone==='field'){
@@ -280,7 +282,8 @@ globalThis.ACC_TABLE_DEMO=(()=>{
     if(!entries.length)section.append(el('p','沒有牌','muted'));
     for(const {card:c,locked,playable} of entries){
      const b=el('button',null,'table-plot-entry');b.type='button';
-     b.append(el('strong',c.name),el('span',[types[c.type],locked?'尚未解鎖':playable?'可打出':null].filter(Boolean).join(' · ')));
+     globalThis.ACC_PRINTED_CARD?.thumbnail(b,c);
+    b.append(el('strong',c.name),el('span',[types[c.type],locked?'尚未解鎖':playable?'可打出':null].filter(Boolean).join(' · ')));
      b.addEventListener('click',()=>inspect(c.id));section.append(b);
     }
     sections.push(section);

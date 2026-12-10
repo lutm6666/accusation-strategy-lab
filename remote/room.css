@@ -7,3 +7,6 @@
 #play-preview[open]{animation:remote-preview-open 140ms ease-out both}
 @keyframes remote-preview-open{from{opacity:0;transform:translateY(.35rem)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#play-preview[open]{animation:none}}
+
+.card { --card-thumb-width: 5.75rem; align-self: start; }
+.card > .printed-card-thumb { margin: 0 auto .28rem; }

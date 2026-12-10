@@ -109,6 +109,7 @@ test('built Worker exposes only intended assets and API, without a browser-acces
   a.match(page.headers.get('Content-Security-Policy'),/img-src 'self' https:\/\/accusation-card-tool\.pages\.dev/);
   a.match(html,/id="play-preview"/);
   a.match(ui,/art:'reveal'/);
+  a.match(ui,/ACC_PRINTED_CARD\.thumbnail\(b,c\)/);
   a.match(ui,/查看完整卡文與裁定/);
   a.doesNotMatch(ui,/ACC_CARD_EFFECTS/);
   a.equal((await get('/data/card-rules/fox.json')).status,404);

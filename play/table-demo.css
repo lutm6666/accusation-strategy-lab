@@ -194,3 +194,8 @@
 @keyframes table-cue-link{from{transform:rotate(-45deg) scale(.7);opacity:.4}to{transform:rotate(0) scale(1);opacity:1}}
 @keyframes table-cue-rise{from{transform:translateY(1rem) scale(.96);opacity:.45}to{transform:translateY(0) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.table-cue-pane,.table-cue-emblem{animation:none!important}}
+
+/* Keep the phone board's controls in view; tap a small original to enlarge. */
+.table-mobile-card { --card-thumb-width: clamp(2rem, 7.2dvh, 3.65rem); align-content: start; }
+.table-card > .printed-card-thumb[data-loaded="true"] ~ .table-card-effect { display: none; }
+.table-plot-entry > .printed-card-thumb { --card-thumb-width: 2.9rem; margin: 0; }

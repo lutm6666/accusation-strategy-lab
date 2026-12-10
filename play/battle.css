@@ -16,3 +16,9 @@
 .battle-stop-report :is(p,details){margin:.55rem 0 0;font-size:.87rem}
 .battle-stop-report textarea{display:block;width:100%;box-sizing:border-box;margin-block:.5rem;font:inherit}
 .battle-stop-report summary{cursor:pointer}
+
+.battle-card { --card-thumb-width: 7.65rem; }
+.battle-card-name { font-weight: 750; margin: .3rem 0; overflow-wrap: anywhere; }
+.battle-card > details { margin: .16rem 0; padding: 0; }
+.battle-card > details summary { min-height: 44px; font-size: .85rem; }
+@media(max-width:365px){.battle-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

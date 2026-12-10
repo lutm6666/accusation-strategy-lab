@@ -7,6 +7,7 @@ class Element{
  prepend(child){child.parent=this;this.children.unshift(child);}
  remove(){this.parent.children=this.parent.children.filter(x=>x!==this);}
  addEventListener(name,fn){this.handlers[name]=fn;}
+ setAttribute(k,v){this[k]=v;}
  replaceChildren(...children){this.children=children;}
 }
 const flat=n=>[n,...n.children.flatMap(flat)];
@@ -39,4 +40,16 @@ test('printed card retains all clauses with only layout and symbol typography ch
  a.match(flat(k).map(n=>n.textContent).join(' '),/守護 3 · 災厄 0.*自然.*野性.*沒有任何效果/);
  a.match(flat(missing).map(n=>n.textContent).join(' '),/未能載入完整卡文 · 摘要/);
  a.throws(()=>paper.index([{id:'fox22',name:'x',effect:'a'},{id:'fox22',name:'y',effect:'b'}]),/Duplicate/);
+});
+
+test('table thumbnails appear without an open action; shared source and unobstructed fallback',async()=>{
+ const host=new Element('button'), label=new Element('span');label.textContent='神隱之森';host.append(label);
+ a.equal(await paper.thumbnail(host,{printedId:'fox17',name:'神隱之森'}),true);
+ const [slot]=host.children,[img]=slot.children;
+ a.equal(img.src,'https://accusation-card-tool.pages.dev/images/fox17-w640.webp');
+ a.equal(img.loading,'lazy');a.equal(img.crossOrigin,'anonymous');a.equal(img.referrerPolicy,'no-referrer');
+ img.handlers.load();a.equal(slot.dataset.loaded,'true');
+ img.handlers.error();a.deepEqual(host.children,[label]);
+ a.equal(await paper.thumbnail(host,{printedId:'fox17',name:'不符卡名'}),false);a.deepEqual(host.children,[label]);
+ a.equal(await paper.thumbnail(host,{name:'覆面牌',printedId:null}),false);a.deepEqual(host.children,[label]);
 });

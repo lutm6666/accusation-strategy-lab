@@ -46,18 +46,36 @@
    host.append(p);
   }
  }
+ function artImage(alt){
+  const img=make('img');
+  img.alt=alt;img.width=640;img.height=893;
+  img.decoding='async';img.referrerPolicy='no-referrer';img.crossOrigin='anonymous';
+  return img;
+ }
+ const artUrl=c=>origin+'/images/'+c.id+'-w640.webp';
+ // For cards already visible to this seat. Do not call for deck backs or hidden enemy cards.
+ function thumbnail(host,c){
+  const slot=make('span',null,'printed-card-thumb');
+  slot.setAttribute('aria-hidden','true');host.prepend(slot);
+  return load().then(cards=>{
+   const card=cards.get(c.printedId);
+   if(!card||card.name!==c.name||slot.isConnected===false){slot.remove();return false;}
+   const img=artImage('');img.loading='lazy';
+   img.addEventListener('load',()=>{slot.dataset.loaded='true';},{once:true});
+   img.addEventListener('error',()=>slot.remove(),{once:true});
+   slot.append(img);img.src=artUrl(card);return true;
+  });
+ }
  function appendArt(host,card,mode){
   const figure=make('figure',null,'printed-card-art');
   figure.hidden=true;
   figure.dataset.mode=mode;
-  const img=make('img');
-  img.alt='《控訴》原卡面：'+card.name;img.width=640;img.height=893;
-  img.decoding='async';img.referrerPolicy='no-referrer';img.crossOrigin='anonymous';
+  const img=artImage('《控訴》原卡面：'+card.name);
   img.addEventListener('load',()=>{figure.hidden=false;},{once:true});
   img.addEventListener('error',()=>figure.remove(),{once:true});
   const credit=make('figcaption',artCredit);
   figure.append(img,credit);host.prepend(figure);
-  img.src=origin+'/images/'+card.id+'-w640.webp';
+  img.src=artUrl(card);
  }
  function append(host,c,{facts=false,art=null}={}){
   const id=c.printedId,spellout=make('section',null,'printed-card-text');
@@ -88,7 +106,7 @@
    return true;
   });
  }
- const api={append,load,index,blocks};
+ const api={append,thumbnail,load,index,blocks};
  if(typeof module!=='undefined')module.exports=api;
  else {globalThis.ACC_PRINTED_CARD=api;load();}
 })();

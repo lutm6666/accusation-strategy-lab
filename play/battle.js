@@ -133,8 +133,8 @@
  if(globalThis.ACC_CARD_EFFECTS?.ready)globalThis.ACC_CARD_EFFECTS.ready.then(enable);
  else enable();
  function card(g,c){
-  const item=el('details',null,'battle-card');item.dataset.type=c.type;if(c.sin)item.dataset.sin='true';
-  const heading=el('summary',c.name);
+  const item=el('article',null,'battle-card');item.dataset.type=c.type;if(c.sin)item.dataset.sin='true';
+  const heading=el('div',c.name,'battle-card-name');
   const stats=[types[c.type],c.locationType,...c.symbols];
   if(c.type==='follower')stats.push('聲量 '+c.volume,c.zone==='field'?(c.sin?'罪惡':'非罪惡'):null);
   if(c.type==='location')stats.push('守護 '+(c.zone==='field'?g.guard(c.id):c.guard??0));
@@ -142,16 +142,18 @@
   if(Number.isInteger(c.stardust))stats.push('星塵門檻 '+c.stardust);
   heading.append(el('small',stats.filter(Boolean).join(' · ')));
   item.append(heading);
-  item.addEventListener('toggle',()=>{
-   if(!item.open||item.querySelector('.printed-card-text'))return;
-   globalThis.ACC_PRINTED_CARD?.append(item,c,{art:'detail'});
-  });
+  globalThis.ACC_PRINTED_CARD?.thumbnail(item,c);
   const linked=[c.guardTarget&&'駐守：'+named(g,c.guardTarget),c.deconstructTarget&&'解構：'+named(g,c.deconstructTarget),
      c.attachedTo&&'附著：'+named(g,c.attachedTo)].filter(Boolean);
   if(linked.length)item.append(el('p',linked.join('；')));
   if(c.sourceUrl&&c.sourceUrl.startsWith('https://accusation-card-tool.pages.dev/')){
-   const a=el('a','開啟原卡面 ↗');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';item.append(a);
+   const a=el('a','原圖與裁定');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';item.append(a);
   }
+  const rules=el('details');rules.append(el('summary','完整卡文'));
+  rules.addEventListener('toggle',()=>{
+   if(!rules.open||rules.querySelector('.printed-card-text'))return;
+   globalThis.ACC_PRINTED_CARD?.append(rules,c);
+  });item.append(rules);
   return item;
  }
  function cardList(g,entries){const area=el('div',null,'battle-cards');area.append(...entries.map(c=>card(g,c)));return area;}

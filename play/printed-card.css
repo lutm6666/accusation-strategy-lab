@@ -24,3 +24,14 @@
 .printed-card-art[data-mode="reveal"]:not([hidden]) ~ .printed-card-rules,
 .printed-card-art[data-mode="reveal"]:not([hidden]) ~ .printed-card-facts,
 .printed-card-art[data-mode="reveal"]:not([hidden]) ~ .printed-card-symbols { display: none; }
+
+/* Miniatures use the complete uncut original; retained labels carry live game state. */
+.printed-card-thumb {
+  display: block; flex: none; margin: 0 auto .2rem;
+  width: min(100%, var(--card-thumb-width, 6.7rem));
+  aspect-ratio: 640 / 893; min-width: 0;
+  background: #1a1720; border-radius: .28rem;
+}
+.printed-card-thumb img { display: block; border-radius: inherit; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+.printed-card-thumb[data-loaded="true"] img { opacity: 1; }
+.printed-card-text .printed-card-rules .printed-card-paragraph { color: #231b18; }
