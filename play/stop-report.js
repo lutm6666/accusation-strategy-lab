@@ -6,11 +6,7 @@
   starReplace:'星塵替代效果',chant:'詠頌',accused:'控訴後效果',ritualReady:'檢查儀式條件',
   raidExileReplacement:'襲擊替代效果',becameSinful:'變成罪惡時的觸發'};
  const knownReasons={
-  'Appetizer exact two-card discard with only one target needs a ruling':'開胃菜的星塵棄牌要求 2 張，但對方只有 1 張。尚未確認是否棄掉唯一一張。',
   'Partial multi-draw requires a case-specific ruling':'這次效果要求的抽牌張數超過牌庫剩餘張數；這個組合尚未確認是否抽到空為止。',
-  'Snake Lady exact two sacrifices with one available needs a ruling':'蛇娘子的襲擊替代效果要求 2 張獻祭牌，目前只剩 1 張。替代效果尚無確定裁定。',
-  'Multiple simultaneous own sin triggers require an ordering ruling':'同一方有多個「成為罪惡」效果同時待觸發，選擇權與順序尚待確認。',
-  'Monastery replay of a moved or sinful chant source needs a specific ruling':'巢修道院要再次觸發詠頌，但詠頌來源已離開可用區域或已變成罪惡。尚未確認能否再次觸發。',
   'Control transfer of a supported follower needs a ruling':'將改變仍在駐守或解構的信徒的控制權；這張牌的連結處理尚未確認。',
   'Control transfer of a guarded woodland needs a ruling':'將移轉有信徒駐守的荒野，尚未確認如何處理駐守。'
  };
@@ -30,9 +26,7 @@
    action?.ritual?'執行儀式':timing[action?.kind],timing[origin.handler]
   ].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' → '))||'效果結算或合法行動檢查';
   const raw=String(stopped.message??'未提供細節');
-  const explanation=raw==='Special card cannot be effect-placed in pilot'&&visible(origin.id)?.printedId==='mot06'
-   ?'夜鹿選到最低聲量的飛升信徒。規則禁止直接放置飛升信徒；如何處理這個候選仍待確認。'
-   :knownReasons[raw];
+  const explanation=knownReasons[raw];
   const reason=(explanation??raw.replace(/\b[01]:[a-z]{3}\d{2}\b/gi,id=>visible(id)?.name??'未公開卡牌'))
    +(raw==='Partial multi-draw requires a case-specific ruling'&&Number.isInteger(ctx.n)&&Number.isInteger(ctx.remaining)
     ?'（需要抽 '+ctx.n+' 張，剩 '+ctx.remaining+' 張。）':'');

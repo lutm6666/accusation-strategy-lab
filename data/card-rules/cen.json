@@ -989,7 +989,9 @@
         "limits": null
       }
     ],
-    "notes": [],
+    "notes": [
+      "玩家補充裁定：棄 2 張獻祭牌是代價，付不滿時不能選除外替代，照常破壞襲擊目標。"
+    ],
     "rulings": [],
     "reviewStatus": "source_compared_not_engine_verified"
   },

@@ -12,6 +12,7 @@
  const choices={
   mulligan:'選擇要換掉的起手牌',accuse:'要控訴嗎？',guard:'選擇要駐守的地點',deconstruct:'選擇要解構的儀式',
   'ending-discard':'結束回合：將多出的牌棄掉','chant-and-leader-order':'選擇先結算詠頌或教主效果',
+  'asylum-sleep-sin-order':'安眠藥：安排己方轉為罪惡的觸發順序',
   'chant-or-guard':'先詠頌還是先安排駐守？','chant-or-deconstruct':'先詠頌還是先安排解構？',
   'fox07-destroy-woodland':'選擇要破壞的己方荒野','fox07-destroy-first':'選擇第一名要破壞的信徒','fox07-destroy-second':'選擇第二名要破壞的信徒',
   'fox21-stardust':'選擇星塵效果要破壞的目標','fox22-offer':'選擇要交出的牌','fox24-attack':'選擇免費襲擊的目標','fox24-attack-plan':'選擇襲擊的信徒組合',

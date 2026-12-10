@@ -125,11 +125,11 @@ class Game {
       throw e;
     }finally{this.stack.pop();}
   }
-  run(id,name,data={}){
+  run(id,name,data={},seat=this.card(id).owner){
     const c=this.card(id),fn=this.spec(id)[name];
     if(fn==null)return undefined;
     if(typeof fn!=='function')this.fail('Non-executable handler '+name,{id});
-    return this.withOrigin({id,printedId:c.printedId,handler:name},()=>fn(this,id,c.owner,data));
+    return this.withOrigin({id,printedId:c.printedId,handler:name},()=>fn(this,id,seat,data));
   }
   condition(id,name,data={}){
     const v=this.spec(id)[name];
@@ -397,15 +397,15 @@ class Game {
     if(!this.spec(id).chant)return false;
     this.event('chant-direct',{id});return this.resolveChant(id,true);
   }
-  resolveChant(id,direct){
-    const c=this.card(id), seat=c.owner, depth=this.chantDepth.get(seat)??0;
+  resolveChant(id,direct,seat=this.card(id).owner){
+    const depth=this.chantDepth.get(seat)??0;
     const first=depth===0&&!this.chantsSeen.has(seat);
     this.chantsSeen.add(seat);
     this.chantDepth.set(seat,depth+1);
     try {
       const lights=this.cardsIn(seat,'field',x=>this.active(x)&&this.spec(x.id).chantDraw);
       if(lights.length>1)this.fail('Multiple leader chant-draw effects require a specific ordering',{id});
-      const chant=()=>this.run(id,'chant',{direct});
+      const chant=()=>this.run(id,'chant',{direct},seat);
       let value;
       if(lights.length){
         const [order]=this.choose(seat,'chant-and-leader-order',['chant','leader'],{min:1,max:1});
@@ -416,9 +416,11 @@ class Game {
         const monasteries=this.cardsIn(seat,'field',x=>this.active(x)&&this.spec(x.id).monastery&&this.run(x.id,'monastery'));
         if(monasteries.length>1)this.fail('Multiple Monasteries need a specific repetition ruling',{id});
         if(monasteries.length){
-          if(!['field','hand'].includes(c.zone)||c.sin)this.fail('Monastery replay of a moved or sinful chant source needs a specific ruling',{id});
+          // Repeat the resolving chant even if its source moved or became sinful.
+          // This does not grant an otherwise invalid standalone direct chant.
           this.event('monastery-repeat',{id,site:monasteries[0].id});
-          this.triggerChant(id);
+          this.event('chant-direct',{id});
+          this.resolveChant(id,true,seat);
         }
       }
       return value;

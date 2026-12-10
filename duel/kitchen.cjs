@@ -10,13 +10,13 @@ const one=(g,seat,label,pool,opt=false)=>pool.length?g.choose(seat,label,pool.ma
 function destroy(g,seat,pool,opt=false){const id=one(g,seat,'kitchen-destroy',pool,opt);return id?g.destroy(id):false;}
 function discard(g,seat,amount=1){
  const pool=hand(g,seat);
- if(!pool.length||amount===0)return false;
- if(pool.length<amount)g.fail('Appetizer exact two-card discard with only one target needs a ruling',{seat,amount,available:pool.length});
- const ids=g.choose(seat,'kitchen-discard',pool.map(c=>c.id),{min:amount,max:amount});
+ const count=Math.min(pool.length,amount);
+ if(!count)return false;
+ const ids=g.choose(seat,'kitchen-discard',pool.map(c=>c.id),{min:count,max:count});
  for(const id of ids)g.discard(id);return true;
 }
-// The owner confirmed the exact two-draw / one-card case for Chef and Appetizer.
-function drawChefOrAppetizer(g,seat,amount){return g.draw(seat,amount,{upTo:amount===2});}
+// Confirmed best-effort effects, not payment. Other cards retain the default draw guard.
+function drawChefOrAppetizer(g,seat,amount){return g.draw(seat,amount,{upTo:true});}
 function repeat(n,fn){for(let i=0;i<n;i++)if(fn()===false)return false;return true;}
 function getRitual(g,seat,pool){const id=one(g,seat,'kitchen-ritual',pool);return id?g.complete(id):false;}
 function ordered(g,seat,pool,label){

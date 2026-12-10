@@ -257,11 +257,11 @@ class Game {
       throw e;
     }finally{this.stack.pop();}
   }
-  run(id,name,data={}){
+  run(id,name,data={},seat=this.card(id).owner){
     const c=this.card(id),fn=this.spec(id)[name];
     if(fn==null)return undefined;
     if(typeof fn!=='function')this.fail('Non-executable handler '+name,{id});
-    return this.withOrigin({id,printedId:c.printedId,handler:name},()=>fn(this,id,c.owner,data));
+    return this.withOrigin({id,printedId:c.printedId,handler:name},()=>fn(this,id,seat,data));
   }
   condition(id,name,data={}){
     const v=this.spec(id)[name];
@@ -529,15 +529,15 @@ class Game {
     if(!this.spec(id).chant)return false;
     this.event('chant-direct',{id});return this.resolveChant(id,true);
   }
-  resolveChant(id,direct){
-    const c=this.card(id), seat=c.owner, depth=this.chantDepth.get(seat)??0;
+  resolveChant(id,direct,seat=this.card(id).owner){
+    const depth=this.chantDepth.get(seat)??0;
     const first=depth===0&&!this.chantsSeen.has(seat);
     this.chantsSeen.add(seat);
     this.chantDepth.set(seat,depth+1);
     try {
       const lights=this.cardsIn(seat,'field',x=>this.active(x)&&this.spec(x.id).chantDraw);
       if(lights.length>1)this.fail('Multiple leader chant-draw effects require a specific ordering',{id});
-      const chant=()=>this.run(id,'chant',{direct});
+      const chant=()=>this.run(id,'chant',{direct},seat);
       let value;
       if(lights.length){
         const [order]=this.choose(seat,'chant-and-leader-order',['chant','leader'],{min:1,max:1});
@@ -548,9 +548,11 @@ class Game {
         const monasteries=this.cardsIn(seat,'field',x=>this.active(x)&&this.spec(x.id).monastery&&this.run(x.id,'monastery'));
         if(monasteries.length>1)this.fail('Multiple Monasteries need a specific repetition ruling',{id});
         if(monasteries.length){
-          if(!['field','hand'].includes(c.zone)||c.sin)this.fail('Monastery replay of a moved or sinful chant source needs a specific ruling',{id});
+          // Repeat the resolving chant even if its source moved or became sinful.
+          // This does not grant an otherwise invalid standalone direct chant.
           this.event('monastery-repeat',{id,site:monasteries[0].id});
-          this.triggerChant(id);
+          this.event('chant-direct',{id});
+          this.resolveChant(id,true,seat);
         }
       }
       return value;
@@ -2250,11 +2252,19 @@ module.exports={
  asy20:{spell(g){return purge(g,false);},starReplace(g,_id,seat){
   const [mode]=g.choose(seat,'asylum-purge-mode',['one','half'],{min:1,max:1});return purge(g,mode==='half');
  }},
- asy21:{spell(g){
-  for(const s of [g.turn,1-g.turn]){
-   const list=follows(g,s,c=>!c.sin);
-   if(list.filter(c=>!!g.spec(c.id).becameSinful).length>1)g.fail('Multiple simultaneous own sin triggers require an ordering ruling',{seat:s});
-   for(const c of list)if(c.zone==='field')g.sin(c.id);
+ asy21:{spell(g,_id,seat){
+  const sides=[seat,1-seat].map(owner=>({owner,list:follows(g,owner,c=>!c.sin)}));
+  for(const {owner,list} of sides){
+   if(g.result)break;
+   // Choose the triggered effects' order without reordering unrelated followers.
+   const triggers=new Set(list.filter(c=>g.spec(c.id).becameSinful&&
+    !g.condition(c.id,'immuneSin')&&!g.attachmentEffect(c.id,'preventHostSin')).map(c=>c.id));
+   const order=g.orderTargets(owner,'asylum-sleep-sin-order',[...triggers]);
+   for(const entry of list){
+    if(g.result)break;
+    const c=triggers.has(entry.id)?g.card(order.shift()):entry;
+    if(c.zone==='field'&&c.type==='follower'&&!c.sin)g.sin(c.id);
+   }
   }
   return true;
  },starCalamity(g,_id,seat){return g.symbols(seat,'醫藥');}},
@@ -2328,7 +2338,7 @@ module.exports={
   passive(g,id,{stat,mode,target,seat}){return stat==='voice'&&mode==='attack'&&target?.id===id?g.symbols(seat,'灰燼'):0;}
  },
  mot06:{chant(g,_id,seat){
-  const hand=g.cardsIn(1-seat,'hand'),followers=hand.filter(c=>c.type==='follower');
+  const hand=g.cardsIn(1-seat,'hand'),followers=hand.filter(c=>c.type==='follower'&&!g.condition(c.id,'ascension'));
   g.event('reveal-hand',{targetSeat:1-seat,viewingSeat:seat,ids:hand.map(c=>c.id)});
   if(!followers.length)return false;
   const min=Math.min(...followers.map(c=>g.voice(c.id)));
@@ -2453,13 +2463,13 @@ const one=(g,seat,label,pool,opt=false)=>pool.length?g.choose(seat,label,pool.ma
 function destroy(g,seat,pool,opt=false){const id=one(g,seat,'kitchen-destroy',pool,opt);return id?g.destroy(id):false;}
 function discard(g,seat,amount=1){
  const pool=hand(g,seat);
- if(!pool.length||amount===0)return false;
- if(pool.length<amount)g.fail('Appetizer exact two-card discard with only one target needs a ruling',{seat,amount,available:pool.length});
- const ids=g.choose(seat,'kitchen-discard',pool.map(c=>c.id),{min:amount,max:amount});
+ const count=Math.min(pool.length,amount);
+ if(!count)return false;
+ const ids=g.choose(seat,'kitchen-discard',pool.map(c=>c.id),{min:count,max:count});
  for(const id of ids)g.discard(id);return true;
 }
-// The owner confirmed the exact two-draw / one-card case for Chef and Appetizer.
-function drawChefOrAppetizer(g,seat,amount){return g.draw(seat,amount,{upTo:amount===2});}
+// Confirmed best-effort effects, not payment. Other cards retain the default draw guard.
+function drawChefOrAppetizer(g,seat,amount){return g.draw(seat,amount,{upTo:true});}
 function repeat(n,fn){for(let i=0;i<n;i++)if(fn()===false)return false;return true;}
 function getRitual(g,seat,pool){const id=one(g,seat,'kitchen-ritual',pool);return id?g.complete(id):false;}
 function ordered(g,seat,pool,label){
@@ -2792,11 +2802,6 @@ function reshuffle(g,s,pool){
  const chosen=select(g,s,'cinnabar-reshuffle',pool);
  if(!chosen)return false;g.move(chosen,'deck');g.shuffleZone(s);return true;
 }
-function requiredTwo(g,s,pool,label,id){
- if(!pool.length)return [];
- if(pool.length===1)g.fail('Cinnabar exact two targets with one available needs a ruling',{id,label});
- return g.choose(s,label,pool.map(c=>c.id),{min:2,max:2});
-}
 const starReduce=(g,id,{stat,seat})=>stat==='stardustReduction'&&seat===g.card(id).owner;
 module.exports={
  cen01:{
@@ -2867,13 +2872,12 @@ module.exports={
   return starReduce(g,id,ctx)?2*field(g,ctx.seat,'location',c=>c.locationType==='庭院').length:0;
  }},
  cen16:{ascension:true,ascensionNeeds:{野性:1,知識:1,煉金:1},immuneSin:true,
-  raidExileReplacement(g,id,s){
+  raidExileReplacement(g,_id,s){
    const pool=zone(g,s,'sacrifice');
-   if(!pool.length)return false;
+   if(pool.length<2)return false; // Can only offer the replacement when both costs can be paid.
    const [mode]=g.choose(s,'cinnabar-snake-raid-mode',['normal','exile'],{min:1,max:1});
    if(mode==='normal')return false;
-   if(pool.length===1)g.fail('Snake Lady exact two sacrifices with one available needs a ruling',{id});
-   for(const cost of requiredTwo(g,s,pool,'cinnabar-snake-cost',id))g.discardSacrifice(cost);
+   for(const cost of g.choose(s,'cinnabar-snake-cost',pool.map(c=>c.id),{min:2,max:2}))g.discardSacrifice(cost);
    return true;
   }
  },

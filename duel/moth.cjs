@@ -42,7 +42,7 @@ module.exports={
   passive(g,id,{stat,mode,target,seat}){return stat==='voice'&&mode==='attack'&&target?.id===id?g.symbols(seat,'灰燼'):0;}
  },
  mot06:{chant(g,_id,seat){
-  const hand=g.cardsIn(1-seat,'hand'),followers=hand.filter(c=>c.type==='follower');
+  const hand=g.cardsIn(1-seat,'hand'),followers=hand.filter(c=>c.type==='follower'&&!g.condition(c.id,'ascension'));
   g.event('reveal-hand',{targetSeat:1-seat,viewingSeat:seat,ids:hand.map(c=>c.id)});
   if(!followers.length)return false;
   const min=Math.min(...followers.map(c=>g.voice(c.id)));

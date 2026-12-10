@@ -30,11 +30,6 @@ function reshuffle(g,s,pool){
  const chosen=select(g,s,'cinnabar-reshuffle',pool);
  if(!chosen)return false;g.move(chosen,'deck');g.shuffleZone(s);return true;
 }
-function requiredTwo(g,s,pool,label,id){
- if(!pool.length)return [];
- if(pool.length===1)g.fail('Cinnabar exact two targets with one available needs a ruling',{id,label});
- return g.choose(s,label,pool.map(c=>c.id),{min:2,max:2});
-}
 const starReduce=(g,id,{stat,seat})=>stat==='stardustReduction'&&seat===g.card(id).owner;
 module.exports={
  cen01:{
@@ -105,13 +100,12 @@ module.exports={
   return starReduce(g,id,ctx)?2*field(g,ctx.seat,'location',c=>c.locationType==='庭院').length:0;
  }},
  cen16:{ascension:true,ascensionNeeds:{野性:1,知識:1,煉金:1},immuneSin:true,
-  raidExileReplacement(g,id,s){
+  raidExileReplacement(g,_id,s){
    const pool=zone(g,s,'sacrifice');
-   if(!pool.length)return false;
+   if(pool.length<2)return false; // Can only offer the replacement when both costs can be paid.
    const [mode]=g.choose(s,'cinnabar-snake-raid-mode',['normal','exile'],{min:1,max:1});
    if(mode==='normal')return false;
-   if(pool.length===1)g.fail('Snake Lady exact two sacrifices with one available needs a ruling',{id});
-   for(const cost of requiredTwo(g,s,pool,'cinnabar-snake-cost',id))g.discardSacrifice(cost);
+   for(const cost of g.choose(s,'cinnabar-snake-cost',pool.map(c=>c.id),{min:2,max:2}))g.discardSacrifice(cost);
    return true;
   }
  },

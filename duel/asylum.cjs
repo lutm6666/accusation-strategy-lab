@@ -88,11 +88,19 @@ module.exports={
  asy20:{spell(g){return purge(g,false);},starReplace(g,_id,seat){
   const [mode]=g.choose(seat,'asylum-purge-mode',['one','half'],{min:1,max:1});return purge(g,mode==='half');
  }},
- asy21:{spell(g){
-  for(const s of [g.turn,1-g.turn]){
-   const list=follows(g,s,c=>!c.sin);
-   if(list.filter(c=>!!g.spec(c.id).becameSinful).length>1)g.fail('Multiple simultaneous own sin triggers require an ordering ruling',{seat:s});
-   for(const c of list)if(c.zone==='field')g.sin(c.id);
+ asy21:{spell(g,_id,seat){
+  const sides=[seat,1-seat].map(owner=>({owner,list:follows(g,owner,c=>!c.sin)}));
+  for(const {owner,list} of sides){
+   if(g.result)break;
+   // Choose the triggered effects' order without reordering unrelated followers.
+   const triggers=new Set(list.filter(c=>g.spec(c.id).becameSinful&&
+    !g.condition(c.id,'immuneSin')&&!g.attachmentEffect(c.id,'preventHostSin')).map(c=>c.id));
+   const order=g.orderTargets(owner,'asylum-sleep-sin-order',[...triggers]);
+   for(const entry of list){
+    if(g.result)break;
+    const c=triggers.has(entry.id)?g.card(order.shift()):entry;
+    if(c.zone==='field'&&c.type==='follower'&&!c.sin)g.sin(c.id);
+   }
   }
   return true;
  },starCalamity(g,_id,seat){return g.symbols(seat,'醫藥');}},
