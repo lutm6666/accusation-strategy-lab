@@ -30,14 +30,14 @@ function chooseDeck(name,custom){
  throw Error('找不到這副牌。');
 }
 const deckLabel=(name,custom)=>name==='custom'?factions[custom.main]+'＋'+factions[custom.sub]+'（自訂）':factions[name]??curated[name];
-function raidOptions(g){
+function raidOptions(g,seat=0){
  const out=[];
- if(g.attackLocked(0)||g.actions<g.raidCost(0))return out;
+ if(g.attackLocked(seat)||g.actions<g.raidCost(seat))return out;
  for(const holyWar of [false,true]){
-  const attackers=g.eligibleAttackers(0,{holyWar}).map(id=>({id,voice:g.voice(id,'attack'),solo:g.condition(id,'soloRaid')}));
+  const attackers=g.eligibleAttackers(seat,{holyWar}).map(id=>({id,voice:g.voice(id,'attack'),solo:g.condition(id,'soloRaid')}));
   if(!attackers.length)continue;
-  for(const target of g.cardsIn(1,'field',c=>g.attackTargetAllowed(0,c.id,holyWar))){
-   const required=(target.type==='follower'?g.voice(target.id,'normal'):g.guard(target.id))-g.raidBonus(0);
+  for(const target of g.cardsIn(1-seat,'field',c=>g.attackTargetAllowed(seat,c.id,holyWar))){
+   const required=(target.type==='follower'?g.voice(target.id,'normal'):g.guard(target.id))-g.raidBonus(seat);
    const voice=Math.max(attackers.reduce((n,x)=>n+(x.solo?0:x.voice),0),...attackers.filter(x=>x.solo).map(x=>x.voice));
    if(voice>=required)out.push({holyWar,target:target.id,required,attackers});
   }
@@ -122,4 +122,4 @@ function session(config,commands=[],{humanPilot=null,moveLimit=limit}={}){
  }
  return {game:g,prompt:paused,stopped,actionsTaken,labels:[deckLabel(player,custom),deckLabel(opponent)]};
 }
-module.exports={session,factions,curated,symbols,customDeck,raidFrom};
+module.exports={session,factions,curated,symbols,customDeck,raidFrom,raidOptions};

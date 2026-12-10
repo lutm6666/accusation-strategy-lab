@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS duel_rooms (
+ id TEXT PRIMARY KEY,
+ revision INTEGER NOT NULL,
+ expires_ms INTEGER NOT NULL,
+ body TEXT NOT NULL
+);
