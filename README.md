@@ -66,6 +66,8 @@ python3 -m http.server 8000
 
 ## 雙人遠端對戰（測試版）
 
+[公開雙人入口](https://accusation-duel-1v1.lutm6666.chatgpt.site/)：可直接開房並把一次性邀請傳給對手。不用登入。
+
 此模式共用 1v1 規則引擎，但由伺服器保管完整牌局、逐次驗證合法操作；兩台瀏覽器各只取得該席有權看到的資料。首版支援八副原裝牌組、一次性房間邀請、回到原席、襲擊／聖戰與控訴提示。不支援自訂牌組、旁觀、線上配對或 2v2。遇未確認裁定不判勝負。
 
 - 本機測試（Node 24，零外部套件）：`DUEL_DB=/tmp/accusation-duels.sqlite node remote/serve.cjs`，開啟 `http://127.0.0.1:8787/remote.html`。測第二個席位請用另一個瀏覽器或私密視窗。
