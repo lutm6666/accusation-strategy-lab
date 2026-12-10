@@ -21,7 +21,7 @@ function renderCards(){
   source.setAttribute('aria-label','在原查卡工具開啟「'+c.name+'」的完整卡文（另開視窗）');
   const summary=append(element('p',undefined,'effect-summary'),element('strong','效果摘要'),document.createTextNode(effects[c.id] ?? '此卡暫無效果摘要。'));
   const card=append(element('article',undefined,'mini card-index-entry'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source,append(element('span',' · ','muted'),Object.assign(element('a','規則資料','card-source'),{href:'research.html?card='+encodeURIComponent(c.id)})));
-  globalThis.ACC_PRINTED_CARD?.thumbnail(card,{printedId:c.id,name:c.name});
+  globalThis.ACC_PRINTED_CARD?.thumbnail(card,{printedId:c.id,name:c.name},{sizes:'(max-width: 480px) 208px, (max-width: 630px) 43vw, 208px'});
   return card;
  }));
 }

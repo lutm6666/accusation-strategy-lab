@@ -28,7 +28,7 @@ async function showRule(id){
   direct.append(link('原站卡文',record.sourceUrl));
   for(const n of record.rulings)direct.append(link(n.category+' QA'+(n.questionIndexes.length?' #'+n.questionIndexes.join(', '):''),n.source));
   nodes.push(direct);box.replaceChildren(...nodes);
-  globalThis.ACC_PRINTED_CARD?.thumbnail(face,{printedId:id,name:record.name});
+  globalThis.ACC_PRINTED_CARD?.thumbnail(face,{printedId:id,name:record.name},{sizes:'248px'});
  }catch(e){if(seq===selectionToken)box.replaceChildren(E('h3',c.name),E('p','規則資料未載入。'),link('直接看原站卡文','https://accusation-card-tool.pages.dev/card/'+id+'/'));}
 }
 function renderRules(){

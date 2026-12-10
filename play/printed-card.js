@@ -52,19 +52,27 @@
   img.decoding='async';img.referrerPolicy='no-referrer';img.crossOrigin='anonymous';
   return img;
  }
- const artUrl=c=>origin+'/images/'+c.id+'-w640.webp';
- // For cards already visible to this seat. Do not call for deck backs or hidden enemy cards.
- function thumbnail(host,c){
+ // IDs come from the local game/card catalogue. Keep artwork independent of the external card text response.
+ const artId=/^(?:(?:cro|fox|dor|asy|mot|kit|vir|cen)(?:0[1-9]|1[0-9]|2[0-4])|exi(?:0[1-9]|1[0-8]|3[1-3]))$/;
+ const artUrl=(id,width=640)=>origin+'/images/'+id+'-w'+width+'.webp';
+ function thumbnail(host,c,{sizes='(max-width: 740px) 64px, 112px'}={}){
+  const id=c?.printedId;
+  if(typeof id!=='string'||!artId.test(id))return false;
   const slot=make('span',null,'printed-card-thumb');
-  slot.setAttribute('aria-hidden','true');host.prepend(slot);
-  return load().then(cards=>{
-   const card=cards.get(c.printedId);
-   if(!card||card.name!==c.name||slot.isConnected===false){slot.remove();return false;}
-   const img=artImage('');img.loading='lazy';
-   img.addEventListener('load',()=>{slot.dataset.loaded='true';},{once:true});
-   img.addEventListener('error',()=>slot.remove(),{once:true});
-   slot.append(img);img.src=artUrl(card);return true;
+  slot.setAttribute('aria-hidden','true');
+  const img=artImage('');img.loading='lazy';
+  img.addEventListener('load',()=>{slot.dataset.loaded='true';},{once:true});
+  const full=artUrl(id);
+  let retry=true;
+  img.addEventListener('error',()=>{
+   if(!retry||img.currentSrc===full){slot.remove();return;}
+   retry=false;img.removeAttribute('srcset');img.src=full;
   });
+  slot.append(img);host.prepend(slot);
+  img.sizes=sizes;
+  img.srcset=[160,320,640].map(width=>artUrl(id,width)+' '+width+'w').join(', ');
+  img.src=artUrl(id,320);
+  return true;
  }
  function appendArt(host,card,mode){
   const figure=make('figure',null,'printed-card-art');
@@ -75,38 +83,40 @@
   img.addEventListener('error',()=>figure.remove(),{once:true});
   const credit=make('figcaption',artCredit);
   figure.append(img,credit);host.prepend(figure);
-  img.src=artUrl(card);
+  img.src=artUrl(card.printedId);
  }
  function append(host,c,{facts=false,art=null}={}){
   const id=c.printedId,spellout=make('section',null,'printed-card-text');
+  const body=make('div',null,'printed-card-content');
+  spellout.append(body);
+  if(typeof id==='string'&&artId.test(id)&&(art==='detail'||art==='reveal'))appendArt(spellout,c,art);
   const fallback=(message)=>{
    const summary=Object.hasOwn(globalThis.ACC_EFFECTS??{},id)?globalThis.ACC_EFFECTS[id]:'';
-   spellout.replaceChildren(make('p',message,'printed-card-note'));
-   if(summary)spellout.append(make('p',summary,'printed-card-paragraph'));
+   body.replaceChildren(make('p',message,'printed-card-note'));
+   if(summary)body.append(make('p',summary,'printed-card-paragraph'));
   };
   fallback('正在載入卡文 · 暫顯摘要');
   host.append(spellout);
   return load().then(cards=>{
    const printed=cards.get(id);
-   if(!printed||printed.name!==c.name){fallback('未能載入完整卡文 · 摘要');return false;}
-   spellout.replaceChildren();
+   if(!printed||printed.name!==c.name){if(printed)spellout.querySelector('.printed-card-art')?.remove();fallback('未能載入完整卡文 · 摘要');return false;}
+   body.replaceChildren();
    if(facts){
     const flags=[printed.type,printed.locationType,
      ...[['volume','聲量'],['guard','守護'],['calamity','災厄'],['stardust','星塵']].flatMap(([key,word])=>Number.isInteger(printed[key])?[word+' '+printed[key]]:[])].filter(Boolean);
-    if(flags.length)spellout.append(make('p',flags.join(' · '),'printed-card-facts'));
+    if(flags.length)body.append(make('p',flags.join(' · '),'printed-card-facts'));
     if(Array.isArray(printed.symbols)&&printed.symbols.length){
      const row=make('div',null,'printed-card-symbols');
      for(const s of printed.symbols)if(typeof s==='string')row.append(make('span',s,'printed-card-symbol'));
-     spellout.append(row);
+     body.append(row);
     }
    }
    const rules=make('div',null,'printed-card-rules');
-   printEffects(rules,printed.effect);spellout.append(rules);
-   if(spellout.isConnected!==false&&(art==='detail'||art==='reveal'))appendArt(spellout,printed,art);
+   printEffects(rules,printed.effect);body.append(rules);
    return true;
   });
  }
  const api={append,thumbnail,load,index,blocks};
  if(typeof module!=='undefined')module.exports=api;
- else {globalThis.ACC_PRINTED_CARD=api;load();}
+ else globalThis.ACC_PRINTED_CARD=api;
 })();

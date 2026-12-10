@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),a=require('node:assert/strict');
+const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const paper=require('../play/printed-card.js');
 class Element{
  constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.dataset={};this.handlers={};}
@@ -8,6 +8,8 @@ class Element{
  remove(){this.parent.children=this.parent.children.filter(x=>x!==this);}
  addEventListener(name,fn){this.handlers[name]=fn;}
  setAttribute(k,v){this[k]=v;}
+ removeAttribute(k){delete this[k];}
+ querySelector(s){return this.children.find(n=>'.'+n.className===s);}
  replaceChildren(...children){this.children=children;}
 }
 const flat=n=>[n,...n.children.flatMap(flat)];
@@ -46,14 +48,27 @@ test('table thumbnails appear without an open action; shared source and unobstru
  delete require.cache[require.resolve('../play/printed-card.js')];
  const paper=require('../play/printed-card.js');
  globalThis.document={createElement:tag=>new Element(tag)};
- globalThis.fetch=async()=>({ok:true,json:async()=>[{id:'fox17',name:'神隱之森',effect:'沒有任何效果'}]});
+ let fetches=0;globalThis.fetch=async()=>{fetches++;throw Error('offline');};
  const host=new Element('button'), label=new Element('span');label.textContent='神隱之森';host.append(label);
- a.equal(await paper.thumbnail(host,{printedId:'fox17',name:'神隱之森'}),true);
+ a.equal(paper.thumbnail(host,{printedId:'fox17',name:'神隱之森'}),true);
  const [slot]=host.children,[img]=slot.children;
- a.equal(img.src,'https://accusation-card-tool.pages.dev/images/fox17-w640.webp');
+ a.equal(img.src,'https://accusation-card-tool.pages.dev/images/fox17-w320.webp');
+ a.match(img.srcset,/fox17-w160.webp 160w/);
  a.equal(img.loading,'lazy');a.equal(img.crossOrigin,'anonymous');a.equal(img.referrerPolicy,'no-referrer');
- img.handlers.load();a.equal(slot.dataset.loaded,'true');
+ img.handlers.error();a.equal(img.src,'https://accusation-card-tool.pages.dev/images/fox17-w640.webp');
+ a.equal(img.srcset,undefined);img.handlers.load();a.equal(slot.dataset.loaded,'true');
  img.handlers.error();a.deepEqual(host.children,[label]);
- a.equal(await paper.thumbnail(host,{printedId:'fox17',name:'不符卡名'}),false);a.deepEqual(host.children,[label]);
- a.equal(await paper.thumbnail(host,{name:'覆面牌',printedId:null}),false);a.deepEqual(host.children,[label]);
+ assertNoArt('fox25');assertNoArt(null);assertNoArt('fox17/../');assertNoArt('exi19');
+ const cards=vm.runInNewContext(fs.readFileSync('data/catalog.js','utf8')+'\nACC_CARDS;');
+ a.equal(cards.length,213);
+ for(const c of cards)a.equal(paper.thumbnail(new Element('span'),{printedId:c.id,name:c.name}),true,c.id);
+ a.equal(fetches,0);
+ const detail=new Element('article');
+ const pending=paper.append(detail,{printedId:'fox17',name:'神隱之森'},{art:'reveal'});
+ a.equal(flat(detail).find(n=>n.tag==='img').src,'https://accusation-card-tool.pages.dev/images/fox17-w640.webp');
+ a.equal(await pending,false);a.equal(fetches,1);
+ a.ok(flat(detail).some(n=>n.tag==='img')); // Image stays even when card text is unavailable.
+ function assertNoArt(printedId){
+  a.equal(paper.thumbnail(host,{name:'未知',printedId}),false);a.deepEqual(host.children,[label]);
+ }
 });
