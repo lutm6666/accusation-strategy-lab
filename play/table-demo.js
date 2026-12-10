@@ -83,7 +83,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    }
    if(c.type==='ritual'&&c.zone==='field'){
     const tool=globalThis.ACC_RITUAL_PROGRESS;
-    const state=tool?.progress(g,c,globalThis.ACC_CARD_EFFECTS?.ritualConditions?.(c.printedId),prompt);
+    const state=tool?.progress(g,c,globalThis.ACC_RITUAL_CONDITIONS?.(c.printedId),prompt);
     if(state){
      const progressBox=el('details',null,'table-ritual-details');
      progressBox.append(el('summary',state.canEnd?'儀式可執行 · 查看條件':'查看儀式進度'));

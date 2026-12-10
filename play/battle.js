@@ -135,12 +135,8 @@
  showSave();
  if(custom)$('setup-note').textContent='已載入並驗證你的 24 張自訂牌組。';
  else if(!draft)$('setup-note').textContent='不確定選誰？第一局可以用白狐神社對鴉教團。';
- const enable=ok=>{
-  ready=true;$('start').disabled=false;showSave();
-  if(ok===false)$('setup-note').textContent='完整效果資料未載入，本次只顯示摘要。可重新整理再試。';
- };
- if(globalThis.ACC_CARD_EFFECTS?.ready)globalThis.ACC_CARD_EFFECTS.ready.then(enable);
- else enable();
+ // The executable rules are already in ACC_BATTLE. Do not gate start/resume on display data.
+ ready=true;$('start').disabled=false;showSave();
  function card(g,c){
   const item=el('article',null,'battle-card');item.dataset.type=c.type;if(c.sin)item.dataset.sin='true';
   const heading=el('div',c.name,'battle-card-name');
@@ -307,7 +303,7 @@
   const results=el('div');box.append(results);host.append(box);
   function update(){
    results.replaceChildren();if(!hintsOn)return;
-   const result=engine.suggest(g,p,{getConditions:globalThis.ACC_CARD_EFFECTS?.ritualConditions});
+   const result=engine.suggest(g,p,{getConditions:globalThis.ACC_RITUAL_CONDITIONS});
    for(const x of result.paths){
     const entry=el('div',null,'table-hint-path');entry.append(el('strong',x.title),el('p',x.why));results.append(entry);
    }
