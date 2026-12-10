@@ -56,7 +56,7 @@
   catch{$('setup-note').textContent='此自訂牌表不完整或不合法。請回組牌區修正，或用原裝開局。';}
  }
  const named=(g,id)=>g.registry.get(id)?.name??String(id);
- const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols,inspect,showActions});
+ const table=globalThis.ACC_TABLE_DEMO?.renderer({types,named,describe,commit,symbols,inspect,showActions,openZone:openPaperZone});
  const cueSetting=$('cues-enabled'), cueKey='accusation.table-cues.enabled';
  if(cueSetting){
   try{cueSetting.checked=localStorage.getItem(cueKey)!=='false';}catch{}
@@ -69,13 +69,22 @@
  });
  const mobileView=()=>window.matchMedia('(max-width:740px), (max-height:540px) and (pointer:coarse)').matches;
  function closeDialog(name){const modal=$(name);if(modal?.open)modal.close();}
+ function openPaperZone(seat,zone){
+  const dialog=$('paper-zone-dialog'),g=last?.game, label=globalThis.ACC_PAPER_BOARD?.labels[zone];
+  if(!dialog||!g||!label||zone==='deck')return;
+  const cards=g.cardsIn(seat,zone);
+  $('paper-zone-title').textContent=(seat?'電腦':'你')+' · '+label+' '+cards.length+' 張';
+  $('paper-zone-slot').replaceChildren(cards.length?(table?table.row(g,cards):cardList(g,cards)):el('p','這區目前沒有牌','muted'));
+  if(!dialog.open)dialog.showModal();
+ }
+ $('paper-zone-close').addEventListener('click',()=>closeDialog('paper-zone-dialog'));
  function inspect(id){
   const g=last?.game;if(!table||!g?.registry.has(id))return;
   $('card-slot').replaceChildren(table.card(g,g.card(id),{details:true}));
   if(!$('card-dialog').open)$('card-dialog').showModal();
  }
  function showActions(){
-  closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');openDecision();
+  closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');closeDialog('paper-zone-dialog');openDecision();
  }
  function openDecision(){
   if(!table)return;
@@ -163,11 +172,8 @@
   ['手牌 '+get('hand').length,'牌庫 '+get('deck').length,'儀式 '+get('score').length+'／2','星塵 '+g.stardust(seat),'供品 '+get('sacrifice').length].forEach(x=>summary.append(el('span',x)));
   const sig=symbols.map(s=>[s,g.symbols(seat,s)]).filter(([,n])=>n).map(([s,n])=>s+' '+n).join(' · ');
   host.replaceChildren(el('h3',players[seat]+'｜'+label),summary,el('p',sig||'目前沒有場上符號','muted'));
-  host.append(field.length?cardList(g,field):el('p','場上還沒有牌。','muted'));
-  for(const [zone,name] of [['plot','陰謀區'],['discard','棄牌區'],['exile','除外區'],['score','已完成儀式']]){
-   const entries=get(zone);if(!entries.length)continue;
-   const d=el('details',null,'battle-zone');d.append(el('summary',name+' · '+entries.length),cardList(g,entries));host.append(d);
-  }
+  const cards=field.length?cardList(g,field):el('p','場上還沒有牌。','muted');
+  host.append(globalThis.ACC_PAPER_BOARD.make({opponent:seat===1,field:cards,count:z=>get(z).length,onOpen:z=>openPaperZone(seat,z)}));
  }
  function describe(g,e){
   const p=players[e.seat], n=id=>named(g,id);
@@ -474,12 +480,12 @@
  }
  function commit(answer){
   if(!active||!last?.prompt||last?.stopped||$('cue-dialog')?.open)return;
-  closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');
+  closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');closeDialog('paper-zone-dialog');
   commands.push({key:last.prompt.key,answer});
   run();
  }
  function reset(){
-  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');closeDialog('review-dialog');
+  closeDialog('choice-dialog');closeDialog('card-dialog');closeDialog('plot-dialog');closeDialog('discards-dialog');closeDialog('paper-zone-dialog');closeDialog('review-dialog');
   renderEpoch++;active=false;cues?.stop();config=null;last=null;commands=[];table?.reset();
   $('live').hidden=true;$('setup').hidden=false;showSave();$('start').focus();
  }

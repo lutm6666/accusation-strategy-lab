@@ -100,22 +100,25 @@
  }
  function list(cs){
   const out=node('div',null,'cards');
-  for(const c of cs){const b=button(null,()=>inspect(c),'card');globalThis.ACC_PRINTED_CARD.thumbnail(b,c);b.append(node('span',c.name),node('small',describe(c)));out.append(b);}
+  for(const c of cs){const b=button(null,()=>inspect(c),'card');if(c.sin)b.dataset.sin='true';globalThis.ACC_PRINTED_CARD.thumbnail(b,c);b.append(node('span',c.name),node('small',describe(c)));out.append(b);}
   return out;
+ }
+ function openZone(side,key){
+  const zone=view.sides[side][key];
+  $('zone-title').textContent=(side===view.seat?'你':'對手')+' · '+zones[key]+' '+zone.count+' 張';
+  $('zone-cards').replaceChildren(zone.cards.length?list(zone.cards):node('p',zone.count?'此區卡牌未公開':'這區目前沒有牌','counts'));
+  if(!$('zone-view').open)$('zone-view').showModal();
  }
  function board(side){
   const s=view.sides[side], own=side===view.seat,p=node('section',null,'side');
   p.append(node('h2',(own?'你':'對手')+' · '+view.labels[side]),
-   node('p',`手牌 ${s.hand.count}｜牌庫 ${s.deck.count}｜計分 ${s.score.count}`,'counts'));
-  if(s.field.cards.length)p.append(list(s.field.cards));else p.append(node('p','場上無牌','counts'));
+   node('p',`手牌 ${s.hand.count} 張｜計分 ${s.score.count}／2`,'counts'));
+  const field=s.field.cards.length?list(s.field.cards):node('p','場上無牌','counts');
+  const board=globalThis.ACC_PAPER_BOARD.make({opponent:!own,field,count:key=>s[key].count,onOpen:key=>openZone(side,key)});
+  p.append(board);
+  if(s.sacrifice.count)p.append(button('供品 '+s.sacrifice.count+' 張',()=>openZone(side,'sacrifice'),'paper-offerings'));
   if(own)p.append(node('h3','你的手牌'),list(s.hand.cards));
-  const details=node('div',null,'zones');
-  for(const k of ['plot','discard','exile','sacrifice','score']){
-   const d=node('details');d.append(node('summary',zones[k]+' '+s[k].count));
-   if(s[k].cards.length)d.append(list(s[k].cards));else d.append(node('p',s[k].count?'此區卡牌未公開':'此區沒有卡牌','counts'));
-   details.append(d);
-  }
-  p.append(details);return p;
+  return p;
  }
  const reasons={'ritual-count':'完成兩張儀式','empty-deck-ritual-not-executed':'牌庫用盡且未執行儀式','gu-ancestor':'蠱祖降臨','rat-king':'鼠王'};
  function render(){
@@ -192,6 +195,7 @@
  $('decision-hide').addEventListener('click',()=>{dialogHidden=true;drawDecision();});
  $('decision').addEventListener('cancel',()=>{dialogHidden=true;$('decision-open').hidden=false;});
  $('decision-open').addEventListener('click',()=>{dialogHidden=false;drawDecision();});
+ $('zone-close').addEventListener('click',()=>$('zone-view').close());
  $('card-close').addEventListener('click',()=>$('inspect').close());
  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(inviteLink());$('copy').textContent='已複製';}catch{$('invite-out').select();}});
  if(invite&&joinRoom){

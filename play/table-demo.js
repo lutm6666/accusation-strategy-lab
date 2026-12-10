@@ -41,7 +41,7 @@ globalThis.ACC_TABLE_DEMO=(()=>{
  const publicZones=new Set(['field','plot','score','discard','exile']);
  const highlightedEvents=new Set(['sacrifice','play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','turn-start','quick','rebuild','execute']);
  const changingEvents=new Set(['play','attack','counter-reveal','ritual-complete','destroy','exile','attach','clear-sin','guard','deconstruct','quick','rebuild']);
- function renderer({types,named,describe,commit,symbols,inspect,showActions}){
+ function renderer({types,named,describe,commit,symbols,inspect,showActions,openZone}){
   let prompt=null;
   let events=[],recent=new Set(),actions=[],source=null,lastShown=0,guardTargets=[],hasRendered=false,motion=[],cues=[];
   function begin(g,p){
@@ -161,21 +161,10 @@ globalThis.ACC_TABLE_DEMO=(()=>{
    for(const key of symbols){
     const count=g.symbols(seat,key);if(count)totals.append(el('span',key+' '+count,'table-total-symbol'));
    }
-   const field=get('field'),groups=el('div',null,'table-court');
-   for(const [name,pred] of [['信徒',c=>c.type==='follower'],['地點',c=>c.type==='location'],['儀式、教主與附著',c=>!['follower','location'].includes(c.type)]]){
-    const group=el('div',null,'table-zone'), cards=field.filter(pred);
-    group.append(el('h4',name+' · '+cards.length));
-    if(cards.length)group.append(row(g,cards));
-    else group.append(el('p','空位','table-zone-empty'));
-    groups.append(group);
-   }
-   host.replaceChildren(top,totals,groups);
-   const other=el('div',null,'table-other-zones');
-   for(const [zone,name] of [['plot','陰謀區'],...discardZones]){
-    const cards=get(zone);
-    const wrapper=el('details');wrapper.append(el('summary',name+' '+cards.length),cards.length?row(g,cards):el('p','沒有牌','table-zone-empty'));other.append(wrapper);
-   }
-   host.append(other);
+   const cards=get('field');
+   const field=cards.length?row(g,cards):el('p','目前沒有牌','table-zone-empty');
+   const board=globalThis.ACC_PAPER_BOARD.make({opponent:seat===1,field,count:z=>get(z).length,onOpen:z=>openZone(seat,z)});
+   host.replaceChildren(top,totals,board);
   }
   function center(g,p,host){
    const phase=g.stopped?'已停局':g.result?'終局':p?.kind==='mulligan'?'開局調度':p?.label==='accuse'?'等你回應控訴':p?.label==='guard'?'等你選擇駐守地點':p?.kind==='choice'?'效果結算中':'行動階段';
@@ -252,7 +241,9 @@ globalThis.ACC_TABLE_DEMO=(()=>{
      const state=el('span','儀式 '+complete+'／2 · 牌庫 '+g.cardsIn(seat,'deck').length+' · 星塵 '+g.stardust(seat));
      head.append(state);
     }
-    host.replaceChildren(head,list);
+    if(idx===2)host.replaceChildren(head,list);
+    else host.replaceChildren(head,globalThis.ACC_PAPER_BOARD.make({opponent:seat===1,field:list,
+     count:z=>g.cardsIn(seat,z).length,onOpen:z=>openZone(seat,z)}));
     const arrival=idx===2?null:motion.findLast(x=>x.lands&&x.seat===seat&&cards.some(c=>c.id===x.id));
     if(arrival)offsets[idx]=Math.floor(cards.findIndex(c=>c.id===arrival.id)/4);
     tiles(g,cards,list,idx);

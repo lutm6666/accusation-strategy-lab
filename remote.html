@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#111722"><title>雙人遠端對戰｜控訴研究所</title><link rel="stylesheet" href="remote/room.css?v=choice-art-1"><link rel="stylesheet" href="play/printed-card.css?v=art-2">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#111722"><title>雙人遠端對戰｜控訴研究所</title><link rel="stylesheet" href="remote/room.css?v=paper-board-1"><link rel="stylesheet" href="play/printed-card.css?v=art-2">
+<link rel="stylesheet" href="play/paper-board.css?v=1">
 </head>
 <body><header><a href="https://lutm6666.github.io/accusation-strategy-lab/">控訴研究所</a><span>雙人遠端 · 測試版</span></header>
 <main>
@@ -26,5 +27,7 @@
  <button class="fixed primary" id="decision-open" hidden>返回我的選擇</button>
  <dialog id="inspect"><div class="dialog-head"><h2 id="card-title"></h2><button id="card-close" type="button">關閉卡牌</button></div><div id="card-effects"></div></dialog>
  <dialog id="play-preview" aria-labelledby="preview-title"><div class="dialog-head"><h2 id="preview-title"></h2><button id="preview-skip" type="button">略過展示</button></div><div id="preview-card"></div></dialog>
- <script src="data/effects.js" defer></script><script src="play/printed-card.js?v=art-2" defer></script><script src="remote/room.js?v=choice-art-1" defer></script>
+ <dialog id="zone-view" aria-labelledby="zone-title"><div class="dialog-head"><h2 id="zone-title"></h2><button id="zone-close" type="button">關閉</button></div><div id="zone-cards"></div></dialog>
+ <script src="play/paper-board.js?v=1" defer></script>
+ <script src="data/effects.js" defer></script><script src="play/printed-card.js?v=art-2" defer></script><script src="remote/room.js?v=paper-board-1" defer></script>
 </body></html>

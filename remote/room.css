@@ -16,3 +16,8 @@
 .remote-mulligan-grid .pick-line button { --card-thumb-width:clamp(3rem,10dvh,6.4rem); min-width:0; text-align:center; padding:.25rem; overflow-wrap:anywhere; }
 .pick-line:not(.remote-mulligan-grid .pick-line) button:has(.printed-card-thumb) { --card-thumb-width:2rem; display:flex; align-items:center; gap:.45rem; }
 .pick-line:not(.remote-mulligan-grid .pick-line) button > .printed-card-thumb { margin:0; }
+
+/* The facing player sits above, including in a wide browser. */
+.table{grid-template-columns:minmax(0,1fr)}
+.paper-board .cards{padding-inline:.15rem}
+.paper-offerings{margin-top:.42rem;font-size:.85rem}

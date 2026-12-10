@@ -1,0 +1,34 @@
+/* Slot labels and positions follow the paper rulebook, not an additional rules layer. */
+.paper-board{--rail:clamp(2.75rem,8vw,4.4rem);--mat-edge:#97737c;--mat-paper:#35282f;--slot:#292028;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);gap:.35rem;min-width:0;padding:.38rem;border:1px solid var(--mat-edge);border-radius:.56rem;background:var(--mat-paper)}
+.paper-board[data-paper-side=player]{--mat-edge:#668f75;--mat-paper:#26382f;--slot:#1f2c25}
+.paper-rail{display:flex;flex-direction:column;justify-content:space-between;gap:.2rem;min-width:0}
+.paper-board .paper-zone{width:100%;min-width:0;min-height:2.65rem;padding:.16rem .06rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;border:1px solid var(--mat-edge);border-radius:.32rem;background:var(--slot);color:#f9edf1;line-height:1.1;text-align:center;font-size:clamp(.66rem,1.8vw,.77rem);overflow-wrap:anywhere}
+.paper-zone-count{font-variant-numeric:tabular-nums;font-size:1.04em}
+.paper-board .paper-zone[data-paper-zone=deck]{background:repeating-linear-gradient(135deg,#191b24 0 5px,#252632 5px 10px);box-shadow:inset 0 0 0 2px #151419;min-height:3.2rem}
+.paper-field{min-width:0;border:1px solid var(--mat-edge);border-radius:.35rem;background:#15151bc0;padding:.25rem;display:flex;flex-direction:column;justify-content:flex-start;gap:.2rem}
+.paper-field-label{color:#d9c9cf;font-size:.71rem;line-height:1.1;text-align:center}
+.paper-board[data-paper-side=player] .paper-field-label{order:1;margin-top:auto}
+.paper-board[data-paper-side=opponent] .paper-field{justify-content:space-between}
+.paper-board .table-rail,.paper-board .cards{min-width:0}
+.paper-board .paper-field .battle-cards{margin:.15rem 0;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(6rem,33%,8.5rem);overflow-x:auto}
+.paper-zone-dialog{width:min(44rem,calc(100% - 18px));max-height:90dvh;overflow:auto;color:#fbf1f5;background:#241e29;border:1px solid #9a788d;border-radius:.65rem}
+.paper-zone-dialog::backdrop{background:#100d16ba}
+.paper-zone-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.paper-zone-dialog-header button{min-height:44px}
+@media(max-width:740px),(max-height:540px) and (pointer:coarse){
+ .table-mobile .paper-board{--rail:2.75rem;gap:.17rem;padding:.18rem}
+ .table-mobile .paper-field{gap:.12rem;padding:.12rem}
+ .table-mobile .paper-field-label{font-size:.63rem}
+ .table-mobile .paper-board .paper-zone{min-height:2.5rem;padding:.09rem 0;line-height:1}
+ .table-mobile .paper-board .paper-zone[data-paper-zone=deck]{min-height:2.4rem}
+ .table-mobile .paper-board .table-mobile-card{--card-thumb-width:clamp(1.65rem,6.4dvh,3.2rem)}
+ .table-mobile .paper-board .table-mobile-list{gap:.12rem}
+ .table-mobile .paper-board .table-mobile-tiles{gap:.1rem}
+}
+@media(max-height:550px) and (pointer:coarse){
+ .table-mobile .paper-board .paper-zone{min-height:1.32rem}
+ .table-mobile .paper-board .paper-zone[data-paper-zone=deck]{min-height:1.6rem}
+}
+/* Paper cards turn sideways when sinful. Only the face rotates; labels stay readable. */
+.paper-field [data-sin=true] .printed-card-thumb[data-loaded=true]{position:relative;aspect-ratio:893 / 640}
+.paper-field [data-sin=true] .printed-card-thumb[data-loaded=true] img{position:absolute;top:50%;left:50%;width:71.67%;height:auto;aspect-ratio:640 / 893;transform:translate(-50%,-50%) rotate(90deg)}

@@ -108,6 +108,9 @@ test('built Worker exposes only intended assets and API, without a browser-acces
   a.match(page.headers.get('Content-Security-Policy'),/connect-src 'self' https:\/\/accusation-card-tool\.pages\.dev/);
   a.match(page.headers.get('Content-Security-Policy'),/img-src 'self' https:\/\/accusation-card-tool\.pages\.dev/);
   a.match(html,/id="play-preview"/);
+  a.match(html,/play\/paper-board.js/);
+  a.equal((await get('/play/paper-board.css')).status,200);
+  a.match(ui,/ACC_PAPER_BOARD.make/);
   a.match(ui,/art:'reveal'/);
   a.match(ui,/ACC_PRINTED_CARD\.thumbnail\(b,c\)/);
   a.match(ui,/查看完整卡文與裁定/);
