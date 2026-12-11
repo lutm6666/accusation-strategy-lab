@@ -5,7 +5,7 @@
   if(!data||data.version!==1||!Array.isArray(data.commands)||data.commands.length>maxSteps||
    !Number.isFinite(data.savedAt)||!data.config||!Number.isInteger(data.config.seed)||data.config.seed<0||data.config.seed>0xffffffff||
    typeof data.config.player!=='string'||typeof data.config.opponent!=='string'||
-   ![0,1].includes(data.config.first)||!['basic','resource','tabletop'].includes(data.config.level))return false;
+   ![0,1].includes(data.config.first)||!['basic','resource','tabletop','tabletop2'].includes(data.config.level))return false;
   if(data.draft!=null&&(!Array.isArray(data.draft.ids)||typeof data.draft.key!=='string'||data.draft.ids.length>48))return false;
   return data.commands.every(c=>c&&typeof c.key==='string'&&c.key.length<500&&
    (typeof c.answer==='number'||Array.isArray(c.answer)&&c.answer.length<=48||

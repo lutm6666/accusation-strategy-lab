@@ -21,7 +21,7 @@
       <label>你的牌組<select id="battle-player"></select></label>
       <label>電腦牌組<select id="battle-opponent"></select></label>
       <label>先後手<select id="battle-first"><option value="0">我先手</option><option value="1">電腦先手</option><option value="random">隨機</option></select></label>
-      <label>電腦策略<select id="battle-level"><option value="tabletop" selected>教團戰術（優先儀式）</option><option value="basic">通用練習</option><option value="resource">舊版教團策略</option></select></label>
+      <label>電腦策略<select id="battle-level"><option value="tabletop2" selected>教團戰術（優先儀式）</option><option value="basic">通用練習</option><option value="resource">舊版教團策略</option></select></label>
     </div>
     <details><summary>固定洗牌種子（選填）</summary><label class="seed-label">0–4294967295<input id="battle-seed" type="number" min="0" max="4294967295" step="1" placeholder="隨機"></label></details>
     <div class="actions"><button type="button" class="primary" id="battle-resume" hidden>繼續上一局</button><button type="submit" class="primary" id="battle-start" disabled>開始對戰</button><a href="index.html#deck" class="ghost">組自己的牌</a></div>
@@ -58,8 +58,8 @@
 </main>
 <script src="data/effects.js" defer></script>
 <script src="play/printed-card.js?v=art-speed-1" defer></script>
-<script src="play/engine.bundle.js?v=rulings-1" defer></script>
-<script src="play/match-save.js?v=tabletop-1" defer></script>
+<script src="play/engine.bundle.js?v=tabletop-2" defer></script>
+<script src="play/match-save.js?v=tabletop-2" defer></script>
 <script src="play/stop-report.js?v=rulings-1" defer></script>
 <script src="play/paper-board.js?v=1" defer></script>
 <script src="play/battle.js?v=quick-start-1" defer></script>
