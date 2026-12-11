@@ -1,0 +1,77 @@
+{
+  "seedStart": 52180,
+  "seedLast": 52203,
+  "group": "curated",
+  "byDeck": {
+    "grid-fox-cro": {
+      "baseline": {
+        "wins": 35,
+        "losses": 13,
+        "stops": 0,
+        "attempts": 90,
+        "completed": 74
+      },
+      "candidate": {
+        "wins": 36,
+        "losses": 12,
+        "stops": 0,
+        "attempts": 116,
+        "completed": 77
+      }
+    },
+    "asylum-moth": {
+      "baseline": {
+        "wins": 30,
+        "losses": 18,
+        "stops": 0,
+        "attempts": 151,
+        "completed": 55
+      },
+      "candidate": {
+        "wins": 40,
+        "losses": 8,
+        "stops": 0,
+        "attempts": 210,
+        "completed": 79
+      }
+    },
+    "grid-dor-cen": {
+      "baseline": {
+        "wins": 39,
+        "losses": 9,
+        "stops": 0,
+        "attempts": 174,
+        "completed": 82
+      },
+      "candidate": {
+        "wins": 39,
+        "losses": 9,
+        "stops": 0,
+        "attempts": 174,
+        "completed": 82
+      }
+    },
+    "grid-vir-mot": {
+      "baseline": {
+        "wins": 14,
+        "losses": 34,
+        "stops": 0,
+        "attempts": 13,
+        "completed": 4
+      },
+      "candidate": {
+        "wins": 14,
+        "losses": 34,
+        "stops": 0,
+        "attempts": 13,
+        "completed": 4
+      }
+    }
+  },
+  "comparison": {
+    "gains": 16,
+    "losses": 5,
+    "unchanged": 171,
+    "incomplete": 0
+  }
+}

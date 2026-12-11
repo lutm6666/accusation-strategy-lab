@@ -7,7 +7,8 @@ const basic=require('../duel/policy.cjs'),resource=require('../duel/replication-
 const tabletop=require('../duel/tabletop-policy.cjs');
 const tabletop2=require('../duel/tabletop-purpose-policy.cjs');
 const tabletop3=require('../duel/tabletop-combo-policy.cjs');
-const policies=Object.freeze({basic,resource,tabletop,tabletop2,tabletop3});
+const tabletop4=require('../duel/tabletop-tactics-policy.cjs');
+const policies=Object.freeze({basic,resource,tabletop,tabletop2,tabletop3,tabletop4});
 const factions=Object.freeze(Object.fromEntries(Object.keys(catalogs).filter(k=>k!=='exi').map(k=>[k,catalogs[k][0].faction])));
 const curated={
  'grid-dor-cen':'門教團＋紫靈山',

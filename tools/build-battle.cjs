@@ -12,7 +12,7 @@ const invariantModule=`
 function slim(id,value){
  if(/^data\/card-rules\/[a-z]{3}\.json$/.test(id))return value.map(row=>{
   const {cardTextStatus,notes,rulings,reviewStatus,effects,...runtime}=row;
-  return {...runtime,effects:effects.map(e=>({kind:e.kind}))};
+  return {...runtime,effects:effects.map(e=>e.kind==='ritual'?{kind:e.kind,conditions:e.conditions}:{kind:e.kind})};
  });
  if(id==='data/pairings.json')return {
   pairs:value.pairs.map(({key,supportIds})=>({key,supportIds})),

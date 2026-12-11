@@ -1,0 +1,141 @@
+{
+  "seedStart": 38410,
+  "seedLast": 38441,
+  "group": "prebuilt",
+  "byDeck": {
+    "fox": {
+      "baseline": {
+        "wins": 40,
+        "losses": 24,
+        "stops": 0,
+        "attempts": 132,
+        "completed": 90
+      },
+      "candidate": {
+        "wins": 49,
+        "losses": 15,
+        "stops": 0,
+        "attempts": 184,
+        "completed": 99
+      }
+    },
+    "cro": {
+      "baseline": {
+        "wins": 32,
+        "losses": 32,
+        "stops": 0,
+        "attempts": 222,
+        "completed": 61
+      },
+      "candidate": {
+        "wins": 32,
+        "losses": 32,
+        "stops": 0,
+        "attempts": 239,
+        "completed": 63
+      }
+    },
+    "dor": {
+      "baseline": {
+        "wins": 42,
+        "losses": 22,
+        "stops": 0,
+        "attempts": 146,
+        "completed": 81
+      },
+      "candidate": {
+        "wins": 42,
+        "losses": 22,
+        "stops": 0,
+        "attempts": 146,
+        "completed": 81
+      }
+    },
+    "asy": {
+      "baseline": {
+        "wins": 41,
+        "losses": 23,
+        "stops": 0,
+        "attempts": 226,
+        "completed": 72
+      },
+      "candidate": {
+        "wins": 43,
+        "losses": 21,
+        "stops": 0,
+        "attempts": 257,
+        "completed": 81
+      }
+    },
+    "mot": {
+      "baseline": {
+        "wins": 30,
+        "losses": 34,
+        "stops": 0,
+        "attempts": 145,
+        "completed": 43
+      },
+      "candidate": {
+        "wins": 30,
+        "losses": 34,
+        "stops": 0,
+        "attempts": 145,
+        "completed": 43
+      }
+    },
+    "kit": {
+      "baseline": {
+        "wins": 37,
+        "losses": 27,
+        "stops": 0,
+        "attempts": 129,
+        "completed": 77
+      },
+      "candidate": {
+        "wins": 37,
+        "losses": 27,
+        "stops": 0,
+        "attempts": 133,
+        "completed": 77
+      }
+    },
+    "vir": {
+      "baseline": {
+        "wins": 16,
+        "losses": 48,
+        "stops": 0,
+        "attempts": 65,
+        "completed": 34
+      },
+      "candidate": {
+        "wins": 16,
+        "losses": 48,
+        "stops": 0,
+        "attempts": 65,
+        "completed": 34
+      }
+    },
+    "cen": {
+      "baseline": {
+        "wins": 29,
+        "losses": 35,
+        "stops": 0,
+        "attempts": 44,
+        "completed": 16
+      },
+      "candidate": {
+        "wins": 29,
+        "losses": 35,
+        "stops": 0,
+        "attempts": 44,
+        "completed": 16
+      }
+    }
+  },
+  "comparison": {
+    "gains": 26,
+    "losses": 15,
+    "unchanged": 471,
+    "incomplete": 0
+  }
+}

@@ -28,10 +28,10 @@ test('filters Crow and Fox effects only when public conditions cannot produce th
  guard=9;a.equal(policy.isPublicNoOp(g,0,loc),false);
  a.equal(policy.isPublicNoOp(g,0,{kind:'play',id:site.id}),false);
 });
-test('same-seed old and new policies run with unchanged legality, and all three save versions load',()=>{
+test('same-seed old and new policies run with unchanged legality, and all tabletop save versions load',()=>{
  const cfg={seed:3099533447,first:0,player:'fox',opponent:'cro'};
  const pilot=require('../duel/policy.cjs');
- for(const level of ['tabletop','tabletop2','tabletop3']){
+ for(const level of ['tabletop','tabletop2','tabletop3','tabletop4']){
   const config={...cfg,level};
   const {game,stopped}=session(config,[],{humanPilot:pilot});
   a.ok(game.result);a.equal(stopped,null);

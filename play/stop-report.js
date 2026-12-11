@@ -36,7 +36,7 @@
   const records=[
    ['原因',reason],['涉及卡牌',cards.join('、')||(ids.length?'沒有可公開的相關卡牌':'引擎未提供單一卡牌')],
    ['時機','第 '+turn+' 回合 · '+(active===0?'你的回合':active===1?'電腦回合':'開局')+' · '+stage],
-   ['種子碼',String(config.seed)],['對戰設定',labels.filter(Boolean).join(' vs ')+' · '+(config.first===0?'你先手':'電腦先手')+' · '+({basic:'通用練習',resource:'舊版教團策略',tabletop:'教團戰術',tabletop2:'教團戰術（第 2 版）',tabletop3:'教團戰術（第 3 版）'}[config.level]??'未指定策略')],
+   ['種子碼',String(config.seed)],['對戰設定',labels.filter(Boolean).join(' vs ')+' · '+(config.first===0?'你先手':'電腦先手')+' · '+({basic:'通用練習',resource:'舊版教團策略',tabletop:'教團戰術',tabletop2:'教團戰術（第 2 版）',tabletop3:'教團戰術（第 3 版）',tabletop4:'進階教團戰術（儀式與攻防）'}[config.level]??'未指定策略')],
    ['玩家操作數',String(commandCount)]
   ];
   return {kind:stopped.kind,records,report:['《控訴》1v1 停局回報',...records.map(([k,v])=>k+'：'+v),'種子碼可重現牌序；重現停局也需要相同的玩家操作。'].join('\n')};
