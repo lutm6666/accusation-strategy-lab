@@ -1,11 +1,16 @@
 'use strict';
-const cards=ACC_CARDS, effects=ACC_EFFECTS, guides=ACC_GUIDES, names=guides.map(g=>g[0]), byId=new Map(cards.map(c=>[c.id,c]));
+const cards=typeof ACC_CARDS === "undefined" ? [] : ACC_CARDS, effects=typeof ACC_EFFECTS === "undefined" ? {} : ACC_EFFECTS, guides=typeof ACC_GUIDES === "undefined" ? [] : ACC_GUIDES, names=guides.map(g=>g[0]), byId=new Map(cards.map(c=>[c.id,c]));
 const $=s=>document.querySelector(s), element=(t,s,c)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;if(c)n.className=c;return n;};
 const append=(p,...ch)=>{p.append(...ch);return p;};
 const opts=(s,list,all)=>{if(all)s.add(new Option('不限',''));list.forEach(x=>s.add(new Option(x,x)));};
 function go(id){document.getElementById(id)?.scrollIntoView();}
+if ($('#card-list')) {
 const f=$('#faction-filter'), type=$('#type-filter'), search=$('#search'), list=$('#card-list');
 opts(f,[...names,'放逐者'],true);
+const query=new URLSearchParams(location.search);
+const faction=query.get('faction');
+if ([...names,'放逐者'].includes(faction)) f.value=faction;
+search.value=query.get('q') ?? '';
 const norm=v=>v.normalize('NFKC').toLowerCase().trim();
 function renderCards(){
  const q=norm(search.value), out=cards.filter(c=>(!f.value||c.faction===f.value)&&(!type.value||c.type===type.value)&&(!q||norm([c.name,c.id,c.faction,c.type,...c.symbols,c.locationType ?? '',effects[c.id] ?? ''].join(' ')).includes(q)));
@@ -26,20 +31,28 @@ function renderCards(){
  }));
 }
 [f,type].forEach(n=>n.addEventListener('change',renderCards));search.addEventListener('input',renderCards);renderCards();
-function filterCards(faction,searchTerm=''){f.value=faction;type.value='';search.value=searchTerm;renderCards();location.hash='cards';go('cards');}
-guides.forEach(([name,box,role,opening,mid,pit,key,pace,gamePlan],i)=>{
+}
+function cardHref(faction,id){
+ const query=new URLSearchParams({faction});
+ if (id) query.set('q',id);
+ return 'cards.html?'+query;
+}
+if ($('#faction-list')) guides.forEach(([name,box,role,opening,mid,pit,key,pace,gamePlan],i)=>{
  const a=element('article',undefined,'faction');
  const linkList=element('div',undefined,'actions key-links');
- for(const id of key){const b=element('button',byId.get(id).name,'chip');b.addEventListener('click',()=>filterCards(name,id));linkList.append(b);}
- const all=element('button','看教團 24 張 →','ghost');all.addEventListener('click',()=>filterCards(name));
+ for(const id of key){const b=element('a',byId.get(id).name,'chip ghost');b.href=cardHref(name,id);linkList.append(b);}
+ const all=element('a','看教團 24 張 →','ghost');all.href=cardHref(name);
  const desc=(label,str)=>append(element('p'),element('strong',label+'｜'),document.createTextNode(str));
  append(a,element('small',String(i+1).padStart(2,'0')+' / '+box),element('h3',name),element('span',pace+' · '+role,'badge'),append(element('div',undefined,'faction-plan'),element('h4','主要遊戲方向'),element('p',gamePlan)),desc('開局',opening),desc('轉線',mid),desc('陷阱',pit),linkList,all);
  $('#faction-list').append(a);
 });
 
+if ($('#deck-pool')) {
 const main=$('#main-faction'), sub=$('#sub-faction'), status=$('#deck-status'), pool=$('#deck-pool'), output=$('#deck-output');
 opts(main,names);opts(sub,names);main.value='白狐神社';sub.value='鴉教團';
 let picked=new Map();
+const draftKey='acc-strategy-deck-draft-v1';
+function saveDraft(){try{sessionStorage.setItem(draftKey,JSON.stringify({main:main.value,sub:sub.value,picked:[...picked]}));return true;}catch{return false;}}
 const fixed=c=>c.type==='儀式'||c.type==='教主';
 const neutral=c=>c.faction==='放逐者';
 const limits={main:12,sub:8};
@@ -76,6 +89,7 @@ function renderDeckFeedback(current){
 }
 function update(){
  const current=state(), {must,m,s,valid}=current;
+ saveDraft();
  const nm=m.filter(neutral).length,ns=s.filter(neutral).length;
  status.textContent=(valid?'✓ 構築條件通過。':'尚未完成。')+' 固定 '+must.length+'｜主要 '+m.length+'/12（放逐者 '+nm+'）｜附屬 '+s.length+'/8（放逐者 '+ns+'）｜共 '+(must.length+m.length+s.length)+'/24';
  renderDeckFeedback(current);
@@ -124,8 +138,27 @@ for(const p of allPresets){
  $('#presets').append(append(element('article'),element('span',p.main+' × '+p.sub,'badge'),element('h3',p.title),element('p',p.hint),btn));
 }
 status.tabIndex=-1;
-const requestedPreset=allPresets.find(p=>p.title===new URLSearchParams(location.search).get('deck'));
-if(requestedPreset)loadPreset(requestedPreset);else drawPool();
+const presetName=new URLSearchParams(location.search).get('deck');
+const requestedPreset=history.state?.loadedDeck===presetName ? undefined : allPresets.find(p=>p.title===presetName);
+function restoreDraft(){
+ try{
+  const d=JSON.parse(sessionStorage.getItem(draftKey));
+  if (!d || !names.includes(d.main)||!names.includes(d.sub)||d.main===d.sub||!Array.isArray(d.picked)) return;
+  const draft=new Map();
+  const used={main:0,sub:0};
+  for (const [id,side] of d.picked){
+   if (side!=='main'&&side!=='sub') return;
+   const c=byId.get(id);
+   if(!c||fixed(c)||draft.has(id)||(!neutral(c)&&c.faction!==d[side])||++used[side]>limits[side]) return;
+   draft.set(id,side);
+  }
+  main.value=d.main;sub.value=d.sub;picked=draft;
+ }catch{}
+}
+if(requestedPreset){
+ loadPreset(requestedPreset);
+ if (saveDraft()) history.replaceState({...history.state,loadedDeck:presetName},'');
+}else{restoreDraft();drawPool();}
 $('#deck-copy').addEventListener('click',()=>{const {must,m,s,valid}=state();if(!valid)return;output.value=[main.value+' × '+sub.value+'｜24 張','【教主與儀式】',...must.map(c=>c.name),'【主要教團】',...m.map(c=>c.name+(neutral(c)?'（放逐者）':'')),'【附屬教團】',...s.map(c=>c.name+(neutral(c)?'（放逐者）':''))].join('\n');output.focus();output.select();});
 
 // The deck contains only public card IDs; the fragment keeps it out of HTTP requests.
@@ -149,5 +182,6 @@ function refreshProb(){
  $('#prob-miss').textContent=v?'此條件完全沒抽到：'+(v.none*100).toFixed(1)+'%':'張數不得超過牌堆；最低抽中數須為正整數。';
 }
 document.querySelectorAll('.stats input').forEach(x=>x.addEventListener('input',refreshProb));refreshProb();
+}
 const responses={right:'可以。聲量 5 達到災厄門檻；這會擋住儀式效果，而不是把儀式牌直接移出場。',wrong:'不能合併。一次控訴只能由一名信徒達到災厄門檻。',pass:'規則允許不控訴，但這題的對手成功結算就會取得第二分。沒有其他阻擋方式時，應該用聲量 5。'};
 document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{$('#quiz-result').textContent=responses[b.dataset.answer];document.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));

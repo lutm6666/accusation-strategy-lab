@@ -55,13 +55,13 @@ read('data/pairings.json').then(data=>{
   get('study-pairs').replaceChildren(...rows.map(p=>{
    const support=E('div',undefined,'actions');
    p.supportIds.forEach(id=>support.append(link(cardId.get(id).name,'research.html?card='+id)));
-   const recipe=p.deckIds.length?link('載入牌組：'+p.deckIds.join('、'),'index.html?deck='+encodeURIComponent(p.deckIds[0])+'#deck'):E('p','這組有方向假說，未列完整樣本牌表。','muted');
+   const recipe=p.deckIds.length?link('載入牌組：'+p.deckIds.join('、'),'deck.html?deck='+encodeURIComponent(p.deckIds[0])):E('p','這組有方向假說，未列完整樣本牌表。','muted');
    return add(E('article',undefined,'faction'),E('h3',p.main+' × '+p.sub),E('p',p.hypothesis),E('p','取捨：'+p.tradeoff,'muted'),support,recipe);
   }));
  };
  const renderBench=()=>{
   const goal=get('bench-goal').value;
-  get('bench-body').replaceChildren(...data.decks.map(d=>add(E('tr'),add(E('th'),link(d.main+' × '+d.sub+'｜'+d.title,'index.html?deck='+encodeURIComponent(d.title)+'#deck')),E('td',percent(d.opening.original[goal].amongInitial3)),E('td',percent(d.opening.custom[goal].amongInitial3)))));
+  get('bench-body').replaceChildren(...data.decks.map(d=>add(E('tr'),add(E('th'),link(d.main+' × '+d.sub+'｜'+d.title,'deck.html?deck='+encodeURIComponent(d.title))),E('td',percent(d.opening.original[goal].amongInitial3)),E('td',percent(d.opening.custom[goal].amongInitial3)))));
  };
  main.addEventListener('change',renderPairs);sub.addEventListener('change',renderPairs);get('bench-goal').addEventListener('change',renderBench);
  renderPairs();renderBench();

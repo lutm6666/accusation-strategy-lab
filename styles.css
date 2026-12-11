@@ -34,3 +34,13 @@
 .rule-card-face > .printed-card-thumb[data-loaded="true"] ~ .rule-card-fallback {
  position:absolute; clip-path:inset(50%); inline-size:1px; block-size:1px; overflow:hidden;
 }
+
+/* Primary destinations are pages; each has a visible active link. */
+.top nav a[aria-current="page"]{border-color:var(--rose);color:var(--rose);background:#ffadb912}
+.guide-page>section:first-child{padding-top:clamp(1.4rem,4vw,3rem)}
+.guide-page h1{font-size:clamp(1.85rem,5vw,3.3rem);letter-spacing:-.035em;line-height:1.2}
+.home-links h2{margin-bottom:1rem}.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.home-link{display:grid;gap:.15rem;color:var(--text);text-decoration:none}
+.home-link:hover{border-color:var(--rose)}.home-link strong{color:var(--rose)}.home-link span{color:var(--muted);font-size:.9rem}
+.research-sections{margin-top:1.3rem}.research-sections a{border-color:var(--line)}
+@media(max-width:420px){.home-grid{grid-template-columns:1fr}}

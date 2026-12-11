@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><title>控訴研究所｜卡牌規則與構築研究</title><link rel="stylesheet" href="styles.css?v=rule-view-1"><link rel="stylesheet" href="play/printed-card.css?v=art-speed-1"><link rel="preconnect" href="https://accusation-card-tool.pages.dev" crossorigin>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141218"><title>控訴研究所｜卡牌規則與構築研究</title><link rel="stylesheet" href="styles.css?v=pages-1"><link rel="stylesheet" href="play/printed-card.css?v=art-speed-1"><link rel="preconnect" href="https://accusation-card-tool.pages.dev" crossorigin>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="研究導覽"><a href="#cards-data">卡牌資料</a><a href="#combinations">主副搭配</a><a href="#benchmark">開局比較</a><a href="index.html#deck">組牌</a><a href="battle.html">電腦對戰</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="learn.html">新手教學</a><a href="factions.html">八教團</a><a href="cards.html">查卡</a><a href="deck.html">組牌</a><a href="research.html" aria-current="page">研究資料</a><a href="battle.html">電腦對戰</a><a href="https://accusation-duel-1v1.lutm6666.chatgpt.site/">雙人對戰</a></nav></div></header>
 <main class="wrap">
 <section class="hero study-hero"><div><p class="eyebrow">RESEARCH / 研究資料</p><h1>先讀懂規則，<br><em>再比較牌組。</em></h1><p class="lede">213 張卡牌的圖文與裁定 · 56 組有方向的搭配 · 11 副可載入的牌表。</p><p>在這裡核對原卡面、數值和裁定。開局機率不是對戰勝率。</p></div><div class="sigil" aria-hidden="true"><span>研</span><i>Ⅷ</i></div></section>
+<nav class="research-sections" aria-label="研究章節"><a href="#cards-data">卡牌資料</a><a href="#combinations">主副搭配</a><a href="#benchmark">開局比較</a></nav>
 <section id="cards-data"><p class="eyebrow">01 / CARD RULES</p><h2>效果與裁定資料</h2>
 <p class="intro">儀式一定要分清符號、信徒數和其他條件。這裡可查看原版卡面與相關裁定；未確認的情況不自行推定。</p>
 <div class="filters"><label>卡名／卡號 <input id="rule-search" type="search" placeholder="例如：稻魂祭、fox03"></label><label>類別 <select id="rule-type"><option value="">全部</option><option>儀式</option><option>教主</option><option>信徒</option><option>魔法</option><option>地點</option></select></label></div>
@@ -20,10 +21,10 @@
 </div><p><a href="research/mechanics.json">下載機制 JSON</a></p>
 </section>
 <section id="combinations"><p class="eyebrow">02 / DECK PAIRINGS</p><h2>56 組主副教團搭配</h2><p class="intro">交換主副就會更換教主、儀式和牌組額度。每組都有三張副教團支援牌、一條具體連動和一項代價；無法用這張表直接排名強弱。</p>
-<div class="filters"><label>主要教團 <select id="study-main"></select></label><label>附屬教團 <select id="study-sub"></select></label></div><p id="pair-count" aria-live="polite"></p><div id="study-pairs" class="faction-grid"></div><p><a href="data/pairings.json">下載搭配與牌表 JSON</a> · <a href="index.html#deck">到組牌室載入牌表</a></p></section>
+<div class="filters"><label>主要教團 <select id="study-main"></select></label><label>附屬教團 <select id="study-sub"></select></label></div><p id="pair-count" aria-live="polite"></p><div id="study-pairs" class="faction-grid"></div><p><a href="data/pairings.json">下載搭配與牌表 JSON</a> · <a href="deck.html">到組牌室載入牌表</a></p></section>
 <section id="benchmark"><p class="eyebrow">03 / OPENING BENCHMARK</p><h2>原裝預組 vs. 自訂：先比起手</h2><p class="intro">比較同一個主教團原裝與自訂版，從 20 張一般牌隨機抽 3 張，只看調度前。教主和儀式不計入隨機牌池，未處理開局特效、敵方行動與勝負。</p>
 <div class="filters"><label>比較目標 <select id="bench-goal"><option value="followerAndLocation">至少一張信徒＋一張地點</option><option value="location">至少一張地點</option><option value="bridge">至少一張橋</option><option value="voice3">至少一張印刷聲量 3 以上的信徒</option><option value="nature">至少一張自然牌</option><option value="medicine">至少一張醫藥牌</option><option value="knowledge">至少一張知識牌</option><option value="alchemy">至少一張煉金牌</option><option value="ash">至少一張灰燼牌</option><option value="taboo">至少一張禁忌牌</option><option value="wither">至少一張凋零牌</option></select></label></div>
 <div class="study-table"><table><caption>11 副牌的精確抽牌機率，不是勝率</caption><thead><tr><th>配對</th><th>原裝</th><th>自訂</th></tr></thead><tbody id="bench-body"></tbody></table></div>
 <article class="panel"><h3>尚無完整對戰勝率</h3><p>完整規則引擎、決策策略與回歸案例尚未驗證。包含未確認裁定的局會明示未決，不把抽牌結果、無法判定的局或理論分析假裝成勝率。</p></article></section>
 </main><footer class="wrap">控訴研究所 · 非官方規則研究 · <a href="https://github.com/lutm6666/accusation-strategy-lab">GitHub</a></footer>
-<script src="data/catalog.js"></script><script src="data/effects.js"></script><script src="play/printed-card.js?v=art-speed-1"></script><script src="research.js?v=rule-view-speed-1"></script></body></html>
+<script src="data/catalog.js"></script><script src="data/effects.js"></script><script src="play/printed-card.js?v=art-speed-1"></script><script src="research.js?v=pages-1"></script></body></html>

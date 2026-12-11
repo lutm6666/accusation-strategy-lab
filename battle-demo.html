@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141218">
 <title>牌桌 Demo｜控訴研究所</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=pages-1">
 <link rel="stylesheet" href="play/battle.css?v=choice-art-1">
 <link rel="stylesheet" href="play/table-demo.css?v=card-facts-1">
 <link rel="stylesheet" href="play/printed-card.css?v=card-face-1">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://accusation-card-tool.pages.dev" crossorigin>
 </head>
 <body class="table-demo">
-<header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="index.html#learn">新手教學</a><a href="index.html#deck">組牌</a><a href="research.html">研究資料</a><a href="battle.html">原對戰頁</a><a href="battle-demo.html" aria-current="page">牌桌 Demo</a><a href="https://accusation-duel-1v1.lutm6666.chatgpt.site/">雙人對戰</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a href="index.html" class="brand"><b>控</b><span>控訴研究所<small>ACCUSATION STRATEGY LAB</small></span></a><nav aria-label="主要導覽"><a href="learn.html">新手教學</a><a href="factions.html">八教團</a><a href="cards.html">查卡</a><a href="deck.html">組牌</a><a href="research.html">研究資料</a><a href="battle.html">電腦對戰</a><a href="battle-demo.html" aria-current="page">牌桌 Demo</a><a href="https://accusation-duel-1v1.lutm6666.chatgpt.site/">雙人對戰</a></nav></div></header>
 <main class="wrap battle">
   <div class="battle-intro"><p class="eyebrow">牌桌 Demo · 單人練習</p><h1>把牌攤開打一局</h1><p class="intro">上半桌是電腦，下半桌是你。卡面直接顯示效果，兩格儀式標記看進度，中間可翻看剛剛的結算。</p></div>
   <form id="battle-setup" class="panel" autocomplete="off">
@@ -26,7 +26,7 @@
     </div>
     <label class="table-cues-pref"><input type="checkbox" id="battle-cues-enabled" checked> 出牌展示與結算動畫</label>
     <details><summary>固定洗牌種子（選填）</summary><label class="seed-label">0–4294967295<input id="battle-seed" type="number" min="0" max="4294967295" step="1" placeholder="隨機"></label></details>
-    <div class="actions"><button type="button" class="primary" id="battle-resume" hidden>繼續上一局</button><button type="submit" class="primary" id="battle-start" disabled>開始對戰</button><a href="index.html#deck" class="ghost">組自己的牌</a></div>
+    <div class="actions"><button type="button" class="primary" id="battle-resume" hidden>繼續上一局</button><button type="submit" class="primary" id="battle-start" disabled>開始對戰</button><a href="deck.html" class="ghost">組自己的牌</a></div>
     <p id="battle-save-note" role="status" class="muted"></p>
     <p id="battle-setup-note" role="status" class="muted">正在載入規則引擎。</p>
   </form>
