@@ -166,7 +166,7 @@ $('#deck-battle').addEventListener('click',()=>{
  const {must,m,s,valid}=state();if(!valid)return;
  const fixed=must.find(c=>c.type==='教主'), secondary=available(sub.value,true).find(c=>c.type==='教主');
  const deck={main:fixed.id.slice(0,3),sub:secondary.id.slice(0,3),mainIds:m.map(c=>c.id),subIds:s.map(c=>c.id)};
- location.href='battle.html#deck='+encodeURIComponent(JSON.stringify(deck));
+ location.href='battle-demo.html#deck='+encodeURIComponent(JSON.stringify(deck));
 });
 
 function choose(n,k){if(k<0||k>n)return 0;let r=1;k=Math.min(k,n-k);for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
