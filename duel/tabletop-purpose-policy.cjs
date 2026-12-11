@@ -2,8 +2,8 @@
 const tabletop=require('./tabletop-policy.cjs');
 
 // This is a strategy filter, not a legality check. Only suppress effects with
-// no target/benefit from public information; never test by playing the action.
-function isPublicNoOp(g,seat,a){
+// no target/benefit from visible information; never test by playing the action.
+function isPublicNoOp(g,seat,a,{keepCastTriggers=false}={}){
  if(!['location','play'].includes(a.kind))return false;
  const c=g.card(a.id),p=c.printedId;
  const own=(type,check=()=>true)=>g.cardsIn(seat,'field',x=>x.type===type&&check(x)).length;
@@ -23,6 +23,14 @@ function isPublicNoOp(g,seat,a){
  // A follower or site that stays on the board still gives symbols and presence,
  // even if its immediate effect has nothing to do.
  if(c.type!=='spell'||onBoard('cro17'))return false;
+ if(keepCastTriggers&&['fox21','cro24','fox23','fox24'].includes(p)){
+  // Casting can matter before accusation even if the spell text does nothing.
+  // Registering a public trigger is enough to retain the option for scoring.
+  if(g.cardsIn(seat,'field',x=>g.active(x)&&g.spec(x.id).triggers?.spellPlayed).length)return false;
+  // Yellow Stone's optional offering needs an own ritual. Don't read the
+  // opponent's hand, or invoke any hook while considering a possible action.
+  if(own('ritual')&&g.cardsIn(seat,'hand',x=>x.id!==a.id&&x.printedId==='cen06').length)return false;
+ }
  if(p==='fox21')return !followers(x=>g.voice(x.id,'normal')<=3);
  if(p==='cro24')return !followers(x=>x.sin);
  if(p==='fox23'||p==='fox24'){
@@ -32,8 +40,8 @@ function isPublicNoOp(g,seat,a){
  }
  return false;
 }
-function selectAction(g,seat,legal,played){
- const usable=legal.filter(a=>!isPublicNoOp(g,seat,a));
+function selectAction(g,seat,legal,played,options){
+ const usable=legal.filter(a=>!isPublicNoOp(g,seat,a,options));
  // An empty deck can make a plain pass a loss. Preserve legal survival
  // attempts even if they have no obvious effect (e.g. a counter-trigger).
  if(usable.every(a=>a.kind==='end'&&!a.ritual)&&!g.cardsIn(seat,'deck').length)

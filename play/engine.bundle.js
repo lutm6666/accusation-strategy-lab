@@ -10,7 +10,8 @@ const {catalogs,variants,build}=require("duel/decks.cjs");
 const basic=require("duel/policy.cjs"),resource=require("duel/replication-policy.cjs");
 const tabletop=require("duel/tabletop-policy.cjs");
 const tabletop2=require("duel/tabletop-purpose-policy.cjs");
-const policies=Object.freeze({basic,resource,tabletop,tabletop2});
+const tabletop3=require("duel/tabletop-combo-policy.cjs");
+const policies=Object.freeze({basic,resource,tabletop,tabletop2,tabletop3});
 const factions=Object.freeze(Object.fromEntries(Object.keys(catalogs).filter(k=>k!=='exi').map(k=>[k,catalogs[k][0].faction])));
 const curated={
  'grid-dor-cen':'門教團＋紫靈山',
@@ -4068,8 +4069,8 @@ module.exports={...base,pick,selectAction,policyId:'public-kitchen-offering-v1'}
 const tabletop=require("duel/tabletop-policy.cjs");
 
 // This is a strategy filter, not a legality check. Only suppress effects with
-// no target/benefit from public information; never test by playing the action.
-function isPublicNoOp(g,seat,a){
+// no target/benefit from visible information; never test by playing the action.
+function isPublicNoOp(g,seat,a,{keepCastTriggers=false}={}){
  if(!['location','play'].includes(a.kind))return false;
  const c=g.card(a.id),p=c.printedId;
  const own=(type,check=()=>true)=>g.cardsIn(seat,'field',x=>x.type===type&&check(x)).length;
@@ -4089,6 +4090,14 @@ function isPublicNoOp(g,seat,a){
  // A follower or site that stays on the board still gives symbols and presence,
  // even if its immediate effect has nothing to do.
  if(c.type!=='spell'||onBoard('cro17'))return false;
+ if(keepCastTriggers&&['fox21','cro24','fox23','fox24'].includes(p)){
+  // Casting can matter before accusation even if the spell text does nothing.
+  // Registering a public trigger is enough to retain the option for scoring.
+  if(g.cardsIn(seat,'field',x=>g.active(x)&&g.spec(x.id).triggers?.spellPlayed).length)return false;
+  // Yellow Stone's optional offering needs an own ritual. Don't read the
+  // opponent's hand, or invoke any hook while considering a possible action.
+  if(own('ritual')&&g.cardsIn(seat,'hand',x=>x.id!==a.id&&x.printedId==='cen06').length)return false;
+ }
  if(p==='fox21')return !followers(x=>g.voice(x.id,'normal')<=3);
  if(p==='cro24')return !followers(x=>x.sin);
  if(p==='fox23'||p==='fox24'){
@@ -4098,8 +4107,8 @@ function isPublicNoOp(g,seat,a){
  }
  return false;
 }
-function selectAction(g,seat,legal,played){
- const usable=legal.filter(a=>!isPublicNoOp(g,seat,a));
+function selectAction(g,seat,legal,played,options){
+ const usable=legal.filter(a=>!isPublicNoOp(g,seat,a,options));
  // An empty deck can make a plain pass a loss. Preserve legal survival
  // attempts even if they have no obvious effect (e.g. a counter-trigger).
  if(usable.every(a=>a.kind==='end'&&!a.ritual)&&!g.cardsIn(seat,'deck').length)
@@ -4107,6 +4116,15 @@ function selectAction(g,seat,legal,played){
  return tabletop.selectAction(g,seat,usable.length?usable:legal,played);
 }
 module.exports={...tabletop,policyId:'tabletop-faction-v2',selectAction,isPublicNoOp};
+
+},
+"duel/tabletop-combo-policy.cjs":(module,exports,require)=>{
+'use strict';
+const purpose=require("duel/tabletop-purpose-policy.cjs");
+const options={keepCastTriggers:true};
+module.exports={...purpose,policyId:'tabletop-faction-v3',
+ isPublicNoOp(g,seat,action){return purpose.isPublicNoOp(g,seat,action,options);},
+ selectAction(g,seat,legal,played){return purpose.selectAction(g,seat,legal,played,options);}};
 
 }
 };
