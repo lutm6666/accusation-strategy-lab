@@ -28,6 +28,8 @@
   body.replaceChildren();
   if(globalThis.ACC_PRINTED_CARD)ACC_PRINTED_CARD.append(body,{printedId:card.id,name:card.name},{facts:true,art:'detail'});
   else body.append(element('p',effects[card.id]??'此卡暫無效果摘要。'));
+  const more=link('看關聯卡 →','cards.html?card='+encodeURIComponent(card.id),'ghost');
+  body.append(append(element('div',undefined,'actions'),more));
   dialog.showModal();
   body.scrollTop=0;
  }
