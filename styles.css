@@ -107,6 +107,7 @@ body:has(.guide-page) .top{position:sticky;top:0;z-index:30}
 }
 @media(max-width:350px){.menu-ready .brand span{display:none}}
 
+.presets-title{margin:1.2rem 0 0;font-size:1.15rem}.presets-title span{display:none;color:var(--muted);font-size:.9rem;font-weight:400}
 /* Deck builder: rows large enough to tap, and the running count stays visible. */
 .builder .pool-grid{gap:.4rem .55rem}
 #main-faction{scroll-margin-top:100px}
@@ -119,7 +120,9 @@ body:has(.guide-page) .top{position:sticky;top:0;z-index:30}
 .builder :is(.filters select,.actions button),#presets button{min-height:46px}
 .builder #deck-status{position:sticky;top:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
 @media(max-width:630px){
-.builder #deck-status{top:58px;font-size:.92rem}
+.builder #deck-status{top:53px;border-top-left-radius:0;border-top-right-radius:0;font-size:.92rem}
+.presets-title span{display:inline}
+.builder .pool-grid label{gap:.4rem;padding-inline:.5rem}
 .builder .actions button{flex:1}
 #presets{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-12px;padding:0 12px .5rem}
 #presets>article{scroll-snap-align:center}
