@@ -4,34 +4,6 @@ const $=s=>document.querySelector(s), element=(t,s,c)=>{const n=document.createE
 const append=(p,...ch)=>{p.append(...ch);return p;};
 const opts=(s,list,all)=>{if(all)s.add(new Option('不限',''));list.forEach(x=>s.add(new Option(x,x)));};
 function go(id){document.getElementById(id)?.scrollIntoView();}
-if ($('#card-list')) {
-const f=$('#faction-filter'), type=$('#type-filter'), search=$('#search'), list=$('#card-list');
-opts(f,[...names,'放逐者'],true);
-const query=new URLSearchParams(location.search);
-const faction=query.get('faction');
-if ([...names,'放逐者'].includes(faction)) f.value=faction;
-search.value=query.get('q') ?? '';
-const norm=v=>v.normalize('NFKC').toLowerCase().trim();
-function renderCards(){
- const q=norm(search.value), out=cards.filter(c=>(!f.value||c.faction===f.value)&&(!type.value||c.type===type.value)&&(!q||norm([c.name,c.id,c.faction,c.type,...c.symbols,c.locationType ?? '',effects[c.id] ?? ''].join(' ')).includes(q)));
- $('#card-count').textContent=out.length ? '找到 '+out.length+' 張' : '找不到符合條件的卡。';
- list.replaceChildren(...out.map(c=>{
-  const bits=[c.type];
-  if(c.locationType)bits.push('地點類型：'+c.locationType);
-  bits.push(...c.symbols);
-  [['聲量','volume'],['守護','guard'],['災厄','calamity'],['星塵','stardust']].forEach(([label,key])=>{if(c[key]!=null)bits.push(label+' '+c[key]);});
-  const source=element('a','開啟原卡全文','card-source');
-  source.href='https://accusation-card-tool.pages.dev/card/'+encodeURIComponent(c.id)+'/';
-  source.target='_blank';source.rel='noopener noreferrer';
-  source.setAttribute('aria-label','在原查卡工具開啟「'+c.name+'」的完整卡文（另開視窗）');
-  const summary=append(element('p',undefined,'effect-summary'),element('strong','效果摘要'),document.createTextNode(effects[c.id] ?? '此卡暫無效果摘要。'));
-  const card=append(element('article',undefined,'mini card-index-entry'),element('small',c.faction+' · '+c.id.toUpperCase()),element('h3',c.name),element('p',bits.join(' · '),'card-stats'),summary,source,append(element('span',' · ','muted'),Object.assign(element('a','規則資料','card-source'),{href:'research.html?card='+encodeURIComponent(c.id)})));
-  globalThis.ACC_PRINTED_CARD?.thumbnail(card,{printedId:c.id,name:c.name},{sizes:'(max-width: 480px) 208px, (max-width: 630px) 43vw, 208px'});
-  return card;
- }));
-}
-[f,type].forEach(n=>n.addEventListener('change',renderCards));search.addEventListener('input',renderCards);renderCards();
-}
 function cardHref(faction,id){
  const query=new URLSearchParams({faction});
  if (id) query.set('q',id);
