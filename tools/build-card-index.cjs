@@ -12,9 +12,15 @@ const OPS={
  破壞:['destroy','destroy_all'],除外:['exile','replace_attack_result'],搜尋:['search','search_and_place'],
  奪取控制:['gain_control','take_control'],解除罪惡:['remove_sin','clear_sinful','remove_sinful_state'],
 };
+// 觸發時機寫在 trigger 名稱裡，沒有另外的地點欄位。
+const TRIGGER_PLACES={own_wilderness_location_destroyed:'荒野',own_graveyard_location_leaves_board:'墓園'};
+// 效果做完才變成的地點，是結果不是需要。
+const RESULT_OPS=['replace_location_type','replace_card_type'];
+const NON_LEADER=['儀式','信徒','地點'];
 const TAGS=['詠頌',...KEYWORDS,...Object.keys(OPS)];
 function describe(card){
  const tags=new Set(), needs=new Set(), places=new Set();
+ let from=null; // 符號只能由哪些類型的牌提供；null＝不限
  const walk=(node,key)=>{
   if(Array.isArray(node))return node.forEach(n=>walk(n,key));
   if(node===null||typeof node!=='object'){
@@ -24,6 +30,14 @@ function describe(card){
   }
   for(const [tag,ops] of Object.entries(OPS))if(ops.includes(node.op))tags.add(tag);
   if(node.op==='prohibit_guard_location_type')return; // 「不能駐守荒野」不是需要荒野
+  if(RESULT_OPS.includes(node.op))return;
+  if(node.op==='compare'){ // 「煉金多於醫藥」只需要煉金
+   if(node.operator!=='>')throw new Error(card.id+' 出現未處理的比較：'+node.operator);
+   return walk(node.left,'left');
+  }
+  if(TRIGGER_PLACES[node.trigger])places.add(TRIGGER_PLACES[node.trigger]);
+  if(node.symbol&&node.cardType)from=[node.cardType];
+  if(node.op==='require_flight_symbols'||(node.where?.symbols&&/non_leader/.test(node.target)))from=NON_LEADER;
   // 只算自己有的或給予的關鍵字；「啟動場上信徒的解構」不算有解構。
   if(['keyword','apply_keyword','has_keyword','grant_keyword'].includes(node.op))for(const w of [node.keyword,node.name])if(KEYWORDS.includes(w))tags.add(w);
   if(node.op==='allow_guard')tags.add('駐守');
@@ -31,7 +45,7 @@ function describe(card){
  };
  for(const e of card.effects){if(e.kind==='chant')tags.add('詠頌');walk(e,'');}
  const order=(list,set)=>list.filter(x=>set.has(x));
- return {tags:order(TAGS,tags),needs:order(SYMBOLS,needs),places:order(PLACES,places),rulings:card.rulings?.length??0};
+ return {tags:order(TAGS,tags),needs:order(SYMBOLS,needs),...(from&&{from}),places:order(PLACES,places),rulings:card.rulings?.length??0};
 }
 function build(){
  const rows=JSON.parse(fs.readFileSync(path.join(root,'data/card-rules/index.json'),'utf8')).groups

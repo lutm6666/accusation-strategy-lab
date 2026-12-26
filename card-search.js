@@ -16,7 +16,10 @@ const cardSearch=(()=>{
  function related(card){
   const mates=cards.filter(c=>c.faction===card.faction&&c.id!==card.id), mine=info(card);
   const neutral=card.faction==='放逐者';
-  const feeds=(giver,user)=>giver.symbols.some(s=>info(user).needs.includes(s))||info(user).places.includes(giver.locationType);
+  const feeds=(giver,user)=>{
+   const {needs,places,from}=info(user);
+   return (!from||from.includes(giver.type))&&giver.symbols.some(s=>needs.includes(s))||places.includes(giver.locationType);
+  };
   const together=new Set();
   for(const page of Object.values(globalThis.ACC_FACTION_PAGES??{}))for(const {text} of [...page.opening,...page.mid,...page.pit]){
    const named=[...text.matchAll(/「([^」]+)」/g)].map(m=>m[1]);

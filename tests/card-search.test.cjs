@@ -36,6 +36,21 @@ test('related cards stay in the faction and follow symbols, places and guide tex
  assert.ok(ids(related(card('dor16')).helps).includes('dor04'),'圖書館 is needed by 門之創造');
  const exile=related(card('exi01'));assert.equal(exile.helpers.length+exile.helps.length,0);
 });
+test('related cards separate what a card needs from what it creates or compares against',()=>{
+ const needs=id=>[...index[id].needs,...index[id].places], helpers=id=>related(card(id)).helpers;
+ assert.ok(helpers('cro04').length&&helpers('cro04').every(c=>c.type==='信徒'&&c.symbols.includes('夜幕')),'無聲奉獻 counts followers only');
+ assert.ok(!ids(related(card('cro01')).helps).includes('cro04'));
+ for(const id of ['mot13','vir21'])assert.ok(!needs(id).includes('荒野'),id+' turns its target into 荒野');
+ assert.ok(!ids(related(card('vir16')).helps).includes('vir21'));
+ for(const [id,place] of [['mot14','荒野'],['kit16','墓園']]){
+  const want=ids(cards.filter(c=>c.faction===card(id).faction&&c.locationType===place));
+  assert.ok(want.length&&want.every(x=>ids(helpers(id)).includes(x)),id);
+ }
+ assert.deepEqual(needs('asy06'),['煉金']);
+ assert.ok(helpers('asy06').length&&helpers('asy06').every(c=>c.symbols.includes('煉金')));
+ for(const id of ['cen10','cen13','cen14','cen15','cen16'])assert.ok(helpers(id).length&&helpers(id).every(c=>c.type!=='教主'),id+' cannot use the leader');
+ assert.ok(ids(helpers('cen20')).includes('cen01'),'plain symbol counts still include the leader');
+});
 test('card page loads its index before the search script and keeps old links working',()=>{
  const html=read('cards.html'), at=n=>{const i=html.indexOf(n);assert.ok(i>0,n);return i;};
  assert.ok(at('src="data/card-index.js')<at('src="card-search.js')&&at('src="app.js')<at('src="card-search.js'));
