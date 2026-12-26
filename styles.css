@@ -106,3 +106,22 @@ body:has(.guide-page) .top{position:sticky;top:0;z-index:30}
 .guide-cards{grid-auto-columns:150px;margin-inline:-12px;padding-inline:12px}
 }
 @media(max-width:350px){.menu-ready .brand span{display:none}}
+
+/* Deck builder: rows large enough to tap, and the running count stays visible. */
+.builder .pool-grid{gap:.4rem .55rem}
+#main-faction{scroll-margin-top:100px}
+.builder .pool-grid label{min-height:44px;gap:.55rem;padding:.3rem .65rem;border:1px solid var(--line);border-radius:.5rem;background:#19151e;font-size:.95rem}
+.builder .pool-grid label small{font-size:.8rem}
+.builder .pool-grid input{width:20px;height:20px;margin:0;accent-color:var(--rose)}
+.builder .pool-grid label:has(input:checked){border-color:var(--rose);background:#3a2833}
+.builder .pool-grid label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.builder .neutral-pool summary{display:flex;align-items:center;min-height:44px}.builder .neutral-pool summary::after{content:"＋";margin-left:auto}.builder .neutral-pool[open]>summary::after{content:"－"}
+.builder :is(.filters select,.actions button),#presets button{min-height:46px}
+.builder #deck-status{position:sticky;top:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem}
+@media(max-width:630px){
+.builder #deck-status{top:58px;font-size:.92rem}
+.builder .actions button{flex:1}
+#presets{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-12px;padding:0 12px .5rem}
+#presets>article{scroll-snap-align:center}
+}
+@media(max-width:360px){.builder .pool-grid{grid-template-columns:1fr}}
