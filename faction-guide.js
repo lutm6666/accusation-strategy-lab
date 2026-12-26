@@ -7,9 +7,15 @@
  const list=guides.map(([name,box,theme,opening,mid,pit,key,pace,plan])=>{
   const code=cards.find(c=>c.faction===name).id.slice(0,3), infer=text=>[{src:'infer',text}];
   const base={tagline:plan,tags:[['節奏',pace],['核心',theme]],opening:infer(opening),mid:infer(mid),pit:infer(pit),
-   cards:key.map(id=>({id,src:'rule',tip:effects[id]??''})),matchups:[],sims:[],players:[]};
+   cards:key.map(id=>({id,src:'rule',tip:effects[id]??''})),sims:[],players:[]};
   return {code,name,box,draft:!pages[code],...base,...pages[code]};
  });
+ // 每組只存一列；從乙方看時把勝率和區間反過來。
+ const matchupsOf=code=>(globalThis.ACC_MATCHUPS??[]).flatMap(([a,b,v4,r4,v3,r3])=>{
+  if(a===code)return [[b,v4,r4,v3,r3]];
+  const flip=([lo,hi])=>[100-hi,100-lo];
+  return b===code?[[a,100-v4,flip(r4),100-v3,flip(r3)]]:[];
+ }).sort((x,y)=>y[1]-x[1]);
  const link=(text,href,cls)=>Object.assign(element('a',text,cls),{href});
  const tag=src=>{const n=element('span',SOURCES[src],'src-tag');n.dataset.src=src;return n;};
  const section=(title,cls,...body)=>append(element('section',undefined,'guide-block '+(cls??'')),element('h2',title),...body);
@@ -53,7 +59,7 @@
  }
  function matchupBlock(f){
   const pct=v=>v.toFixed(1)+'%';
-  const rows=f.matchups.map(m=>{
+  const rows=matchupsOf(f.code).map(m=>{
    const [code,a,ra,b]=m, bar=element('span',undefined,'match-bar'), fill=element('i');
    fill.style.width=a+'%';bar.setAttribute('aria-hidden','true');bar.append(fill);
    return append(element('li'),element('strong',list.find(g=>g.code===code).name),element('span',verdict(m),'match-verdict'),bar,
@@ -88,7 +94,7 @@
    section('關鍵卡','',element('p','點卡片看大圖。','muted'),append(element('div',undefined,'guide-cards'),...f.cards.map(keyCard))),
    section('進階內容','',
     fold('完整 24 張牌表',cardTable(f)),
-    fold('對上其他教團',...(f.matchups.length?matchupBlock(f):[pending('電腦模擬已跑完，還在整理成說明。')])),
+    fold('對上其他教團',...matchupBlock(f)),
     fold('模擬研究',...(f.sims.length?f.sims.map(simBlock):[pending('還沒有整理好的研究。')])),
     fold('真人心得',...(f.players.length?[points(f.players)]:[pending('還沒有收到真人對戰心得。')]))),
    append(element('nav',undefined,'guide-pager'),link('← '+prev.name,'#'+prev.code,'ghost'),link(next.name+' →','#'+next.code,'ghost')));
