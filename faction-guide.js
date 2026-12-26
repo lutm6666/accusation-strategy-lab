@@ -65,6 +65,16 @@
    append(element('ul',undefined,'match-list'),...rows),
    append(element('p','策略為進階教團戰術（V4）與上一版（V3），2026-12-26 測試。部分教團兩版共用同一套打法，數字相同不代表驗證了兩次。電腦不擅長的教團，在真人手上可能更強。','muted'),document.createTextNode(' '),more)];
  }
+ // 內文出現哪個名詞就解釋哪個，不必逐頁維護清單。
+ function glossary(f){
+  const text=[f.tagline,...[...f.opening,...f.mid,...f.pit].map(i=>i.text),...f.cards.map(c=>c.tip)].join('');
+  const terms=Object.entries(globalThis.ACC_GLOSSARY??{}).filter(([word])=>text.includes(word));
+  if(!terms.length)return [];
+  const box=fold('新手名詞小抄',append(element('dl',undefined,'guide-terms'),...terms.map(([word,meaning])=>append(element('div'),element('dt',word),element('dd',meaning)))));
+  box.classList.add('guide-glossary');
+  box.querySelector('summary').append(element('small',terms.map(([word])=>word).join('、')));
+  return [box];
+ }
  function render(f){
   const preset=(globalThis.ACC_PRESETS??[]).find(d=>d.main===f.name);
   const head=append(element('header',undefined,'guide-head'),element('small',f.box),element('h1',f.name),element('p',f.tagline,'guide-tagline'),
@@ -73,7 +83,7 @@
     link(preset?'試試混搭牌組':'去組牌',preset?'deck.html?deck='+encodeURIComponent(preset.title):'deck.html','ghost')));
   if(f.draft)head.append(pending('這個教團的詳細攻略還在整理，下面先放原本的簡介。'));
   const i=list.indexOf(f), at=n=>list[(n+list.length)%list.length], prev=at(i-1), next=at(i+1);
-  host.replaceChildren(head,
+  host.replaceChildren(head,...glossary(f),
    append(element('div',undefined,'guide-steps'),section('1. 開局留什麼','',points(f.opening)),section('2. 中期怎麼贏','',points(f.mid)),section('3. 別踩的坑','guide-pit',points(f.pit))),
    section('關鍵卡','',element('p','點卡片看大圖。','muted'),append(element('div',undefined,'guide-cards'),...f.cards.map(keyCard))),
    section('進階內容','',

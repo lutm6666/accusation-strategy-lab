@@ -17,6 +17,12 @@ test('every faction guide item has text, a known source label and cards from its
   for(const i of [...p.opening,...p.mid,...p.pit])for(const [,n] of i.text.matchAll(/「([^」]+)」/g))assert.ok(names.has(n),n);
  }
 });
+test('glossary explains the core terms and follows the rulebook on sacrifice',()=>{
+ const g=globalThis.ACC_GLOSSARY;
+ for(const word of ['解構','獻祭','詠頌','控訴','聲量','罪惡'])assert.ok(g[word],word);
+ assert.match(g.獻祭,/蓋在自己場上的儀式下/);assert.doesNotMatch(g.獻祭,/棄牌/);
+ assert.match(read('faction-guide.js'),/replaceChildren\(head,\.\.\.glossary\(f\)/);
+});
 test('leader timing and chant recovery are stated without the common mistakes',()=>{
  assert.ok(pages.dor.mid.some(i=>i.text.includes('任一方完成第一張儀式後，雙方才可在自己的回合打出教主')));
  assert.match(pages.dor.cards.find(c=>c.id==='dor11').tip,/詠頌成功/);

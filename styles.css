@@ -83,6 +83,9 @@
 .match-verdict{color:var(--gold);font-weight:700}.match-list :is(.match-bar,small){grid-column:1/-1}.match-list small{color:var(--muted);font-size:.84rem}
 .match-bar{height:.55rem;border-radius:1rem;overflow:hidden;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--text) 0 calc(50% + 1px),transparent 0) no-repeat,var(--line);position:relative}
 .match-bar i{display:block;height:100%;background:var(--rose);opacity:.72}
+.guide-points li+li{border-top:1px solid var(--line);padding-top:.75rem}.guide-pit .guide-points li+li{border-color:#6b5330}
+.faction-guide .guide-glossary{margin:1rem 0 0}.guide-glossary>summary{flex-wrap:wrap;column-gap:.7rem;padding-block:.4rem}.guide-glossary summary small{color:var(--muted);font-weight:400}
+.guide-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.4rem;margin:0}.guide-terms dt{color:var(--gold);font-weight:700}.guide-terms dd{margin:0}
 
 /* Phone header: one row, two shortcuts and a menu. */
 .menu-toggle{display:none}
@@ -98,7 +101,7 @@
 .menu-ready.menu-open .menu-toggle{margin-left:auto}
 body:has(.guide-page) .top{position:sticky;top:0;z-index:30}
 .faction-tabs{margin-inline:-12px;padding-inline:12px}
-.guide-steps,.guide-table{grid-template-columns:1fr}.guide-steps{gap:.7rem}
+.guide-steps,.guide-table,.guide-terms{grid-template-columns:1fr}.guide-steps{gap:.7rem}
 .guide-head .actions a{flex:1;justify-content:center}
 .guide-cards{grid-auto-columns:150px;margin-inline:-12px;padding-inline:12px}
 }
