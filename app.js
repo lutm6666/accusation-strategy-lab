@@ -37,16 +37,6 @@ function cardHref(faction,id){
  if (id) query.set('q',id);
  return 'cards.html?'+query;
 }
-if ($('#faction-list')) guides.forEach(([name,box,role,opening,mid,pit,key,pace,gamePlan],i)=>{
- const a=element('article',undefined,'faction');
- const linkList=element('div',undefined,'actions key-links');
- for(const id of key){const b=element('a',byId.get(id).name,'chip ghost');b.href=cardHref(name,id);linkList.append(b);}
- const all=element('a','看教團 24 張 →','ghost');all.href=cardHref(name);
- const desc=(label,str)=>append(element('p'),element('strong',label+'｜'),document.createTextNode(str));
- append(a,element('small',String(i+1).padStart(2,'0')+' / '+box),element('h3',name),element('span',pace+' · '+role,'badge'),append(element('div',undefined,'faction-plan'),element('h4','主要遊戲方向'),element('p',gamePlan)),desc('開局',opening),desc('轉線',mid),desc('陷阱',pit),linkList,all);
- $('#faction-list').append(a);
-});
-
 if ($('#deck-pool')) {
 const main=$('#main-faction'), sub=$('#sub-faction'), status=$('#deck-status'), pool=$('#deck-pool'), output=$('#deck-output');
 opts(main,names);opts(sub,names);main.value='白狐神社';sub.value='鴉教團';
